@@ -1,0 +1,13 @@
+dataset,partition,tag,num_parts,mean,ci95,n,seeds,failed
+computers,community,gat-drop,14,0.36006930745421195,nan,1,"{""0"": 0.36006930745421195}",
+computers,community,gcnii-drop,4,0.2148002326517829,nan,1,"{""0"": 0.2148002326517829}",
+computers,community,gcnii-halo,8,0.22399241848036086,nan,1,"{""0"": 0.22399241848036086}",
+computers,community,nhdp,2,0.0741760588299893,nan,1,"{""0"": 0.0741760588299893}",
+computers,metis,gcn-drop,2,0.057186784402568934,nan,1,"{""0"": 0.057186784402568934}",
+computers,metis,gcn-halo,4,0.12005564119563493,nan,1,"{""0"": 0.12005564119563493}",
+cora,community,gat-drop,14,0.1462675255778704,nan,1,"{""0"": 0.1462675255778704}",
+cora,community,gcnii-drop,4,0.10060629026146267,nan,1,"{""0"": 0.10060629026146267}",
+cora,community,gcnii-halo,8,0.11633194391815081,nan,1,"{""0"": 0.11633194391815081}",
+cora,community,nhdp,2,0.06669192876089428,nan,1,"{""0"": 0.06669192876089428}",
+cora,metis,gcn-drop,2,0.03732474422129595,nan,1,"{""0"": 0.03732474422129595}",
+cora,metis,gcn-halo,4,0.06138688897309587,nan,1,"{""0"": 0.06138688897309587}",

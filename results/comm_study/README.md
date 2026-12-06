@@ -1,0 +1,354 @@
+# comm_study
+
+Sweep `configs/comm_study.toml --only dataset=cora|computers,seed=0`: 216 runs expected, 12 completed, 0 failed, 204 missing.
+
+Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
+
+Code commit(s) of the runs: 7437ee83b995f2c576f38cf6bec2ea1bd9bc329a
+
+## test (accuracy in %)
+
+**computers / community** -- test
+
+| tag | 2 | 4 | 8 | 14 |
+|---|---|---|---|---|
+| gat-drop |  |  |  | 87.93 (n=1) |
+| gcnii-drop |  | 87.24 (n=1) |  |  |
+| gcnii-halo |  |  | 84.15 (n=1) |  |
+| nhdp | 88.18 (n=1) |  |  |  |
+
+**computers / metis** -- test
+
+| tag | 2 | 4 |
+|---|---|---|
+| gcn-drop | 84.25 (n=1) |  |
+| gcn-halo |  | 84.95 (n=1) |
+
+**cora / community** -- test
+
+| tag | 2 | 4 | 8 | 14 |
+|---|---|---|---|---|
+| gat-drop |  |  |  | 87.04 (n=1) |
+| gcnii-drop |  | 87.59 (n=1) |  |  |
+| gcnii-halo |  |  | 88.33 (n=1) |  |
+| nhdp | 80.00 (n=1) |  |  |  |
+
+**cora / metis** -- test
+
+| tag | 2 | 4 |
+|---|---|---|
+| gcn-drop | 87.96 (n=1) |  |
+| gcn-halo |  | 88.33 (n=1) |
+
+## systems.bytes_per_step_sent_per_rank (KiB that a rank sends per training step: the gradient all-reduce (ring estimate) plus, for the halo arms, the halo exchange)
+
+**computers / community** -- systems.bytes_per_step_sent_per_rank
+
+| tag | 2 | 4 | 8 | 14 |
+|---|---|---|---|---|
+| gat-drop |  |  |  | 362.36 (n=1) |
+| gcnii-drop |  | 339.81 (n=1) |  |  |
+| gcnii-halo |  |  | 1716.82 (n=1) |  |
+| nhdp | 295.54 (n=1) |  |  |  |
+
+**computers / metis** -- systems.bytes_per_step_sent_per_rank
+
+| tag | 2 | 4 |
+|---|---|---|
+| gcn-drop | 194.54 (n=1) |  |
+| gcn-halo |  | 1733.06 (n=1) |
+
+**cora / community** -- systems.bytes_per_step_sent_per_rank
+
+| tag | 2 | 4 | 8 | 14 |
+|---|---|---|---|---|
+| gat-drop |  |  |  | 670.12 (n=1) |
+| gcnii-drop |  | 588.42 (n=1) |  |  |
+| gcnii-halo |  |  | 744.42 (n=1) |  |
+| nhdp | 461.28 (n=1) |  |  |  |
+
+**cora / metis** -- systems.bytes_per_step_sent_per_rank
+
+| tag | 2 | 4 |
+|---|---|---|
+| gcn-drop | 360.28 (n=1) |  |
+| gcn-halo |  | 599.92 (n=1) |
+
+## systems.rho (share of the edges that the partition cuts)
+
+**computers / community** -- systems.rho
+
+| tag | 2 | 4 | 8 | 14 |
+|---|---|---|---|---|
+| gat-drop |  |  |  | 0.36 (n=1) |
+| gcnii-drop |  | 0.21 (n=1) |  |  |
+| gcnii-halo |  |  | 0.22 (n=1) |  |
+| nhdp | 0.07 (n=1) |  |  |  |
+
+**computers / metis** -- systems.rho
+
+| tag | 2 | 4 |
+|---|---|---|
+| gcn-drop | 0.06 (n=1) |  |
+| gcn-halo |  | 0.12 (n=1) |
+
+**cora / community** -- systems.rho
+
+| tag | 2 | 4 | 8 | 14 |
+|---|---|---|---|---|
+| gat-drop |  |  |  | 0.15 (n=1) |
+| gcnii-drop |  | 0.10 (n=1) |  |  |
+| gcnii-halo |  |  | 0.12 (n=1) |  |
+| nhdp | 0.07 (n=1) |  |  |  |
+
+**cora / metis** -- systems.rho
+
+| tag | 2 | 4 |
+|---|---|---|
+| gcn-drop | 0.04 (n=1) |  |
+| gcn-halo |  | 0.06 (n=1) |
+
+## systems.peak_rss_mb.max (peak resident memory of the largest rank in MB)
+
+**computers / community** -- systems.peak_rss_mb.max
+
+| tag | 2 | 4 | 8 | 14 |
+|---|---|---|---|---|
+| gat-drop |  |  |  | 684.91 (n=1) |
+| gcnii-drop |  | 712.41 (n=1) |  |  |
+| gcnii-halo |  |  | 735.07 (n=1) |  |
+| nhdp | 1176.75 (n=1) |  |  |  |
+
+**computers / metis** -- systems.peak_rss_mb.max
+
+| tag | 2 | 4 |
+|---|---|---|
+| gcn-drop | 870.11 (n=1) |  |
+| gcn-halo |  | 841.33 (n=1) |
+
+**cora / community** -- systems.peak_rss_mb.max
+
+| tag | 2 | 4 | 8 | 14 |
+|---|---|---|---|---|
+| gat-drop |  |  |  | 572.39 (n=1) |
+| gcnii-drop |  | 579.49 (n=1) |  |  |
+| gcnii-halo |  |  | 575.78 (n=1) |  |
+| nhdp | 615.51 (n=1) |  |  |  |
+
+**cora / metis** -- systems.peak_rss_mb.max
+
+| tag | 2 | 4 |
+|---|---|---|
+| gcn-drop | 590.63 (n=1) |  |
+| gcn-halo |  | 581.50 (n=1) |
+
+## Missing runs
+
+Not attempted, or stopped by the job's deadline.
+
+| key | dataset | model | tag | depth | seed |
+|---|---|---|---|---|---|
+| 34307053346b | cora | gcn | gcn-halo | 2 | 0 |
+| 138b61ee712f | cora | gcn | gcn-drop | 2 | 0 |
+| 8ebe78ce6f63 | cora | gat | gat-halo | 2 | 0 |
+| e493314eb063 | cora | gat | gat-drop | 2 | 0 |
+| 0a1fb2e03632 | cora | gcnii | gcnii-halo | 2 | 0 |
+| 84fd7bf67c94 | cora | gcnii | gcnii-drop | 2 | 0 |
+| a259a482d864 | cora | nhdp | nhdp | 2 | 0 |
+| dfe14281af5a | cora | nhdp | nhdp-nogate | 2 | 0 |
+| c9af08d20519 | cora | nhdp | nhdp-louvain | 2 | 0 |
+| f6847e917697 | cora | gcn | gcn-halo | 2 | 0 |
+| 9cfc25d31265 | cora | gat | gat-halo | 2 | 0 |
+| cd5f8955b452 | cora | gat | gat-drop | 2 | 0 |
+| b56cd05aed83 | cora | gcnii | gcnii-halo | 2 | 0 |
+| 684817452c39 | cora | gcnii | gcnii-drop | 2 | 0 |
+| b3574f9fc9d8 | cora | nhdp | nhdp | 2 | 0 |
+| b42f27ea853c | cora | nhdp | nhdp-nogate | 2 | 0 |
+| dc56aa9f442e | cora | nhdp | nhdp-louvain | 2 | 0 |
+| 7e42b049a484 | cora | gcn | gcn-halo | 2 | 0 |
+| d9a7ac440e6a | cora | gcn | gcn-drop | 2 | 0 |
+| 95a24e711447 | cora | gat | gat-halo | 2 | 0 |
+| d968b1db17f2 | cora | gat | gat-drop | 2 | 0 |
+| 106d7a17578b | cora | gcnii | gcnii-halo | 2 | 0 |
+| f8c417c6cc9d | cora | gcnii | gcnii-drop | 2 | 0 |
+| 990ed4a3ff4c | cora | nhdp | nhdp-nogate | 2 | 0 |
+| 230b35894fbd | cora | nhdp | nhdp-louvain | 2 | 0 |
+| 1aa19b21e790 | cora | gcn | gcn-halo | 2 | 0 |
+| cdd692cca8e0 | cora | gcn | gcn-drop | 2 | 0 |
+| 04fe28730383 | cora | gat | gat-halo | 2 | 0 |
+| 8936a62570cb | cora | gat | gat-drop | 2 | 0 |
+| f3f0a0ca2be1 | cora | gcnii | gcnii-halo | 2 | 0 |
+| 841e3854f0ae | cora | gcnii | gcnii-drop | 2 | 0 |
+| 51cf7bf77879 | cora | nhdp | nhdp | 2 | 0 |
+| 94be2d300ed3 | cora | nhdp | nhdp-nogate | 2 | 0 |
+| c887c5f4b21a | cora | nhdp | nhdp-louvain | 2 | 0 |
+| a10765138c8e | cora | gcn | gcn-drop | 2 | 0 |
+| 805b9c8b7c8f | cora | gat | gat-halo | 2 | 0 |
+| 7ce30eef1796 | cora | gat | gat-drop | 2 | 0 |
+| 6bc404159c9a | cora | gcnii | gcnii-halo | 2 | 0 |
+| 801a1d17779b | cora | gcnii | gcnii-drop | 2 | 0 |
+| 96e9415ac99d | cora | nhdp | nhdp | 2 | 0 |
+| d9ae20d3cbe0 | cora | nhdp | nhdp-nogate | 2 | 0 |
+| 60f75c92935a | cora | nhdp | nhdp-louvain | 2 | 0 |
+| cc88711e115a | cora | gcn | gcn-halo | 2 | 0 |
+| c3dfbe744a5f | cora | gcn | gcn-drop | 2 | 0 |
+| 5471abf61168 | cora | gat | gat-halo | 2 | 0 |
+| 6477437a6efc | cora | gat | gat-drop | 2 | 0 |
+| 563616bc985b | cora | gcnii | gcnii-halo | 2 | 0 |
+| 28d74c205eeb | cora | nhdp | nhdp | 2 | 0 |
+| 2276eaa91109 | cora | nhdp | nhdp-nogate | 2 | 0 |
+| 9f40c71c98e9 | cora | nhdp | nhdp-louvain | 2 | 0 |
+| f3ee3ca0af07 | cora | gcn | gcn-halo | 2 | 0 |
+| 1503eaaa217e | cora | gcn | gcn-drop | 2 | 0 |
+| 569edfd3cc6c | cora | gat | gat-halo | 2 | 0 |
+| 5d1f88c493b2 | cora | gat | gat-drop | 2 | 0 |
+| c8f92737a1a7 | cora | gcnii | gcnii-halo | 2 | 0 |
+| 49a9937ebfd9 | cora | gcnii | gcnii-drop | 2 | 0 |
+| ef8816b845c7 | cora | nhdp | nhdp | 2 | 0 |
+| 020db1cef689 | cora | nhdp | nhdp-nogate | 2 | 0 |
+| 1c70958fc5ab | cora | nhdp | nhdp-louvain | 2 | 0 |
+| 3690779e52c1 | cora | gcn | gcn-halo | 2 | 0 |
+| 294c74aa6f55 | cora | gcn | gcn-drop | 2 | 0 |
+| 25a0b5228bf7 | cora | gat | gat-halo | 2 | 0 |
+| f4e26f63451d | cora | gat | gat-drop | 2 | 0 |
+| a7efd0ca47c3 | cora | gcnii | gcnii-halo | 2 | 0 |
+| 7afb8436d2d1 | cora | gcnii | gcnii-drop | 2 | 0 |
+| ed583273ad91 | cora | nhdp | nhdp | 2 | 0 |
+| 425f70838405 | cora | nhdp | nhdp-nogate | 2 | 0 |
+| 15cf008a9e59 | cora | nhdp | nhdp-louvain | 2 | 0 |
+| bbde14c53c6d | cora | gcn | gcn-halo | 2 | 0 |
+| 619f6427f4c8 | cora | gcn | gcn-drop | 2 | 0 |
+| 646bed4764b4 | cora | gat | gat-halo | 2 | 0 |
+| ea84a9433e55 | cora | gat | gat-drop | 2 | 0 |
+| e28f20ea3f03 | cora | gcnii | gcnii-drop | 2 | 0 |
+| 04ea989133a8 | cora | nhdp | nhdp | 2 | 0 |
+| 3822388c649d | cora | nhdp | nhdp-nogate | 2 | 0 |
+| 069438e34e2c | cora | nhdp | nhdp-louvain | 2 | 0 |
+| 7e9acab05749 | cora | gcn | gcn-halo | 2 | 0 |
+| fa2b205a4766 | cora | gcn | gcn-drop | 2 | 0 |
+| 9f840cc54321 | cora | gat | gat-halo | 2 | 0 |
+| d293820f790f | cora | gat | gat-drop | 2 | 0 |
+| a073b9fc6158 | cora | gcnii | gcnii-halo | 2 | 0 |
+| 82615b85213a | cora | gcnii | gcnii-drop | 2 | 0 |
+| 32d0b34af651 | cora | nhdp | nhdp | 2 | 0 |
+| e09814bfe582 | cora | nhdp | nhdp-nogate | 2 | 0 |
+| dc249c442ba7 | cora | nhdp | nhdp-louvain | 2 | 0 |
+| b99c1850e490 | cora | gcn | gcn-halo | 2 | 0 |
+| 44a784efc971 | cora | gcn | gcn-drop | 2 | 0 |
+| ae75e482c986 | cora | gat | gat-halo | 2 | 0 |
+| 4e6e94f64d98 | cora | gat | gat-drop | 2 | 0 |
+| bdda50e2f1cf | cora | gcnii | gcnii-halo | 2 | 0 |
+| 0541aa44b8d1 | cora | gcnii | gcnii-drop | 2 | 0 |
+| 4706bb8accc9 | cora | nhdp | nhdp | 2 | 0 |
+| ee6cb7934316 | cora | nhdp | nhdp-nogate | 2 | 0 |
+| 791368113040 | cora | nhdp | nhdp-louvain | 2 | 0 |
+| 062582e3e7b4 | cora | gcn | gcn-halo | 2 | 0 |
+| 80885d34e75f | cora | gcn | gcn-drop | 2 | 0 |
+| 528649ede20b | cora | gat | gat-halo | 2 | 0 |
+| 76de655356b5 | cora | gcnii | gcnii-halo | 2 | 0 |
+| e80cdaf7cc76 | cora | gcnii | gcnii-drop | 2 | 0 |
+| 6613f2ac6d4a | cora | nhdp | nhdp | 2 | 0 |
+| 423955e69969 | cora | nhdp | nhdp-nogate | 2 | 0 |
+| 2a6e6844228a | cora | nhdp | nhdp-louvain | 2 | 0 |
+| cdf291d9f1e6 | computers | gcn | gcn-halo | 2 | 0 |
+| b6aa86d56a8c | computers | gcn | gcn-drop | 2 | 0 |
+| 028ff59d1f46 | computers | gat | gat-halo | 2 | 0 |
+| 0693ae4327ea | computers | gat | gat-drop | 2 | 0 |
+| cc859dd639c3 | computers | gcnii | gcnii-halo | 2 | 0 |
+| fd35b3bdde43 | computers | gcnii | gcnii-drop | 2 | 0 |
+| 9a67b76ca743 | computers | nhdp | nhdp | 2 | 0 |
+| 7e8dc16e0a41 | computers | nhdp | nhdp-nogate | 2 | 0 |
+| 7841d85968e1 | computers | nhdp | nhdp-louvain | 2 | 0 |
+| 31f43d77ef51 | computers | gcn | gcn-halo | 2 | 0 |
+| 49f29a807835 | computers | gat | gat-halo | 2 | 0 |
+| 9cd3ffd3c49d | computers | gat | gat-drop | 2 | 0 |
+| bb63a61e1d58 | computers | gcnii | gcnii-halo | 2 | 0 |
+| 20d06fd11d06 | computers | gcnii | gcnii-drop | 2 | 0 |
+| b30e80753aa2 | computers | nhdp | nhdp | 2 | 0 |
+| 7d96d9ab0527 | computers | nhdp | nhdp-nogate | 2 | 0 |
+| 51b11f645012 | computers | nhdp | nhdp-louvain | 2 | 0 |
+| c878a821cc7e | computers | gcn | gcn-halo | 2 | 0 |
+| 51bf3c22e6a5 | computers | gcn | gcn-drop | 2 | 0 |
+| 8ea51e367bcd | computers | gat | gat-halo | 2 | 0 |
+| 671b8eff2e1e | computers | gat | gat-drop | 2 | 0 |
+| e61257ad82ac | computers | gcnii | gcnii-halo | 2 | 0 |
+| bb6d4d68c5d5 | computers | gcnii | gcnii-drop | 2 | 0 |
+| 06f347549b9a | computers | nhdp | nhdp-nogate | 2 | 0 |
+| 0761e9b622e6 | computers | nhdp | nhdp-louvain | 2 | 0 |
+| 1ca870ca20b9 | computers | gcn | gcn-halo | 2 | 0 |
+| 6c19907e9703 | computers | gcn | gcn-drop | 2 | 0 |
+| 79fd5108ec75 | computers | gat | gat-halo | 2 | 0 |
+| 9d8d182a2725 | computers | gat | gat-drop | 2 | 0 |
+| 5337ff0cfe82 | computers | gcnii | gcnii-halo | 2 | 0 |
+| f510835fde61 | computers | gcnii | gcnii-drop | 2 | 0 |
+| 9e1b162a9c36 | computers | nhdp | nhdp | 2 | 0 |
+| 60ac8d002b09 | computers | nhdp | nhdp-nogate | 2 | 0 |
+| d7fa2e1f2080 | computers | nhdp | nhdp-louvain | 2 | 0 |
+| 2458a3f4584f | computers | gcn | gcn-drop | 2 | 0 |
+| 5f27c857ff6a | computers | gat | gat-halo | 2 | 0 |
+| 2de49abf251e | computers | gat | gat-drop | 2 | 0 |
+| 0e6d7f0611ee | computers | gcnii | gcnii-halo | 2 | 0 |
+| a84b5d8c7df5 | computers | gcnii | gcnii-drop | 2 | 0 |
+| d32288206848 | computers | nhdp | nhdp | 2 | 0 |
+| 333cb5725c4d | computers | nhdp | nhdp-nogate | 2 | 0 |
+| 5d4141c8b5de | computers | nhdp | nhdp-louvain | 2 | 0 |
+| 47df77c50813 | computers | gcn | gcn-halo | 2 | 0 |
+| fecf96e47574 | computers | gcn | gcn-drop | 2 | 0 |
+| 859405bc8ea7 | computers | gat | gat-halo | 2 | 0 |
+| 613f6f79f6fb | computers | gat | gat-drop | 2 | 0 |
+| 56026c0b5db2 | computers | gcnii | gcnii-halo | 2 | 0 |
+| 3ea7b1cbd3d6 | computers | nhdp | nhdp | 2 | 0 |
+| 2e38b69d3154 | computers | nhdp | nhdp-nogate | 2 | 0 |
+| 217a2423c1e2 | computers | nhdp | nhdp-louvain | 2 | 0 |
+| 219d7f36362c | computers | gcn | gcn-halo | 2 | 0 |
+| 5cc83da2f99a | computers | gcn | gcn-drop | 2 | 0 |
+| e02c21823910 | computers | gat | gat-halo | 2 | 0 |
+| cb3c041ee148 | computers | gat | gat-drop | 2 | 0 |
+| d591c36e1ce9 | computers | gcnii | gcnii-halo | 2 | 0 |
+| 24fe9388f401 | computers | gcnii | gcnii-drop | 2 | 0 |
+| d35cf4f4f843 | computers | nhdp | nhdp | 2 | 0 |
+| a44e4995b6d0 | computers | nhdp | nhdp-nogate | 2 | 0 |
+| 2cf3011ed3f0 | computers | nhdp | nhdp-louvain | 2 | 0 |
+| b944995fbec5 | computers | gcn | gcn-halo | 2 | 0 |
+| 826a156a47c7 | computers | gcn | gcn-drop | 2 | 0 |
+| 9076aafcaa86 | computers | gat | gat-halo | 2 | 0 |
+| 628add80065c | computers | gat | gat-drop | 2 | 0 |
+| ca96ae3407d4 | computers | gcnii | gcnii-halo | 2 | 0 |
+| 602fed823a75 | computers | gcnii | gcnii-drop | 2 | 0 |
+| 5ace60288615 | computers | nhdp | nhdp | 2 | 0 |
+| aa04145d4403 | computers | nhdp | nhdp-nogate | 2 | 0 |
+| a0c3481fb923 | computers | nhdp | nhdp-louvain | 2 | 0 |
+| 7e45d251114f | computers | gcn | gcn-halo | 2 | 0 |
+| a71460baf7e8 | computers | gcn | gcn-drop | 2 | 0 |
+| 88196c997cb1 | computers | gat | gat-halo | 2 | 0 |
+| 47562f81191d | computers | gat | gat-drop | 2 | 0 |
+| 427544635c3f | computers | gcnii | gcnii-drop | 2 | 0 |
+| 07a1877915bd | computers | nhdp | nhdp | 2 | 0 |
+| 6c3ce44f30dd | computers | nhdp | nhdp-nogate | 2 | 0 |
+| 72c4b03573a0 | computers | nhdp | nhdp-louvain | 2 | 0 |
+| cc150ef879ca | computers | gcn | gcn-halo | 2 | 0 |
+| 3fd7210b657d | computers | gcn | gcn-drop | 2 | 0 |
+| 88d90fc0a70d | computers | gat | gat-halo | 2 | 0 |
+| eef839b8d85f | computers | gat | gat-drop | 2 | 0 |
+| 96e20b6937c2 | computers | gcnii | gcnii-halo | 2 | 0 |
+| c99df1e3c326 | computers | gcnii | gcnii-drop | 2 | 0 |
+| cfcb8cea7f6a | computers | nhdp | nhdp | 2 | 0 |
+| 9771d3692d0d | computers | nhdp | nhdp-nogate | 2 | 0 |
+| 83fe804b062e | computers | nhdp | nhdp-louvain | 2 | 0 |
+| 5e549de1dec5 | computers | gcn | gcn-halo | 2 | 0 |
+| db3d63bf8876 | computers | gcn | gcn-drop | 2 | 0 |
+| 4c3672613eb2 | computers | gat | gat-halo | 2 | 0 |
+| 9bbb256a2b06 | computers | gat | gat-drop | 2 | 0 |
+| bb74e209280a | computers | gcnii | gcnii-halo | 2 | 0 |
+| 8ebdb11c21e0 | computers | gcnii | gcnii-drop | 2 | 0 |
+| 1bc03bb7991e | computers | nhdp | nhdp | 2 | 0 |
+| 0866955755a9 | computers | nhdp | nhdp-nogate | 2 | 0 |
+| e54c231a6a22 | computers | nhdp | nhdp-louvain | 2 | 0 |
+| 178b661ae2b0 | computers | gcn | gcn-halo | 2 | 0 |
+| 5332983612af | computers | gcn | gcn-drop | 2 | 0 |
+| eb4add4a0739 | computers | gat | gat-halo | 2 | 0 |
+| 19781c4290ac | computers | gcnii | gcnii-halo | 2 | 0 |
+| 2c11add1e879 | computers | gcnii | gcnii-drop | 2 | 0 |
+| 8f91a034ee5b | computers | nhdp | nhdp | 2 | 0 |
+| 8b6c44e31683 | computers | nhdp | nhdp-nogate | 2 | 0 |
+| e52212b267a3 | computers | nhdp | nhdp-louvain | 2 | 0 |

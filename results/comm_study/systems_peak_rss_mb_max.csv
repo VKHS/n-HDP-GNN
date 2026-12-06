@@ -1,0 +1,13 @@
+dataset,partition,tag,num_parts,mean,ci95,n,seeds,failed
+computers,community,gat-drop,14,684.90625,nan,1,"{""0"": 684.90625}",
+computers,community,gcnii-drop,4,712.40625,nan,1,"{""0"": 712.40625}",
+computers,community,gcnii-halo,8,735.06640625,nan,1,"{""0"": 735.06640625}",
+computers,community,nhdp,2,1176.74609375,nan,1,"{""0"": 1176.74609375}",
+computers,metis,gcn-drop,2,870.11328125,nan,1,"{""0"": 870.11328125}",
+computers,metis,gcn-halo,4,841.33203125,nan,1,"{""0"": 841.33203125}",
+cora,community,gat-drop,14,572.38671875,nan,1,"{""0"": 572.38671875}",
+cora,community,gcnii-drop,4,579.48828125,nan,1,"{""0"": 579.48828125}",
+cora,community,gcnii-halo,8,575.78125,nan,1,"{""0"": 575.78125}",
+cora,community,nhdp,2,615.51171875,nan,1,"{""0"": 615.51171875}",
+cora,metis,gcn-drop,2,590.62890625,nan,1,"{""0"": 590.62890625}",
+cora,metis,gcn-halo,4,581.50390625,nan,1,"{""0"": 581.50390625}",
