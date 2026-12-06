@@ -264,7 +264,43 @@ issue and it can be added by hand, labelled as typed in.
 ## 9. Reproducing Tables 9-12
 
 The distributed tables have not been reproduced in this repository: they need the cluster. With the cluster ready
-(sections 5 to 7):
+(sections 5 to 7), one command runs the whole campaign:
+
+```bash
+HOSTFILE=hosts.txt ./scripts/cluster_campaign.sh --plan     # the steps, and which are done; runs nothing
+nohup env HOSTFILE=hosts.txt ./scripts/cluster_campaign.sh > /dev/null 2>&1 &
+tail -f logs/campaign.out                                   # progress; logs/campaign.err for errors
+tail -f logs/10-products-d10-nhdp-drop-metis-p14-s0.err      # one step's ranks, each line marked [rank i]
+```
+
+`scripts/cluster_campaign.sh` chains every scenario in one file: the inventory of the machines (section 8), the
+cluster check at every world size (section 7), then every scaling run, and at the end two zip files. A run is one
+`nhdp_gnn.distributed` process per worker node (torchrun, gloo) for each graph (`CONFIGS`: ogbn-products and
+ogbn-proteins), depth (10 and 30), arm (`ARMS`: n-HDP-GNN, and GCN and GCNII with the cut edges dropped and with the
+halo exchanged), partition (`PARTITIONS`: METIS and community, explicit, so that no run falls back silently to the
+breadth-first split), world size (1, 2, 4, 8, 14) and seed (0, 1, 2). The one-rank run of a model has no partition
+and no cut edges, so it is made once per model, depth and seed and serves as T1 for every arm. Every list, the epochs
+(`EPOCHS`, default 200; fewer epochs measure time per epoch and bytes, not accuracy), the threads per rank and a time
+limit per step (`STEP_TIMEOUT`) are environment variables; the header of the script lists them.
+
+* **Logs**: `logs/campaign.out` and `logs/campaign.err` (the campaign), `logs/<step>.out` and `logs/<step>.err` (one
+  step, every rank's lines marked with its rank), `logs/steps.tsv` (every attempt of every step: status, exit status,
+  seconds, result file).
+* **Resuming**: a step whose result file exists is not run again, so after an interruption the same command goes on
+  where it stopped. A step that fails (non-zero exit, no result file, or the time limit) is recorded as failed, its
+  ranks are stopped on every node, and the campaign goes on; the next invocation tries it again. The exit status is 1
+  while a step's last attempt has failed.
+* **Outputs**: `outputs/minimal.zip` holds the result records, the inventory, `steps.tsv`, the configurations and the
+  scaling table; `outputs/full.zip` adds every log. Both have a manifest of SHA-256 hashes. `python
+  scripts/campaign_outputs.py ingest outputs/minimal.zip` checks a zip against its manifest and writes the tables to
+  `results/cluster_campaign/` (scaling per arm, partition and world size with speed-up against the model's one-rank
+  run, efficiency, comms share, bytes per step, peak memory per rank, cut share and accuracy, and the steps that failed
+  or were skipped). Nothing is filled in for a step that failed or did not run.
+* **Rehearsal**: `LAUNCHER=local CONFIGS=configs/campaign_rehearsal.toml ...` runs every rank on one machine on a small
+  planted graph; `tests/test_campaign.py` runs it in CI (every step, a failing step, resuming, both zips and the
+  ingest), so the script is exercised before it meets the cluster.
+
+The commands it runs can also be run one by one:
 
 ```bash
 HOSTFILE=hosts.txt ./scripts/launch_cluster.sh configs/hpc_products.toml                  # world sizes 1 2 4 8 14

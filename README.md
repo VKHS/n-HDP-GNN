@@ -182,6 +182,10 @@ torchrun --nnodes 14 --nproc-per-node 1 --rdzv-backend c10d --rdzv-endpoint MAST
 # the scaling study: world sizes 1 2 4 8 14, then the table
 HOSTFILE=hosts.txt scripts/launch_cluster.sh configs/hpc_products.toml
 python -m nhdp_gnn.report runs/hpc --scaling      # S(p), E(p), Comms%, bytes/step
+
+# or the whole campaign in one resumable file: inventory, cluster check, every scaling run, two zip files
+HOSTFILE=hosts.txt scripts/cluster_campaign.sh    # follow it with: tail -f logs/campaign.out
+python scripts/campaign_outputs.py ingest outputs/minimal.zip   # tables in results/cluster_campaign/
 ```
 
 [docs/CLUSTER.md](docs/CLUSTER.md) gives everything the article states about the platform and what it leaves out,

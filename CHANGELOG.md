@@ -12,6 +12,16 @@
   as skipped. The reproduce workflow bundles every sweep (artifact `outputs-<sweep>`) and checks the bundle; the new
   `verify` workflow checks a release's bundles; the smoke check gains an `outputs` check (17 checks at the full
   level). The final runs of the tuned comparison save their predictions, and seed 0 of every cell its weights.
+- The cluster campaign of Tables 9-12 in one resumable file, `scripts/cluster_campaign.sh`: the inventory of the
+  machines, the cluster check at every world size, then every scaling run (ogbn-products and ogbn-proteins, depths 10
+  and 30, n-HDP-GNN and GCN and GCNII with the cut edges dropped or exchanged as a halo, METIS and community
+  partitions named explicitly, 1 to 14 workers, three seeds; each model's one-rank run made once), and at the end
+  `outputs/minimal.zip` (records, inventory, step list, scaling table) and `outputs/full.zip` (also every log). Logs
+  go to `logs/campaign.out`, `logs/campaign.err` and one `.out`/`.err` pair per step (`tail -f`); a failed step is
+  recorded and retried by the next invocation; a finished step is never repeated. `scripts/campaign_outputs.py
+  ingest` checks a zip against its manifest and writes the scaling tables to `results/cluster_campaign/`.
+  `LAUNCHER=local` with `configs/campaign_rehearsal.toml` rehearses everything on one machine, and
+  `tests/test_campaign.py` runs that rehearsal in CI. The campaign has not been run on the cluster.
 - The tuned comparison (`scripts/tune.py`, `configs/tuned.toml`): every model gets the same random-search budget, 20
   trials drawn from one search space, on Table 2's ten models and four datasets at depths 2, 10 and 30; selection on
   the validation accuracy of seed 0, then ten seeds of the chosen setting. `docs/REPRODUCING.md` gives the protocol
