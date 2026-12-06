@@ -2,7 +2,7 @@
 """The Dirichlet process, the hierarchical DP and the three-level HDP of stage B, side by side: their priors, and
 demonstrations that compare them where the truth is known, with what the fitted model does on five real graphs.
 
-    python examples/bnp_demo.py                   # every part (about fifteen minutes on two cores) into examples/bnp/
+    python examples/bnp_demo.py                   # every part (about nine minutes on two cores) into examples/bnp/
     python examples/bnp_demo.py --seeds 3         # fewer seeds, for a quick look
     python examples/bnp_demo.py --figures-only    # redraw the figures from examples/bnp/results.json
 
@@ -840,7 +840,7 @@ def fig_planted(res: dict, path: Path) -> None:
     for k, m in enumerate(MODELS):
         ax = fig.add_subplot(gs[0, 3 + 3 * k:6 + 3 * k])
         atoms = np.array(d["atoms"][m])
-        _graph_panel(ax, pos, _atom_colours(atoms, y), edges, title=f"{m} fit: {np.unique(atoms).size} atoms")
+        _graph_panel(ax, pos, _atom_colours(atoms, y), edges, title=f"{m} fit: {np.unique(atoms).size} atoms (argmax)")
         if k == 0:
             ax.text(0.5, -0.02, "hue: the atom's majority class;\none shade per atom", transform=ax.transAxes,
                     ha="center", va="top", fontsize=8, color=MUTED)
@@ -857,13 +857,12 @@ def fig_planted(res: dict, path: Path) -> None:
         if key == "atoms_tied_to_one_super":
             ax.axhline(0.5, color=MUTED, lw=0.8, ls=":")
             ax.axhline(1.0, color=MUTED, lw=0.8, ls=":")
-            ax.text(0.98, 0.02, "0.5: an atom shared by its class's two super-communities\n"
-                                "1: an atom confined to one", transform=ax.transAxes, ha="right", va="bottom",
+            ax.text(0.98, 0.9, "0.5: an atom shared by its class's two super-communities\n"
+                               "1: an atom confined to one", transform=ax.transAxes, ha="right", va="top",
                     fontsize=7.5, color=MUTED)
         if key == "atoms_per_class":
             ax.axhline(1.0, color=MUTED, lw=0.8, ls=":")
-        if k == 0:
-            ax.legend(loc="lower left")
+            ax.legend(loc="upper left")
         ax.set_title(title)
         _tag(ax, "efg"[k])
     fig.savefig(path)
@@ -889,7 +888,7 @@ def fig_iterations(res: dict, path: Path) -> None:
             _graph_panel(ax, pos, _atom_colours(atoms, y), size=3.5)
             label = f"iteration {key}" if key != "final" else f"final, iteration {f['iterations']}"
             ax.set_title(f"{m}: {label}" if c == 0 else label, fontsize=8.5)
-            ax.text(0.5, -0.02, f"{np.unique(atoms).size} atoms", transform=ax.transAxes, ha="center", va="top",
+            ax.text(0.5, -0.02, f"{np.unique(atoms).size} atoms (argmax)", transform=ax.transAxes, ha="center", va="top",
                     fontsize=7.5, color=MUTED)
             if c == 0:
                 _tag(ax, "ab"[row])
@@ -992,9 +991,11 @@ def fig_sensitivity(res: dict, path: Path) -> None:
             ax.errorbar(vals, mean, yerr=ci, color=COLOUR["n-HDP"], marker="o", ms=4, lw=1.4, capsize=2)
             if knob == "K" and key == "effective_k":
                 ax.plot(vals, vals, color=MUTED, lw=0.8, ls=":", label="all K atoms")
-                ax.legend(loc="upper left", fontsize=7.5)
             if key in ("effective_k", "atoms_per_class"):
-                ax.axhline(3 if key == "effective_k" else 1, color=COLOUR["planted"], lw=1.0, ls="--")
+                ax.axhline(3 if key == "effective_k" else 1, color=COLOUR["planted"], lw=1.0, ls="--",
+                           label="planted truth (3 classes,\none atom per class)")
+                if c == 0 and key == "effective_k":
+                    ax.legend(loc="upper left", fontsize=7.5)
             ax.set_xscale("log")
             _plain_ticks(ax, vals)
             ax.grid(True, axis="y", color=GRID, lw=0.6)
@@ -1127,8 +1128,8 @@ def fig_restarts(res: dict, path: Path) -> None:
         ax.set_xlabel("nodes per community (960 nodes in all)")
         ax.set_ylabel(label)
         ax.set_title(title)
-        if k == 0:
-            ax.legend(loc="lower left", fontsize=7.5)
+        if key == "atoms_per_class":
+            ax.legend(loc="upper left", fontsize=7.5)
         _tag(ax, "def"[k])
     fig.savefig(path)
     plt.close(fig)

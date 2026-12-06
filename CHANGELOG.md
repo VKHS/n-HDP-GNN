@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- The statistical model, studied: a README section on the DP mixture, the HDP and the three-level HDP of stage B
+  (plate diagrams, the franchise of slots behind the updates, two block diagrams, the priors and what they share),
+  with demonstrations where the truth is known (`examples/bnp_demo.py`, outputs and figure notes in `examples/bnp/`):
+  data from each prior with each model fitted, planted graphs with small communities, coordinate ascent step by step,
+  the gate of each model at depth, sensitivity to K, the concentrations and the feature signal, the five real graphs
+  against the prior, and the three-level HDP at the same truncation started from k-means, from the DP fit and from
+  the planted classes. `nhdp_gnn/bnp.py` draws from the three priors; `fit_nhdp` takes an iteration `callback` and
+  `init_labels` to start from given clusters. `tests/test_bnp_study.py` checks the READMEs' numbers against
+  `examples/bnp/results.json`.
 - Saved outputs and their verification. `save_predictions = true` writes the predicted class of every node next to a
   run's record; `checkpoint_seeds = N` also writes, for the seeds below N, the selected weights, the logits and the
   stage outputs the model was trained on (`nhdp_gnn/outputs.py`). Neither changes a run's key; the record lists every

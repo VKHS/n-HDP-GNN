@@ -13,9 +13,17 @@
       "source_sha256": "de2880ffb329e3d927957c0c470f34306ca70d91deb1bb2ceeec0cb8d2f80717",
       "svg_sha256": "c727473725c6ff1e67f863863c53c4d545ac0a4ac3b4e60ef0e3aaa175926e70"
     },
+    "inference": {
+      "source_sha256": "c945651ec4d2e04b160f3c948c0d7982721021540ad8a37ab0ffadb9f0c41aa3",
+      "svg_sha256": "656383f6e6c33cf2bd83a04f318081a7f1e48491c513f44b26eb7cc527bda516"
+    },
     "layer": {
       "source_sha256": "da97039eb2b21e7702481e9dc023ffeb2deb0ea79d713e9af6d16338fc3cd9a2",
       "svg_sha256": "a850b74ec3fc8493748246ba74b0db45bf6cb776a28c58cfb006535adaf37e59"
+    },
+    "models": {
+      "source_sha256": "99d825bd7db6da434565f5675fef396b1a5031b10fb95d4423ac8cc60840d1d4",
+      "svg_sha256": "8c95cd82e899e7821649fcdad916a08f1d3218330747e8e33ba6eb6c32e20006"
     },
     "modules": {
       "source_sha256": "dfdbb553af9ec7941564adad472681a16eca72b7d8a25a2fbbdc70d246d92a67",

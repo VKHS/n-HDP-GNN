@@ -17,7 +17,8 @@ CPU clusters.
 </p>
 <p align="center"><sub>The cluster on which the article's distributed experiments ran: 14 HP mini desktops wired to one switch, and a tower.<br>What is in the photo and how a training run uses it: <b>The 14-node testbed</b>, below.</sub></p>
 
-**Contents:** [Pipeline](#pipeline) · [The 14-node testbed](#the-14-node-testbed) · [Install](#install) ·
+**Contents:** [Pipeline](#pipeline) · [The statistical model](#the-statistical-model) ·
+[The 14-node testbed](#the-14-node-testbed) · [Install](#install) ·
 [Quick start](#quick-start) · [Smoke check and demo](#smoke-check-and-demo) · [Reproducing the article](#reproducing-the-article) ·
 [Results and artifacts](#results-and-artifacts) · [Tests](#tests) · [Citation](#citation)
 
@@ -41,6 +42,259 @@ cluster and the checks. [docs/METHOD.md](docs/METHOD.md) gives:
 - the mapping from the article's symbols to code;
 - the behaviour of the gate at large depth;
 - the implementation choices the article leaves open.
+
+## The statistical model
+
+Stage B is a Bayesian nonparametric clustering of the nodes. Its prior is a three-level hierarchical Dirichlet
+process laid over the community tree of stage A; the Dirichlet-process mixture and the two-level HDP are the same
+model with fewer levels, and the same code fits all three. This section sets out the three priors and the inference,
+then compares the three models in demonstrations where the truth is known (`python examples/bnp_demo.py`). Every
+result below is stored in [examples/bnp/results.json](examples/bnp/results.json), and
+[examples/bnp/README.md](examples/bnp/README.md) describes how each figure was made.
+
+![Plate diagrams of (a) the DP mixture, (b) the HDP with the communities as groups and (c) the three-level HDP of stage B, with the generative equations of each](examples/bnp/bnp_0_models.png)
+
+### Three priors, one code path
+
+The Dirichlet process ([Ferguson 1973](https://doi.org/10.1214/aos/1176342360)) is a random distribution
+G ~ DP(α, H) whose atoms are drawn from H. Its weights follow the stick-breaking construction β ~ GEM(α)
+(Sethuraman 1994, *Statistica Sinica* 4:639-650), and integrating G out gives the Pólya urn, or Chinese restaurant,
+rule for the next draw ([Blackwell & MacQueen 1973](https://doi.org/10.1214/aos/1176342372)). The hierarchical DP
+([Teh et al. 2006](https://doi.org/10.1198/016214506000000302)) gives every group its own DP with a shared random base
+measure, so that all groups use the same atoms with weights of their own; Teh et al. also describe deeper
+hierarchies, and stage B uses three levels:
+
+```math
+\beta \sim \mathrm{GEM}(\gamma), \qquad
+\pi_s \mid \beta \sim \mathrm{DP}(\alpha_1, \beta), \qquad
+\pi_j \mid \pi_{s(j)} \sim \mathrm{DP}(\alpha_0, \pi_{s(j)}), \qquad
+z_i \sim \pi_{j(i)}, \qquad
+x_i \mid z_i \sim \mathcal{N}\big(\mu_{z_i}, \mathrm{diag}(\lambda_{z_i})^{-1}\big)
+```
+
+with a Normal-Gamma prior on every atom (μ_k, λ_k). Here x_i is the 32-dimensional feature vector of node i (a
+truncated SVD of its input features), j(i) its community and s(j) the super-community of community j, the two
+lowest levels of the hierarchy of communities of communities that the Louvain method builds
+([Blondel et al. 2008](https://doi.org/10.1088/1742-5468/2008/10/P10008)).
+
+![Block diagram: the DP mixture has one random measure G0 for all nodes; the HDP adds one measure Gj per community drawn around G0; the three-level HDP of stage B adds one measure Gs per super-community between them, with the tree fixed by stage A](docs/diagrams/models.svg)
+
+"Nested" here means communities nested in super-communities on a tree that stage A fixes before stage B runs. Two
+models with similar names are different: the nested HDP of [Paisley et al. 2015](https://doi.org/10.1109/TPAMI.2014.2318728)
+shares one global tree of topics among all documents and gives each document its own distribution over the tree's
+paths, and the nested Chinese restaurant process of [Blei, Griffiths & Jordan 2010](https://doi.org/10.1145/1667053.1667056)
+infers the tree itself. In stage B the tree is given, and every level draws from the same K global atoms.
+
+**What the priors imply.** Under a DP(α) the expected number of occupied tables after n customers is
+Σ_{i=1}^{n} α/(α+i−1), close to α log(1 + n/α) ([Antoniak 1974](https://doi.org/10.1214/aos/1176342871)): at α = 1
+and the sizes of the five real graphs it ranges from 8.48 (Cora) to 10.47 (PubMed). Stage B truncates the global
+sticks at K = 64; the expected weight beyond the first K sticks of a GEM(α) draw is (α/(1+α))^K, which is 5.4e-20 at
+the α = 1 that stage B uses, 8.6e-06 at α = 5 and 8.1e-02 at α = 25. Truncated stick-breaking priors are studied by
+[Ishwaran & James 2001](https://doi.org/10.1198/016214501750332758); in variational inference the truncation applies
+to the variational distribution only and acts as one of its parameters
+([Blei & Jordan 2006](https://doi.org/10.1214/06-BA104)).
+
+![(a) Stick-breaking weights of one GEM draw for three concentrations, (b) the expected number of Chinese-restaurant tables against the number of customers with simulated ranges and the five graphs' sizes marked, (c) the expected weight beyond K sticks against K](examples/bnp/bnp_1_priors.png)
+
+The tree changes what the prior shares. Under the HDP prior, the atom weights of two communities have the same
+expected cosine similarity whether or not they share a super-community (0.67 and 0.67); under the three-level prior
+with α1 = 1 it is 0.84 within a super-community and 0.57 between. α1 sets the strength of this tie: at α1 = 0.01 the
+two values are 1.00 and 0.51, and at α1 = 100 they fall to the HDP's level, 0.66 and 0.65.
+
+![(a) Four independent DP draws with atoms of their own, (b) four HDP groups sharing atoms with weights of their own, (c, d) expected similarity of the atom weights of 48 communities under the HDP and the three-level prior, (e) within and between super-community similarity against alpha1](examples/bnp/bnp_2_sharing.png)
+
+### Inference
+
+Stage B fits a mean-field variational approximation by coordinate ascent
+([Blei, Kucukelbir & McAuliffe 2017](https://doi.org/10.1080/01621459.2017.1285773)). It uses the representation of
+the Chinese restaurant franchise ([Teh et al. 2006](https://doi.org/10.1198/016214506000000302)) with a finite number
+of slots: every community has T2 = 8 slots, each pointing to one of the T1 = 16 slots of its super-community, each
+pointing to one of the K = 64 global atoms. The variational factors q(ζ), q(ψ) and q(φ) are distributions over these
+pointers, as the group-level indicators of the variational HDP of
+[Wang, Paisley & Blei 2011](https://proceedings.mlr.press/v15/wang11a.html), and the weights have truncated
+stick-breaking factors ([Blei & Jordan 2006](https://doi.org/10.1214/06-BA104)). Every update is in closed form and
+the ELBO is computed exactly; it rose at every iteration of every fit below and on the five real graphs.
+
+![The three-level franchise: global atoms with their stick weights, super-community slots pointing to atoms, community slots pointing to super-community slots, and nodes pointing to community slots, so that every node reaches one atom](examples/bnp/bnp_0_franchise.png)
+
+On a cluster every rank updates the factors of its own nodes, communities and super-communities; the ranks then sum
+2K + 2Kd statistics, 4,224 numbers (33,792 bytes in float64) at K = 64 and d = 32, plus one number for the ELBO,
+and every rank computes the same global factors from the sums.
+
+![Block diagram of one iteration: a local step on every rank, an all-reduce of 4,224 statistics, the global step, the ELBO and the convergence test, then the responsibilities R, their top-4 entries and the gate on every edge](docs/diagrams/inference.svg)
+
+Two properties of mean-field coordinate ascent shape what follows (Blei, Kucukelbir & McAuliffe 2017): it converges
+to a local optimum of the ELBO, which depends on where it starts, and the approximation tends to underestimate
+posterior variance. Stage B starts from k-means with K centres.
+
+### Demonstrations
+
+`python examples/bnp_demo.py` runs all of them (535 s of computation on two cores, NumPy and scikit-learn, no
+download). The
+planted graphs are hierarchical stochastic block models with 960 nodes in six super-communities and three classes
+(super-communities s and s + 3 share a class), 16-dimensional features around one mean per class, and communities of
+4, 8, 16 or 40 nodes; the communities of the five real graphs have median sizes of 1 to 6 nodes. "DP" is the same
+code with all nodes in one group and "HDP" with the communities as groups. Ten seeds per setting; means with 95 %
+t intervals.
+
+**Which model recovers which structure.** Labels drawn from each prior on one tree (6 super-communities × 10
+communities × 12 nodes), each model fitted to each dataset; NMI of the fitted atoms with the true ones:
+
+| data drawn from | DP | HDP | n-HDP | atoms in the data | atoms fitted (DP / HDP / n-HDP) |
+|---|---|---|---|---|---|
+| DP prior | 0.98 ± 0.01 | 0.98 ± 0.01 | 0.74 ± 0.02 | 17.3 | 12.3 / 14.6 / 14.8 |
+| HDP prior | 0.97 ± 0.02 | 1.00 ± 0.00 | 0.90 ± 0.02 | 13.5 | 10.0 / 12.6 / 14.6 |
+| three-level HDP prior | 0.99 ± 0.02 | 0.99 ± 0.03 | 0.99 ± 0.01 | 6.7 | 6.2 / 6.9 / 6.8 |
+
+The three-level model recovers data from its own prior as well as the others do and loses the most on data without
+its structure ([figure](examples/bnp/bnp_3_recovery.png)).
+
+**Planted graphs.**
+
+![(a) A planted graph coloured by class; (b-d) the atoms of the DP, HDP and three-level fits, one shade per atom within a class hue; (e-g) NMI, atoms per class and the share of an atom's nodes in one super-community against the community size](examples/bnp/bnp_4_planted.png)
+
+| NMI with the planted classes | 4 | 8 | 16 | 40 | atoms per class (4 / 8 / 16 / 40) |
+|---|---|---|---|---|---|
+| DP | 0.93 ± 0.05 | 0.93 ± 0.05 | 0.93 ± 0.05 | 0.93 ± 0.05 | 1.10 / 1.10 / 1.10 / 1.10 |
+| HDP | 0.89 ± 0.06 | 0.85 ± 0.07 | 0.83 ± 0.10 | 0.78 ± 0.10 | 1.30 / 1.63 / 1.87 / 2.20 |
+| n-HDP | 0.75 ± 0.07 | 0.72 ± 0.07 | 0.70 ± 0.06 | 0.70 ± 0.07 | 1.67 / 1.93 / 2.13 / 2.33 |
+
+Columns 4 to 40 are the nodes per community; atoms per class counts the atoms that hold at least 5 % of a class,
+averaged over the three classes. The DP ignores the tree, and the features and classes of a seed do not depend on the community size, so its row is
+the same at every size. The HDP and the three-level HDP split a class into several atoms, and the three-level fits
+tie their atoms to single super-communities: 64 to 71 % of the nodes lie in the main super-community of their atom,
+against 46 % for the DP, whose atoms span both super-communities of their class (panel g). Coordinate ascent takes
+the three-level fit of seed 0 from 49 atoms after its first iteration to 14 at convergence
+([figure](examples/bnp/bnp_5_iterations.png)). At the pipeline's limit of 100 iterations, 9 of 10 DP fits, 2 of 10
+HDP fits and 6 of 10 three-level fits converged on the graphs with 8 nodes per community; with 1,000, all did.
+
+**The same objective from three starting points.** The three-level HDP with the same truncations (K = 64, T1 = 16,
+T2 = 8) on the same graphs, started from k-means (as in stage B), from the clusters of the DP fit, or from the planted
+classes:
+
+![(a, b) Nodes of every atom in every super-community for the k-means start (14 atoms, several confined to one super-community) and the start from the DP fit (3 atoms spanning the two super-communities of their class); (c) ELBO per node gained over the k-means start, per graph; (d-f) NMI, atoms per class and atoms in use by start](examples/bnp/bnp_9_restarts.png)
+
+| nodes per community | 4 | 8 | 16 | 40 |
+|---|---|---|---|---|
+| NMI, k-means start | 0.75 ± 0.07 | 0.72 ± 0.07 | 0.70 ± 0.06 | 0.70 ± 0.07 |
+| NMI, start from the DP fit | 0.97 ± 0.02 | 0.96 ± 0.03 | 0.96 ± 0.03 | 0.97 ± 0.02 |
+| atoms per class, k-means start | 1.67 | 1.93 | 2.13 | 2.33 |
+| atoms per class, start from the DP fit | 1.00 | 1.03 | 1.00 | 1.00 |
+| ELBO per node gained, start from the DP fit | 0.42 ± 0.10 | 0.55 ± 0.12 | 0.71 ± 0.14 | 0.65 ± 0.17 |
+| ELBO per node gained, start from the planted classes | 0.57 ± 0.11 | 0.70 ± 0.13 | 0.86 ± 0.15 | 0.80 ± 0.19 |
+
+The gain is positive in all 40 graphs for both starts. Model, truncation and data are the same, so the higher bound
+is a better optimum of the same objective: the copies of a class that the k-means start leaves are a local optimum,
+and the objective prefers them merged.
+
+**The gate at depth.** The graph convolution is a form of Laplacian smoothing, and applied repeatedly it makes the
+features of a connected component converge ([Li, Han & Wu 2018](https://doi.org/10.1609/aaai.v32i1.11604));
+[Chen et al. 2020](https://doi.org/10.1609/aaai.v34i04.5747) trace over-smoothing to the share of messages that cross
+classes. Each fit's top-4 responsibilities give the gate ⟨π_i, π_j⟩ of stage C. The DP and HDP gates give
+cross-class edges a mean weight of 0.06 and 0.05 against 0.89 and 0.86 on same-class edges; the three-level gate,
+0.10 against 0.64. Propagating the features as P^L X without training and probing them linearly (20 labels per
+class, 5 splits), all operators start at 0.93; at L = 64 the probe reads 0.33 without a gate (chance is 1/3), 0.92
+with the DP gate, 0.94 with the HDP gate and 0.39 with the three-level gate.
+
+![(a-c) The planted graph with every edge drawn as dark as its gate under the DP, HDP and three-level fits; (d) linear-probe accuracy of P^L X against depth for no gate, the three gates and a hard gate on the planted super-communities; (e) mean gate on same-class and cross-class edges](examples/bnp/bnp_6_depth.png)
+
+**Sensitivity** ([figure](examples/bnp/bnp_7_sensitivity.png)). With 8 nodes per community, the atoms in use follow
+K up to K = 16 and stay near 11 above it, while NMI falls from 0.93 at K = 4 to 0.72 at K = 64. Over γ from 0.01 to
+100 the atoms stay between 10.9 and 11.8 and NMI between 0.70 and 0.72. A stronger feature signal gives fewer atoms
+(22.8 at signal 0.25, 6.4 at 4) and a higher NMI (0.46 to 0.87).
+
+**Five real graphs.** Stage B as the pipeline ran it (records in [artifacts/stage_ab](artifacts/stage_ab)), against
+the number of atoms that hold at least one node under the three-level prior on a balanced tree with the graph's
+numbers of nodes, communities and super-communities (100 draws):
+
+| graph | nodes | communities | super-communities | atoms in use | prior, mean (5-95 %) | iterations | purity, Louvain super-communities | purity, atoms | gate, same / cross class |
+|---|---|---|---|---|---|---|---|---|---|
+| Cora | 2,708 | 727 | 104 | 53 of 64 | 6.2 (3-10) | 44 | 0.76 | 0.56 | 0.31 / 0.20 |
+| CiteSeer | 3,327 | 1,094 | 471 | 64 of 64 | 7.6 (4-12) | 52 | 0.75 | 0.61 | 0.37 / 0.32 |
+| PubMed | 19,717 | 2,440 | 46 | 64 of 64 | 6.2 (3-10) | 40 | 0.74 | 0.74 | 0.32 / 0.27 |
+| Photo | 7,650 | 245 | 151 | 51 of 64 | 6.5 (3-11) | 85 | 0.86 | 0.80 | 0.26 / 0.16 |
+| Computers | 13,752 | 497 | 331 | 55 of 64 | 7.1 (3-11) | 92 | 0.74 | 0.64 | 0.19 / 0.15 |
+
+![(a) Distance of the ELBO from its final value per iteration on the five graphs, (b) atoms in use against the truncation and the prior, (c) class purity of the Louvain super-communities and of the atoms, (d) mean gate on same-class and cross-class edges](examples/bnp/bnp_8_real_graphs.png)
+
+The fits use 51 to 64 of the 64 atoms. A DP mixture's posterior number of clusters need not concentrate on the
+number of components even when the data come from a finite mixture
+([Miller & Harrison 2013](https://proceedings.neurips.cc/paper/2013/hash/f7e6c85504ce6e82442c770f7c8606f0-Abstract.html)),
+so the count of atoms in use is a property of the fit, not an estimate of the number of classes.
+
+### What the study shows, and what it indicates
+
+Measured above:
+
+- The tree helps when the data have its structure and costs when they do not: NMI 0.99 for every model on data from
+  the three-level prior, but 0.74 for the three-level model against 0.98 for the DP on data from the DP prior.
+- From the k-means start, the three-level HDP splits each planted class into 1.67 to 2.33 atoms, tied to single
+  super-communities, and its gate puts less weight on same-class edges (0.64 against 0.89 for the DP gate); at L = 64
+  its probe reads 0.39, near the 0.33 of no gate, against 0.92 with the DP gate.
+- The bound itself prefers the merged solution: started from the DP fit, the same model at the same truncation ends
+  with one atom per class, NMI 0.96 to 0.97 and a higher ELBO in every one of the 40 graphs.
+- γ has no measurable effect over four orders of magnitude, whereas the truncation K, the start, α and the feature
+  signal all change how many atoms a fit keeps.
+
+Changes these results indicate for stage B (the pipeline does not make them; the restarts measured the first on
+planted graphs only):
+
+- Start stage B from the clusters of a DP fit (`init_labels` of `fit_nhdp`) instead of from k-means with K centres.
+- Add merge moves, which merge two atoms only when the ELBO rises
+  ([Bryant & Sudderth 2012](https://proceedings.neurips.cc/paper/2012/hash/838e8afb1ca34354ac209f53d90c3a43-Abstract.html);
+  [Hughes & Sudderth 2013](https://proceedings.neurips.cc/paper/2013/hash/d490d7b4576290fa60eb31b5fc917ad1-Abstract.html));
+  the restarts show that the bound rewards merging the copies.
+- Report the atoms in use as a property of the fit rather than as a number of clusters in the data.
+
+<details>
+<summary>References of this section</summary>
+
+- Antoniak, C. E. (1974). Mixtures of Dirichlet processes with applications to Bayesian nonparametric problems.
+  *The Annals of Statistics* 2(6), 1152-1174. [doi:10.1214/aos/1176342871](https://doi.org/10.1214/aos/1176342871)
+- Blackwell, D. and MacQueen, J. B. (1973). Ferguson distributions via Pólya urn schemes. *The Annals of Statistics*
+  1(2), 353-355. [doi:10.1214/aos/1176342372](https://doi.org/10.1214/aos/1176342372)
+- Blei, D. M., Griffiths, T. L. and Jordan, M. I. (2010). The nested Chinese restaurant process and Bayesian
+  nonparametric inference of topic hierarchies. *Journal of the ACM* 57(2), 1-30.
+  [doi:10.1145/1667053.1667056](https://doi.org/10.1145/1667053.1667056)
+- Blei, D. M. and Jordan, M. I. (2006). Variational inference for Dirichlet process mixtures. *Bayesian Analysis*
+  1(1), 121-143. [doi:10.1214/06-BA104](https://doi.org/10.1214/06-BA104)
+- Blei, D. M., Kucukelbir, A. and McAuliffe, J. D. (2017). Variational inference: a review for statisticians.
+  *Journal of the American Statistical Association* 112(518), 859-877.
+  [doi:10.1080/01621459.2017.1285773](https://doi.org/10.1080/01621459.2017.1285773)
+- Blondel, V. D., Guillaume, J.-L., Lambiotte, R. and Lefebvre, E. (2008). Fast unfolding of communities in large
+  networks. *Journal of Statistical Mechanics: Theory and Experiment* 2008(10), P10008.
+  [doi:10.1088/1742-5468/2008/10/P10008](https://doi.org/10.1088/1742-5468/2008/10/P10008)
+- Bryant, M. and Sudderth, E. B. (2012). Truly nonparametric online variational inference for hierarchical Dirichlet
+  processes. *Advances in Neural Information Processing Systems* 25.
+  [proceedings](https://proceedings.neurips.cc/paper/2012/hash/838e8afb1ca34354ac209f53d90c3a43-Abstract.html)
+- Chen, D., Lin, Y., Li, W., Li, P., Zhou, J. and Sun, X. (2020). Measuring and relieving the over-smoothing problem
+  for graph neural networks from the topological view. *Proceedings of the AAAI Conference on Artificial
+  Intelligence* 34(04), 3438-3445. [doi:10.1609/aaai.v34i04.5747](https://doi.org/10.1609/aaai.v34i04.5747)
+- Ferguson, T. S. (1973). A Bayesian analysis of some nonparametric problems. *The Annals of Statistics* 1(2),
+  209-230. [doi:10.1214/aos/1176342360](https://doi.org/10.1214/aos/1176342360)
+- Hughes, M. C. and Sudderth, E. B. (2013). Memoized online variational inference for Dirichlet process mixture
+  models. *Advances in Neural Information Processing Systems* 26.
+  [proceedings](https://proceedings.neurips.cc/paper/2013/hash/d490d7b4576290fa60eb31b5fc917ad1-Abstract.html)
+- Ishwaran, H. and James, L. F. (2001). Gibbs sampling methods for stick-breaking priors. *Journal of the American
+  Statistical Association* 96(453), 161-173. [doi:10.1198/016214501750332758](https://doi.org/10.1198/016214501750332758)
+- Li, Q., Han, Z. and Wu, X.-M. (2018). Deeper insights into graph convolutional networks for semi-supervised
+  learning. *Proceedings of the AAAI Conference on Artificial Intelligence* 32(1).
+  [doi:10.1609/aaai.v32i1.11604](https://doi.org/10.1609/aaai.v32i1.11604)
+- Miller, J. W. and Harrison, M. T. (2013). A simple example of Dirichlet process mixture inconsistency for the
+  number of components. *Advances in Neural Information Processing Systems* 26.
+  [proceedings](https://proceedings.neurips.cc/paper/2013/hash/f7e6c85504ce6e82442c770f7c8606f0-Abstract.html)
+- Paisley, J., Wang, C., Blei, D. M. and Jordan, M. I. (2015). Nested hierarchical Dirichlet processes. *IEEE
+  Transactions on Pattern Analysis and Machine Intelligence* 37(2), 256-270.
+  [doi:10.1109/TPAMI.2014.2318728](https://doi.org/10.1109/TPAMI.2014.2318728)
+- Sethuraman, J. (1994). A constructive definition of Dirichlet priors. *Statistica Sinica* 4(2), 639-650.
+- Teh, Y. W., Jordan, M. I., Beal, M. J. and Blei, D. M. (2006). Hierarchical Dirichlet processes. *Journal of the
+  American Statistical Association* 101(476), 1566-1581.
+  [doi:10.1198/016214506000000302](https://doi.org/10.1198/016214506000000302)
+- Wang, C., Paisley, J. and Blei, D. M. (2011). Online variational inference for the hierarchical Dirichlet process.
+  *Proceedings of the 14th International Conference on Artificial Intelligence and Statistics (AISTATS)*, PMLR 15.
+  [proceedings](https://proceedings.mlr.press/v15/wang11a.html)
+
+</details>
 
 ## The 14-node testbed
 

@@ -1,0 +1,51 @@
+flowchart LR
+  classDef prior fill:#e7f0fb,stroke:#2a78d6,color:#0b0b0b
+  classDef data fill:#f1f0ec,stroke:#8a8985,color:#0b0b0b
+  classDef tree fill:#e2f3e9,stroke:#1f8a55,color:#0b0b0b
+
+  subgraph DP["DP mixture  ·  one group"]
+    direction TB
+    D0("`**G0 ~ DP(γ, H)**
+one random measure
+over the atoms θ`"):::prior
+    D1("`every node
+draws its atom from G0`"):::data
+    D0 --> D1
+  end
+
+  subgraph HDP["HDP  ·  communities are the groups"]
+    direction TB
+    H0("`**G0 ~ DP(γ, H)**
+the global atoms`"):::prior
+    H1("`**Gj ~ DP(α0, G0)**
+one per community j:
+same atoms, own weights`"):::prior
+    H2("`node of community j
+draws its atom from Gj`"):::data
+    H0 --> H1 --> H2
+  end
+
+  subgraph NHDP["Three-level HDP  ·  stage B"]
+    direction TB
+    N0("`**G0 ~ DP(γ, H)**
+the global atoms`"):::prior
+    T("`**Stage A**  ·  nested Louvain
+fixes the tree: the community
+of each node, the super-
+community of each community`"):::tree
+    N1("`**Gs ~ DP(α1, G0)**
+one per super-community s`"):::prior
+    N2("`**Gj ~ DP(α0, Gs)**
+one per community j of s`"):::prior
+    N3("`node of community j
+draws its atom from Gj;
+features ~ Normal(μ, 1/λ) of that atom`"):::data
+    N0 --> N1 --> N2 --> N3
+    T -.-> N1
+    T -.-> N2
+  end
+
+  DP -- "split the nodes
+into communities" --> HDP
+  HDP -- "group the communities
+into super-communities" --> NHDP

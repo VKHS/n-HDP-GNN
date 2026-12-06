@@ -83,3 +83,18 @@ which run they came from.
   ([repeatability](../results/README.md)): repeats on one CPU model are bit-identical, different CPU models can differ.
 - A probe accuracy that stays flat with depth does not by itself show that the classes stay apart; the centroid gap
   measures how far apart they are. Part 4 of the report shows the measurement behind this statement for the graph it ran on.
+
+## The statistical models compared
+
+`bnp_demo.py` compares the DP mixture, the HDP and the three-level HDP of stage B: their priors, data drawn from each
+prior with each model fitted, planted graphs, coordinate ascent step by step, the gate of each model at depth,
+sensitivity, the five real graphs and the three-level HDP from three starting points. It needs NumPy, SciPy,
+scikit-learn and matplotlib, and no download.
+
+```bash
+python examples/bnp_demo.py                   # every part, 10 seeds, into examples/bnp/
+python examples/bnp_demo.py --figures-only    # redraw the figures from examples/bnp/results.json
+```
+
+[bnp/README.md](bnp/README.md) describes every figure and table; the README of the repository summarises the study in
+its section on the statistical model.

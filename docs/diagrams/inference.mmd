@@ -1,0 +1,36 @@
+flowchart TB
+  classDef local fill:#e7f0fb,stroke:#2a78d6,color:#0b0b0b
+  classDef comm fill:#fdf0dc,stroke:#c98a1b,color:#0b0b0b
+  classDef global fill:#e2f3e9,stroke:#1f8a55,color:#0b0b0b
+  classDef out fill:#f1f0ec,stroke:#8a8985,color:#0b0b0b
+
+  I("`**start**
+k-means: K atom centres; each node to its nearest`"):::out
+
+  subgraph RK["on every rank: its own nodes, communities and super-communities"]
+    direction LR
+    L1("`**local step**
+q(ζ) node → community slot
+q(ψ) community slot → super slot
+q(φ) super slot → atom`"):::local
+    L2("`**statistics of the rank**
+per atom: expected nodes,
+Σx and Σx² (d each), slot counts`"):::local
+    L1 --> L2
+  end
+
+  A("`**all-reduce: sum over ranks**
+2K + 2Kd numbers: 4,224 at K = 64, d = 32`"):::comm
+  G("`**global step** on every rank, from the sums
+q(β): K − 1 sticks  ·  q(θ): Normal-Gamma per atom`"):::global
+  E("`**ELBO**
+local terms summed over ranks + global terms`"):::global
+  C{"`relative change
+≤ tol?`"}
+  O("`**responsibilities R** (n × K)
+→ top-k (k = 4) per node → gate ⟨πi, πj⟩ on every edge → stage C`"):::out
+
+  I --> L1
+  L2 --> A --> G --> E --> C
+  C -- no --> L1
+  C -- yes --> O
