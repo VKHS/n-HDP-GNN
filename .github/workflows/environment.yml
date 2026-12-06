@@ -94,7 +94,9 @@ jobs:
 
   apptainer:
     needs: lock
-    runs-on: ubuntu-latest
+    # The Apptainer release .deb depends on libfuse3-3, which Ubuntu 26.04 (ubuntu-latest since late 2026) does not
+    # ship, so apt cannot install it there (run 47683892726); Ubuntu 24.04 has it.
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
       APPTAINER_VERSION: "1.3.6"
