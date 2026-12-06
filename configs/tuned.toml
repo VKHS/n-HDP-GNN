@@ -1,0 +1,42 @@
+# The tuned comparison (scripts/tune.py): every model gets the same random-search budget on every cell.
+#
+#   python scripts/tune.py plan configs/tuned.toml        -> configs/tuned_search.toml (the trials, seed 0)
+#   python scripts/tune.py select configs/tuned.toml --runs <trial results>   -> configs/tuned_final.toml
+#
+# Selection uses the validation accuracy of seed 0; the final sweep runs the chosen setting of every cell with
+# ten seeds and reports the test accuracy. The cells and the shared settings are those of Table 2 (fully
+# supervised, stratified 60/20/20 per seed) at depths 2, 10 and 30.
+name = "tuned"
+trials = 20
+seed = 2026
+final_seeds = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+[base]
+regime = "full"
+epochs = 500
+patience = 100
+
+[grid]
+dataset = ["cora", "citeseer", "pubmed", "photo"]
+model = ["nhdp", "gcn", "gat", "sgc", "appnp", "arma", "gcnii", "pairnorm", "dropedge", "graphunet"]
+depth = [2, 10, 30]
+
+# A model reads only the knobs it uses: lr and weight_decay (all), hidden and dropout (all but SGC), heads (GAT,
+# n-HDP-GNN), alpha (APPNP's teleport probability, GCNII's and n-HDP-GNN's initial residual), theta (GCNII),
+# attn_dropout, topk and residual (n-HDP-GNN).
+[space]
+lr = {log_uniform = [0.001, 0.03]}
+weight_decay = {log_uniform = [1e-6, 0.01]}
+hidden = {choice = [32, 64, 128]}
+dropout = {uniform = [0.0, 0.7]}
+heads = {choice = [1, 2, 4, 8]}
+alpha = {uniform = [0.05, 0.5]}
+theta = {uniform = [0.1, 1.5]}
+attn_dropout = {uniform = [0.0, 0.5]}
+topk = {choice = [2, 4, 8]}
+residual = {choice = ["res", "initial"]}
+
+[actions]
+runs_per_job = 16
+memory_gb = 13
+run_minutes = 150

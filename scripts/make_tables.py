@@ -46,6 +46,9 @@ LAYOUTS = {
     "comm_study": [dict(rows="tag", cols="num_parts", by="dataset,partition", value=v, scale=s) for v, s in (
         ("test", 100.0), ("systems.bytes_per_step_sent_per_rank", 1 / 1024), ("systems.rho", 1.0),
         ("systems.peak_rss_mb.max", 1.0))],
+    "tuned_search": [dict(rows="model,tag", cols="depth", by="dataset", value="val", scale=100.0)],
+    "tuned_final": [ACCURACY, dict(rows="model", cols="depth", by="dataset", value="val", scale=100.0),
+                    *DEPTH_COST],
     "comm_reference": [dict(rows="tag", cols="dataset", by="", value="test", scale=100.0),
                        dict(rows="tag", cols="dataset", by="", value="systems.peak_rss_mb.max", scale=1.0)],
 }
