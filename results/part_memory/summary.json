@@ -1,0 +1,107 @@
+{
+  "sweep": "configs/part_memory.toml",
+  "name": "part_memory",
+  "only": {},
+  "overrides": {},
+  "expected": 60,
+  "completed": 0,
+  "failed": 5,
+  "failed_by_reason": {
+    "memory": 5
+  },
+  "missing": 55,
+  "failed_keys": [
+    "199e7ed04071",
+    "435d3109621d",
+    "4f68957d014c",
+    "877869403a14",
+    "8bffbea3558e"
+  ],
+  "missing_keys": [
+    "607219642e80",
+    "47b37fb4ff27",
+    "02996ebed2e2",
+    "f055a90300e6",
+    "c171f29564d6",
+    "88845c9b0e47",
+    "b6e821ccb5cd",
+    "230a53c31c7d",
+    "f6c776f4cd92",
+    "946feca170da",
+    "0e0af9d396d0",
+    "fb6674d0ed40",
+    "81358f5994d5",
+    "c5426c306d88",
+    "b3a8fe44775c",
+    "25f14c79ef08",
+    "c83aa37102f6",
+    "7d4e59867e6b",
+    "bbb0e9f9cf80",
+    "e69c9c15568a",
+    "cc04c6e2e3f6",
+    "85da1db95031",
+    "40d21b14615b",
+    "4155d75ac299",
+    "d8009454cd1f",
+    "8848e000505e",
+    "269debfceebf",
+    "4177d5cbc040",
+    "85da884fe50d",
+    "95dabb68658a",
+    "68469a292fae",
+    "85895234410c",
+    "e3dc4a548af1",
+    "deaf5ab7b5e9",
+    "5467897de63e",
+    "a67f3787bb06",
+    "86812c12e0cd",
+    "99f92a81770e",
+    "e882a8b79343",
+    "4566a3a5dd11",
+    "16b5f18b4173",
+    "c1a7ed35279f",
+    "6305a2ea678a",
+    "b3a3936fec8a",
+    "fb3fb45c1d2c",
+    "06b9bca89bde",
+    "06b339fd26ec",
+    "cdcc81d83941",
+    "7bf009531884",
+    "f0c27521338a",
+    "d1027cb17f06",
+    "0286aab483e8",
+    "17bf3139cd92",
+    "72030b320728",
+    "55956768afbf"
+  ],
+  "code_commits": [
+    "66270525eaf5bd3cbaf19a7238233ef6655d5546"
+  ],
+  "base": {
+    "regime": "full",
+    "hidden": 64,
+    "heads": 4,
+    "epochs": 3,
+    "partition": "metis",
+    "louvain_backend": "igraph",
+    "aux_weight": 0.0,
+    "diagnostics": false,
+    "layer_profile": false,
+    "seed": 0
+  },
+  "grid": {
+    "dataset": [
+      "ogbn-products",
+      "ogbn-proteins"
+    ],
+    "num_parts": [
+      4,
+      8,
+      14
+    ],
+    "depth": [
+      10,
+      30
+    ]
+  }
+}
