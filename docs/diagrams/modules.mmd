@@ -14,9 +14,11 @@ a table or a figure`"):::cli
 torchrun, one rank per node`"):::cli
     C4("`python -m nhdp_gnn.artifacts
 python -m nhdp_gnn.report`"):::cli
-    C5("`scripts/ and examples/
-tables, figures, smoke, demo`"):::cli
-    C1 ~~~ C2 ~~~ C3 ~~~ C4 ~~~ C5
+    C5("`python -m nhdp_gnn.verify
+verify.py: checks saved outputs`"):::cli
+    C6("`scripts/ and examples/
+tables, bundles, smoke, demo`"):::cli
+    C1 ~~~ C2 ~~~ C3 ~~~ C4 ~~~ C5 ~~~ C6
   end
 
   subgraph L4["4  ·  Runners"]
@@ -28,9 +30,13 @@ sweep.py, report.py, artifacts.py`"):::free
     TR ~~~ EX
   end
 
-  subgraph L3["3  ·  Run configuration  ·  torch-free"]
+  subgraph L3["3  ·  Run configuration and saved outputs  ·  torch-free"]
+    direction LR
     CF("`config.py
 RunConfig: one dataclass per experiment`"):::free
+    OU("`outputs.py
+predictions, weights, stage files, SHA-256`"):::free
+    CF ~~~ OU
   end
 
   subgraph L2["2  ·  Pipeline  ·  torch-free"]

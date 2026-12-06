@@ -20,6 +20,8 @@ used for the article before regenerating its numbers.
 | Tables 9-12 (scaling, communication) | `HOSTFILE=hosts.txt scripts/launch_cluster.sh configs/hpc_products.toml` (and `hpc_proteins.toml`, depth 10 and 30, each competitor) | `python -m nhdp_gnn.report runs/hpc --scaling` |
 | Fig. 11 (heads) | `... configs/fig11_heads.toml` | `--rows tag --cols dataset --by ""` |
 | Figs. 13-15, released embeddings | any sweep with `--set save_embeddings=true` | per-layer `.npy` files next to each run's JSON |
+| Tuned comparison (not in the article) | `python scripts/tune.py plan configs/tuned.toml`, the trial sweep, then `scripts/tune.py select` and the final sweep | `scripts/make_tables.py configs/tuned_final.toml` (see [The tuned comparison](#the-tuned-comparison)) |
+| Accuracy against communication (not in the article) | `python -m nhdp_gnn.sweep configs/comm_study.toml --workers 1` and `configs/comm_reference.toml` | `scripts/make_tables.py configs/comm_study.toml` (see [below](#accuracy-against-communication-dropping-the-cut-edges-or-exchanging-the-halo)) |
 
 Useful options:
 
@@ -85,6 +87,7 @@ An optional `[actions]` table in the sweep file sets the selection and the resou
 [actions]
 only = "dataset=cora|citeseer|pubmed|photo|ogbn-arxiv"   # default: the whole grid
 runs_per_job = 16                                       # default 16 (at most 256 jobs)
+workers = 4                                             # default 4; 1 for sweeps of distributed runs
 memory_gb = 13                                          # default 13
 run_minutes = 150                                       # default 150
 note = "why the selection leaves runs out (printed in the results README)"
@@ -102,6 +105,10 @@ example to repeat a few runs) still publishes the tables of the whole sweep. Sta
 repeat everything, e.g. after a change to the code. Runs that a job's deadline stopped
 are listed as missing and are run by the next invocation. OGB-scale and multi-node runs
 need a cluster.
+
+The aggregate job also writes the artifact `outputs-<name>`: `minimal.zip` (the records and the tables) and, when the
+runs saved predictions or weights, `full.zip` (those files too), each with a manifest of SHA-256 hashes, checked with
+`python -m nhdp_gnn.verify` before the upload (see [Saved predictions and weights](#saved-predictions-and-weights-and-their-verification)).
 
 ## Checking that a run repeats
 
@@ -155,6 +162,120 @@ as the runs on Cora differ between CPU models (above). `examples/cpu_comparison.
 study and the training-free depth study on the five small graphs; `scripts/make_figures.py`
 draws the figures and `artifacts/SUMMARY.md`. See [artifacts/README.md](../artifacts/README.md).
 
+## Saved predictions and weights, and their verification
+
+`save_predictions = true` makes a run write `pred_<key>.npz` next to its record: the predicted class of every node
+(the logits, for multi-label data). `checkpoint_seeds = N` makes the runs whose seed is below N also write the
+selected weights (`ckpt_<key>.pt`), the logits of every node (in the same `pred_<key>.npz`) and the stage outputs the
+model was trained on (`stages_<key>.npz`; the n-HDP stage's floating-point results differ in the last bits between
+CPU models, so a model is evaluated again on the inputs it saw). Neither field changes a run's key. The record lists
+every file with its size and SHA-256 under `files`, and the published records keep that list, so a results branch
+pins the files. Both fields are for single-process runs; a distributed run with either refuses to start. The files
+are read back with `allow_pickle=False` (numpy) and `weights_only=True` (PyTorch), so reading them runs no code
+from the file.
+
+`python scripts/bundle_outputs.py CONFIG --runs DIR [--tables results/<name>] --out outputs` gathers a sweep's
+records into `minimal.zip` (records, tables, README, `MANIFEST.json`, `SHA256SUMS`) and `full.zip` (also the saved
+files). Entries are sorted and their time stamps fixed, so the same inputs give the same zip contents. A file that a
+record lists and that cannot be found, or whose hash differs from the record, is not bundled but listed in the
+manifest as missing; nothing is filled in.
+
+`python -m nhdp_gnn.verify full.zip` (or a run directory) checks three levels:
+
+| Level | What must hold | Needs |
+|---|---|---|
+| `files` | every record's configuration hashes to the record's key; every file has the size and SHA-256 that the manifest and its record give | nothing |
+| `scores` | the validation and test scores computed again from the saved predictions, the dataset's labels and the run's split equal the recorded ones | the datasets |
+| `model` | the saved weights, loaded into the model built from the record's configuration and evaluated on the saved stage outputs, give the saved logits to within `--rtol` (default 1e-4) of their scale | PyTorch |
+
+`--level files,scores` leaves PyTorch out, `--only dataset=cora` and `--limit N` narrow the selection, `--report
+FILE` writes every measured difference as JSON. A check that cannot run (no predictions in a minimal bundle, no
+PyTorch) is reported as skipped, never as passed, and the exit status is 0 only when at least one check ran and
+every check that ran passed. The tests and the `outputs` smoke check reload models on the machine that trained them
+and get identical logits; on another CPU model the logits may differ in the last bits (see [Checking that a run
+repeats](#checking-that-a-run-repeats)), which the tolerance allows and the report shows, with the number of
+predictions that changed. The `verify` workflow runs these checks on GitHub's runners: by hand on a release tag or a
+reproduce run's artifact, and on every published release.
+
+## Settings the article does not state
+
+The article gives the depths (2, 4, 8, 10, 20 and 30), head counts per dataset (Section 8: 4-6 for Cora and
+Citeseer, 8-12 for PubMed and ogbn-arxiv, 10-16 for ogbn-products, 8-12 for ogbn-proteins) and k-means with k equal
+to the number of classes (Section 8). It gives no value for the settings below; Section 10 says that the methods share
+depth, hidden size, heads, dropout, optimiser and early stopping. The shared-settings sweeps (`configs/table*.toml`)
+give every model the values of the middle column; the tuned comparison searches the right-hand column for every
+model with the same budget.
+
+| Setting | Shared-settings sweeps | Tuned comparison |
+|---|---|---|
+| optimiser | AdamW | AdamW |
+| learning rate | 0.005 | log-uniform on [0.001, 0.03] |
+| weight decay | 5e-4 | log-uniform on [1e-6, 0.01] |
+| epochs, early-stopping patience | 500, 100 | 500, 100 |
+| hidden size | 64 | 32, 64 or 128 |
+| dropout | 0.5 | uniform on [0, 0.7] |
+| heads (GAT, n-HDP-GNN) | 4 (Fig. 11: 1 to 18) | 1, 2, 4 or 8 |
+| attention dropout (n-HDP-GNN) | 0.2 | uniform on [0, 0.5] |
+| residual (n-HDP-GNN) | `res` | `res` or `initial` |
+| alpha: APPNP's teleport probability, GCNII's and n-HDP-GNN's initial residual | 0.1 | uniform on [0.05, 0.5] |
+| theta (GCNII) | 0.5 | uniform on [0.1, 1.5] |
+| top-k of the responsibilities | 4 | 2, 4 or 8 |
+| normalisation | BatchNorm (LayerNorm in the communication study) | BatchNorm |
+| weight of the Louvain auxiliary loss (n-HDP-GNN) | 0.01 | 0.01 |
+| Louvain resolution | 1.0 | 1.0 |
+| n-HDP truncation K, T1, T2 and concentrations γ, α0, α1 | 64, 16, 8 and 1, 1, 1 | the same |
+| seeds | 10 (Tables 1-4), 5 (Table 5, Fig. 11) | 1 per trial, 10 in the final runs |
+
+## The tuned comparison
+
+Under shared generic settings a model can come out ahead because the values suit it, not because it is better. The
+tuned comparison gives every model the same search budget instead (`scripts/tune.py`; protocol in
+`configs/tuned.toml`):
+
+1. `python scripts/tune.py plan configs/tuned.toml` draws 20 settings from the search space above (seed 2026; trial k
+   comes from a random stream of its own, so a larger budget adds trials and keeps the first ones) and writes
+   `configs/tuned_search.toml`: the 20 trials on every cell of Table 2's ten models, its four datasets and depths 2,
+   10 and 30, with seed 0 (2,400 runs). Every model gets the same 20 settings and reads only the knobs it uses.
+2. `python scripts/tune.py select configs/tuned.toml --runs <trial results> --report choices.json` picks, for every
+   cell, the trial with the highest validation accuracy (ties: the lower trial number) and writes
+   `configs/tuned_final.toml`: the chosen setting of every cell with seeds 0 to 9. The test accuracy plays no part in
+   the selection. A cell whose trials all failed gets no setting and is listed as such; nothing is imputed.
+3. The final runs report the test accuracy over ten seeds. Their seed-0 run repeats the chosen trial run (the same
+   key); on another CPU model it can come out differently (see [Checking that a run repeats](#checking-that-a-run-repeats)).
+   The final runs save their predictions, and seed 0 of every cell its weights, logits and stage outputs.
+
+On GitHub: `git push origin HEAD:reproduce/tuned_search`; after the selection, commit `configs/tuned_final.toml` and
+push `reproduce/tuned_final`. The shared-settings tables and the tuned tables answer different questions, and both are
+kept.
+
+## Accuracy against communication: dropping the cut edges or exchanging the halo
+
+n-HDP-GNN trains every part on its induced subgraph: the edges that the partition cuts are dropped, and the ranks
+exchange gradients (and, in stage B, a few kilobytes of n-HDP statistics). A conventional distributed GNN keeps the
+cut edges and exchanges the states of the boundary nodes at every layer. `cut_edges = "halo"` (GCN, GAT and GCNII;
+`nhdp_gnn/halo.py`) adds that conventional mode, so that the two can be compared in accuracy and in bytes:
+
+* every rank holds its own nodes and, after them, a copy of each remote neighbour (its halo), grouped by owner; the
+  rows to send and to receive follow from the partition alone, so the ranks agree on them without exchanging indices;
+* before every layer but the first, each rank sends the current states of its boundary rows to the ranks that need
+  them and receives its halo; in the backward pass the gradients of the halo rows go back to their owners and are
+  added there;
+* the GCN normalisation of a halo node uses its degree in the whole graph.
+
+`scripts/check_halo.py` compares one training step on every rank with message passing on the whole graph in one
+process: the logits are equal and the gradients agree to float32 rounding (the test allows 1e-4). Every distributed
+result records `systems.halo` (boundary rows, halo nodes, bytes sent per training step, exchanges per step),
+`systems.bytes_per_step_sent_per_rank` (the gradient all-reduce as a ring estimate, plus the halo) and
+`systems.peak_rss_mb` (the peak memory of every rank).
+
+`configs/comm_study.toml` (1,620 runs) crosses five graphs, 2, 4, 8 and 14 parts, three partitions (random, METIS,
+community) and three seeds with nine arms: GCN, GAT and GCNII with and without the halo, n-HDP-GNN, n-HDP-GNN without
+the gate, and n-HDP-GNN with a hard Louvain gate in place of the n-HDP one. `configs/comm_reference.toml` (90 runs)
+trains the same models in one process. Every run is a distributed run of `num_parts` processes on one machine
+(`nhdp_gnn.distributed:sweep_run`), so it measures what does not depend on the network: accuracy, bytes and memory.
+Its timings come from processes that share one machine's cores and are not network timings; a time on the 14-node
+testbed needs the cluster ([CLUSTER.md](CLUSTER.md)).
+
 ## Protocol
 
 * **Regimes** (`nhdp_gnn/splits.py`):
@@ -163,7 +284,8 @@ draws the figures and `artifacts/SUMMARY.md`. See [artifacts/README.md](../artif
   * *scarce*: 5% of the nodes, stratified, drawn from the full-regime training pool.
   * Validation and test nodes are those of the full regime for the same seed, except under the public Planetoid split.
 * **Model selection**: early stopping on the validation metric. The selected state is restored before the single test evaluation.
-* **Statistics**: mean ± 95% t-interval over seeds. `--reference` adds paired two-sided Wilcoxon p-values against the reference row.
+* **Statistics**: mean ± 95% t-interval over seeds. `--reference ROW` compares every row with ROW over the seeds both completed: the mean difference with its 95% t-interval, Cohen's d_z, the seeds above, equal and below, the paired t-test p-value Holm-adjusted over all comparisons of the table, and the raw two-sided Wilcoxon p-value (with n pairs its smallest possible value is 2^(1-n): 0.002 for 10 seeds, 0.0625 for 5). A seed that one of the two rows lost to a failed or missing run is left out of the pair; the table lists such comparisons with how far the paired seeds' means lie from the means over all completed seeds, since a failure that removes the hard seeds flatters a model. `scripts/make_tables.py` writes the comparisons to `paired_<value>.csv`.
+* **Where the variance comes from**: the seed drives the split (full and scarce regimes), the stage-B randomness and the initialisation together. `split_seed` (default: the seed) separates the split; `configs/variance.toml` crosses five split seeds with five seeds on Cora and CiteSeer for four models at depths 2 and 10 (400 runs), and `python -m nhdp_gnn.report runs/variance --variance` (or the sweep's tables) gives the ANOVA estimates of the split part, the seed part and the residual, and the share of the residual that lines up with the CPU model of the runner.
 * **Repeated runs**: two executions of the same configuration and seed are not always bit-identical
   (the measured cases are in [results/README.md](../results/README.md)): the floating-point results of
   the n-HDP stage differ in the last bits between some executions, and the trained models differ with

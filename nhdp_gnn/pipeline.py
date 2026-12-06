@@ -89,15 +89,17 @@ def compute_partition(data, cfg: PipelineConfig) -> np.ndarray:
     return partition_nodes(ei, N, cfg.num_parts, cfg.partition, seed=cfg.seed)
 
 
-def _load_stages(path: Path) -> StageOutput:
+def load_stages(path) -> StageOutput:
+    """Read a stage file written by ``save_stages`` (no pickled objects are admitted)."""
     with np.load(path, allow_pickle=False) as z:
         diag = {k[5:]: z[k].item() if z[k].ndim == 0 else z[k].tolist() for k in z.files if k.startswith("diag_")}
         R = z["R"] if z["R"].size else None
         return StageOutput(z["parts"], z["community"], z["super_of"], R, diag)
 
 
-def _save_stages(path: Path, out: StageOutput) -> None:
+def save_stages(path, out: StageOutput) -> None:
     """Write to a temporary file in the same directory, then rename: readers never see a partial file."""
+    path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
     with open(tmp, "wb") as fh:
@@ -118,7 +120,7 @@ def run_stages(data, cfg: PipelineConfig, cache_dir: str | None = "cache", reduc
     path = Path(cache_dir) / f"stages_{data.name}_{key}.npz" if cache_dir and only_part is None else None
     if path is not None and path.exists():
         try:
-            return _load_stages(path)
+            return load_stages(path)
         except (OSError, EOFError, ValueError, KeyError, zipfile.BadZipFile):
             pass                                        # unreadable cache file: recompute and replace it
 
@@ -197,7 +199,7 @@ def run_stages(data, cfg: PipelineConfig, cache_dir: str | None = "cache", reduc
 
     out = StageOutput(parts, nc.community, nc.super_of, R, diag)
     if path is not None:
-        _save_stages(path, out)
+        save_stages(path, out)
     return out
 
 

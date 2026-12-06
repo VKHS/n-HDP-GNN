@@ -3,7 +3,8 @@
 Fields cover the data and protocol, the model, optimisation, stages A/B and
 outputs.  ``key()`` hashes every field that can change a result, so sweeps can
 skip runs whose JSON already exists.  Fields that cannot change a completed
-run's result (paths, threads, device, the time limit) are left out of the key.
+run's result (paths, threads, device, the time limit, which files a run saves)
+are left out of the key.
 """
 from __future__ import annotations
 
@@ -23,6 +24,7 @@ class RunConfig:
     root: str = "data"
     regime: str = "semi"                # full | semi | scarce
     seed: int = 0
+    split_seed: int = -1                # the seed of the data split (-1: ``seed``, which also drives everything else)
     semi_per_class: int = 20
     semi_ratio: float = 0.2
     scarce_ratio: float = 0.05
@@ -75,6 +77,8 @@ class RunConfig:
     out_dir: str = "runs/default"
     cache_dir: str = "cache"
     save_embeddings: bool = False       # per-layer node embeddings as .npy
+    save_predictions: bool = False      # the predicted class of every node: pred_<key>.npz (see outputs.py)
+    checkpoint_seeds: int = 0           # runs with seed < this also save the selected weights: ckpt_<key>.pt
     save_curves: bool = True
     diagnostics: bool = True            # MADGap, centroid gap, k-means NMI/ARI
     layer_profile: bool = True          # centroid gap at every layer (graphs up to 200k nodes)
@@ -83,11 +87,11 @@ class RunConfig:
     device: str = "cpu"
     tag: str = ""
 
-    _NOT_IN_KEY = ("root", "out_dir", "cache_dir", "save_embeddings", "save_curves", "threads", "device", "tag",
-                   "max_train_minutes")
+    _NOT_IN_KEY = ("root", "out_dir", "cache_dir", "save_embeddings", "save_predictions", "checkpoint_seeds",
+                   "save_curves", "threads", "device", "tag", "max_train_minutes")
     # fields added after results were published: hashed only when they differ from these values, so that the keys of
     # every earlier configuration, and of the runs recorded under them, stay as they were
-    _KEY_IF_NOT = {"cut_edges": "drop"}
+    _KEY_IF_NOT = {"cut_edges": "drop", "split_seed": -1}
 
     def key(self) -> str:
         d = {k: v for k, v in asdict(self).items()

@@ -160,7 +160,7 @@ def test_numpy_level_passes_and_writes_the_report(smoke, tmp_path, capsys):
     names = [c["name"] for c in report["checks"]]
     assert names == ["graph", "stage_a", "stage_b", "gate", "partition", "depth_study", "artifacts_cli"]
     assert [c["status"] for c in report["checks"]] == ["pass"] * 7
-    assert report["summary"].startswith("SMOKE OK for the selected checks: 7 passed, 0 failed, 0 skipped; 10 not")
+    assert report["summary"].startswith("SMOKE OK for the selected checks: 7 passed, 0 failed, 0 skipped; 11 not")
     assert report["environment"]["python"] and "code_commit" in report["code"]
     text = (tmp_path / "report.md").read_text()
     assert "| `gate` | pass |" in text and "sanity bounds" in text

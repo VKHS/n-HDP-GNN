@@ -11,6 +11,13 @@ kmeans_nmi_ari   k-means on L2-normalised embeddings, k = #classes; NMI and ARI
 partition_purity Accuracy of the best predictor that is constant within each cell of a
                  partition.  For propagation confined to communities this bounds the
                  accuracy of the infinite-depth limit (see docs/METHOD.md).
+score            The reported metric: accuracy from logits or predicted classes, or the
+                 mean ROC-AUC over labels for multi-label data.
+mean_ci, paired_difference, holm, variance_components
+                 Statistics of the tables: t-intervals, paired differences between two
+                 models over the same seeds (interval, Cohen's d_z, wins and losses,
+                 paired t and Wilcoxon p-values), Holm-Bonferroni adjustment, and the
+                 split of the variance between split seeds, initialisation seeds and the rest.
 """
 from __future__ import annotations
 
@@ -19,6 +26,21 @@ from scipy import sparse, stats
 from scipy.sparse import csgraph
 from sklearn.cluster import KMeans
 from sklearn.metrics import adjusted_rand_score, normalized_mutual_info_score
+
+
+def score(outputs: np.ndarray, y: np.ndarray, mask: np.ndarray, multilabel: bool) -> float:
+    """Accuracy of ``outputs`` (logits, or predicted classes when 1-D) on ``mask``; mean ROC-AUC over the labels
+    that have both classes on ``mask`` for multi-label data.  NaN on an empty mask."""
+    if mask.sum() == 0:
+        return float("nan")
+    if multilabel:
+        from sklearn.metrics import roc_auc_score
+
+        yt, yp = y[mask], outputs[mask]
+        cols = [c for c in range(yt.shape[1]) if 0 < yt[:, c].sum() < yt.shape[0]]
+        return float(np.mean([roc_auc_score(yt[:, c], yp[:, c]) for c in cols])) if cols else float("nan")
+    pred = outputs if outputs.ndim == 1 else outputs.argmax(1)
+    return float((pred[mask] == y[mask]).mean())
 
 
 def _l2n(H: np.ndarray) -> np.ndarray:
@@ -160,3 +182,84 @@ def paired_wilcoxon(a, b) -> float:
     if a.size != b.size or a.size < 2 or np.allclose(a, b):
         return float("nan")
     return float(stats.wilcoxon(a, b).pvalue)
+
+
+def paired_difference(a, b, conf: float = 0.95) -> dict:
+    """``a - b`` over paired runs (the same seeds): the mean difference and the half-width of its t-interval, Cohen's
+    d_z (the mean difference over the standard deviation of the differences), the numbers of seeds on which ``a``
+    is above, equal to and below ``b``, and the two-sided p-values of the paired t-test and of the Wilcoxon
+    signed-rank test.  A quantity that is undefined (fewer than two pairs; differences that do not vary) is NaN."""
+    a, b = np.asarray(a, dtype=np.float64), np.asarray(b, dtype=np.float64)
+    d = a - b
+    out = {"n": int(d.size), "mean": float("nan"), "ci95": float("nan"), "dz": float("nan"),
+           "wins": int((d > 0).sum()), "ties": int((d == 0).sum()), "losses": int((d < 0).sum()),
+           "p_t": float("nan"), "p_wilcoxon": float("nan")}
+    if d.size == 0:
+        return out
+    out["mean"] = float(d.mean())
+    if d.size >= 2:
+        sd = float(d.std(ddof=1))
+        out["ci95"] = float(stats.t.ppf(0.5 + conf / 2.0, d.size - 1) * sd / np.sqrt(d.size))
+        if sd > 0:
+            out["dz"] = out["mean"] / sd
+            out["p_t"] = float(stats.ttest_rel(a, b).pvalue)
+        out["p_wilcoxon"] = paired_wilcoxon(a, b)
+    return out
+
+
+def holm(pvalues) -> list:
+    """Holm-Bonferroni adjusted p-values, in the order given; NaN entries stay NaN and are not counted in the family."""
+    p = np.asarray(pvalues, dtype=np.float64)
+    out = np.full(p.shape, np.nan)
+    finite = np.flatnonzero(np.isfinite(p))
+    m, running = finite.size, 0.0
+    for rank, i in enumerate(finite[np.argsort(p[finite], kind="stable")]):
+        running = max(running, min(1.0, (m - rank) * p[i]))
+        out[i] = running
+    return out.tolist()
+
+
+def variance_components(values: dict) -> dict:
+    """Split the variance of runs indexed by (split seed, initialisation seed) into a split part, an initialisation
+    part and a residual: the ANOVA estimators of a two-way crossed random-effects model with one run per pair, in
+    which the residual holds the interaction and everything else (CPU model included) that one run per pair cannot
+    separate.  Only a complete grid is used: split seeds or initialisation seeds with a missing run are dropped (the
+    one with the most missing runs first) and listed.  A negative estimate is reported as 0 and named in
+    ``truncated``."""
+    rows = sorted({k[0] for k in values})
+    cols = sorted({k[1] for k in values})
+    dropped = {"split": [], "init": []}
+    while rows and cols:
+        miss_r = {r: sum((r, c) not in values for c in cols) for r in rows}
+        miss_c = {c: sum((r, c) not in values for r in rows) for c in cols}
+        if not any(miss_r.values()):
+            break
+        r_worst, c_worst = max(miss_r, key=miss_r.get), max(miss_c, key=miss_c.get)
+        if miss_r[r_worst] / len(cols) >= miss_c[c_worst] / len(rows):
+            rows.remove(r_worst)
+            dropped["split"].append(r_worst)
+        else:
+            cols.remove(c_worst)
+            dropped["init"].append(c_worst)
+    out = {"n_split": len(rows), "n_init": len(cols), "dropped": dropped, "truncated": []}
+    if len(rows) < 2 or len(cols) < 2:
+        return {**out, "split": float("nan"), "init": float("nan"), "residual": float("nan")}
+    Y = np.array([[values[(r, c)] for c in cols] for r in rows], dtype=np.float64)
+    n_r, n_c = Y.shape
+    grand, rm, cm = Y.mean(), Y.mean(1), Y.mean(0)
+    resid = Y - rm[:, None] - cm[None, :] + grand
+    ms_r = n_c * ((rm - grand) ** 2).sum() / (n_r - 1)
+    ms_c = n_r * ((cm - grand) ** 2).sum() / (n_c - 1)
+    ms_e = (resid ** 2).sum() / ((n_r - 1) * (n_c - 1))
+    comp = {"split": (ms_r - ms_e) / n_c, "init": (ms_c - ms_e) / n_r, "residual": ms_e}
+    for name in ("split", "init"):
+        if comp[name] < 0:
+            out["truncated"].append(name)
+            comp[name] = 0.0
+    total = sum(comp.values())
+    out.update({k: float(v) for k, v in comp.items()})
+    out["total_sd"] = float(np.sqrt(total))
+    out["shares"] = {k: (float(v / total) if total > 0 else float("nan")) for k, v in comp.items()}
+    out["residuals"] = {(r, c): float(resid[i, j]) for i, r in enumerate(rows) for j, c in enumerate(cols)}
+    return out
+

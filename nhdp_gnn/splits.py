@@ -85,3 +85,13 @@ def regime_split(y: np.ndarray, regime: str, seed: int, full_split=None, public_
     if regime == "scarce":
         return subsample_ratio(y, tr_full, scarce_ratio, seed), va, te
     raise ValueError(f"unknown regime {regime!r}")
+
+
+def split_for(cfg, data):
+    """The (train, val, test) masks of a run: ``cfg`` is a RunConfig, ``data`` a GraphData.  The split's seed is
+    ``cfg.split_seed`` when it is set (>= 0) and ``cfg.seed`` otherwise."""
+    split_seed = getattr(cfg, "split_seed", -1)
+    return regime_split(data.y, cfg.regime, cfg.seed if split_seed is None or split_seed < 0 else split_seed,
+                        full_split=data.official_split,
+                        public_split=data.public_split if cfg.regime == "semi" else None,
+                        semi_per_class=cfg.semi_per_class, semi_ratio=cfg.semi_ratio, scarce_ratio=cfg.scarce_ratio)

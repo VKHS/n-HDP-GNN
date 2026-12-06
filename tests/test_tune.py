@@ -72,6 +72,8 @@ def test_the_selection_uses_validation_only_breaks_ties_by_trial_and_lists_empty
     assert len(runs) == len(PROTOCOL["final_seeds"]) and {r["model"] for r in runs} == {"gat"}
     values = tune.draw(protocol["space"], int(protocol["seed"]), 1)              # trial-02 is draw number 1
     assert all(r["lr"] == values["lr"] and r["tag"] == "tuned" for r in runs)
+    # every final run saves its predictions; seed 0 also its weights, logits and stage outputs
+    assert all(r["save_predictions"] is True and r["checkpoint_seeds"] == 1 for r in runs)
 
 
 def test_the_final_seed_zero_run_is_the_chosen_trial_run():

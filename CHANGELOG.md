@@ -2,6 +2,44 @@
 
 ## Unreleased
 
+- Saved outputs and their verification. `save_predictions = true` writes the predicted class of every node next to a
+  run's record; `checkpoint_seeds = N` also writes, for the seeds below N, the selected weights, the logits and the
+  stage outputs the model was trained on (`nhdp_gnn/outputs.py`). Neither changes a run's key; the record lists every
+  file with its size and SHA-256. `scripts/bundle_outputs.py` gathers a sweep into `minimal.zip` and `full.zip` with a
+  manifest (a file that cannot be found is listed as missing, never filled in), and `python -m nhdp_gnn.verify`
+  checks a bundle at three levels: files against their hashes and records against their keys, the recorded scores
+  against the saved predictions, and the saved weights against the saved logits. A check that cannot run is reported
+  as skipped. The reproduce workflow bundles every sweep (artifact `outputs-<sweep>`) and checks the bundle; the new
+  `verify` workflow checks a release's bundles; the smoke check gains an `outputs` check (17 checks at the full
+  level). The final runs of the tuned comparison save their predictions, and seed 0 of every cell its weights.
+- The tuned comparison (`scripts/tune.py`, `configs/tuned.toml`): every model gets the same random-search budget, 20
+  trials drawn from one search space, on Table 2's ten models and four datasets at depths 2, 10 and 30; selection on
+  the validation accuracy of seed 0, then ten seeds of the chosen setting. `docs/REPRODUCING.md` gives the protocol
+  and a table of the settings the article does not state, with the values each kind of sweep uses. The trial sweep
+  (`configs/tuned_search.toml`, 2,400 runs) is running on GitHub's runners; its results, and those of the final
+  sweep, will be added when they are in.
+- Distributed runs: `cut_edges = "halo"` keeps the edges the partition cuts and exchanges the boundary states at every
+  layer (GCN, GAT, GCNII; `nhdp_gnn/halo.py`), the conventional design that n-HDP-GNN's dropping of cut edges is
+  compared against; `scripts/check_halo.py` shows the logits equal to message passing on the whole graph and the
+  gradients equal to float32 rounding. Every distributed result now records the bytes each rank sends per step and
+  the peak memory of every rank, and a sweep file can run distributed runs (`runner =
+  "nhdp_gnn.distributed:sweep_run"`; `[actions] workers` in the reproduce workflow). `configs/comm_study.toml` (1,620
+  runs) and `configs/comm_reference.toml` (90 runs) measure accuracy, bytes and memory with and without the cut edges;
+  they run on one machine per run, so they give no network timings. Results will be added when the runs are in.
+- `CITATION.cff` and `pyproject.toml` list Abdolvahab Khalili Sadaghiani as the author of the software; the article
+  citation keeps the article's authors.
+- Statistics: tables with a reference row now give, for every row, the paired difference with its 95% t-interval,
+  Cohen's d_z, the seeds above, equal and below, the paired t-test p-value Holm-adjusted over all comparisons of the
+  table and the raw Wilcoxon p-value, and list the comparisons that lost seeds to failed runs with how much that
+  moves each mean (`nhdp_gnn.report.paired_comparisons`, `paired_<value>.csv`). The tables of Tables 1-4 under
+  `results/` were rebuilt from their published records with these comparisons (the records are unchanged); of the
+  comparisons with a raw Wilcoxon p-value below 0.05, 10 of 16, 110 of 172, 142 of 177 and 111 of 177 keep a
+  Holm-adjusted p-value below 0.05. `split_seed` separates the data split from the other randomness of a run
+  (default: the seed, so earlier keys are unchanged), `configs/variance.toml` crosses split seeds with seeds, and
+  `nhdp_gnn.report --variance` splits the variance into split, seed and residual parts, with the share of the
+  residual that lines up with the CPU model.
+- `score` moved to `nhdp_gnn.metrics` (torch-free; `nhdp_gnn.train.score` still works), and `nhdp_gnn.splits.split_for`
+  builds a run's split for the trainer, the distributed worker and the verifier alike.
 - README: a photo of the 14-node testbed at the top of the page and a section, "The 14-node testbed", that explains
   it: what the photo shows next to what the article states (no model numbers, memory sizes or addresses, since
   neither gives any), how the machines are wired, what a training run sends through the switch, why the split
@@ -17,8 +55,8 @@
   the README quotes.
 - Smoke check: `scripts/smoke.py` and `configs/smoke.toml` run the whole pipeline on a 270-node planted hierarchical
   graph and report the measured value of every check. `--level numpy` (7 checks, no PyTorch, seconds) and `--level
-  full` (16 checks: trainer, every model through the sweep runner, worker pool, resuming, tables, two parts, two-rank
-  DDP, time limit); `--real` adds Cora. A check that cannot run is reported as skipped, and a missing PyTorch fails
+  full` (16 checks at the time: trainer, every model through the sweep runner, worker pool, resuming, tables, two
+  parts, two-rank DDP, time limit); `--real` adds Cora. A check that cannot run is reported as skipped, and a missing PyTorch fails
   the full level. The `smoke` workflow runs the full level on GitHub's runners.
 - Demo: `examples/demo.py` runs the stages on one planted graph against its known truth (stage A, stage B and the
   gate, the training-free depth study with a linear probe and the centroid gap, six models trained at several depths)

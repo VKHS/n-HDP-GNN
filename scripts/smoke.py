@@ -16,7 +16,8 @@ know what stages A and B should find.  What each check establishes:
                 partitioner, the training-free depth study, and the ``nhdp_gnn.artifacts`` command
   with PyTorch  the ``nhdp_gnn.train`` command, that models learn, every model through ``nhdp_gnn.sweep``
                 (``configs/smoke.toml``), the worker pool, resuming, the table builder, a two-part run,
-                two-rank DistributedDataParallel training and the time-limit failure record
+                two-rank DistributedDataParallel training, the time-limit failure record, and saved
+                predictions and weights checked by ``nhdp_gnn.verify``
 
 Each check ends as ``pass``, ``fail`` or ``skip`` (it cannot run here, with the reason).  A skipped check
 is not a pass: the summary counts them apart, and at ``--level full`` they fail.  The numeric floors
@@ -536,6 +537,30 @@ def check_ddp(ctx: Ctx):
     return (f"2 ranks, test {res['test']:.3f}, {sysm['bytes_per_step_payload']:.0f} bytes of gradients per step, "
             f"{sysm['time_per_epoch_s']:.2f} s per epoch", {"test": res["test"], **{k: sysm[k] for k in (
                 "bytes_per_step_payload", "time_per_epoch_s")}})
+
+
+@check("outputs", "saved predictions and weights: python -m nhdp_gnn.verify checks the files, the scores and the model",
+       needs=("torch",))
+def check_outputs(ctx: Ctx):
+    from nhdp_gnn import train
+    from nhdp_gnn.verify import verify
+
+    out = ctx.work / "outputs"
+    for seed in (0, 1):
+        train.run(ctx.config(model="nhdp", depth=2, epochs=8, seed=seed, save_predictions=True, checkpoint_seeds=1,
+                             out_dir=str(out)), verbose=False)
+    report = verify(out)
+    levels = report["levels"]
+    expect(report["ok"] and set(levels) == {"files", "scores", "model"},
+           json.dumps({k: v["failed"] for k, v in levels.items()} | {"skipped": report["skipped"]})[:600])
+    expect(levels["scores"]["checked"] == 2 and levels["model"]["checked"] == 1,
+           f"{levels['scores']['checked']} scores and {levels['model']['checked']} models checked, expected 2 and 1")
+    model = next(iter(levels["model"]["runs"].values()))
+    expect(model["identical"], f"the saved weights give logits that differ by {model['max_abs_diff']:.3g}")
+    n_files = levels["files"]["checked"] - report["records"]
+    return (f"2 runs saved their predictions and seed 0 its weights; verify: {report['records']} records match their "
+            f"keys and {n_files} files their hashes, both runs' scores follow from their predictions, the reloaded "
+            f"model gives identical logits", {"files_checked": n_files, "model_identical": model["identical"]})
 
 
 @check("time_limit", "a run that provably cannot finish in its time limit leaves a failure record, not a result",

@@ -3,10 +3,13 @@
     python scripts/make_tables.py configs/table2_full.toml --runs runs/table2_full --out results/table2_full
 
 Writes to --out:
-  README.md          every table of the sweep (mean ± 95% CI over seeds, n per cell, Wilcoxon
-                     p-values against the reference row, failed runs per cell), and the runs
-                     that failed or are missing
+  README.md          every table of the sweep (mean ± 95% CI over seeds, n per cell, failed runs
+                     per cell; for tables with a reference row, the paired comparison of every
+                     row with it: difference with its interval, effect size, wins and losses,
+                     Holm-adjusted paired t and raw Wilcoxon p-values, seeds lost to failures),
+                     and the runs that failed or are missing
   <value>.csv        one CSV per reported value, with the per-seed values and failed runs
+  paired_<value>.csv the paired comparisons, one line each
   runs.jsonl.gz      every run's result JSON, one per line (training curves dropped)
   failures.jsonl.gz  every failure record (runs stopped for memory or time, or that raised)
   summary.json       expected / completed / failed / missing run counts and the code commit of the runs
@@ -25,7 +28,8 @@ from collections import Counter
 from pathlib import Path
 
 from nhdp_gnn.config import RunConfig, _parse_value
-from nhdp_gnn.report import aggregate, aggregate_failures, load_failures, load_results, markdown_tables, write_csv
+from nhdp_gnn.report import (aggregate, aggregate_failures, load_failures, load_results, markdown_tables,
+                             paired_comparisons, variance_table, write_csv, write_paired_csv)
 from nhdp_gnn.sweep import expand, select
 
 ACCURACY = dict(rows="model", cols="depth", by="dataset", value="test", reference="nhdp", scale=100.0)
@@ -49,6 +53,8 @@ LAYOUTS = {
     "tuned_search": [dict(rows="model,tag", cols="depth", by="dataset", value="val", scale=100.0)],
     "tuned_final": [ACCURACY, dict(rows="model", cols="depth", by="dataset", value="val", scale=100.0),
                     *DEPTH_COST],
+    # runs that vary split_seed and seed: no mean table (several runs share a seed), the variance split instead
+    "variance": [dict(kind="variance", value="test", by="dataset,model,depth", scale=100.0)],
     "comm_reference": [dict(rows="tag", cols="dataset", by="", value="test", scale=100.0),
                        dict(rows="tag", cols="dataset", by="", value="systems.peak_rss_mb.max", scale=1.0)],
 }
@@ -138,6 +144,10 @@ def main(argv=None) -> None:
     if commits:
         lines += [f"Code commit(s) of the runs: {', '.join(commits)}", ""]
     for lay in LAYOUTS.get(name, [ACCURACY]):
+        if lay.get("kind") == "variance":
+            lines += [f"## {lay['value']}: where the variance comes from", "",
+                      variance_table(results, lay["value"], tuple(_split(lay["by"])), lay["scale"])]
+            continue
         rows, cols, by = _split(lay["rows"]), _split(lay["cols"]), _split(lay["by"])
         table = aggregate(results, rows, cols, by, lay["value"])
         bad = aggregate_failures(failures, rows, cols, by)
@@ -145,6 +155,9 @@ def main(argv=None) -> None:
         lines += [f"## {lay['value']}{unit}", "",
                   markdown_tables(table, rows, cols, by, lay["value"], lay.get("reference"), lay["scale"], bad)]
         write_csv(table, rows, cols, by, out / f"{lay['value'].replace('.', '_')}.csv", bad)
+        if lay.get("reference") is not None:
+            write_paired_csv(paired_comparisons(table, lay["reference"], lay["scale"], bad), rows, cols, by,
+                             out / f"paired_{lay['value'].replace('.', '_')}.csv")
     if failed:
         lines += ["## Failed runs", "", "| key | dataset | model | tag | depth | seed | reason | detail |",
                   "|---|---|---|---|---|---|---|---|"]

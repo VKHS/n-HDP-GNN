@@ -5,8 +5,9 @@
     python scripts/tune.py select configs/tuned.toml --runs runs/tuned_search  # writes the final sweep
 
 The protocol file (``configs/tuned.toml``) holds the cells to tune (``[grid]``: datasets, models, depths), the
-settings every run shares (``[base]``), the search space (``[space]``), the number of trials and the seeds of the
-final runs. ``plan`` draws ``trials`` settings from the space and writes them as the variants of one sweep file, run
+settings every run shares (``[base]``), the search space (``[space]``), the number of trials, the seeds of the
+final runs and what the final runs save (``[final]``: predictions, and the weights of seed 0). ``plan`` draws
+``trials`` settings from the space and writes them as the variants of one sweep file, run
 with seed 0 on every cell: every model gets the same number of trials, drawn from the same space, and the same
 values of the knobs it shares with the others. A model reads only the knobs it uses (SGC, for instance, uses the
 learning rate and the weight decay), so a knob that a model ignores changes nothing for it. Trial k is drawn from
@@ -118,9 +119,10 @@ def select(protocol: dict, records: list[dict], failures: list[dict]):
 
 
 def final(protocol: dict, chosen: dict, header: str) -> str:
-    """The final sweep file: one variant per cell with its chosen setting, every final seed."""
+    """The final sweep file: one variant per cell with its chosen setting, every final seed; ``[final]`` adds to
+    the shared settings (what the runs save, which changes no result and no key)."""
     lines = [header, f'name = "{protocol["name"]}_final"', ""]
-    lines += _table("base", protocol.get("base", {}))
+    lines += _table("base", {**protocol.get("base", {}), **protocol.get("final", {})})
     lines += _table("grid", {"seed": list(protocol["final_seeds"])})
     for (dataset, model, depth), (tag, values, val) in sorted(chosen.items()):
         lines += ["[[variant]]", 'name = "tuned"', f'dataset = "{dataset}"', f'model = "{model}"', f"depth = {depth}"]

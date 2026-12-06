@@ -151,8 +151,10 @@ def test_the_default_keeps_the_keys_of_earlier_configurations():
 
     from nhdp_gnn.utils import config_hash
 
-    old = {k: v for k, v in dataclasses.asdict(cfg).items() if k not in RunConfig._NOT_IN_KEY and k != "cut_edges"}
-    assert cfg.key() == config_hash(_json.loads(_json.dumps(old)))     # the key the field-less code computed
+    old = {k: v for k, v in dataclasses.asdict(cfg).items()
+           if k not in RunConfig._NOT_IN_KEY and k not in RunConfig._KEY_IF_NOT}
+    assert cfg.key() == config_hash(_json.loads(_json.dumps(old)))     # the key the code before those fields computed
+    assert set(RunConfig._KEY_IF_NOT) == {"cut_edges", "split_seed"}
 
 
 @needs_torch

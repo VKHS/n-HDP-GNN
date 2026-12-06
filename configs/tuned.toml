@@ -36,6 +36,13 @@ attn_dropout = {uniform = [0.0, 0.5]}
 topk = {choice = [2, 4, 8]}
 residual = {choice = ["res", "initial"]}
 
+# What the final runs save besides their records (nhdp_gnn/outputs.py): the predicted class of every node in every
+# run, and for seed 0 of every cell the selected weights, the logits and the stage outputs, so that
+# `python -m nhdp_gnn.verify` can check the published numbers against them. The trial runs save nothing extra.
+[final]
+save_predictions = true
+checkpoint_seeds = 1
+
 [actions]
 runs_per_job = 16
 memory_gb = 13

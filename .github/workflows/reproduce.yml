@@ -9,21 +9,26 @@ name: reproduce
 #   * push any commit to a branch named reproduce/<sweep name>, e.g.
 #     git push origin HEAD:reproduce/table1_ablation   (runs configs/table1_ablation.toml)
 #
-# Every job runs its share of the sweep with `nhdp_gnn.sweep --workers 4`: one
-# process per run, four at a time (one per vCPU, one thread each), within a memory
+# Every job runs its share of the sweep with `nhdp_gnn.sweep --workers N`: one
+# process per run, N at a time (default 4, one per vCPU, one thread each; a sweep of
+# distributed runs, whose runs start several processes each, sets 1), within a memory
 # budget of 13 GB of the runner's 16 GB.  A run that does not fit next to the others
 # is repeated on its own; a run that needs more than the budget alone, or whose
 # training provably needs more than the time limit, is recorded as failed (memory
 # or time) and reported as such in the tables.  The sweep file's optional [actions]
 # table sets the selection (`only`, e.g. to leave out graphs that need a cluster),
-# `runs_per_job`, `memory_gb` and `run_minutes`.
+# `runs_per_job`, `workers`, `memory_gb` and `run_minutes`.
 #
 # If publish is true, every job merges its records into the branch results/<sweep
 # name> when it finishes (scripts/publish_results.py: fetch, merge, rebuild the
 # tables, push; repeated if another job pushed first), so the branch grows as jobs
 # finish.  The aggregate job repeats the merge with all artifacts at the end and
-# shows the tables in the run summary.  Multi-node scaling (Tables 9-12) and
-# OGB-scale runs need a cluster: see scripts/launch_cluster.sh and docs/REPRODUCING.md.
+# shows the tables in the run summary.  It also writes the artifact outputs-<sweep
+# name>: minimal.zip (the records and tables) and, when the runs saved predictions or
+# weights, full.zip (those files too), both with a manifest of SHA-256 hashes
+# (scripts/bundle_outputs.py), checked with `python -m nhdp_gnn.verify` before upload.
+# Multi-node scaling (Tables 9-12) and OGB-scale runs need a cluster: see
+# scripts/launch_cluster.sh and docs/REPRODUCING.md.
 
 on:
   workflow_dispatch:
@@ -197,7 +202,7 @@ jobs:
           name: runs-${{ matrix.job }}
           path: runs/
           if-no-files-found: ignore
-          retention-days: 30
+          retention-days: 90                # the saved predictions and weights live here until bundled
       - name: Publish to results branch
         if: always() && needs.plan.outputs.publish == 'true'
         env:
@@ -270,4 +275,42 @@ jobs:
         with:
           name: results-${{ needs.plan.outputs.name }}
           path: results/${{ needs.plan.outputs.name }}/
+          retention-days: 90
+      - uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: datasets-v2-${{ needs.plan.outputs.name }}-${{ hashFiles('nhdp_gnn/data.py') }}
+          restore-keys: |
+            datasets-v2-${{ needs.plan.outputs.name }}-
+            datasets-v1-
+      - name: Outputs
+        env:
+          CONFIG: ${{ needs.plan.outputs.config }}
+          NAME: ${{ needs.plan.outputs.name }}
+          ONLY: ${{ needs.plan.outputs.only }}
+          PUBLISH: ${{ needs.plan.outputs.publish }}
+          PUBLISH_ONLY: ${{ needs.plan.outputs.publish_only }}
+          SET: ${{ needs.plan.outputs.set }}
+        run: |
+          # The records of the whole sweep come from the tables just written (they include the runs of earlier
+          # workflow runs); the files the runs saved come from this run's artifacts, so a file of a run made by an
+          # earlier workflow run is listed as missing in the manifest, never filled in.
+          python scripts/unpack_results.py "results/$NAME" merged
+          args=(--runs collected --runs merged --tables "results/$NAME" --out outputs)
+          sel="$ONLY"; [ "$PUBLISH" = "true" ] && sel="$PUBLISH_ONLY"
+          [ -n "$sel" ] && args+=(--only "$sel")
+          for kv in $SET; do args+=(--set "$kv"); done
+          python scripts/bundle_outputs.py "$CONFIG" "${args[@]}"
+          status=0
+          for z in outputs/*.zip; do
+            python -m nhdp_gnn.verify "$z" --level files,scores > "$z.verify.txt" || status=1
+            { echo "### $(basename "$z")"; echo '```'; cat "$z.verify.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          done
+          exit $status
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: outputs-${{ needs.plan.outputs.name }}
+          path: outputs/
+          if-no-files-found: ignore
           retention-days: 90

@@ -21,8 +21,9 @@ and skipped, with the reasons`"):::out
     direction LR
     SM("`**scripts/smoke.py**  ·  make smoke, make smoke-full
 numpy level: 7 checks, no PyTorch, seconds
-full level: 16 checks, with PyTorch: the trainer, every model,
-worker pool, resuming, tables, two parts, two-rank DDP, time limit`"):::chk
+full level: 17 checks, with PyTorch: the trainer, every model,
+worker pool, resuming, tables, two parts, two-rank DDP, time limit,
+saved predictions and weights checked by nhdp_gnn.verify`"):::chk
     SW("`**smoke.yml**
 main, smoke/**, pull requests, by hand
 (full level)`"):::gh
@@ -49,13 +50,18 @@ its files are copied to examples/output/`"):::out
     direction LR
     RW("`**reproduce.yml**
 one table's sweep on the runners`"):::gh
-    RE("`branch results/‹sweep›:
-records and tables`"):::out
+    RE("`branch results/‹sweep›: records and tables;
+artifact outputs-‹sweep›: minimal.zip, full.zip`"):::out
+    VW("`**verify.yml**
+a bundle's files, scores and models,
+by hand and on every release`"):::gh
+    VE("`run summary and
+artifact verify-reports`"):::out
     DT("`**determinism.yml**
 does a run repeat, and across CPUs`"):::gh
     DE("`job log: which repeats
 and variants agree`"):::out
-    RW --> RE
+    RW --> RE --> VW --> VE
     DT --> DE
   end
 

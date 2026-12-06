@@ -1,0 +1,100 @@
+name: verify
+
+# Checks published outputs with `python -m nhdp_gnn.verify` on a GitHub runner: the files against their
+# SHA-256 hashes, the recorded scores against the saved predictions, and the saved weights against the
+# logits they gave (see nhdp_gnn/verify.py).
+#
+#   * by hand: Actions tab -> "verify" -> "Run workflow", with a release tag that holds <sweep>-full.zip,
+#     or the id of a reproduce run (its artifact outputs-<sweep>), e.g.
+#     gh workflow run verify.yml -f source=v2.2.0 -f sweep=tuned_final
+#   * when a release is published: every <sweep>-full.zip it holds
+#
+# The report of every bundle is shown in the run summary and kept as the artifact verify-reports.
+
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "a release tag (assets <sweep>-full.zip) or the id of a reproduce run (artifact outputs-<sweep>)"
+        required: true
+      sweep:
+        description: "sweep name (empty: every <sweep>-full.zip of the release)"
+        required: false
+        default: "tuned_final"
+      level:
+        description: "checks: files, scores, model"
+        required: false
+        default: "files,scores,model"
+      limit:
+        description: "runs checked at the scores and model levels (0: all)"
+        required: false
+        default: "0"
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE: ${{ inputs.source || github.event.release.tag_name }}
+      SWEEP: ${{ inputs.sweep }}
+      LEVEL: ${{ inputs.level || 'files,scores,model' }}
+      LIMIT: ${{ inputs.limit || '0' }}
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install torch_geometric
+          pip install -e .
+      - uses: actions/cache@v4
+        with:
+          path: data
+          key: datasets-verify-${{ hashFiles('nhdp_gnn/data.py') }}
+          restore-keys: |
+            datasets-v2-
+            datasets-v1-
+      - name: Download
+        run: |
+          mkdir -p bundles
+          if [[ "$SOURCE" =~ ^[0-9]+$ ]]; then
+            gh run download "$SOURCE" -R "$GITHUB_REPOSITORY" -n "outputs-$SWEEP" -D "staging"
+            mv staging/full.zip "bundles/$SWEEP-full.zip"
+          elif [ -n "$SWEEP" ]; then
+            gh release download "$SOURCE" -R "$GITHUB_REPOSITORY" -p "$SWEEP-full.zip" -D bundles
+          else
+            gh release download "$SOURCE" -R "$GITHUB_REPOSITORY" -p "*-full.zip" -D bundles
+          fi
+          ls -l bundles
+      - name: Verify
+        run: |
+          status=0
+          shopt -s nullglob
+          zips=(bundles/*-full.zip)
+          [ ${#zips[@]} -gt 0 ] || { echo "no <sweep>-full.zip found in $SOURCE"; exit 1; }
+          for z in "${zips[@]}"; do
+            python -m nhdp_gnn.verify "$z" --level "$LEVEL" --limit "$LIMIT" --report "${z%.zip}.verify.json" \
+              > "${z%.zip}.verify.txt" || status=1
+            { echo "### $(basename "$z")"; echo '```'; cat "${z%.zip}.verify.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            cat "${z%.zip}.verify.txt"
+          done
+          exit $status
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verify-reports
+          path: bundles/*.verify.*
+          if-no-files-found: ignore
+          retention-days: 90

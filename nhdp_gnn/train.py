@@ -34,9 +34,10 @@ import torch
 from .config import RunConfig, config_from_dict, parse_args  # noqa: F401  (re-exported)
 from .data import load_dataset
 from .losses import supervised_loss
-from .metrics import centroid_gap, kmeans_nmi_ari, madgap
+from .metrics import centroid_gap, kmeans_nmi_ari, madgap, score  # noqa: F401  (score is re-exported)
+from .outputs import save_checkpoint, save_predictions
 from .pipeline import build_batches, run_stages
-from .splits import regime_split
+from .splits import split_for
 from .utils import (TimeLimitExceeded, TrainingDiverged, cannot_finish, code_version, environment, save_json,
                     set_seed)
 
@@ -92,18 +93,6 @@ def part_statistics(model, enabled: bool = True):
             m.momentum = momentum
 
 
-def score(logits: np.ndarray, y: np.ndarray, mask: np.ndarray, multilabel: bool) -> float:
-    if mask.sum() == 0:
-        return float("nan")
-    if multilabel:
-        from sklearn.metrics import roc_auc_score
-
-        yt, yp = y[mask], logits[mask]
-        cols = [c for c in range(yt.shape[1]) if 0 < yt[:, c].sum() < yt.shape[0]]
-        return float(np.mean([roc_auc_score(yt[:, c], yp[:, c]) for c in cols])) if cols else float("nan")
-    return float((logits[mask].argmax(1) == y[mask]).mean())
-
-
 @torch.no_grad()
 def predict(model, batches, num_nodes: int, all_layers: bool = False):
     """Logits for all nodes and, with ``all_layers``, every hidden representation.
@@ -134,9 +123,7 @@ def run(cfg: RunConfig, verbose: bool = True) -> dict:
     if cfg.threads:
         torch.set_num_threads(cfg.threads)
     data = load_dataset(cfg.dataset, cfg.root, cfg.synthetic)
-    split = regime_split(data.y, cfg.regime, cfg.seed, full_split=data.official_split,
-                         public_split=data.public_split if cfg.regime == "semi" else None,
-                         semi_per_class=cfg.semi_per_class, semi_ratio=cfg.semi_ratio, scarce_ratio=cfg.scarce_ratio)
+    split = split_for(cfg, data)
     timings = {}
     t0 = time.perf_counter()
     stages = run_stages(data, cfg.pipeline(), cache_dir=cfg.cache_dir, verbose=False)
@@ -231,6 +218,16 @@ def run(cfg: RunConfig, verbose: bool = True) -> dict:
         result["curves"] = curves
 
     out = Path(cfg.out_dir)
+    keep = cfg.seed < cfg.checkpoint_seeds
+    files = {}
+    if cfg.save_predictions or keep:
+        files["predictions"] = save_predictions(out, cfg.key(), logits, data.multilabel, keep_logits=keep)
+    if keep:
+        files.update(save_checkpoint(out, cfg.key(), asdict(cfg), model, stages, {
+            "in_dim": int(data.x.shape[1]), "out_dim": int(out_dim), "aux_classes": int(aux_classes),
+            "best_epoch": int(best_epoch), "metric": data.metric, "val": result["val"], "test": result["test"]}))
+    if files:
+        result["files"] = files
     if cfg.save_embeddings:
         out.mkdir(parents=True, exist_ok=True)
         files = [f"emb_{cfg.key()}_layer{l:02d}.npy" for l in range(len(layers))] + [f"emb_{cfg.key()}_logits.npy"]

@@ -1,0 +1,28 @@
+# Where the spread between seeds comes from: the data split, or the initialisation (with the stage-B and training
+# randomness that the same seed drives); and whether what is left lines up with the CPU model of the runner.
+#
+# Every cell crosses five split seeds with five initialisation seeds (split_seed x seed, one run per pair), under
+# Table 2's shared settings. `python -m nhdp_gnn.report runs/variance --variance` (and scripts/make_tables.py) gives
+# the ANOVA estimates of the two components and of the residual; see nhdp_gnn.metrics.variance_components.
+name = "variance"
+
+[base]
+regime = "full"
+hidden = 64
+heads = 4
+epochs = 500
+patience = 100
+lr = 0.005
+weight_decay = 5e-4
+
+[grid]
+dataset = ["cora", "citeseer"]
+model = ["nhdp", "gcn", "gat", "appnp"]
+depth = [2, 10]
+split_seed = [0, 1, 2, 3, 4]
+seed = [0, 1, 2, 3, 4]
+
+[actions]
+runs_per_job = 16
+memory_gb = 13
+run_minutes = 150

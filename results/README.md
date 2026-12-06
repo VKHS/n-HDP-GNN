@@ -6,11 +6,23 @@ Each directory holds one sweep from `configs/`, run on GitHub-hosted CPU runners
 
 | File | Content |
 |---|---|
-| `README.md` | the article's table layout: mean ± 95% t-interval over seeds with n per cell, paired two-sided Wilcoxon p-values against the reference row, failed runs per cell, and the expected, completed, failed and missing runs |
+| `README.md` | the article's table layout: mean ± 95% t-interval over seeds with n per cell, failed runs per cell, and the expected, completed, failed and missing runs; for tables with a reference row, the paired comparison of every row with it (below) |
 | `<value>.csv` | one row per cell with the mean, the CI half-width, n, the per-seed values and the failed runs by reason |
+| `paired_<value>.csv` | the paired comparisons, one line each: pairs, mean difference and interval, Cohen's d_z, seeds above, equal and below, paired-t p-value raw and Holm-adjusted, Wilcoxon p-value, seeds lost to failures and the shifts they cause |
 | `runs.jsonl.gz` | every run's result JSON: configuration, validation and test metrics, best epoch, timings, peak memory, stage A/B diagnostics, embedding diagnostics, code commit and, in later runs, the environment (CPU model and instruction sets, library versions, thread and BLAS variables) |
 | `failures.jsonl.gz` | every failure record: configuration, reason (memory, time, diverged or error) and the measurements behind it |
 | `summary.json` | counts, the sweep's `[base]` and `[grid]`, and the code commit(s) of the runs |
+
+**Paired comparisons and multiple testing.** Tables with a reference row (Tables 1-4) compare every row with it over
+the seeds both completed: the mean difference with its 95% t-interval, Cohen's d_z (the mean difference over the
+standard deviation of the differences), the seeds on which the row is above, equal to and below the reference, the
+paired t-test p-value Holm-adjusted over all comparisons of the table, and the raw two-sided Wilcoxon p-value. The
+p-values quoted in this summary are raw Wilcoxon p-values of single comparisons. Of the comparisons with a raw
+Wilcoxon p-value below 0.05, 10 of 16 in Table 1, 110 of 172 in Table 2, 142 of 177 in Table 3 and 111 of 177 in
+Table 4 keep a Holm-adjusted paired-t p-value below 0.05; none is below 0.05 after the adjustment that was not before
+it. Where a failed run takes a seed out of a pair, the table lists the comparison with how far the means over the
+paired seeds lie from the means over all completed seeds: at most 0.01 points in Table 2, 3.90 points in Table 3 and
+0.13 points in Table 4 (Table 1 lost no seed).
 
 **Protocol.** The sweeps use the hyper-parameters in `configs/` (hidden 64, learning
 rate 0.005, weight decay 5·10⁻⁴, at most 500 epochs with early stopping after 100
@@ -126,9 +138,9 @@ sections below have the numbers and the exceptions.
 
 ## Table 1: component ablation (full supervision, depth 2)
 
-Test accuracy (%), mean over 10 seeds; Wilcoxon p-values against `full` are in
+Test accuracy (%), mean over 10 seeds; the paired comparisons with `full` are in
 [table1_ablation/README.md](table1_ablation/README.md). With 10 seeds the smallest
-possible p-value is 0.002 (all ten pairs in the same direction).
+possible Wilcoxon p-value is 0.002 (all ten pairs in the same direction).
 
 | Variant | What changes | Cora | CiteSeer | PubMed | Photo |
 |---|---|---|---|---|---|
@@ -159,9 +171,9 @@ possible p-value is 0.002 (all ten pairs in the same direction).
 ## Table 2: depth, full supervision (60/20/20 split)
 
 Test accuracy (%), mean over 10 seeds; [table2_full/README.md](table2_full/README.md) has every
-depth and model with 95% intervals and Wilcoxon p-values against n-HDP-GNN, and the same tables
+depth and model with 95% intervals and the paired comparisons with n-HDP-GNN, and the same tables
 for the centroid gap (Eq. 28) and MADGap of the logits (Tables 6-8), seconds per epoch and peak
-memory. With 10 seeds the smallest possible p-value is 0.002.
+memory. With 10 seeds the smallest possible Wilcoxon p-value is 0.002.
 
 | Dataset | n-HDP-GNN, depth 2 / 10 / 30 | Highest other models at depth 30 | Below 50% at depth 30 |
 |---|---|---|---|
@@ -207,9 +219,9 @@ memory. With 10 seeds the smallest possible p-value is 0.002.
 Test accuracy (%), mean over 10 seeds, with the public Planetoid split (20 labels per class, 500
 validation and 1000 test nodes) on Cora, CiteSeer and PubMed and 20 labels per class on Photo;
 [table3_semi/README.md](table3_semi/README.md) has every depth and model with 95% intervals and
-Wilcoxon p-values against n-HDP-GNN, and the same tables for the centroid gap and MADGap of the
+the paired comparisons with n-HDP-GNN, and the same tables for the centroid gap and MADGap of the
 logits (Tables 6-8), seconds per epoch and peak memory. With 10 seeds the smallest possible
-p-value is 0.002.
+Wilcoxon p-value is 0.002.
 
 | Dataset | n-HDP-GNN, depth 2 / 10 / 30 | Highest other model at depth 2 | Highest other models at depth 30 | Below 50% at depth 30 |
 |---|---|---|---|---|
@@ -271,9 +283,9 @@ Test accuracy (%), mean over 10 seeds, with 5% of the nodes labelled (stratified
 training pool of the full regime: 136, 165, 986 and 382 labelled nodes on Cora, CiteSeer, PubMed
 and Photo; the validation and test nodes are those of the full regime);
 [table4_scarce/README.md](table4_scarce/README.md) has every depth and model with 95% intervals and
-Wilcoxon p-values against n-HDP-GNN, and the same tables for the centroid gap and MADGap of the
+the paired comparisons with n-HDP-GNN, and the same tables for the centroid gap and MADGap of the
 logits (Tables 6-8), seconds per epoch and peak memory. With 10 seeds the smallest possible
-p-value is 0.002.
+Wilcoxon p-value is 0.002.
 
 | Dataset | n-HDP-GNN, depth 2 / 10 / 30 | Highest other model at depth 2 | Highest other models at depth 30 | Below 50% at depth 30 |
 |---|---|---|---|---|

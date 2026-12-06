@@ -52,7 +52,7 @@ from .data import load_dataset
 from .halo import HALO_MODELS, attach_halo, build_halo_batch
 from .losses import supervised_loss
 from .pipeline import build_batches, compute_partition, run_stages
-from .splits import regime_split
+from .splits import split_for
 from .train import build_model, class_weights, has_batchnorm, part_statistics, score
 from .utils import code_version, environment, peak_rss_mb, save_json, set_seed
 
@@ -125,6 +125,9 @@ def worker(cfg: RunConfig) -> dict | None:
         raise ValueError(f"cut_edges must be 'drop' or 'halo', not {cfg.cut_edges!r}")
     if cfg.cut_edges == "halo" and cfg.model not in HALO_MODELS:
         raise ValueError(f"cut_edges='halo' supports {', '.join(HALO_MODELS)}, not {cfg.model!r}")
+    if cfg.save_predictions or cfg.seed < cfg.checkpoint_seeds:
+        raise ValueError("save_predictions and checkpoint_seeds are supported by single-process runs "
+                         "(nhdp_gnn.train), not by distributed runs")
     set_seed(cfg.seed)
     if cfg.threads:
         torch.set_num_threads(cfg.threads)
@@ -134,9 +137,7 @@ def worker(cfg: RunConfig) -> dict | None:
     data = load_dataset(cfg.dataset, cfg.root, cfg.synthetic)
     if rank == 0:
         dist.barrier()
-    split = regime_split(data.y, cfg.regime, cfg.seed, full_split=data.official_split,
-                         public_split=data.public_split if cfg.regime == "semi" else None,
-                         semi_per_class=cfg.semi_per_class, semi_ratio=cfg.semi_ratio, scarce_ratio=cfg.scarce_ratio)
+    split = split_for(cfg, data)
 
     t0 = time.perf_counter()
     parts = torch.zeros(data.num_nodes, dtype=torch.long)
