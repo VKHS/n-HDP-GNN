@@ -18,8 +18,8 @@
       "svg_sha256": "a850b74ec3fc8493748246ba74b0db45bf6cb776a28c58cfb006535adaf37e59"
     },
     "modules": {
-      "source_sha256": "141b79db41eb07c32c603463b6c9bfa1530b90ad4e4bb58659351f6a85b23ee7",
-      "svg_sha256": "a1c09208a6ec7fb7e9462a364cf069d139e953d4bb71ec7a672f57a098b3f575"
+      "source_sha256": "dfdbb553af9ec7941564adad472681a16eca72b7d8a25a2fbbdc70d246d92a67",
+      "svg_sha256": "aa14cd5e4a593c644730fb10640deb942a966aaa57e65f8e45f963c3a401dc5c"
     },
     "pipeline": {
       "source_sha256": "43db26c4456ef0d0667cd05c9100d04e9ba22912d158173ff60d0b2bbe28a8dd",

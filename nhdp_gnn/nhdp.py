@@ -315,13 +315,16 @@ def init_atoms(X_init: np.ndarray, K: int, seed: int) -> np.ndarray:
 
 
 def fit_nhdp(shards: list[Shard], cfg: NHDPConfig, reduce=None, X_init: np.ndarray | None = None,
-             num_nodes: int | None = None, verbose: bool = False) -> NHDPResult:
+             num_nodes: int | None = None, verbose: bool = False, callback=None) -> NHDPResult:
     """Mean-field coordinate ascent for the nested HDP.
 
     reduce: callable(dict[str, ndarray]) -> dict summing over ranks (None for one process).
     X_init: rows used for the k-means initialisation of the global atoms.  Must be
             identical on every rank in distributed runs (default: a seeded sample
             of this process's shards).
+    callback: called as callback(iteration, R, elbo) after every iteration, with the
+            responsibilities of this process's nodes (N x K) and the ELBO of the previous
+            state (None at iteration 1); for demonstrations, it costs an N x K copy.
     """
     if cfg.levels not in (2, 3):
         raise ValueError("levels must be 2 (HDP) or 3 (nested HDP)")
@@ -341,6 +344,14 @@ def fit_nhdp(shards: list[Shard], cfg: NHDPConfig, reduce=None, X_init: np.ndarr
     glob.update(reduce(_sum_stats(shards)))
 
     trace, converged, it = [], False, 0
+    N = num_nodes if num_nodes is not None else int(max(sh.nodes.max() for sh in shards)) + 1
+
+    def snapshot() -> np.ndarray:
+        R = np.zeros((N, cfg.K))
+        for sh in shards:
+            R[sh.nodes] = sh.r
+        return R
+
     for it in range(1, cfg.max_iter + 1):
         elog_beta = elog_sticks(glob.u, glob.v)
         local = 0.0
@@ -356,12 +367,13 @@ def fit_nhdp(shards: list[Shard], cfg: NHDPConfig, reduce=None, X_init: np.ndarr
             if len(trace) >= 2 and abs(trace[-1] - trace[-2]) <= cfg.tol * abs(trace[-2]):
                 converged = True
                 glob.update(reduce(_sum_stats(shards)))
+                if callback is not None:
+                    callback(it, snapshot(), trace[-1])
                 break
         glob.update(reduce(_sum_stats(shards)))
+        if callback is not None:
+            callback(it, snapshot(), trace[-1] if trace else None)
 
-    N = num_nodes if num_nodes is not None else int(max(sh.nodes.max() for sh in shards)) + 1
-    R = np.zeros((N, cfg.K))
-    for sh in shards:
-        R[sh.nodes] = sh.r
+    R = snapshot()
     Nk = reduce({"Nk": sum(sh.r.sum(0) for sh in shards)})["Nk"]
     return NHDPResult(R=R, elbo_trace=trace, n_iter=it, converged=converged, Nk=np.asarray(Nk))
