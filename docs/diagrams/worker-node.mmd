@@ -1,0 +1,58 @@
+flowchart TB
+  classDef hw fill:#e2f3e9,stroke:#1f8a55,color:#0b0b0b
+  classDef sys fill:#f1f0ec,stroke:#8a8985,color:#0b0b0b
+  classDef env fill:#e7f0fb,stroke:#2a78d6,color:#0b0b0b
+  classDef proc fill:#fdf1d6,stroke:#c98a00,color:#0b0b0b
+  classDef note fill:#fcfcfb,stroke:#8a8985,color:#0b0b0b,stroke-dasharray: 4 3
+
+  subgraph RUN["One training process: python -m nhdp_gnn.distributed, rank i of p (this repository)"]
+    direction LR
+    PART("`**Its part of the graph**
+the nodes that stage A gave rank i,
+their induced subgraph, node features
+and n-HDP responsibilities π`"):::proc
+    MODEL("`**A full copy of the model**
+wrapped in DistributedDataParallel;
+forward and backward on the local part only`"):::proc
+    PG("`**gloo process group**
+TCP to the other ranks;
+the gradient all-reduce and the
+few collectives of stages A and B`"):::proc
+    PART --> MODEL --> PG
+  end
+
+  TR("`**torchrun** --nnodes p --node-rank i
+started over ssh by scripts/launch_cluster.sh on the master`"):::sys
+
+  subgraph ENV["/opt/cluster-env, the same on every node (article)"]
+    direction LR
+    PY("`Python 3.12
+PyTorch, CPU build
+PyTorch Geometric`"):::env
+    LIB("`mpi4py, NumPy, SciPy
+Louvain`"):::env
+    DATA("`a copy of the repository
+and of the OGB and Planetoid datasets`"):::env
+    PY ~~~ LIB ~~~ DATA
+  end
+
+  OS("`**Ubuntu Server** with password-less OpenSSH (article)`"):::sys
+
+  subgraph HW["One worker: an HP ProDesk desktop (article)"]
+    direction LR
+    CPU("`6-thread CPU
+runs the training`"):::hw
+    GPU("`Intel UHD Graphics 630
+not used by the CPU build of PyTorch`"):::hw
+    NIC("`Ethernet port
+one cable to the switch, 1 GbE`"):::hw
+    CPU ~~~ GPU ~~~ NIC
+  end
+
+  RUN --- TR --- ENV --- OS --- HW
+
+  NOTE("`**Not stated in the article and not recorded yet**
+the ProDesk model, CPU model, memory, disk, Ubuntu release,
+package versions, host names and addresses;
+scripts/cluster_inventory.py records them from the machines`"):::note
+  HW ~~~ NOTE

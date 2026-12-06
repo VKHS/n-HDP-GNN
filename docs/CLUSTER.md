@@ -49,6 +49,15 @@ supersedes this table for them.
 
 ## 3. The cluster at a glance
 
+![The photo of the cluster with its parts marked (a), and the same parts drawn as the network they form (b)](images/testbed_annotated.png)
+
+The photo shows 14 HP mini desktops (three on the top shelf, eleven on the middle shelf in stacks of three, three and
+five), each with one network cable to one HP switch, their power adapters on the lower shelves and a Fujitsu CELSIUS
+tower on the floor, presumably the article's master host. No model number, memory size or address can be read in it,
+so the tables of sections 1 and 2 stand as they are; the regions marked in panel a were read off the photo by eye,
+and `scripts/make_testbed_figures.py` draws the figure. The [README](../README.md#the-14-node-testbed) explains the
+photo, the traffic of a run and the partition study at 14 machines in more detail.
+
 ![The cluster: master and launcher, switch, 14 worker nodes](diagrams/cluster.svg)
 
 The labels are the article's facts of section 1, plus the rank numbers of this repository's launcher: rank *i* is
@@ -274,3 +283,5 @@ before starting again. Extra arguments are joined with spaces and parsed again b
 The diagrams are Mermaid sources in `docs/diagrams/` rendered to SVG; `python scripts/make_diagrams.py` renders
 what changed and `--check` fails if a source and its SVG disagree (a test does the same). `cluster.mmd` carries only
 the facts of section 1. `addressing.mmd` carries the example values of section 5 and says so in its first box.
+`traffic.mmd` (what the ranks send each other, and how often) and `worker-node.mmd` (the layers of one worker) are
+drawn from `nhdp_gnn/distributed.py` and the facts of section 1, and are shown in the README.

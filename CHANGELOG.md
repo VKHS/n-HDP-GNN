@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- README: a photo of the 14-node testbed at the top of the page and a section, "The 14-node testbed", that explains
+  it: what the photo shows next to what the article states (no model numbers, memory sizes or addresses, since
+  neither gives any), how the machines are wired, what a training run sends through the switch, why the split
+  matters on 14 machines and what one worker runs. New figures: `docs/images/testbed_annotated.png` (the photo with
+  its parts marked, and the same parts drawn as a network) and `docs/images/testbed_partition.svg` (the share of
+  edges cut, measured in `artifacts/stage_ab/partition_study.csv`, against the number of machines and at 14),
+  both drawn by `scripts/make_testbed_figures.py`; new block diagrams `docs/diagrams/traffic.svg` (what the ranks
+  send each other, and how often) and `docs/diagrams/worker-node.svg` (the layers of one worker). The photo is
+  published without metadata (no location or camera data). The section points out that the configurations for
+  Tables 9-12 use `partition = "auto"`, which falls back to the breadth-first split when `pymetis` is missing, and
+  that this split cuts 55% to 82% of the edges of the five measured graphs at 14 parts, against 6% to 36% for the
+  community-aware split. `tests/test_testbed_figures.py` checks the figures, the photo's metadata and the numbers
+  the README quotes.
 - Smoke check: `scripts/smoke.py` and `configs/smoke.toml` run the whole pipeline on a 270-node planted hierarchical
   graph and report the measured value of every check. `--level numpy` (7 checks, no PyTorch, seconds) and `--level
   full` (16 checks: trainer, every model through the sweep runner, worker pool, resuming, tables, two parts, two-rank

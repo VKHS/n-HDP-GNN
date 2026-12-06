@@ -29,9 +29,17 @@
       "source_sha256": "0dd2069edaa12f24e04097e62d7106782dc8cc42ead2b66003356085b0aa2351",
       "svg_sha256": "de0dc6945f49b99a6d0c7eb9f0fe3b663242aaefda664801b309e40d6a69c107"
     },
+    "traffic": {
+      "source_sha256": "77e8409ca5ac9a693eecb3d5bbd6a6db0e59dfa96f8a1f9d64c9a3de5e128dce",
+      "svg_sha256": "9d6e9a697edc788a2ef5012f73e6a064001cf218a8b02a009bfef01787ff9871"
+    },
     "verification": {
       "source_sha256": "4c773e7264a7860a0d78090793b9c47863e02dcf2ad1507f3c3ffb36474449d4",
       "svg_sha256": "a51fbd2a90d8208df8ebdcf7b11a0347095e5f8ea153cdc2c54733cc4272dd8d"
+    },
+    "worker-node": {
+      "source_sha256": "90dc36ab063b3bed4e3e9342069196f6463c7f4a29935df67fa3d35d13d4df4f",
+      "svg_sha256": "17241268a050355f337b8b51990376285d11899ed2a0d7604f37663f4dce4e7a"
     }
   },
   "mermaid_cli": "11.16.0"

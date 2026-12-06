@@ -1,0 +1,55 @@
+flowchart TB
+  classDef start fill:#f1f0ec,stroke:#8a8985,color:#0b0b0b
+  classDef stagea fill:#e7f0fb,stroke:#2a78d6,color:#0b0b0b
+  classDef stageb fill:#fdf1d6,stroke:#c98a00,color:#0b0b0b
+  classDef stagec fill:#e2f3e9,stroke:#1f8a55,color:#0b0b0b
+  classDef finish fill:#efe9f7,stroke:#7a5bb5,color:#0b0b0b
+  classDef never fill:#fcfcfb,stroke:#8a8985,color:#0b0b0b,stroke-dasharray: 4 3
+  classDef sw fill:#fdf1d6,stroke:#c98a00,color:#0b0b0b
+
+  subgraph WIRE["What the p ranks send each other through the switch, and how often"]
+    direction TB
+    S0("`**Once, at the start**
+ssh from the launcher starts torchrun on each of the p hosts;
+every rank joins the rendezvous on the first host, port 29500;
+rank 0 reads the dataset first, the others after a barrier,
+each from its own disk`"):::start
+    A("`**Once, stage A**
+rank 0 computes the p-way edge cut and broadcasts it:
+one part number per node, 8 bytes each`"):::stagea
+    B("`**Every n-HDP iteration, stage B**
+all-reduce of the global statistics of the nested HDP:
+stick counts and Normal-Gamma moments, float64,
+a few kilobytes whatever the number of nodes`"):::stageb
+    C0("`**Once, before training**
+DistributedDataParallel broadcasts rank 0's initial parameters;
+all-reduces of a few numbers: the smallest part,
+the number of training nodes, the loss normaliser`"):::stagec
+    C("`**Every training step, stage C**
+all-reduce of the gradients, in buckets: float32,
+one value per model parameter, so the payload depends on
+the model and not on the graph; a ring all-reduce sends
+about 2(p−1)/p times the payload per rank; a hook records
+the bytes and the time of every bucket`"):::stagec
+    E("`**Every evaluation**
+all-reduce of two counts: correct and total predictions
+(multi-label datasets: the logits are gathered on rank 0)`"):::stagec
+    F("`**Once, at the end**
+all-reduce of the mean step and communication times;
+rank 0 writes the result file on its own disk;
+every rank waits at a barrier, leaves the group, exits`"):::finish
+    S0 --> A --> B --> C0 --> C --> E --> F
+    B -. "until the objective converges" .-> B
+    C -. "until early stopping" .-> C
+  end
+
+  N("`**Never sent**
+node features, edges and labels: every host reads them
+from its own copy of the dataset;
+edges cut by stage A are dropped, not exchanged`"):::never
+
+  SW("`**24-port Gigabit Ethernet switch**
+every rank one link, 1 GbE`"):::sw
+
+  WIRE === SW
+  WIRE ~~~ N
