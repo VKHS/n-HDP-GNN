@@ -1,0 +1,27 @@
+{
+  "title": "n-HDP-GNN: reference implementation",
+  "upload_type": "software",
+  "description": "Reference implementation, by Abdolvahab Khalili Sadaghiani, of the article \"n-HDP-GNN: community-aware Bayesian clustering for over-smoothing-resilient, communication-efficient distributed GNNs\" (The Journal of Supercomputing 81, 1560, 2025): the n-HDP stages, the gated graph neural network, the baselines, the sweeps of the article's tables, the measured results with their records, and the tools that check them.",
+  "creators": [
+    {
+      "name": "Khalili Sadaghiani, Abdolvahab",
+      "orcid": "0000-0003-4870-2768"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "graph neural networks",
+    "over-smoothing",
+    "hierarchical Dirichlet process",
+    "community detection",
+    "distributed training"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1007/s11227-025-08017-9",
+      "relation": "isSupplementTo",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    }
+  ]
+}

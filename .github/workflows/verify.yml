@@ -7,7 +7,8 @@ name: verify
 #   * by hand: Actions tab -> "verify" -> "Run workflow", with a release tag that holds <sweep>-full.zip,
 #     or the id of a reproduce run (its artifact outputs-<sweep>), e.g.
 #     gh workflow run verify.yml -f source=v2.2.0 -f sweep=tuned_final
-#   * when a release is published: every <sweep>-full.zip it holds
+#   * when a release is published: every <sweep>-full.zip it holds (the release workflow starts it by hand, since a
+#     release published with a workflow's own token starts no workflow)
 #
 # The report of every bundle is shown in the run summary and kept as the artifact verify-reports.
 

@@ -1,0 +1,98 @@
+name: release
+
+# A release for a pushed tag v<version>: the tag must agree with pyproject.toml, CITATION.cff and CHANGELOG.md
+# (scripts/prepare_release.py check). Builds the wheel and the sdist and installs the wheel in a fresh environment for
+# the smoke check, zips results/ as it is at the tag, attaches the newest bundles (minimal.zip, full.zip) of the
+# sweeps in RELEASE_SWEEPS that the reproduce workflow still holds as artifacts, writes SHA256SUMS and the notes, and
+# publishes the release. A bundle that cannot be found is named in the notes, not replaced.
+#
+#   python scripts/prepare_release.py set 2.2.0 && git commit -am "Release 2.2.0" && git tag -a v2.2.0 -m 2.2.0
+#   git push origin main v2.2.0
+#
+# By hand (Actions tab, "Run workflow", an existing tag) it builds the files again and replaces them in that release.
+# Its last step starts the verify workflow on the release's bundles: a release published with the workflow's own
+# token does not start other workflows by itself.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "an existing tag, e.g. v2.2.0"
+        required: true
+
+permissions:
+  contents: write
+  actions: write               # read the reproduce artifacts, start the verify workflow
+
+env:
+  RELEASE_SWEEPS: "tuned_final tuned_search comm_study comm_reference variance"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check the version
+        run: python scripts/prepare_release.py check "$TAG"
+      - name: Build
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build --outdir dist .
+          ls -l dist
+      - name: Smoke check of the wheel
+        run: |
+          python -m venv /tmp/wheel-env
+          /tmp/wheel-env/bin/pip install dist/*.whl
+          cd /tmp && /tmp/wheel-env/bin/python -c "import nhdp_gnn, nhdp_gnn.verify; print(nhdp_gnn.__file__)"
+          cd "$GITHUB_WORKSPACE" && /tmp/wheel-env/bin/python scripts/smoke.py --level numpy --out /tmp/smoke
+      - name: Results and bundles
+        run: |
+          mkdir -p assets
+          cp dist/* assets/
+          version="${TAG#v}"
+          zip -q -r -X "assets/results-${version}.zip" results
+          missing=()
+          for sweep in $RELEASE_SWEEPS; do
+            run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=outputs-$sweep&per_page=20" \
+                       -q '[.artifacts[] | select(.expired | not)][0].workflow_run.id // empty')
+            if [ -z "$run_id" ]; then missing+=("$sweep"); continue; fi
+            rm -rf "staging/$sweep"
+            gh run download "$run_id" -R "$GITHUB_REPOSITORY" -n "outputs-$sweep" -D "staging/$sweep"
+            for kind in minimal full; do
+              [ -f "staging/$sweep/$kind.zip" ] && cp "staging/$sweep/$kind.zip" "assets/$sweep-$kind.zip"
+            done
+          done
+          (cd assets && sha256sum * > SHA256SUMS && cat SHA256SUMS)
+          python scripts/prepare_release.py notes "$TAG" --assets assets/* --missing "${missing[@]}" \
+            --repo "$GITHUB_REPOSITORY" --out notes.md
+          cat notes.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish
+        run: |
+          if gh release view "$TAG" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release upload "$TAG" assets/* --clobber -R "$GITHUB_REPOSITORY"
+            gh release edit "$TAG" --notes-file notes.md -R "$GITHUB_REPOSITORY"
+          else
+            gh release create "$TAG" assets/* --title "n-HDP-GNN ${TAG#v}" --notes-file notes.md --verify-tag \
+              -R "$GITHUB_REPOSITORY"
+          fi
+      - name: Verify the bundles
+        run: |
+          if ls assets/*-full.zip > /dev/null 2>&1; then
+            gh workflow run verify.yml -R "$GITHUB_REPOSITORY" --ref "${{ github.event.repository.default_branch }}" \
+              -f source="$TAG" -f sweep="" -f level=files,scores,model -f limit=0
+            echo "started the verify workflow on the bundles of $TAG" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "no full bundle attached: nothing for the verify workflow" >> "$GITHUB_STEP_SUMMARY"
+          fi

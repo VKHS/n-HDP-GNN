@@ -65,7 +65,7 @@ and variants agree`"):::out
     DT --> DE
   end
 
-  subgraph R5["Environment  ·  the pinned packages, and the images built from them"]
+  subgraph R5["Environment and releases  ·  pinned packages, images, and what a release holds"]
     direction LR
     EN("`**requirements/lock-cpu.txt**
 Dockerfile.cpu, apptainer.def`"):::chk
@@ -75,7 +75,14 @@ pip freeze, both images built,
 full smoke check inside each`"):::gh
     EE("`artifacts environment-lock,
 smoke-docker, smoke-apptainer`"):::out
+    RL("`**release.yml**
+a tag v‹version›: version check, wheel
+and sdist, smoke check of the wheel`"):::gh
+    RA("`release: wheel, sdist, results zip,
+sweep bundles, SHA256SUMS, notes;
+then verify.yml on its bundles`"):::out
     EN --> EW --> EE
+    RL --> RA
   end
 
   R1 ~~~ R2 ~~~ R3 ~~~ R4 ~~~ R5

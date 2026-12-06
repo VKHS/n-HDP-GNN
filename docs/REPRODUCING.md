@@ -321,6 +321,19 @@ versions), so a result made elsewhere can still be traced. The article's environ
 3.12 and the CPU build of PyTorch, so there is no lock for it. In an image, which has no `.git`, the code commit of a
 run comes from `NHDP_CODE_COMMIT` (a build argument of both images).
 
+## Releases
+
+`python scripts/prepare_release.py set 2.2.0` writes the version into `pyproject.toml` and `CITATION.cff` and names
+the changelog's "Unreleased" section; commit it, then push an annotated tag (`git tag -a v2.2.0 -m 2.2.0 && git push
+origin main v2.2.0`). The `release` workflow then checks that the tag, the two files and the changelog agree, builds the
+wheel and the sdist and runs the smoke check with the installed wheel, zips `results/` as it is at the tag, attaches the
+newest `minimal.zip` and `full.zip` of the sweeps it lists (`RELEASE_SWEEPS`) that the reproduce workflow still holds
+(artifacts are kept 90 days; a bundle it cannot find is named in the notes), writes `SHA256SUMS` and notes made from
+the changelog section, publishes the release, and starts the `verify` workflow on its bundles. `.zenodo.json` holds
+the metadata for archiving releases on Zenodo (the software's one author, the article as the publication it
+supplements); archiving starts once the repository is switched on in the Zenodo account of its owner, before the tag
+is pushed.
+
 ## Hardware notes
 
 * The platform of Tables 9-12 (14 worker nodes, a master host, a 1 GbE switch), an example addressing plan and the tool

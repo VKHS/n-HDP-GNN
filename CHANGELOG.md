@@ -12,6 +12,11 @@
   as skipped. The reproduce workflow bundles every sweep (artifact `outputs-<sweep>`) and checks the bundle; the new
   `verify` workflow checks a release's bundles; the smoke check gains an `outputs` check (17 checks at the full
   level). The final runs of the tuned comparison save their predictions, and seed 0 of every cell its weights.
+- Releases: `scripts/prepare_release.py` sets one version in `pyproject.toml`, `CITATION.cff` and the changelog;
+  the `release` workflow, on a tag `v<version>`, checks that they agree, builds the wheel and the sdist, runs the smoke
+  check with the installed wheel, attaches `results/` as a zip, the newest bundles of the listed sweeps and
+  `SHA256SUMS`, writes the notes from the changelog and starts the `verify` workflow on the bundles. `.zenodo.json`
+  names the software's one author and the article as the publication it supplements.
 - A pinned environment and two container images: the `environment` workflow captures `pip freeze` of the CI
   environment (artifact `environment-lock`, copied to `requirements/lock-cpu.txt`), builds `Dockerfile.cpu` and
   `apptainer.def` from it and runs the full smoke check inside both. Outside a git checkout the code commit of a run
