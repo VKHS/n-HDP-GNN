@@ -1,6 +1,6 @@
 # n-HDP-GNN
 
-Reference implementation of
+Reference implementation, by Abdolvahab Khalili Sadaghiani (sole author of this repository and its code), of
 
 > A. Khalili Sadaghiani and J. Nunez-Yanez,
 > **n-HDP-GNN: community-aware Bayesian clustering for over-smoothing-resilient, communication-efficient distributed GNNs**,

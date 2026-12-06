@@ -5,12 +5,11 @@ type: software
 version: 2.1.0
 license: MIT
 repository-code: "https://github.com/VKHS/n-HDP-GNN"
+# the software and the repository have one author; the article below lists its own authors
 authors:
   - family-names: "Khalili Sadaghiani"
     given-names: "Abdolvahab"
     orcid: "https://orcid.org/0000-0003-4870-2768"
-  - family-names: "Nunez-Yanez"
-    given-names: "Jose"
 preferred-citation:
   type: article
   title: "n-HDP-GNN: community-aware Bayesian clustering for over-smoothing-resilient, communication-efficient distributed GNNs"
