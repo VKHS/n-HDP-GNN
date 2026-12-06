@@ -251,7 +251,7 @@ class PartBatch:
     """Tensors of one partition's induced subgraph (all indices local)."""
 
     _fields = ("x", "y", "train_mask", "val_mask", "test_mask", "edge_index", "edge_index_sl", "gate_sl",
-               "gcn_weight_sl", "S", "super_edge_index", "aux_target", "node_ids")
+               "gcn_weight_sl", "S", "super_edge_index", "aux_target", "node_ids", "edge_weight")
 
     def __init__(self, **kw):
         for f in self._fields:

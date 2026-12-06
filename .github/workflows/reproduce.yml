@@ -75,6 +75,7 @@ jobs:
       set: ${{ steps.plan.outputs.set }}
       memory_gb: ${{ steps.plan.outputs.memory_gb }}
       run_minutes: ${{ steps.plan.outputs.run_minutes }}
+      workers: ${{ steps.plan.outputs.workers }}
       publish: ${{ steps.plan.outputs.publish }}
       fresh: ${{ steps.plan.outputs.fresh }}
     steps:
@@ -112,6 +113,7 @@ jobs:
                  "config": config, "only": only, "publish_only": actions.get("only", ""),
                  "set": "" if push else os.environ.get("IN_SET", ""),
                  "memory_gb": str(actions.get("memory_gb", 13)), "run_minutes": str(actions.get("run_minutes", 150)),
+                 "workers": str(actions.get("workers", 4)),
                  "publish": "true" if push else os.environ.get("IN_PUBLISH", "true"),
                  "fresh": "false" if push else os.environ.get("IN_FRESH", "false") or "false"}
           with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
@@ -146,7 +148,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install torch --index-url https://download.pytorch.org/whl/cpu
-          pip install torch_geometric ogb
+          pip install torch_geometric ogb pymetis
           pip install -e .
       - uses: actions/cache@v4
         with:
@@ -177,12 +179,13 @@ jobs:
         env:
           MEMORY_GB: ${{ needs.plan.outputs.memory_gb }}
           RUN_MINUTES: ${{ needs.plan.outputs.run_minutes }}
+          WORKERS: ${{ needs.plan.outputs.workers }}
         run: |
           # without swap, memory pressure ends in the kernel's out-of-memory killer (which picks a run,
           # handled by the sweep) instead of thrashing until the runner is lost
           sudo swapoff -a || true
           free -m
-          args=(--set threads=1 --shard "$SHARD" --workers 4 --memory-gb "$MEMORY_GB" --run-minutes "$RUN_MINUTES"
+          args=(--set threads=1 --shard "$SHARD" --workers "$WORKERS" --memory-gb "$MEMORY_GB" --run-minutes "$RUN_MINUTES"
                 --deadline-minutes 330)
           [ -n "$ONLY" ] && args+=(--only "$ONLY")
           [ -d previous ] && args+=(--previous previous)

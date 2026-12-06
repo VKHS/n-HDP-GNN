@@ -34,8 +34,8 @@ RunConfig: one dataclass per experiment`"):::free
   end
 
   subgraph L2["2  ·  Pipeline  ·  torch-free"]
-    PI("`pipeline.py
-stages A and B, per-part batches (torch is imported inside build_batches)`"):::free
+    PI("`pipeline.py, halo.py
+stages A and B, per-part batches, the halo exchange (torch is imported inside the functions)`"):::free
   end
 
   subgraph L1["1  ·  Building blocks"]

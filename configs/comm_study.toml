@@ -1,0 +1,84 @@
+# Accuracy against communication: dropping the cut edges (n-HDP-GNN's design) or exchanging the halo.
+#
+# Every run is one distributed run of num_parts processes on one machine (nhdp_gnn.distributed:sweep_run), so it
+# measures what does not depend on the network: the accuracy, the bytes each rank sends per training step (the
+# gradient all-reduce, plus the halo for the "-halo" arms) and the peak memory of every rank. Timings are recorded
+# but come from processes that share one machine's cores; they are not network timings.
+#
+# Arms ([[variant]], stored as the run's tag):
+#   gcn-halo, gat-halo, gcnii-halo   conventional distributed GNNs: the cut edges are kept and the boundary
+#                                    states are exchanged at every layer (nhdp_gnn.halo)
+#   gcn-drop, gat-drop, gcnii-drop   the same models trained on their parts only (cut edges dropped)
+#   nhdp                             n-HDP-GNN, cut edges dropped, gate from the n-HDP responsibilities
+#   nhdp-nogate                      the same without the gate (partition-local, no Bayesian gating)
+#   nhdp-louvain                     the same with a hard Louvain gate instead of the n-HDP one
+# configs/comm_reference.toml runs every model on one process (num_parts = 1), the accuracy without any cut.
+name = "comm_study"
+runner = "nhdp_gnn.distributed:sweep_run"
+
+[base]
+regime = "full"
+hidden = 64
+heads = 4
+epochs = 500
+patience = 100
+lr = 0.005
+weight_decay = 5e-4
+depth = 2
+aux_weight = 0.0           # the distributed worker turns the auxiliary loss off; the key must say so
+norm = "layer"             # parts of a few nodes would make BatchNorm statistics meaningless
+diagnostics = false
+layer_profile = false
+
+[grid]
+dataset = ["cora", "citeseer", "pubmed", "photo", "computers"]
+num_parts = [2, 4, 8, 14]
+partition = ["random", "metis", "community"]
+seed = [0, 1, 2]
+
+[[variant]]
+name = "gcn-halo"
+model = "gcn"
+cut_edges = "halo"
+
+[[variant]]
+name = "gcn-drop"
+model = "gcn"
+
+[[variant]]
+name = "gat-halo"
+model = "gat"
+cut_edges = "halo"
+
+[[variant]]
+name = "gat-drop"
+model = "gat"
+
+[[variant]]
+name = "gcnii-halo"
+model = "gcnii"
+cut_edges = "halo"
+
+[[variant]]
+name = "gcnii-drop"
+model = "gcnii"
+
+[[variant]]
+name = "nhdp"
+model = "nhdp"
+
+[[variant]]
+name = "nhdp-nogate"
+model = "nhdp"
+gate = false
+
+[[variant]]
+name = "nhdp-louvain"
+model = "nhdp"
+assign = "louvain"
+
+[actions]
+runs_per_job = 14
+workers = 1                # one distributed run at a time per runner: a run is already num_parts processes
+memory_gb = 13
+run_minutes = 60

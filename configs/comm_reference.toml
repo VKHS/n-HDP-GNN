@@ -1,0 +1,56 @@
+# The models of configs/comm_study.toml on one process (num_parts = 1): their accuracy without any cut edge,
+# through the same distributed code path (one rank), so that the two sweeps are measured alike.
+name = "comm_reference"
+runner = "nhdp_gnn.distributed:sweep_run"
+
+[base]
+regime = "full"
+hidden = 64
+heads = 4
+epochs = 500
+patience = 100
+lr = 0.005
+weight_decay = 5e-4
+depth = 2
+aux_weight = 0.0
+norm = "layer"
+diagnostics = false
+layer_profile = false
+num_parts = 1
+partition = "random"
+
+[grid]
+dataset = ["cora", "citeseer", "pubmed", "photo", "computers"]
+seed = [0, 1, 2]
+
+[[variant]]
+name = "gcn"
+model = "gcn"
+
+[[variant]]
+name = "gat"
+model = "gat"
+
+[[variant]]
+name = "gcnii"
+model = "gcnii"
+
+[[variant]]
+name = "nhdp"
+model = "nhdp"
+
+[[variant]]
+name = "nhdp-nogate"
+model = "nhdp"
+gate = false
+
+[[variant]]
+name = "nhdp-louvain"
+model = "nhdp"
+assign = "louvain"
+
+[actions]
+runs_per_job = 15
+workers = 1
+memory_gb = 13
+run_minutes = 60

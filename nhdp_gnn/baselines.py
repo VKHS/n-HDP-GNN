@@ -34,12 +34,14 @@ class GCN(nn.Module):
         self.propagation_depth = depth
 
     def forward(self, b):
-        ei = b.edge_index
+        ei, ew = b.edge_index, getattr(b, "edge_weight", None)   # edge weights: halo batches only (nhdp_gnn.halo)
         if self.training and self.dropedge > 0:
+            if ew is not None:
+                raise ValueError("DropEdge-GCN does not take edge weights")
             ei, _ = dropout_edge(ei, p=self.dropedge, force_undirected=True)
         h, hidden = b.x, []
         for i, conv in enumerate(self.convs):
-            h = conv(F.dropout(h, self.dropout, self.training), ei)
+            h = conv(F.dropout(h, self.dropout, self.training), ei, ew)
             if i < len(self.convs) - 1:
                 if self.norm is not None:
                     h = self.norm(h)
@@ -130,8 +132,9 @@ class GCNII(nn.Module):
     def forward(self, b):
         h = x0 = F.relu(self.lin_in(F.dropout(b.x, self.dropout, self.training)))
         hidden = [h]
+        ew = getattr(b, "edge_weight", None)                       # edge weights: halo batches only
         for conv in self.convs:
-            h = F.relu(conv(F.dropout(h, self.dropout, self.training), x0, b.edge_index))
+            h = F.relu(conv(F.dropout(h, self.dropout, self.training), x0, b.edge_index, ew))
             hidden.append(h)
         return self.lin_out(F.dropout(h, self.dropout, self.training)), hidden, None
 

@@ -14,7 +14,9 @@ Stage B  every rank runs n-HDP inference on its part; the global sufficient
          iteration.
 Stage C  every rank trains on its part's induced subgraph (cut edges are not
          propagated, node features are local); DistributedDataParallel averages
-         gradients.  The loss of each rank is scaled so that the averaged
+         gradients.  With ``cut_edges = "halo"`` (GCN, GAT and GCNII only) the cut
+         edges are kept instead and the ranks exchange the states of their
+         boundary nodes at every layer (``nhdp_gnn.halo``), for comparison.  The loss of each rank is scaled so that the averaged
          gradient equals that of the global (class-weighted, if enabled) mean loss
          over all training nodes.  Dropout masks are seeded per rank.  BatchNorm
          keeps per-rank buffers and evaluation uses each part's own statistics,
@@ -25,7 +27,8 @@ Systems metrics written by rank 0: time per epoch, edge-updates per second
 step (all-reduce payload and the ring-all-reduce wire estimate 2(p-1)/p x payload),
 all-reduce wall time per step (launch to completion; it overlaps backward, so
 Comms% is an upper bound of exposed communication), and the partition's
-cross-partition edge ratio rho and super-graph edge reduction r_E.
+cross-partition edge ratio rho and super-graph edge reduction r_E; with a halo, the
+bytes each rank sends for it per step; and the peak resident memory of every rank.
 The Louvain auxiliary loss is disabled here because community ids are local to
 each part.
 """
@@ -46,11 +49,12 @@ from torch.nn.parallel import DistributedDataParallel as DDP
 
 from .config import RunConfig, config_from_dict, parse_args
 from .data import load_dataset
+from .halo import HALO_MODELS, attach_halo, build_halo_batch
 from .losses import supervised_loss
 from .pipeline import build_batches, compute_partition, run_stages
 from .splits import regime_split
 from .train import build_model, class_weights, has_batchnorm, part_statistics, score
-from .utils import code_version, environment, save_json, set_seed
+from .utils import code_version, environment, peak_rss_mb, save_json, set_seed
 
 
 class CommStats:
@@ -95,7 +99,8 @@ def _global_score(model, batch, y_full: np.ndarray, mask_full: np.ndarray, multi
     model.eval()
     with torch.no_grad(), part_statistics(model, dist.get_world_size() > 1 and batch.num_nodes > 1):
         logits, _, _ = model(batch)
-    ids = batch.node_ids.numpy()
+    n_owned = getattr(batch, "n_owned", batch.num_nodes)          # a halo batch lists its halo after its own nodes
+    logits, ids = logits[:n_owned], batch.node_ids.numpy()[:n_owned]
     if not multilabel:
         pred = logits.argmax(1).numpy()
         m = mask_full[ids]
@@ -116,6 +121,10 @@ def _global_score(model, batch, y_full: np.ndarray, mask_full: np.ndarray, multi
 
 def worker(cfg: RunConfig) -> dict | None:
     rank, world = dist.get_rank(), dist.get_world_size()
+    if cfg.cut_edges not in ("drop", "halo"):
+        raise ValueError(f"cut_edges must be 'drop' or 'halo', not {cfg.cut_edges!r}")
+    if cfg.cut_edges == "halo" and cfg.model not in HALO_MODELS:
+        raise ValueError(f"cut_edges='halo' supports {', '.join(HALO_MODELS)}, not {cfg.model!r}")
     set_seed(cfg.seed)
     if cfg.threads:
         torch.set_num_threads(cfg.threads)
@@ -137,9 +146,16 @@ def worker(cfg: RunConfig) -> dict | None:
     stages = run_stages(data, cfg.pipeline(), cache_dir=None, reduce=np_allreduce, only_part=rank,
                         parts=parts.numpy())
     t_stages = time.perf_counter() - t0
-    batch = build_batches(data, stages, split, gate=cfg.gate, parts_to_build=[rank])[0]
+    halo = None
+    if cfg.cut_edges == "halo":
+        batch, halo = build_halo_batch(data, parts.numpy(), rank, split)
+    else:
+        batch = build_batches(data, stages, split, gate=cfg.gate, parts_to_build=[rank])[0]
 
     model = build_model(cfg, data.x.shape[1], data.num_classes)
+    if halo is not None:
+        halo.group = dist.new_group(backend="gloo")     # its own group, apart from the gradient all-reduce
+        attach_halo(model, halo, cfg.model)
     smallest = torch.tensor([batch.num_nodes], dtype=torch.long)
     dist.all_reduce(smallest, op=dist.ReduceOp.MIN)     # decided on every rank, so all ranks stop together
     if has_batchnorm(model) and int(smallest.item()) < 2:
@@ -163,9 +179,12 @@ def worker(cfg: RunConfig) -> dict | None:
     y_np, val_mask, test_mask = np.asarray(data.y), split[1], split[2]
     best_val, best_epoch, best_state = -np.inf, 0, None
     step_times, comm_times, comm_bytes, curves = [], [], [], []
+    halo_bytes, halo_times = [], []
     for epoch in range(1, cfg.epochs + 1):
         ddp.train()
         comm.reset()
+        if halo is not None:
+            halo.reset()
         t_step = time.perf_counter()
         opt.zero_grad()
         logits, _, _ = ddp(batch)
@@ -180,6 +199,9 @@ def worker(cfg: RunConfig) -> dict | None:
         step_times.append(time.perf_counter() - t_step)
         comm_times.append(comm.seconds)
         comm_bytes.append(comm.bytes)
+        if halo is not None:
+            halo_bytes.append(halo.bytes_sent)
+            halo_times.append(halo.seconds)
         if epoch % cfg.eval_every == 0 or epoch == cfg.epochs:
             val = _global_score(ddp.module, batch, y_np, val_mask, data.multilabel)
             curves.append({"epoch": epoch, "val": val})
@@ -200,6 +222,15 @@ def worker(cfg: RunConfig) -> dict | None:
     payload = float(np.mean(comm_bytes))
     has_er = "edge_reduction" in stages.diagnostics                 # same on every rank (same assign mode)
     edge_reduction = _sum(stages.diagnostics["edge_reduction"]) / world if has_er else None
+    halo_stats = None
+    if halo is not None:
+        sent = float(np.mean(halo_bytes)) if halo_bytes else 0.0    # this rank's bytes sent per training step
+        halo_stats = {"boundary_rows": int(_sum(halo.boundary_rows)), "halo_nodes": int(_sum(halo.n_halo)),
+                      "bytes_per_step_sent_total": _sum(sent), "bytes_per_step_sent_mean": _sum(sent) / world,
+                      "s_per_step": _sum(float(np.mean(halo_times[warm])) if halo_times else 0.0) / world,
+                      "exchanges_per_step": len(model.convs) - 1 if halo_bytes else 0}
+    peaks = [None] * world
+    dist.all_gather_object(peaks, peak_rss_mb())                    # every rank's peak resident memory
     if rank != 0:
         return None
     result = {
@@ -216,6 +247,10 @@ def worker(cfg: RunConfig) -> dict | None:
             "comms_share": comm_mean / step_mean if step_mean > 0 else float("nan"),
             "bytes_per_step_payload": payload, "bytes_per_step_wire": payload * 2.0 * (world - 1) / world,
             "rho": stages.diagnostics.get("rho"), "edge_reduction": edge_reduction,
+            "cut_edges": cfg.cut_edges, "halo": halo_stats,
+            "bytes_per_step_sent_per_rank": payload * 2.0 * (world - 1) / world
+            + (halo_stats["bytes_per_step_sent_mean"] if halo_stats else 0.0),
+            "peak_rss_mb": {"per_rank": peaks, "max": max(peaks), "sum": float(sum(peaks))},
         },
         "stages": stages.diagnostics, "curves": curves,
     }
@@ -276,6 +311,25 @@ def spawn_local(cfg: RunConfig, world: int = 2, port: int | None = None) -> None
     import torch.multiprocessing as mp
 
     mp.spawn(_local_entry, args=(world, port or _free_port(), asdict(cfg)), nprocs=world, join=True)
+
+
+def sweep_run(cfg: RunConfig) -> dict:
+    """Runner for ``nhdp_gnn.sweep`` (a sweep file's ``runner = "nhdp_gnn.distributed:sweep_run"``): one run of
+    ``cfg.num_parts`` local processes (``spawn_local``), its result stored under the sweep's key so that the sweep can
+    skip it, aggregate it and report it like any other run. Set ``aux_weight = 0`` in such a sweep: the worker turns
+    the auxiliary loss off, and the key must describe the run that was made."""
+    world = max(1, int(cfg.num_parts))
+    spawn_local(cfg, world=world)
+    made = replace(cfg, num_parts=world, aux_weight=0.0)
+    src = Path(cfg.out_dir) / f"{made.key()}-ddp{world}.json"
+    import json
+
+    res = json.loads(src.read_text())
+    res["key"] = cfg.key()
+    save_json(Path(cfg.out_dir) / f"{cfg.key()}.json", res)
+    if src.name != f"{cfg.key()}.json":
+        src.unlink()
+    return res
 
 
 def main(argv=None) -> None:

@@ -43,9 +43,18 @@ LAYOUTS = {
                           dict(rows="model", cols="dataset", by="", value="embedding.ari", scale=1.0)],
     "fig11_heads": [dict(rows="tag", cols="dataset", by="", value="test", scale=100.0)],
     "ogb_depth": [ACCURACY, *DEPTH_EMBEDDING],
+    "comm_study": [dict(rows="tag", cols="num_parts", by="dataset,partition", value=v, scale=s) for v, s in (
+        ("test", 100.0), ("systems.bytes_per_step_sent_per_rank", 1 / 1024), ("systems.rho", 1.0),
+        ("systems.peak_rss_mb.max", 1.0))],
+    "comm_reference": [dict(rows="tag", cols="dataset", by="", value="test", scale=100.0),
+                       dict(rows="tag", cols="dataset", by="", value="systems.peak_rss_mb.max", scale=1.0)],
 }
 UNITS = {"test": "accuracy in %", "timings.epoch_s_mean": "seconds per training epoch (one thread)",
-         "peak_rss_mb": "peak resident memory of the run's process in MB"}
+         "peak_rss_mb": "peak resident memory of the run's process in MB",
+         "systems.bytes_per_step_sent_per_rank": "KiB that a rank sends per training step: the gradient all-reduce "
+                                                 "(ring estimate) plus, for the halo arms, the halo exchange",
+         "systems.rho": "share of the edges that the partition cuts",
+         "systems.peak_rss_mb.max": "peak resident memory of the largest rank in MB"}
 REASONS = {
     "memory": "the run needed more memory than the budget while running alone",
     "time": "training provably needed more than the time limit (or the run exceeded the wall-clock limit)",

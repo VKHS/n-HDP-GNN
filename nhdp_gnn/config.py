@@ -57,6 +57,7 @@ class RunConfig:
     partition: str = "auto"
     louvain_resolution: float = 1.0
     louvain_backend: str = "auto"
+    cut_edges: str = "drop"             # distributed runs: drop the cut edges | halo (exchange boundary states)
     assign: str = "nhdp"                # nhdp | louvain | random | none
     gate: bool = True
     topk: int = 4
@@ -84,9 +85,13 @@ class RunConfig:
 
     _NOT_IN_KEY = ("root", "out_dir", "cache_dir", "save_embeddings", "save_curves", "threads", "device", "tag",
                    "max_train_minutes")
+    # fields added after results were published: hashed only when they differ from these values, so that the keys of
+    # every earlier configuration, and of the runs recorded under them, stay as they were
+    _KEY_IF_NOT = {"cut_edges": "drop"}
 
     def key(self) -> str:
-        d = {k: v for k, v in asdict(self).items() if k not in self._NOT_IN_KEY}
+        d = {k: v for k, v in asdict(self).items()
+             if k not in self._NOT_IN_KEY and not (k in self._KEY_IF_NOT and v == self._KEY_IF_NOT[k])}
         return config_hash(d)
 
     def pipeline(self) -> PipelineConfig:
