@@ -1,6 +1,6 @@
 # variance
 
-Sweep `configs/variance.toml`: 400 runs expected, 144 completed, 0 failed, 256 missing.
+Sweep `configs/variance.toml`: 400 runs expected, 160 completed, 0 failed, 240 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
@@ -12,22 +12,22 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546
 
 | dataset / model / depth | split seeds x init seeds | sd | split | init | residual | CPU models | CPU share of the residual |
 |---|---|---|---|---|---|---|---|
-| citeseer / appnp / 2 | 2 x 4 | 4.90 | 99% | 0% | 1% (init < 0, set to 0) | 2 | 0.03 (p 0.71) |
-| citeseer / appnp / 10 | 2 x 4 | 4.15 | 95% | 0% | 4% | 2 | 0.00 (p 0.93) |
-| citeseer / gat / 2 | 2 x 4 | 4.56 | 98% | 0% | 2% (init < 0, set to 0) | 2 | 0.04 (p 0.64) |
-| citeseer / gat / 10 | 2 x 4 | 4.58 | 98% | 0% | 2% (init < 0, set to 0) | 2 | 0.07 (p 0.53) |
-| citeseer / gcn / 2 | 2 x 4 | 4.59 | 99% | 0% | 1% | 2 | 0.00 (p 1) |
-| citeseer / gcn / 10 | 2 x 4 | 5.08 | 99% | 0% | 1% (init < 0, set to 0) | 2 | 0.10 (p 0.44) |
-| citeseer / nhdp / 2 | 2 x 4 | 2.27 | 73% | 0% | 27% (init < 0, set to 0) | 2 | 0.17 (p 0.31) |
-| citeseer / nhdp / 10 | 2 x 4 | 2.22 | 58% | 0% | 42% (init < 0, set to 0) | 2 | 0.39 (p 0.099) |
-| cora / appnp / 2 | 2 x 4 | 0.77 | 94% | 2% | 5% | 2 | 0.47 (p 0.059) |
-| cora / appnp / 10 | 2 x 4 | 2.78 | 97% | 0% | 3% (init < 0, set to 0) | 2 | 0.90 (p 0.00032) |
-| cora / gat / 2 | 2 x 4 | 2.45 | 90% | 0% | 10% (init < 0, set to 0) | 2 | 0.36 (p 0.12) |
-| cora / gat / 10 | 2 x 4 | 2.56 | 92% | 0% | 8% (init < 0, set to 0) | 2 | 0.54 (p 0.037) |
-| cora / gcn / 2 | 2 x 4 | 1.88 | 94% | 0% | 6% (init < 0, set to 0) | 2 | 0.00 (p 1) |
-| cora / gcn / 10 | 2 x 4 | 1.63 | 84% | 11% | 5% | 2 | 1.00 (p 6.8e-49) |
-| cora / nhdp / 2 | 2 x 4 | 1.21 | 0% | 0% | 100% (split < 0, set to 0) (init < 0, set to 0) | 2 | 0.88 (p 0.00063) |
-| cora / nhdp / 10 | 2 x 4 | 0.99 | 0% | 0% | 100% (split < 0, set to 0) (init < 0, set to 0) | 2 | 0.33 (p 0.14) |
+| citeseer / appnp / 2 | 2 x 5 | 4.88 | 99% | 0% | 1% | 4 | 0.03 (p 0.98) |
+| citeseer / appnp / 10 | 2 x 5 | 4.13 | 96% | 0% | 3% | 4 | 0.00 (p 1) |
+| citeseer / gat / 2 | 2 x 5 | 4.67 | 98% | 0% | 2% (init < 0, set to 0) | 4 | 0.19 (p 0.72) |
+| citeseer / gat / 10 | 2 x 5 | 4.65 | 99% | 0% | 1% (init < 0, set to 0) | 4 | 0.13 (p 0.82) |
+| citeseer / gcn / 2 | 2 x 5 | 4.68 | 99% | 0% | 1% | 4 | 0.23 (p 0.64) |
+| citeseer / gcn / 10 | 2 x 5 | 5.11 | 98% | 1% | 1% | 4 | 0.10 (p 0.87) |
+| citeseer / nhdp / 2 | 2 x 5 | 2.63 | 76% | 0% | 24% (init < 0, set to 0) | 4 | 0.40 (p 0.35) |
+| citeseer / nhdp / 10 | 2 x 5 | 3.04 | 50% | 24% | 26% | 4 | 0.54 (p 0.17) |
+| cora / appnp / 2 | 2 x 5 | 0.84 | 93% | 1% | 5% | 4 | 0.62 (p 0.099) |
+| cora / appnp / 10 | 2 x 5 | 2.98 | 96% | 0% | 4% (init < 0, set to 0) | 4 | 0.85 (p 0.0069) |
+| cora / gat / 2 | 2 x 5 | 2.32 | 90% | 0% | 10% (init < 0, set to 0) | 4 | 0.43 (p 0.3) |
+| cora / gat / 10 | 2 x 5 | 2.72 | 92% | 2% | 6% | 4 | 0.59 (p 0.12) |
+| cora / gcn / 2 | 2 x 5 | 1.81 | 93% | 1% | 6% | 4 | 0.12 (p 0.84) |
+| cora / gcn / 10 | 2 x 5 | 1.93 | 85% | 0% | 15% (init < 0, set to 0) | 4 | 0.84 (p 0.0087) |
+| cora / nhdp / 2 | 2 x 5 | 1.44 | 0% | 47% | 53% (split < 0, set to 0) | 4 | 0.88 (p 0.004) |
+| cora / nhdp / 10 | 2 x 5 | 1.12 | 0% | 0% | 100% (split < 0, set to 0) (init < 0, set to 0) | 4 | 0.52 (p 0.19) |
 
 ## Missing runs
 
@@ -35,7 +35,6 @@ Not attempted, or stopped by the job's deadline.
 
 | key | dataset | model | tag | depth | seed |
 |---|---|---|---|---|---|
-| f557d9820142 | cora | nhdp |  | 2 | 4 |
 | 99abe71be335 | cora | nhdp |  | 2 | 0 |
 | 8fcead0e6c17 | cora | nhdp |  | 2 | 1 |
 | e09676f47645 | cora | nhdp |  | 2 | 2 |
@@ -51,7 +50,6 @@ Not attempted, or stopped by the job's deadline.
 | eb6d728eb27b | cora | nhdp |  | 2 | 2 |
 | db1b21dfcdbe | cora | nhdp |  | 2 | 3 |
 | a7c4cf0ea480 | cora | nhdp |  | 2 | 4 |
-| 9bb48a6856ec | cora | nhdp |  | 10 | 4 |
 | 57b4ac9fc0f7 | cora | nhdp |  | 10 | 0 |
 | 71f24e611d12 | cora | nhdp |  | 10 | 1 |
 | 93d51f7efd6b | cora | nhdp |  | 10 | 2 |
@@ -67,7 +65,6 @@ Not attempted, or stopped by the job's deadline.
 | 0c5cb01c549f | cora | nhdp |  | 10 | 2 |
 | e48fd55d0c4b | cora | nhdp |  | 10 | 3 |
 | 3d1aca471089 | cora | nhdp |  | 10 | 4 |
-| 3034aa94af93 | cora | gcn |  | 2 | 4 |
 | 68ff9f3dc183 | cora | gcn |  | 2 | 0 |
 | d55f8ae30791 | cora | gcn |  | 2 | 1 |
 | b34eeaa38b7d | cora | gcn |  | 2 | 2 |
@@ -83,7 +80,6 @@ Not attempted, or stopped by the job's deadline.
 | b72853c10c8c | cora | gcn |  | 2 | 2 |
 | 89e26d5fcbdf | cora | gcn |  | 2 | 3 |
 | 772e53fb72be | cora | gcn |  | 2 | 4 |
-| ee5a274acf36 | cora | gcn |  | 10 | 4 |
 | d758bbb90ace | cora | gcn |  | 10 | 0 |
 | 7e110155a7da | cora | gcn |  | 10 | 1 |
 | b81e0f776598 | cora | gcn |  | 10 | 2 |
@@ -99,7 +95,6 @@ Not attempted, or stopped by the job's deadline.
 | 0990618baf95 | cora | gcn |  | 10 | 2 |
 | 610e3d47f8bd | cora | gcn |  | 10 | 3 |
 | e563ea96a3b5 | cora | gcn |  | 10 | 4 |
-| 1c338e60256a | cora | gat |  | 2 | 4 |
 | cc5d8a0c0d1f | cora | gat |  | 2 | 0 |
 | 62c68158f4f1 | cora | gat |  | 2 | 1 |
 | 922f733f9a19 | cora | gat |  | 2 | 2 |
@@ -115,7 +110,6 @@ Not attempted, or stopped by the job's deadline.
 | eeaffdca8633 | cora | gat |  | 2 | 2 |
 | 2db103043f70 | cora | gat |  | 2 | 3 |
 | ff21b20f8a88 | cora | gat |  | 2 | 4 |
-| 7831e6e9dadb | cora | gat |  | 10 | 4 |
 | 6d781d89e4dd | cora | gat |  | 10 | 0 |
 | 65dc93f08b7c | cora | gat |  | 10 | 1 |
 | 50edb0bf7fea | cora | gat |  | 10 | 2 |
@@ -131,7 +125,6 @@ Not attempted, or stopped by the job's deadline.
 | d000aa101b13 | cora | gat |  | 10 | 2 |
 | 659723eb593e | cora | gat |  | 10 | 3 |
 | f7d31679796c | cora | gat |  | 10 | 4 |
-| 2f98a1c6c610 | cora | appnp |  | 2 | 4 |
 | 0410c639c663 | cora | appnp |  | 2 | 0 |
 | f47ecf56213e | cora | appnp |  | 2 | 1 |
 | a60396afbc90 | cora | appnp |  | 2 | 2 |
@@ -147,7 +140,6 @@ Not attempted, or stopped by the job's deadline.
 | cbe549d39006 | cora | appnp |  | 2 | 2 |
 | 067fd6825a0e | cora | appnp |  | 2 | 3 |
 | a365644aa872 | cora | appnp |  | 2 | 4 |
-| d52c1519896e | cora | appnp |  | 10 | 4 |
 | 84e4feb21e53 | cora | appnp |  | 10 | 0 |
 | dc96ef08e3d3 | cora | appnp |  | 10 | 1 |
 | 23c0e5449210 | cora | appnp |  | 10 | 2 |
@@ -163,7 +155,6 @@ Not attempted, or stopped by the job's deadline.
 | 37e6b276ff32 | cora | appnp |  | 10 | 2 |
 | 2a0ed0be4f78 | cora | appnp |  | 10 | 3 |
 | 74257f2ea02f | cora | appnp |  | 10 | 4 |
-| 6feab08820e7 | citeseer | nhdp |  | 2 | 4 |
 | c855ee97d6ba | citeseer | nhdp |  | 2 | 0 |
 | 8562baf580bd | citeseer | nhdp |  | 2 | 1 |
 | 09be2f165726 | citeseer | nhdp |  | 2 | 2 |
@@ -179,7 +170,6 @@ Not attempted, or stopped by the job's deadline.
 | fc8ce9404411 | citeseer | nhdp |  | 2 | 2 |
 | 8cafd2d78eca | citeseer | nhdp |  | 2 | 3 |
 | 884cb46e97c4 | citeseer | nhdp |  | 2 | 4 |
-| 6195712a35e6 | citeseer | nhdp |  | 10 | 4 |
 | 400362e02a2d | citeseer | nhdp |  | 10 | 0 |
 | 54b34ad51888 | citeseer | nhdp |  | 10 | 1 |
 | dc7006986980 | citeseer | nhdp |  | 10 | 2 |
@@ -195,7 +185,6 @@ Not attempted, or stopped by the job's deadline.
 | 83915ca2e30c | citeseer | nhdp |  | 10 | 2 |
 | 28fe85eedff3 | citeseer | nhdp |  | 10 | 3 |
 | 3c422ca95f9c | citeseer | nhdp |  | 10 | 4 |
-| 4d5d012de021 | citeseer | gcn |  | 2 | 4 |
 | d56e57275026 | citeseer | gcn |  | 2 | 0 |
 | 553670a4bafb | citeseer | gcn |  | 2 | 1 |
 | cb19a1c694dc | citeseer | gcn |  | 2 | 2 |
@@ -211,7 +200,6 @@ Not attempted, or stopped by the job's deadline.
 | 12c099bb45ba | citeseer | gcn |  | 2 | 2 |
 | 93f4294bdcc5 | citeseer | gcn |  | 2 | 3 |
 | 36d62e553b78 | citeseer | gcn |  | 2 | 4 |
-| b29f37f50cba | citeseer | gcn |  | 10 | 4 |
 | 4a05589c65e7 | citeseer | gcn |  | 10 | 0 |
 | 484e1c5d7f30 | citeseer | gcn |  | 10 | 1 |
 | 01ff87f22574 | citeseer | gcn |  | 10 | 2 |
@@ -227,7 +215,6 @@ Not attempted, or stopped by the job's deadline.
 | eec5f4134b21 | citeseer | gcn |  | 10 | 2 |
 | d3dd07330928 | citeseer | gcn |  | 10 | 3 |
 | bba116eb31af | citeseer | gcn |  | 10 | 4 |
-| 8d2a943f342a | citeseer | gat |  | 2 | 4 |
 | c53b92c6080b | citeseer | gat |  | 2 | 0 |
 | a1a572d5db82 | citeseer | gat |  | 2 | 1 |
 | b95805e3b580 | citeseer | gat |  | 2 | 2 |
@@ -243,7 +230,6 @@ Not attempted, or stopped by the job's deadline.
 | 0498a4824d27 | citeseer | gat |  | 2 | 2 |
 | 07716c68622d | citeseer | gat |  | 2 | 3 |
 | 22da47737fac | citeseer | gat |  | 2 | 4 |
-| 6b790da65738 | citeseer | gat |  | 10 | 4 |
 | f60e3ebc0903 | citeseer | gat |  | 10 | 0 |
 | 46c094562e16 | citeseer | gat |  | 10 | 1 |
 | 620d0a7ce02c | citeseer | gat |  | 10 | 2 |
@@ -259,7 +245,6 @@ Not attempted, or stopped by the job's deadline.
 | 5485e97b2709 | citeseer | gat |  | 10 | 2 |
 | 785132660eb1 | citeseer | gat |  | 10 | 3 |
 | e8c03aebf757 | citeseer | gat |  | 10 | 4 |
-| 40178fdfd1f0 | citeseer | appnp |  | 2 | 4 |
 | 24e8b1e4323a | citeseer | appnp |  | 2 | 0 |
 | 6e482ddd6c49 | citeseer | appnp |  | 2 | 1 |
 | e4e288bb5621 | citeseer | appnp |  | 2 | 2 |
@@ -275,7 +260,6 @@ Not attempted, or stopped by the job's deadline.
 | f393b6ccf20a | citeseer | appnp |  | 2 | 2 |
 | c462c17506f4 | citeseer | appnp |  | 2 | 3 |
 | 96f432c74cc3 | citeseer | appnp |  | 2 | 4 |
-| 66cc6cb85554 | citeseer | appnp |  | 10 | 4 |
 | 7886bd7d55ff | citeseer | appnp |  | 10 | 0 |
 | 33cdb0eb1eaf | citeseer | appnp |  | 10 | 1 |
 | 6e4375bc28d3 | citeseer | appnp |  | 10 | 2 |
