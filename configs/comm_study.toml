@@ -78,6 +78,7 @@ model = "nhdp"
 assign = "louvain"
 
 [actions]
+only = "dataset=cora|computers,seed=0"     # pilot: timings on the smallest and the densest graph
 runs_per_job = 14
 workers = 1                # one distributed run at a time per runner: a run is already num_parts processes
 memory_gb = 13
