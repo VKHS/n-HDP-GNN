@@ -11,18 +11,22 @@ ogbn-products,10,nhdp,4,nan,nan,0,{},"{""memory"": 1}"
 ogbn-products,30,gcn-drop,4,nan,nan,0,{},"{""memory"": 1}"
 ogbn-products,30,gcn-drop,8,nan,nan,0,{},"{""memory"": 1}"
 ogbn-products,30,gcn-drop,14,nan,nan,0,{},"{""memory"": 1}"
+ogbn-products,30,gcn-halo,4,nan,nan,0,{},"{""memory"": 1}"
 ogbn-products,30,gcn-halo,8,nan,nan,0,{},"{""memory"": 1}"
 ogbn-products,30,gcn-halo,14,nan,nan,0,{},"{""memory"": 1}"
 ogbn-products,30,gcnii-drop,8,nan,nan,0,{},"{""memory"": 1}"
 ogbn-products,30,gcnii-drop,14,nan,nan,0,{},"{""memory"": 1}"
+ogbn-products,30,gcnii-halo,8,nan,nan,0,{},"{""memory"": 1}"
 ogbn-products,30,gcnii-halo,14,nan,nan,0,{},"{""memory"": 1}"
 ogbn-products,30,nhdp,4,nan,nan,0,{},"{""memory"": 1}"
 ogbn-products,30,nhdp,8,nan,nan,0,{},"{""memory"": 1}"
 ogbn-products,30,nhdp,14,nan,nan,0,{},"{""memory"": 1}"
+ogbn-proteins,10,gcn-drop,4,nan,nan,0,{},"{""memory"": 1}"
 ogbn-proteins,10,gcn-drop,8,7071480.0,nan,1,"{""0"": 7071480.0}",
 ogbn-proteins,10,gcn-drop,14,6506168.0,nan,1,"{""0"": 6506168.0}",
 ogbn-proteins,10,gcn-halo,8,7947470.0,nan,1,"{""0"": 7947470.0}",
 ogbn-proteins,10,gcn-halo,14,nan,nan,0,{},"{""memory"": 1}"
+ogbn-proteins,10,gcnii-drop,8,7071480.0,nan,1,"{""0"": 7071480.0}",
 ogbn-proteins,10,gcnii-drop,14,6506168.0,nan,1,"{""0"": 6506168.0}",
 ogbn-proteins,10,gcnii-halo,14,9714744.0,nan,1,"{""0"": 9714744.0}",
 ogbn-proteins,10,nhdp,4,nan,nan,0,{},"{""memory"": 1}"
@@ -34,3 +38,4 @@ ogbn-proteins,30,gcnii-drop,4,nan,nan,0,{},"{""memory"": 1}"
 ogbn-proteins,30,gcnii-drop,8,7071480.0,nan,1,"{""0"": 7071480.0}",
 ogbn-proteins,30,gcnii-halo,4,nan,nan,0,{},"{""memory"": 1}"
 ogbn-proteins,30,gcnii-halo,8,nan,nan,0,{},"{""memory"": 1}"
+ogbn-proteins,30,nhdp,14,nan,nan,0,{},"{""memory"": 1}"
