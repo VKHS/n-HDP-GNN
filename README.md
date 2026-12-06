@@ -129,11 +129,12 @@ edges stay on one machine. A breadth-first split cuts 55% to 82%, and a random s
 close to the 1 - 1/p = 92.9% expected when the nodes are dealt into equal parts at random.
 
 Which split a cluster run uses is set by `partition` in its configuration. The configurations for Tables 9-12
-(`configs/hpc_*.toml`) say `auto`: METIS when `pymetis` is installed, the breadth-first split otherwise;
-`partition = "community"` selects the community-aware split, as `configs/cluster_check.toml` does. METIS was not
-installed when the study was measured, so the figure has no METIS values. On these five graphs the breadth-first
-fallback drops more than half of the edges at 14 machines, so it is worth checking which method a run used before
-comparing runs: the result file records the configuration and ρ.
+(`configs/hpc_*.toml`) name METIS explicitly (`partition = "metis"`), so a run on a node without `pymetis` fails
+instead of falling back to the breadth-first split, as `auto` would; `partition = "community"` selects the
+community-aware split, as `configs/cluster_check.toml` does, and `scripts/cluster_campaign.sh` runs both. METIS was not
+installed when the study was measured, so the figure has no METIS values. On these five graphs the breadth-first split
+drops more than half of the edges at 14 machines, so it is worth checking which method a run used before comparing
+runs: the result file records the configuration and ρ.
 
 These values were measured on one machine by `python -m nhdp_gnn.artifacts` (networkx Louvain, no METIS; the command,
 commit and library versions are in [artifacts/manifest.json](artifacts/manifest.json)), not on the cluster: ρ is a

@@ -53,6 +53,9 @@ LAYOUTS = {
     "tuned_search": [dict(rows="model,tag", cols="depth", by="dataset", value="val", scale=100.0)],
     "tuned_final": [ACCURACY, dict(rows="model", cols="depth", by="dataset", value="val", scale=100.0),
                     *DEPTH_COST],
+    "part_memory": [dict(rows="tag", cols="num_parts", by="dataset,depth", value=v, scale=1.0) for v in (
+        "footprint.peak_rss_mb.after_load", "footprint.peak_rss_mb.after_training", "footprint.part_nodes",
+        "footprint.halo_nodes", "footprint.part_edges", "footprint.time_per_step_s")],
     # runs that vary split_seed and seed: no mean table (several runs share a seed), the variance split instead
     "variance": [dict(kind="variance", value="test", by="dataset,model,depth", scale=100.0)],
     "comm_reference": [dict(rows="tag", cols="dataset", by="", value="test", scale=100.0),
@@ -63,7 +66,15 @@ UNITS = {"test": "accuracy in %", "timings.epoch_s_mean": "seconds per training 
          "systems.bytes_per_step_sent_per_rank": "KiB that a rank sends per training step: the gradient all-reduce "
                                                  "(ring estimate) plus, for the halo arms, the halo exchange",
          "systems.rho": "share of the edges that the partition cuts",
-         "systems.peak_rss_mb.max": "peak resident memory of the largest rank in MB"}
+         "systems.peak_rss_mb.max": "peak resident memory of the largest rank in MB",
+         "footprint.peak_rss_mb.after_load": "peak resident memory in MB once the whole dataset is loaded, as every "
+                                             "rank loads it",
+         "footprint.peak_rss_mb.after_training": "peak resident memory in MB of one rank on the largest part, after "
+                                                 "its stage outputs, batch, model and three training steps",
+         "footprint.part_nodes": "nodes of the largest part", "footprint.halo_nodes": "remote neighbours it copies "
+                                                                                       "(halo arms)",
+         "footprint.part_edges": "edges of the largest part's batch",
+         "footprint.time_per_step_s": "seconds per training step on the largest part, one process"}
 REASONS = {
     "memory": "the run needed more memory than the budget while running alone",
     "time": "training provably needed more than the time limit (or the run exceeded the wall-clock limit)",

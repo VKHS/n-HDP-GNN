@@ -300,6 +300,13 @@ limit per step (`STEP_TIMEOUT`) are environment variables; the header of the scr
   planted graph; `tests/test_campaign.py` runs it in CI (every step, a failing step, resuming, both zips and the
   ingest), so the script is exercised before it meets the cluster.
 
+Whether a part fits a worker's memory can be measured before the campaign, on one machine:
+`configs/part_memory.toml` (`nhdp_gnn.distributed:part_footprint`, one process per measurement) loads the whole dataset
+as every rank does, then builds the largest METIS part of a 4-, 8- or 14-way cut of ogbn-products or ogbn-proteins
+with its stage outputs and batch (and the halo, for the halo arms), the model, and runs three training steps; the
+record gives the part's nodes, halo nodes and edges and the peak memory after each phase. No rank exchanges anything
+in that measurement, so it gives memory and the time of a step's computation, not network time.
+
 The commands it runs can also be run one by one:
 
 ```bash

@@ -26,3 +26,4 @@ seed = [0, 1, 2, 3, 4]
 runs_per_job = 16
 memory_gb = 13
 run_minutes = 150
+max_parallel = 6            # leaves runners for the tuned comparison and for tests

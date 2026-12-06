@@ -82,3 +82,4 @@ runs_per_job = 14
 workers = 1                # one distributed run at a time per runner: a run is already num_parts processes
 memory_gb = 13
 run_minutes = 60
+max_parallel = 8            # leaves runners for the tuned comparison and for tests

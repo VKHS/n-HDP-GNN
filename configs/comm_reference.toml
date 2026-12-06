@@ -54,3 +54,4 @@ runs_per_job = 15
 workers = 1
 memory_gb = 13
 run_minutes = 60
+max_parallel = 4            # leaves runners for the tuned comparison and for tests

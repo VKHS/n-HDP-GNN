@@ -17,7 +17,9 @@ name: reproduce
 # training provably needs more than the time limit, is recorded as failed (memory
 # or time) and reported as such in the tables.  The sweep file's optional [actions]
 # table sets the selection (`only`, e.g. to leave out graphs that need a cluster),
-# `runs_per_job`, `workers`, `memory_gb` and `run_minutes`.
+# `runs_per_job`, `workers`, `memory_gb`, `run_minutes`, `pip` (extra packages for this
+# sweep alone, so that the environment of the other sweeps does not change) and
+# `max_parallel` (jobs at once, default 16 of the 20 a free account runs).
 #
 # If publish is true, every job merges its records into the branch results/<sweep
 # name> when it finishes (scripts/publish_results.py: fetch, merge, rebuild the
@@ -81,6 +83,8 @@ jobs:
       memory_gb: ${{ steps.plan.outputs.memory_gb }}
       run_minutes: ${{ steps.plan.outputs.run_minutes }}
       workers: ${{ steps.plan.outputs.workers }}
+      pip: ${{ steps.plan.outputs.pip }}
+      max_parallel: ${{ steps.plan.outputs.max_parallel }}
       publish: ${{ steps.plan.outputs.publish }}
       fresh: ${{ steps.plan.outputs.fresh }}
     steps:
@@ -118,7 +122,8 @@ jobs:
                  "config": config, "only": only, "publish_only": actions.get("only", ""),
                  "set": "" if push else os.environ.get("IN_SET", ""),
                  "memory_gb": str(actions.get("memory_gb", 13)), "run_minutes": str(actions.get("run_minutes", 150)),
-                 "workers": str(actions.get("workers", 4)),
+                 "workers": str(actions.get("workers", 4)), "pip": actions.get("pip", ""),
+                 "max_parallel": str(actions.get("max_parallel", 16)),
                  "publish": "true" if push else os.environ.get("IN_PUBLISH", "true"),
                  "fresh": "false" if push else os.environ.get("IN_FRESH", "false") or "false"}
           with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
@@ -133,6 +138,9 @@ jobs:
     timeout-minutes: 355
     strategy:
       fail-fast: false
+      # at most 16 jobs of a sweep at once (GitHub runs 20 jobs of a free account at a time), so that tests and
+      # other workflows are not queued behind a long sweep; [actions] max_parallel changes it
+      max-parallel: ${{ fromJSON(needs.plan.outputs.max_parallel) }}
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     env:
       OMP_NUM_THREADS: "1"
@@ -150,10 +158,13 @@ jobs:
           python-version: "3.12"
           cache: pip
       - name: Install
+        env:
+          EXTRA_PIP: ${{ needs.plan.outputs.pip }}
         run: |
           python -m pip install --upgrade pip
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install torch_geometric ogb pymetis
+          [ -n "$EXTRA_PIP" ] && pip install $EXTRA_PIP      # the sweep's own extra packages ([actions] pip)
           pip install -e .
       - uses: actions/cache@v4
         with:

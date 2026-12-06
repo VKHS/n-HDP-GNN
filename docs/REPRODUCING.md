@@ -21,6 +21,7 @@ used for the article before regenerating its numbers.
 | Fig. 11 (heads) | `... configs/fig11_heads.toml` | `--rows tag --cols dataset --by ""` |
 | Figs. 13-15, released embeddings | any sweep with `--set save_embeddings=true` | per-layer `.npy` files next to each run's JSON |
 | Tuned comparison (not in the article) | `python scripts/tune.py plan configs/tuned.toml`, the trial sweep, then `scripts/tune.py select` and the final sweep | `scripts/make_tables.py configs/tuned_final.toml` (see [The tuned comparison](#the-tuned-comparison)) |
+| Memory of one rank before the cluster runs (not in the article) | `python -m nhdp_gnn.sweep configs/part_memory.toml --workers 1` | `scripts/make_tables.py configs/part_memory.toml` (see [CLUSTER.md](CLUSTER.md#9-reproducing-tables-9-12)) |
 | Accuracy against communication (not in the article) | `python -m nhdp_gnn.sweep configs/comm_study.toml --workers 1` and `configs/comm_reference.toml` | `scripts/make_tables.py configs/comm_study.toml` (see [below](#accuracy-against-communication-dropping-the-cut-edges-or-exchanging-the-halo)) |
 
 Useful options:
@@ -88,6 +89,8 @@ An optional `[actions]` table in the sweep file sets the selection and the resou
 only = "dataset=cora|citeseer|pubmed|photo|ogbn-arxiv"   # default: the whole grid
 runs_per_job = 16                                       # default 16 (at most 256 jobs)
 workers = 4                                             # default 4; 1 for sweeps of distributed runs
+pip = "igraph"                                          # extra packages for this sweep alone (default: none)
+max_parallel = 16                                       # jobs at once (default 16, leaving room for tests)
 memory_gb = 13                                          # default 13
 run_minutes = 150                                       # default 150
 note = "why the selection leaves runs out (printed in the results README)"

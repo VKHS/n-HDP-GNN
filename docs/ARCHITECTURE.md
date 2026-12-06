@@ -69,7 +69,7 @@ inventory of the machines.
 
 ## 6. How the repository is checked
 
-![Three checks, each with the workflow that runs it on GitHub and what it leaves behind, and the two measurement workflows](diagrams/verification.svg)
+![Three checks, each with the workflow that runs it on GitHub and what it leaves behind; the measurement and verification workflows; the environment and release workflows](diagrams/verification.svg)
 
 Read each row from left to right: the check, the GitHub Actions workflow that runs it, and what a run leaves behind.
 
@@ -79,7 +79,8 @@ Read each row from left to right: the check, the GitHub Actions workflow that ru
 - **The smoke check** (`scripts/smoke.py`, [configs/smoke.toml](../configs/smoke.toml)) runs the whole pipeline end to
   end on a 270-node planted graph. At the `numpy` level it needs no PyTorch and takes seconds; at the `full` level
   it also runs the trainer, every model through the sweep runner, the worker pool, resuming, the table builder, a
-  two-part run, two-rank DDP training and the time-limit failure record, and a missing PyTorch fails it. The numeric
+  two-part run, two-rank DDP training, the time-limit failure record and saved predictions and weights checked by
+  `nhdp_gnn.verify`, and a missing PyTorch fails it. The numeric
   floors in its checks are sanity bounds well below what the graph gives, so they catch a broken pipeline and say
   nothing about accuracy; the measured value of every check is in its report.
 - **The demo** (`examples/demo.py`, [examples/README.md](../examples/README.md)) shows what each stage computes on one
@@ -88,7 +89,13 @@ Read each row from left to right: the check, the GitHub Actions workflow that ru
   clean checkout of a commit in the history and that its tables follow from its JSON and its run records. The training
   results of the demo depend on the CPU model of the runner (see [examples/README.md](../examples/README.md)).
 - **Measurement workflows** produce the article's experiments, not a check of correctness: `reproduce` runs a table's
-  sweep, `determinism` asks whether a run repeats. See [REPRODUCING.md](REPRODUCING.md).
+  sweep and bundles its records and saved files (`minimal.zip`, `full.zip`), `determinism` asks whether a run repeats.
+  `verify` checks a bundle: files against their hashes, recorded scores against saved predictions, saved weights
+  against the outputs they gave. See [REPRODUCING.md](REPRODUCING.md).
+- **Environment and releases**: `environment` captures the pinned CPU environment (`requirements/lock-cpu.txt`) and
+  runs the full smoke check inside the Docker and Apptainer images built from it; `release`, on a version tag, checks
+  that the version agrees everywhere, builds the wheel and the sdist, attaches the results and the sweeps' bundles with
+  their hashes, and starts `verify` on them.
 
 A passing smoke check or demo says that the pipeline runs and behaves as described on a synthetic graph. It is not
 evidence about accuracy on real graphs; that comes from the sweeps in [results/](../results/README.md).

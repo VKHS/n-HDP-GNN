@@ -84,9 +84,9 @@ def test_the_readme_quotes_the_partition_study_as_measured():
 
 def test_the_readme_says_which_split_the_cluster_configurations_use():
     for name in ("hpc_products.toml", "hpc_proteins.toml"):
-        assert re.search(r'^partition = "auto"$', (ROOT / "configs" / name).read_text(), re.M), name
+        assert re.search(r'^partition = "metis"\s', (ROOT / "configs" / name).read_text(), re.M), name
     assert re.search(r'^partition = "community"$', (ROOT / "configs" / "cluster_check.toml").read_text(), re.M)
-    assert "`auto`: METIS when `pymetis` is installed, the breadth-first split otherwise" in FLAT
+    assert '(`partition = "metis"`)' in FLAT and "as `auto` would" in FLAT
 
 
 def test_nothing_in_the_section_looks_like_an_address_or_a_model_number():

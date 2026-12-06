@@ -196,3 +196,23 @@ cut_edges = "halo"
     assert res["key"] == cfg.key() and res["world_size"] == 2 and res["config"]["tag"] == "gat-halo"
     assert res["systems"]["halo"]["bytes_per_step_sent_total"] > 0
     assert sorted(p.name for p in (tmp_path / "runs").glob("*.json")) == [f"{cfg.key()}.json"]
+
+
+@needs_torch
+@pytest.mark.parametrize("model,cut", [("gcn", "halo"), ("nhdp", "drop")])
+def test_the_part_footprint_measures_the_largest_part_in_one_process(tmp_path, model, cut):
+    from nhdp_gnn.config import RunConfig
+    from nhdp_gnn.distributed import part_footprint
+
+    syn = {"num_super": 3, "comm_per_super": 3, "nodes_per_comm": 30, "seed": 0, "class_alignment": 0.9}
+    cfg = RunConfig(dataset="synthetic", synthetic=syn, regime="full", model=model, depth=3, hidden=16, heads=2,
+                    epochs=3, num_parts=4, partition="bfs", cut_edges=cut, threads=1, nhdp_K=12, nhdp_T1=4,
+                    nhdp_T2=3, nhdp_max_iter=20, out_dir=str(tmp_path / "runs"), cache_dir=str(tmp_path / "cache"))
+    res = part_footprint(cfg)
+    f = res["footprint"]
+    assert f["world_size"] == 4 and f["part_nodes"] == f["part_sizes"]["max"] and f["graph_nodes"] == 270
+    assert (f["halo_nodes"] > 0) == (cut == "halo") and f["part_edges"] > 0 and f["steps"] == 3
+    rss = f["peak_rss_mb"]
+    assert rss["start"] <= rss["after_load"] <= rss["after_stages"] <= rss["after_batch"] <= rss["after_training"]
+    assert (tmp_path / "cache" / "parts_synthetic_bfs_4_0.npy").exists()       # computed once, in a child process
+    assert json.loads((tmp_path / "runs" / f"{res['key']}.json").read_text())["footprint"] == f

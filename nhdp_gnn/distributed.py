@@ -333,6 +333,99 @@ def sweep_run(cfg: RunConfig) -> dict:
     return res
 
 
+def _write_partition(cfg_dict: dict, path: str) -> None:
+    """Child process of ``part_footprint``: the edge cut of ``cfg``, saved to ``path`` (its memory stays out of the
+    measuring process's peak)."""
+    cfg = config_from_dict(cfg_dict)
+    data = load_dataset(cfg.dataset, cfg.root, cfg.synthetic)
+    parts = compute_partition(data, cfg.pipeline())
+    tmp = f"{path}.{os.getpid()}.tmp.npy"
+    np.save(tmp, parts)
+    os.replace(tmp, path)
+
+
+def part_footprint(cfg: RunConfig) -> dict:
+    """Runner for ``nhdp_gnn.sweep``: what one rank of a ``cfg.num_parts``-rank run holds and does, measured in one
+    process without the other ranks, on the largest part of the edge cut.  It loads the whole dataset (as every rank
+    does), computes the part's stage outputs, builds the part's batch (with the halo when ``cut_edges = "halo"``),
+    builds the model and runs ``cfg.epochs`` training steps.  The record gives the part's nodes, halo nodes and
+    edges, the peak resident memory after each phase and the time per step.  No rank exchanges anything here: the
+    halo rows keep their input features, no gradient is all-reduced, and DDP's gradient buckets (about one copy of
+    the parameters) are not counted.  The edge cut is computed in a child process and cached in ``cfg.cache_dir``,
+    so its memory is not part of the peak.  Every later phase can only raise the peak, so the phases are reported
+    as the peak reached by the end of each."""
+    import multiprocessing as mp
+
+    if cfg.cut_edges not in ("drop", "halo"):
+        raise ValueError(f"cut_edges must be 'drop' or 'halo', not {cfg.cut_edges!r}")
+    if cfg.cut_edges == "halo" and cfg.model not in HALO_MODELS:
+        raise ValueError(f"cut_edges='halo' supports {', '.join(HALO_MODELS)}, not {cfg.model!r}")
+    set_seed(cfg.seed)
+    if cfg.threads:
+        torch.set_num_threads(cfg.threads)
+    world = max(1, int(cfg.num_parts))
+    cfg = replace(cfg, num_parts=world, aux_weight=0.0)
+    rss = {"start": peak_rss_mb()}
+    cache = Path(cfg.cache_dir)
+    cache.mkdir(parents=True, exist_ok=True)
+    part_file = cache / f"parts_{cfg.dataset}_{cfg.partition}_{world}_{cfg.seed}.npy"
+    if world > 1 and not part_file.exists():
+        child = mp.get_context("spawn").Process(target=_write_partition, args=(asdict(cfg), str(part_file)))
+        child.start()
+        child.join()
+        if child.exitcode != 0:
+            raise RuntimeError(f"computing the partition failed (exit code {child.exitcode})")
+    data = load_dataset(cfg.dataset, cfg.root, cfg.synthetic)
+    split = split_for(cfg, data)
+    rss["after_load"] = peak_rss_mb()
+    parts = np.load(part_file) if world > 1 else np.zeros(data.num_nodes, dtype=np.int64)
+    sizes = np.bincount(parts, minlength=world)
+    rank = int(sizes.argmax())
+    t0 = time.perf_counter()
+    stages = run_stages(data, cfg.pipeline(), cache_dir=None, only_part=rank, parts=parts)
+    t_stages = time.perf_counter() - t0
+    rss["after_stages"] = peak_rss_mb()
+    halo = None
+    if cfg.cut_edges == "halo":
+        batch, halo = build_halo_batch(data, parts, rank, split)
+    else:
+        batch = build_batches(data, stages, split, gate=cfg.gate, parts_to_build=[rank])[0]
+    rss["after_batch"] = peak_rss_mb()
+    model = build_model(cfg, data.x.shape[1], data.num_classes)
+    opt = torch.optim.AdamW(model.parameters(), lr=cfg.lr, weight_decay=cfg.weight_decay)
+    train = batch.train_mask
+    times = []
+    for _ in range(max(1, cfg.epochs)):
+        model.train()
+        t = time.perf_counter()
+        opt.zero_grad()
+        logits, _, _ = model(batch)
+        n = int(train[: logits.shape[0]].sum())
+        loss = (supervised_loss(logits[train], batch.y[train], data.multilabel, cfg.loss, cfg.focal_gamma)
+                if n else logits.sum() * 0.0)
+        loss.backward()
+        opt.step()
+        times.append(time.perf_counter() - t)
+    rss["after_training"] = peak_rss_mb()
+    n_owned = getattr(batch, "n_owned", batch.num_nodes)
+    result = {
+        "key": cfg.key(), "config": asdict(cfg), **code_version(), "environment": environment(),
+        "val": float("nan"), "test": float("nan"),
+        "footprint": {
+            "world_size": world, "part": rank, "part_nodes": int(n_owned),
+            "halo_nodes": int(halo.n_halo) if halo is not None else 0,
+            "part_edges": int(batch.num_edges), "graph_nodes": int(data.num_nodes),
+            "graph_edges": int(data.edge_index.shape[1]),
+            "part_sizes": {"min": int(sizes.min()), "max": int(sizes.max()), "mean": float(sizes.mean())},
+            "peak_rss_mb": rss, "stages_s": t_stages,
+            "time_per_step_s": float(np.mean(times[1:])) if len(times) > 1 else float(times[0]),
+            "steps": len(times), "n_params": int(sum(p.numel() for p in model.parameters() if p.requires_grad)),
+        },
+    }
+    save_json(Path(cfg.out_dir) / f"{cfg.key()}.json", result)
+    return result
+
+
 def main(argv=None) -> None:
     cfg = parse_args(argv)
     dist.init_process_group(backend=os.environ.get("NHDP_DIST_BACKEND", "gloo"))

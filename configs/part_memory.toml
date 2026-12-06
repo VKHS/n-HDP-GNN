@@ -1,0 +1,54 @@
+# What one rank of a 4-, 8- or 14-rank run holds in memory, measured on the largest METIS part of ogbn-products and
+# ogbn-proteins, one process per measurement (nhdp_gnn.distributed:part_footprint): the whole dataset, which every
+# rank loads, the part's stage outputs and batch (with the halo where the cut edges are kept), the model and three
+# training steps. It says whether a part fits a worker's memory before the cluster campaign, on a GitHub runner
+# (16 GB); it measures no network time, and no rank exchanges anything (the halo rows keep their input features).
+name = "part_memory"
+runner = "nhdp_gnn.distributed:part_footprint"
+
+[base]
+regime = "full"
+hidden = 64
+heads = 4
+epochs = 3
+partition = "metis"
+louvain_backend = "igraph"     # networkx Louvain on a part of ogbn-products takes hours; installed via [actions] pip
+aux_weight = 0.0
+diagnostics = false
+layer_profile = false
+seed = 0
+
+[grid]
+dataset = ["ogbn-products", "ogbn-proteins"]
+num_parts = [4, 8, 14]
+depth = [10, 30]
+
+[[variant]]
+name = "nhdp"
+model = "nhdp"
+
+[[variant]]
+name = "gcn-drop"
+model = "gcn"
+
+[[variant]]
+name = "gcn-halo"
+model = "gcn"
+cut_edges = "halo"
+
+[[variant]]
+name = "gcnii-drop"
+model = "gcnii"
+
+[[variant]]
+name = "gcnii-halo"
+model = "gcnii"
+cut_edges = "halo"
+
+[actions]
+runs_per_job = 5
+workers = 1                # one measurement per runner at a time: the peaks must not share the 16 GB
+memory_gb = 13
+run_minutes = 60
+pip = "igraph"
+max_parallel = 6            # leaves runners for the tuned comparison and for tests

@@ -12,6 +12,12 @@
   as skipped. The reproduce workflow bundles every sweep (artifact `outputs-<sweep>`) and checks the bundle; the new
   `verify` workflow checks a release's bundles; the smoke check gains an `outputs` check (17 checks at the full
   level). The final runs of the tuned comparison save their predictions, and seed 0 of every cell its weights.
+- Memory of one rank before the cluster runs: `nhdp_gnn.distributed:part_footprint` measures, in one process, what a
+  rank of a 4-, 8- or 14-rank run holds (the whole dataset, the largest part's stage outputs and batch, with the halo
+  where the cut edges are kept, the model, three training steps), and `configs/part_memory.toml` runs it for
+  ogbn-products and ogbn-proteins on GitHub's runners. The configurations for Tables 9-12 now name METIS explicitly
+  (`partition = "metis"`), so a node without `pymetis` fails instead of falling back to the breadth-first split. A
+  sweep's `[actions] pip` installs extra packages for that sweep alone.
 - Releases: `scripts/prepare_release.py` sets one version in `pyproject.toml`, `CITATION.cff` and the changelog;
   the `release` workflow, on a tag `v<version>`, checks that they agree, builds the wheel and the sdist, runs the smoke
   check with the installed wheel, attaches `results/` as a zip, the newest bundles of the listed sweeps and
