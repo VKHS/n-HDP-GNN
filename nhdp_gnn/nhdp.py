@@ -315,7 +315,8 @@ def init_atoms(X_init: np.ndarray, K: int, seed: int) -> np.ndarray:
 
 
 def fit_nhdp(shards: list[Shard], cfg: NHDPConfig, reduce=None, X_init: np.ndarray | None = None,
-             num_nodes: int | None = None, verbose: bool = False, callback=None) -> NHDPResult:
+             num_nodes: int | None = None, verbose: bool = False, callback=None,
+             init_labels: np.ndarray | None = None) -> NHDPResult:
     """Mean-field coordinate ascent for the nested HDP.
 
     reduce: callable(dict[str, ndarray]) -> dict summing over ranks (None for one process).
@@ -325,22 +326,31 @@ def fit_nhdp(shards: list[Shard], cfg: NHDPConfig, reduce=None, X_init: np.ndarr
     callback: called as callback(iteration, R, elbo) after every iteration, with the
             responsibilities of this process's nodes (N x K) and the ELBO of the previous
             state (None at iteration 1); for demonstrations, it costs an N x K copy.
+    init_labels: hard atom labels (values in [0, K)) indexed by node, to start from instead of
+            the nearest k-means centre, e.g. the clusters of another fit; no k-means is run.
     """
     if cfg.levels not in (2, 3):
         raise ValueError("levels must be 2 (HDP) or 3 (nested HDP)")
     if not (2 <= cfg.T1 <= cfg.K) or (cfg.levels == 3 and not 2 <= cfg.T2 <= cfg.T1):
         raise ValueError("truncations must satisfy 2 <= T2 <= T1 <= K")
     reduce = reduce or (lambda d: d)
-    rng = np.random.default_rng(cfg.seed)
-    if X_init is None:
-        allX = np.concatenate([sh.X for sh in shards])
-        idx = rng.choice(allX.shape[0], size=min(cfg.init_sample, allX.shape[0]), replace=False)
-        X_init = allX[np.sort(idx)]
-    centers = init_atoms(X_init, cfg.K, cfg.seed)
     glob = _Global(cfg, shards[0].X.shape[1])
-    for sh in shards:
-        d2 = (sh.X2.sum(1)[:, None] - 2.0 * sh.X @ centers.T + (centers ** 2).sum(1)[None, :])
-        sh.init_structure(np.argmin(d2, axis=1), cfg)
+    if init_labels is not None:
+        init_labels = np.asarray(init_labels, dtype=np.int64)
+        if init_labels.min() < 0 or init_labels.max() >= cfg.K:
+            raise ValueError(f"init_labels must lie in [0, K={cfg.K})")
+        for sh in shards:
+            sh.init_structure(init_labels[sh.nodes], cfg)
+    else:
+        rng = np.random.default_rng(cfg.seed)
+        if X_init is None:
+            allX = np.concatenate([sh.X for sh in shards])
+            idx = rng.choice(allX.shape[0], size=min(cfg.init_sample, allX.shape[0]), replace=False)
+            X_init = allX[np.sort(idx)]
+        centers = init_atoms(X_init, cfg.K, cfg.seed)
+        for sh in shards:
+            d2 = (sh.X2.sum(1)[:, None] - 2.0 * sh.X @ centers.T + (centers ** 2).sum(1)[None, :])
+            sh.init_structure(np.argmin(d2, axis=1), cfg)
     glob.update(reduce(_sum_stats(shards)))
 
     trace, converged, it = [], False, 0

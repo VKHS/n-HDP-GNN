@@ -67,3 +67,19 @@ def test_the_callback_sees_every_iteration_and_the_final_state():
                    callback=lambda it, R, elbo: seen.append((it, R.copy(), elbo)))
     assert [s[0] for s in seen] == list(range(1, res.n_iter + 1)) and seen[0][2] is None
     assert np.allclose(seen[-1][1], res.R) and seen[-1][2] == res.elbo_trace[-1]
+
+
+def test_the_fit_can_start_from_given_labels():
+    rng = np.random.default_rng(5)
+    community, super_of = bnp.tree(2, 3, 30)
+    labels = np.repeat([0, 1], 90)                                        # two well-separated clusters
+    X = np.where(labels[:, None] == 0, -5.0, 5.0) + rng.normal(size=(180, 3))
+    cfg = NHDPConfig(K=6, T1=3, T2=2, max_iter=50, seed=0)
+    start = np.where(labels == 0, 4, 2)                                    # any two of the six atoms
+    first = []
+    res = fit_nhdp(make_shards(X, community, super_of, cfg), cfg, init_labels=start,
+                   callback=lambda it, R, elbo: first.append(R.argmax(1)) if it == 1 else None)
+    assert set(np.unique(first[0])) == {2, 4} and set(np.unique(res.R.argmax(1))) == {2, 4}
+    assert res.effective_k == 2
+    with pytest.raises(ValueError):
+        fit_nhdp(make_shards(X, community, super_of, cfg), cfg, init_labels=np.full(180, 6))
