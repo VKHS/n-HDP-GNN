@@ -1,0 +1,12 @@
+# what the container images do not need: history, local runs, downloads, caches
+.git
+.github
+runs
+cache
+data
+logs
+outputs
+**/__pycache__
+**/*.pyc
+.pytest_cache
+*.sif

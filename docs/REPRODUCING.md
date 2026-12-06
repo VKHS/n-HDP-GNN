@@ -310,6 +310,17 @@ Not included: EM-GCN, MVPool, H-GCN and GRAND. To report them under this
 protocol, run their authors' code with the same splits and seeds; the split masks
 come from `nhdp_gnn.splits.regime_split`.
 
+## Environment
+
+`requirements/lock-cpu.txt` pins every package of the environment in which this repository's GitHub Actions runs
+train and test (Python 3.12, the CPU build of PyTorch). The `environment` workflow installs what the reproduce workflow
+installs, writes `pip freeze` (artifact `environment-lock`; the committed file is a copy of one, and the run summary
+says whether it is still current), builds `Dockerfile.cpu` and `apptainer.def` with it, and runs the full smoke check
+inside each image. Every run records its own environment in its result (CPU model, instruction sets, library
+versions), so a result made elsewhere can still be traced. The article's environment is not recorded beyond Python
+3.12 and the CPU build of PyTorch, so there is no lock for it. In an image, which has no `.git`, the code commit of a
+run comes from `NHDP_CODE_COMMIT` (a build argument of both images).
+
 ## Hardware notes
 
 * The platform of Tables 9-12 (14 worker nodes, a master host, a 1 GbE switch), an example addressing plan and the tool

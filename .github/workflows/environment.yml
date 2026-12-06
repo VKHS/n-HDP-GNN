@@ -1,0 +1,129 @@
+name: environment
+
+# The pinned CPU environment and the two container images built from it:
+#   lock       installs what the reproduce workflow installs (and the test and figure extras), writes `pip freeze`
+#              as the artifact environment-lock, and says in the run summary whether the committed
+#              requirements/lock-cpu.txt is the same
+#   docker     builds Dockerfile.cpu with that lock and runs the full smoke check in the container
+#   apptainer  builds apptainer.def with that lock and runs the full smoke check in the image
+# Start it by hand (Actions tab, "Run workflow"); pushes to main that change the definitions or the lock start it too.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "Dockerfile.cpu"
+      - "apptainer.def"
+      - "requirements/**"
+      - "pyproject.toml"
+      - ".github/workflows/environment.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: environment-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install torch_geometric ogb pymetis igraph matplotlib pytest pyyaml
+          pip install -e .
+      - name: Freeze
+        run: |
+          mkdir -p lock
+          {
+            echo "# The CPU environment of this repository's GitHub Actions runs, captured by .github/workflows/environment.yml"
+            echo "# on $(date -u +%Y-%m-%d) (commit ${GITHUB_SHA::7}): Python $(python -c 'import platform; print(platform.python_version())') on $(python -c 'import platform; print(platform.platform())')."
+            echo "# pip install --no-deps --extra-index-url https://download.pytorch.org/whl/cpu -r requirements/lock-cpu.txt"
+            echo "# Not the article's environment: the article names Python 3.12 and the CPU build of PyTorch, without versions."
+            pip freeze --all --exclude-editable | grep -v -i -e '^-e ' -e '^nhdp-gnn' -e '^pip==' | LC_ALL=C sort -f
+          } > lock/lock-cpu.txt
+          cat lock/lock-cpu.txt
+          if [ -f requirements/lock-cpu.txt ] && diff <(grep -v '^#' requirements/lock-cpu.txt) <(grep -v '^#' lock/lock-cpu.txt) > lock/diff.txt; then
+            echo "The committed requirements/lock-cpu.txt is the environment of this run." >> "$GITHUB_STEP_SUMMARY"
+          else
+            { echo "The committed requirements/lock-cpu.txt is missing or differs from the environment of this run:"
+              echo '```'; cat lock/diff.txt 2>/dev/null || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: environment-lock
+          path: lock/
+          retention-days: 90
+
+  docker:
+    needs: lock
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: environment-lock
+          path: lock
+      - name: Build
+        run: |
+          cp lock/lock-cpu.txt requirements/lock-cpu.txt
+          docker build -f Dockerfile.cpu --build-arg NHDP_CODE_COMMIT="$GITHUB_SHA" -t n-hdp-gnn:cpu .
+          docker image ls n-hdp-gnn:cpu
+      - name: Smoke check in the container
+        run: |
+          mkdir -p smoke && chmod 777 smoke
+          docker run --rm -v "$PWD/smoke:/out" n-hdp-gnn:cpu python scripts/smoke.py --level full --out /out
+          { echo "### Docker"; cat smoke/report.md; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-docker
+          path: smoke/
+          if-no-files-found: ignore
+          retention-days: 30
+
+  apptainer:
+    needs: lock
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      APPTAINER_VERSION: "1.3.6"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: environment-lock
+          path: lock
+      - name: Install Apptainer
+        run: |
+          wget -q "https://github.com/apptainer/apptainer/releases/download/v${APPTAINER_VERSION}/apptainer_${APPTAINER_VERSION}_amd64.deb"
+          sudo apt-get update -q
+          sudo apt-get install -y -q "./apptainer_${APPTAINER_VERSION}_amd64.deb"
+          apptainer --version
+      - name: Build
+        run: |
+          cp lock/lock-cpu.txt requirements/lock-cpu.txt
+          sudo apptainer build --build-arg NHDP_CODE_COMMIT="$GITHUB_SHA" n-hdp-gnn.sif apptainer.def
+          ls -l n-hdp-gnn.sif
+      - name: Smoke check in the image
+        run: |
+          mkdir -p smoke
+          apptainer run --cleanenv n-hdp-gnn.sif --out "$PWD/smoke"
+          { echo "### Apptainer"; cat smoke/report.md; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-apptainer
+          path: smoke/
+          if-no-files-found: ignore
+          retention-days: 30

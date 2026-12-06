@@ -65,4 +65,17 @@ and variants agree`"):::out
     DT --> DE
   end
 
-  R1 ~~~ R2 ~~~ R3 ~~~ R4
+  subgraph R5["Environment  ·  the pinned packages, and the images built from them"]
+    direction LR
+    EN("`**requirements/lock-cpu.txt**
+Dockerfile.cpu, apptainer.def`"):::chk
+    EW("`**environment.yml**
+by hand and when they change:
+pip freeze, both images built,
+full smoke check inside each`"):::gh
+    EE("`artifacts environment-lock,
+smoke-docker, smoke-apptainer`"):::out
+    EN --> EW --> EE
+  end
+
+  R1 ~~~ R2 ~~~ R3 ~~~ R4 ~~~ R5

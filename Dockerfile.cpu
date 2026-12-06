@@ -1,0 +1,26 @@
+# The CPU environment of this repository's runs, every package pinned by requirements/lock-cpu.txt (captured from a
+# GitHub runner by the environment workflow, which also builds this image and runs the full smoke check in it).
+# It is not the article's environment: the article names Python 3.12 and the CPU build of PyTorch, without versions.
+#
+#   docker build -f Dockerfile.cpu --build-arg NHDP_CODE_COMMIT=$(git rev-parse HEAD) -t n-hdp-gnn:cpu .
+#   docker run --rm n-hdp-gnn:cpu                                   # the smoke check, full level
+#   docker run --rm -v "$PWD/runs:/opt/n-hdp-gnn/runs" -v "$PWD/data:/opt/n-hdp-gnn/data" n-hdp-gnn:cpu \
+#       python -m nhdp_gnn.sweep configs/table1_ablation.toml --workers 4
+#
+# NHDP_CODE_COMMIT is recorded as the code commit of every run made in the container (it has no .git).
+ARG PYTHON_VERSION=3.12
+FROM python:${PYTHON_VERSION}-slim
+
+ARG NHDP_CODE_COMMIT=""
+ENV NHDP_CODE_COMMIT=${NHDP_CODE_COMMIT} \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+WORKDIR /opt/n-hdp-gnn
+COPY requirements/ requirements/
+RUN pip install --no-deps --extra-index-url https://download.pytorch.org/whl/cpu -r requirements/lock-cpu.txt
+COPY . .
+RUN pip install --no-deps -e . && python -c "import torch, torch_geometric, nhdp_gnn; print('torch', torch.__version__, 'pyg', torch_geometric.__version__)"
+
+CMD ["python", "scripts/smoke.py", "--level", "full", "--out", "/tmp/smoke-check"]

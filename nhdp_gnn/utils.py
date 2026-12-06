@@ -18,8 +18,9 @@ import numpy as np
 def code_version() -> dict:
     """Git commit of this package and whether its files differ from it.
 
-    Stored with every run result.  Outside a git checkout the commit falls back to
-    ``$GITHUB_SHA`` and ``code_dirty`` is None.
+    Stored with every run result.  Outside a git checkout (a container image, for instance)
+    the commit falls back to ``$NHDP_CODE_COMMIT``, then to ``$GITHUB_SHA``, and
+    ``code_dirty`` is None.
     """
     here = Path(__file__).resolve().parent
 
@@ -31,7 +32,8 @@ def code_version() -> dict:
             return None
 
     status = git("status", "--porcelain", "--untracked-files=no", "--", ".")
-    return {"code_commit": git("rev-parse", "HEAD") or os.environ.get("GITHUB_SHA"),
+    commit = git("rev-parse", "HEAD") or os.environ.get("NHDP_CODE_COMMIT") or os.environ.get("GITHUB_SHA")
+    return {"code_commit": commit,
             "code_dirty": None if status is None else bool(status)}
 
 

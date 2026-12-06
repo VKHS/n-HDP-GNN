@@ -177,6 +177,9 @@ cython_debug/
 runs/
 cache/
 data/
+# scripts/cluster_campaign.sh: its logs and its two zip files
+/logs/
+/outputs/
 
 # the real host list of a cluster (configs/hosts.example.txt is the template)
 /hosts.txt

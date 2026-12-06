@@ -5,6 +5,10 @@ on:
     branches-ignore: ["reproduce/**", "results/**"]
   pull_request:
 
+concurrency:                 # a newer push to the same branch replaces a run that has not finished
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-latest

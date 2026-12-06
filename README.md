@@ -208,6 +208,18 @@ Cora, CiteSeer, PubMed and Amazon Photo/Computers are read from the original raw
 files (downloaded on first use into `data/`, in PyTorch Geometric's layout), so
 stages A and B run without PyTorch.
 
+The exact environment of this repository's GitHub runs is pinned in
+[`requirements/lock-cpu.txt`](requirements/README.md) (captured from a runner by the `environment` workflow) and built
+into two images that the same workflow checks with the full smoke check: `Dockerfile.cpu` and `apptainer.def` (for
+clusters that run Apptainer). It is this repository's environment, not the article's, which the article does not
+record beyond Python 3.12 and the CPU build of PyTorch.
+
+```bash
+pip install --no-deps --extra-index-url https://download.pytorch.org/whl/cpu -r requirements/lock-cpu.txt && pip install --no-deps -e .
+docker build -f Dockerfile.cpu -t n-hdp-gnn:cpu . && docker run --rm n-hdp-gnn:cpu        # the smoke check
+sudo apptainer build n-hdp-gnn.sif apptainer.def && apptainer run n-hdp-gnn.sif --out smoke-check
+```
+
 ## Quick start
 
 ```bash

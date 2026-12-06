@@ -12,6 +12,10 @@
   as skipped. The reproduce workflow bundles every sweep (artifact `outputs-<sweep>`) and checks the bundle; the new
   `verify` workflow checks a release's bundles; the smoke check gains an `outputs` check (17 checks at the full
   level). The final runs of the tuned comparison save their predictions, and seed 0 of every cell its weights.
+- A pinned environment and two container images: the `environment` workflow captures `pip freeze` of the CI
+  environment (artifact `environment-lock`, copied to `requirements/lock-cpu.txt`), builds `Dockerfile.cpu` and
+  `apptainer.def` from it and runs the full smoke check inside both. Outside a git checkout the code commit of a run
+  comes from `NHDP_CODE_COMMIT`. The `tests` workflow now cancels a superseded run on the same branch.
 - The cluster campaign of Tables 9-12 in one resumable file, `scripts/cluster_campaign.sh`: the inventory of the
   machines, the cluster check at every world size, then every scaling run (ogbn-products and ogbn-proteins, depths 10
   and 30, n-HDP-GNN and GCN and GCNII with the cut edges dropped or exchanged as a halo, METIS and community

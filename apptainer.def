@@ -1,0 +1,40 @@
+# The CPU environment of this repository's runs as an Apptainer image (for clusters that run Apptainer rather than
+# Docker), every package pinned by requirements/lock-cpu.txt. The environment workflow builds it and runs the full
+# smoke check in it. It is not the article's environment: the article names Python 3.12 and the CPU build of
+# PyTorch, without versions.
+#
+#   sudo apptainer build --build-arg NHDP_CODE_COMMIT=$(git rev-parse HEAD) n-hdp-gnn.sif apptainer.def
+#   apptainer run n-hdp-gnn.sif --out smoke-check                # the smoke check, full level, into ./smoke-check
+#   apptainer exec n-hdp-gnn.sif python -m nhdp_gnn.sweep /opt/n-hdp-gnn/configs/table1_ablation.toml \
+#       --set out_dir=runs/table1_ablation --set cache_dir=cache --set root=data
+#
+# The repository is copied to /opt/n-hdp-gnn (read-only in the image); runs write where the paths point, normally
+# the current directory, which Apptainer binds. NHDP_CODE_COMMIT is recorded as the code commit of every run.
+Bootstrap: docker
+From: python:{{ PYTHON_VERSION }}-slim
+
+%arguments
+    PYTHON_VERSION=3.12
+    NHDP_CODE_COMMIT=
+
+%files
+    . /opt/n-hdp-gnn
+
+%post
+    export PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+    cd /opt/n-hdp-gnn
+    rm -rf .git runs cache data logs outputs
+    pip install --no-deps --extra-index-url https://download.pytorch.org/whl/cpu -r requirements/lock-cpu.txt
+    pip install --no-deps -e .
+    python -c "import torch, torch_geometric, nhdp_gnn; print('torch', torch.__version__, 'pyg', torch_geometric.__version__)"
+
+%environment
+    export NHDP_CODE_COMMIT={{ NHDP_CODE_COMMIT }}
+    export PYTHONDONTWRITEBYTECODE=1
+
+%runscript
+    exec python /opt/n-hdp-gnn/scripts/smoke.py --level full "$@"
+
+%labels
+    org.opencontainers.image.source https://github.com/VKHS/n-HDP-GNN
+    org.opencontainers.image.description n-HDP-GNN CPU environment (requirements/lock-cpu.txt)
