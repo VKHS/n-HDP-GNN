@@ -279,6 +279,52 @@ trains the same models in one process. Every run is a distributed run of `num_pa
 Its timings come from processes that share one machine's cores and are not network timings; a time on the 14-node
 testbed needs the cluster ([CLUSTER.md](CLUSTER.md)).
 
+**Measured.** [results/comm_study](../results/comm_study/README.md) holds 1,617 of the 1,620 runs (workflow run
+[47685500236](https://github.com/VKHS/n-HDP-GNN/actions/runs/47685500236); the runs of seed 0 on Cora and Computers
+come from the pilot, [47678017125](https://github.com/VKHS/n-HDP-GNN/actions/runs/47678017125)). The three that
+failed are n-HDP-GNN with the Louvain gate on PubMed at 14 random parts, over the 13 GB memory budget.
+[results/comm_reference](../results/comm_reference/README.md) holds all 90 one-process runs. Test accuracy at 14
+parts minus the same model's accuracy in one process, in points, averaged over the five graphs (three seeds each),
+with the lowest and highest graph in brackets:
+
+| arm | random partition | METIS | community |
+|---|---|---|---|
+| GCN, cut edges dropped | -3.56 (-10.00 to -0.81) | +0.16 (-1.11 to +2.27) | -0.30 (-2.04 to +1.79) |
+| GCN, halo exchanged | +0.04 (-0.30 to +0.37) | -0.18 (-0.55 to +0.15) | +0.03 (-0.15 to +0.12) |
+| GAT, cut edges dropped | -4.93 (-11.42 to -0.20) | -0.48 (-1.48 to +0.68) | -0.90 (-2.41 to +0.28) |
+| GAT, halo exchanged | -0.06 (-0.55 to +0.38) | +0.00 (-0.80 to +0.47) | +0.23 (-0.20 to +0.68) |
+| GCNII, cut edges dropped | -5.03 (-10.25 to -1.71) | +0.20 (-0.61 to +2.08) | -0.03 (-0.86 to +1.70) |
+| GCNII, halo exchanged | +0.19 (-0.20 to +0.62) | +0.33 (-0.35 to +0.99) | +0.15 (-0.35 to +1.17) |
+| n-HDP-GNN (gate from the n-HDP) | -2.32 (-3.89 to -0.85) | +1.05 (+0.09 to +2.47) | +0.59 (+0.04 to +0.90) |
+| n-HDP-GNN without the gate | -4.77 (-10.43 to -0.87) | -0.74 (-1.46 to +0.05) | -1.20 (-2.47 to -0.35) |
+| n-HDP-GNN with a hard Louvain gate | -4.95 (-8.09 to -2.77), 4 graphs | -0.91 (-1.81 to +0.29) | -0.75 (-1.30 to -0.08) |
+
+Exchanging the halo keeps the accuracy of one process: -0.18 to +0.33 points on average, within 1.2 points on every
+graph. Dropping the cut edges costs GCN, GAT and GCNII 3.6 to 5.0 points on average under a random partition (up to
+11.4 on one graph), and -0.90 to +0.20 on average under METIS and community partitions. n-HDP-GNN, which always
+drops them, loses 2.32 points under a random partition and ends above its one-process accuracy under METIS (+1.05)
+and community (+0.59) partitions; without the gate or with the hard Louvain gate it ends below it on average under
+every partition.
+
+Bytes each rank sends per training step at 14 parts: GCN with the cut edges dropped sends only the gradient
+all-reduce, which grows with the number of input features; the halo arms of GCN, GAT and GCNII send this many times
+as much:
+
+| graph | KiB, GCN with cut edges dropped (METIS) | halo / dropped, random | halo / dropped, METIS | halo / dropped, community |
+|---|---|---|---|---|
+| Cora | 669 | 1.39-1.43 | 1.05-1.06 | 1.06-1.06 |
+| CiteSeer | 1,723 | 1.14-1.15 | 1.01-1.01 | 1.01-1.01 |
+| PubMed | 234 | 7.85-9.59 | 2.09-2.36 | 2.31-2.64 |
+| Photo | 350 | 7.05-8.07 | 2.15-2.34 | 2.12-2.31 |
+| Computers | 361 | 11.65-13.40 | 3.68-4.12 | 3.74-4.19 |
+
+On Cora and CiteSeer the halo adds 1 to 43 % to the all-reduce; on PubMed, Photo and Computers it multiplies the
+bytes by 2.1 to 4.2 under METIS and community partitions and by 7 to 13 under a random one.
+
+![Test accuracy against the KiB each rank sends per training step at 14 parts, for every arm, graph and partition, with the one-process accuracy as ticks on the right edge](images/comm_tradeoff.png)
+
+![Test accuracy against the number of parts under the METIS partition, for every arm and graph, from one process to 14 parts](images/comm_parts.png)
+
 ## Protocol
 
 * **Regimes** (`nhdp_gnn/splits.py`):

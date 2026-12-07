@@ -94,11 +94,19 @@ def _marker_kw(arm: str, size: float) -> dict:
 
 
 def _plain_log_ticks(ax) -> None:
-    """Log axis labelled with plain numbers at 1, 2 and 5 times the powers of ten (no 3 x 10^2 clutter)."""
-    from matplotlib.ticker import FuncFormatter, LogLocator, NullFormatter
+    """Log axis labelled with plain numbers: 1, 2 and 5 times the powers of ten in view, or, where fewer than two of
+    those fall in view (a range of less than about a decade), three or four evenly spaced round numbers."""
+    from matplotlib.ticker import FixedLocator, FuncFormatter, MaxNLocator, NullFormatter, NullLocator
 
-    ax.xaxis.set_major_locator(LogLocator(base=10, subs=(1.0, 2.0, 5.0)))
+    lo, hi = ax.get_xlim()
+    nice = [m * 10.0 ** e for e in range(int(np.floor(np.log10(lo))), int(np.ceil(np.log10(hi))) + 1)
+            for m in (1.0, 2.0, 5.0)]
+    ticks = [t for t in nice if lo <= t <= hi]
+    if len(ticks) < 2:
+        ticks = [t for t in MaxNLocator(nbins=3, steps=[1, 2, 2.5, 5, 10]).tick_values(lo, hi) if lo <= t <= hi]
+    ax.xaxis.set_major_locator(FixedLocator(ticks))
     ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+    ax.xaxis.set_minor_locator(NullLocator())
     ax.xaxis.set_minor_formatter(NullFormatter())
 
 
@@ -130,8 +138,8 @@ def tradeoff_figure(cells: dict, refs: dict, parts: int, out: Path) -> Path | No
                                 xytext=(1.06, np.mean(vals)), textcoords=("axes fraction", "data"),
                                 arrowprops={"arrowstyle": "-", "color": COLOUR[family(arm)], "lw": 2.2})
             ax.set_xscale("log")
-            _plain_log_ticks(ax)
             ax.margins(0.08)
+            _plain_log_ticks(ax)
             ax.grid(True, which="major", axis="y", color="#e5e5e5", lw=0.6)
             if i == 0:
                 ax.set_title(NAMES[d], fontweight="bold")

@@ -1,0 +1,62 @@
+{
+  "sweep": "configs/comm_study.toml",
+  "name": "comm_study",
+  "only": {},
+  "overrides": {},
+  "expected": 1620,
+  "completed": 1617,
+  "failed": 3,
+  "failed_by_reason": {
+    "memory": 3
+  },
+  "missing": 0,
+  "failed_keys": [
+    "3f73103ead87",
+    "8b04aac55de4",
+    "f1b2e336d5c4"
+  ],
+  "missing_keys": [],
+  "code_commits": [
+    "66270525eaf5bd3cbaf19a7238233ef6655d5546",
+    "7437ee83b995f2c576f38cf6bec2ea1bd9bc329a"
+  ],
+  "base": {
+    "regime": "full",
+    "hidden": 64,
+    "heads": 4,
+    "epochs": 500,
+    "patience": 100,
+    "lr": 0.005,
+    "weight_decay": 0.0005,
+    "depth": 2,
+    "aux_weight": 0.0,
+    "norm": "layer",
+    "diagnostics": false,
+    "layer_profile": false
+  },
+  "grid": {
+    "dataset": [
+      "cora",
+      "citeseer",
+      "pubmed",
+      "photo",
+      "computers"
+    ],
+    "num_parts": [
+      2,
+      4,
+      8,
+      14
+    ],
+    "partition": [
+      "random",
+      "metis",
+      "community"
+    ],
+    "seed": [
+      0,
+      1,
+      2
+    ]
+  }
+}
