@@ -1,6 +1,6 @@
 # tuned_search
 
-Sweep `configs/tuned_search.toml`: 2400 runs expected, 1307 completed, 21 failed (12 memory, 9 time), 1072 missing.
+Sweep `configs/tuned_search.toml`: 2400 runs expected, 1322 completed, 22 failed (12 memory, 10 time), 1056 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
@@ -59,7 +59,7 @@ Code commit(s) of the runs: 19cbc3dbfd489724f16a7dbce5e369f1ad5d36b4
 | dropedge / trial-14 | 77.03 (n=1) | 74.17 (n=1) |  |
 | dropedge / trial-15 | 77.18 (n=1) | 65.32 (n=1) | 23.72 (n=1) |
 | dropedge / trial-16 | 77.03 (n=1) |  |  |
-| dropedge / trial-17 | 76.88 (n=1) |  |  |
+| dropedge / trial-17 | 76.88 (n=1) |  | 37.69 (n=1) |
 | dropedge / trial-18 | 77.03 (n=1) |  |  |
 | dropedge / trial-19 | 77.18 (n=1) | 73.12 (n=1) | 31.23 (n=1) |
 | dropedge / trial-20 | 77.18 (n=1) | 74.47 (n=1) |  |
@@ -88,6 +88,7 @@ Code commit(s) of the runs: 19cbc3dbfd489724f16a7dbce5e369f1ad5d36b4
 | gcn / trial-03 | 76.73 (n=1) |  | 69.67 (n=1) |
 | gcn / trial-04 | 77.63 (n=1) |  | 33.33 (n=1) |
 | gcn / trial-05 | 77.18 (n=1) | 74.32 (n=1) |  |
+| gcn / trial-07 |  | 72.22 (n=1) |  |
 | gcn / trial-08 |  |  | 21.02 (n=1) |
 | gcn / trial-09 | 77.63 (n=1) | 70.72 (n=1) |  |
 | gcn / trial-10 | 76.88 (n=1) |  |  |
@@ -102,6 +103,7 @@ Code commit(s) of the runs: 19cbc3dbfd489724f16a7dbce5e369f1ad5d36b4
 | gcnii / trial-03 | 74.92 (n=1) |  | 72.67 (n=1) |
 | gcnii / trial-04 | 77.78 (n=1) |  | 77.48 (n=1) |
 | gcnii / trial-05 | 76.88 (n=1) | 76.88 (n=1) |  |
+| gcnii / trial-07 |  | 73.87 (n=1) |  |
 | gcnii / trial-08 |  |  | 77.18 (n=1) |
 | gcnii / trial-09 | 75.83 (n=1) | 74.77 (n=1) |  |
 | gcnii / trial-10 | 75.83 (n=1) |  |  |
@@ -176,7 +178,7 @@ Code commit(s) of the runs: 19cbc3dbfd489724f16a7dbce5e369f1ad5d36b4
 | sgc / trial-14 | 76.58 (n=1) | 73.87 (n=1) |  |
 | sgc / trial-15 | 75.68 (n=1) | 73.87 (n=1) | 72.97 (n=1) |
 | sgc / trial-16 | 76.58 (n=1) |  |  |
-| sgc / trial-17 | 76.58 (n=1) |  |  |
+| sgc / trial-17 | 76.58 (n=1) |  | 73.57 (n=1) |
 | sgc / trial-18 | 76.58 (n=1) |  |  |
 | sgc / trial-19 | 76.58 (n=1) | 74.32 (n=1) | 73.57 (n=1) |
 | sgc / trial-20 | 75.23 (n=1) | 73.87 (n=1) |  |
@@ -230,7 +232,7 @@ Code commit(s) of the runs: 19cbc3dbfd489724f16a7dbce5e369f1ad5d36b4
 | dropedge / trial-14 | 88.38 (n=1) | 82.84 (n=1) |  |
 | dropedge / trial-15 | 86.90 (n=1) | 73.25 (n=1) | 30.26 (n=1) |
 | dropedge / trial-16 | 88.56 (n=1) |  |  |
-| dropedge / trial-17 | 88.38 (n=1) |  |  |
+| dropedge / trial-17 | 88.38 (n=1) |  | 30.26 (n=1) |
 | dropedge / trial-18 | 88.19 (n=1) |  |  |
 | dropedge / trial-19 | 88.38 (n=1) | 85.06 (n=1) | 42.62 (n=1) |
 | dropedge / trial-20 | 87.64 (n=1) | 84.32 (n=1) |  |
@@ -259,6 +261,7 @@ Code commit(s) of the runs: 19cbc3dbfd489724f16a7dbce5e369f1ad5d36b4
 | gcn / trial-03 | 86.72 (n=1) |  | 76.57 (n=1) |
 | gcn / trial-04 | 87.45 (n=1) |  | 45.20 (n=1) |
 | gcn / trial-05 | 87.27 (n=1) | 83.39 (n=1) |  |
+| gcn / trial-07 |  | 83.58 (n=1) |  |
 | gcn / trial-08 |  |  | 41.51 (n=1) |
 | gcn / trial-09 | 87.64 (n=1) | 81.73 (n=1) |  |
 | gcn / trial-10 | 87.64 (n=1) |  |  |
@@ -273,6 +276,7 @@ Code commit(s) of the runs: 19cbc3dbfd489724f16a7dbce5e369f1ad5d36b4
 | gcnii / trial-03 | 85.61 (n=1) |  | 81.73 (n=1) |
 | gcnii / trial-04 | 86.35 (n=1) |  | 87.08 (n=1) |
 | gcnii / trial-05 | 87.08 (n=1) | 88.01 (n=1) |  |
+| gcnii / trial-07 |  | 85.61 (n=1) |  |
 | gcnii / trial-08 |  |  | 85.79 (n=1) |
 | gcnii / trial-09 | 86.53 (n=1) | 87.08 (n=1) |  |
 | gcnii / trial-10 | 85.79 (n=1) |  |  |
@@ -347,7 +351,7 @@ Code commit(s) of the runs: 19cbc3dbfd489724f16a7dbce5e369f1ad5d36b4
 | sgc / trial-14 | 53.51 (n=1) | 50.74 (n=1) |  |
 | sgc / trial-15 | 53.69 (n=1) | 50.55 (n=1) | 43.54 (n=1) |
 | sgc / trial-16 | 53.69 (n=1) |  |  |
-| sgc / trial-17 | 53.51 (n=1) |  |  |
+| sgc / trial-17 | 53.51 (n=1) |  | 43.54 (n=1) |
 | sgc / trial-18 | 86.35 (n=1) |  |  |
 | sgc / trial-19 | 53.51 (n=1) | 50.55 (n=1) | 43.54 (n=1) |
 | sgc / trial-20 | 53.87 (n=1) | 51.29 (n=1) |  |
@@ -401,7 +405,7 @@ Code commit(s) of the runs: 19cbc3dbfd489724f16a7dbce5e369f1ad5d36b4
 | dropedge / trial-14 | 91.44 (n=1) | 88.56 (n=1) |  |
 | dropedge / trial-15 | 88.50 (n=1) | 82.88 (n=1) | 25.36 (n=1) |
 | dropedge / trial-16 | 93.73 (n=1) |  |  |
-| dropedge / trial-17 | 93.40 (n=1) |  |  |
+| dropedge / trial-17 | 93.40 (n=1) |  | 61.96 (n=1) |
 | dropedge / trial-18 | 94.12 (n=1) |  |  |
 | dropedge / trial-19 | 93.59 (n=1) | 80.78 (n=1) | 72.35 (n=1) |
 | dropedge / trial-20 | 89.41 (n=1) | 89.35 (n=1) |  |
@@ -430,6 +434,7 @@ Code commit(s) of the runs: 19cbc3dbfd489724f16a7dbce5e369f1ad5d36b4
 | gcn / trial-03 | 88.50 (n=1) |  | 74.71 (n=1) |
 | gcn / trial-04 | 93.01 (n=1) |  | 61.96 (n=1) |
 | gcn / trial-05 | 93.14 (n=1) | 74.44 (n=1) |  |
+| gcn / trial-07 |  | 84.58 (n=1) |  |
 | gcn / trial-08 |  |  | 36.41 (n=1) |
 | gcn / trial-09 | 94.12 (n=1) | 67.12 (n=1) |  |
 | gcn / trial-10 | 93.20 (n=1) |  |  |
@@ -444,6 +449,7 @@ Code commit(s) of the runs: 19cbc3dbfd489724f16a7dbce5e369f1ad5d36b4
 | gcnii / trial-03 | 92.09 (n=1) |  | 74.58 (n=1) |
 | gcnii / trial-04 | 94.12 (n=1) |  | 92.48 (n=1) |
 | gcnii / trial-05 | 94.18 (n=1) | 93.92 (n=1) |  |
+| gcnii / trial-07 |  | 81.76 (n=1) |  |
 | gcnii / trial-08 |  |  | 86.54 (n=1) |
 | gcnii / trial-09 | 94.64 (n=1) | 94.58 (n=1) |  |
 | gcnii / trial-10 | 94.31 (n=1) |  |  |
@@ -518,7 +524,7 @@ Code commit(s) of the runs: 19cbc3dbfd489724f16a7dbce5e369f1ad5d36b4
 | sgc / trial-14 | 50.26 (n=1) | 25.36 (n=1) |  |
 | sgc / trial-15 | 25.69 (n=1) | 25.36 (n=1) | 25.36 (n=1) |
 | sgc / trial-16 | 65.69 (n=1) |  |  |
-| sgc / trial-17 | 63.27 (n=1) |  |  |
+| sgc / trial-17 | 63.27 (n=1) |  | failed: 1 time |
 | sgc / trial-18 | 83.27 (n=1) |  |  |
 | sgc / trial-19 | 57.58 (n=1) | 25.36 (n=1) | failed: 1 time |
 | sgc / trial-20 | 25.56 (n=1) | 25.36 (n=1) |  |
@@ -572,7 +578,7 @@ Code commit(s) of the runs: 19cbc3dbfd489724f16a7dbce5e369f1ad5d36b4
 | dropedge / trial-14 | 88.26 (n=1) | 85.90 (n=1) |  |
 | dropedge / trial-15 | 86.49 (n=1) | 82.91 (n=1) | 41.58 (n=1) |
 | dropedge / trial-16 | 89.17 (n=1) |  |  |
-| dropedge / trial-17 | 88.77 (n=1) |  |  |
+| dropedge / trial-17 | 88.77 (n=1) |  | 47.54 (n=1) |
 | dropedge / trial-18 | 89.50 (n=1) |  |  |
 | dropedge / trial-19 | 89.20 (n=1) | 84.56 (n=1) | 44.12 (n=1) |
 | dropedge / trial-20 | 87.15 (n=1) | 84.74 (n=1) |  |
@@ -601,6 +607,7 @@ Code commit(s) of the runs: 19cbc3dbfd489724f16a7dbce5e369f1ad5d36b4
 | gcn / trial-03 | 86.59 (n=1) |  | 59.51 (n=1) |
 | gcn / trial-04 | 88.44 (n=1) |  | 43.76 (n=1) |
 | gcn / trial-05 | 88.29 (n=1) | 84.63 (n=1) |  |
+| gcn / trial-07 |  | 84.36 (n=1) |  |
 | gcn / trial-08 |  |  | 76.67 (n=1) |
 | gcn / trial-09 | 88.87 (n=1) | 84.20 (n=1) |  |
 | gcn / trial-10 | 88.34 (n=1) |  |  |
@@ -615,6 +622,7 @@ Code commit(s) of the runs: 19cbc3dbfd489724f16a7dbce5e369f1ad5d36b4
 | gcnii / trial-03 | 88.16 (n=1) |  | 83.75 (n=1) |
 | gcnii / trial-04 | 89.83 (n=1) |  | 90.01 (n=1) |
 | gcnii / trial-05 | 89.68 (n=1) | 89.48 (n=1) |  |
+| gcnii / trial-07 |  | 89.58 (n=1) |  |
 | gcnii / trial-08 |  |  | 88.54 (n=1) |
 | gcnii / trial-09 | 90.37 (n=1) | 90.72 (n=1) |  |
 | gcnii / trial-10 | 89.76 (n=1) |  |  |
@@ -689,7 +697,7 @@ Code commit(s) of the runs: 19cbc3dbfd489724f16a7dbce5e369f1ad5d36b4
 | sgc / trial-14 | 81.97 (n=1) | 77.89 (n=1) |  |
 | sgc / trial-15 | 77.36 (n=1) | 71.83 (n=1) | 63.46 (n=1) |
 | sgc / trial-16 | 83.52 (n=1) |  |  |
-| sgc / trial-17 | 83.49 (n=1) |  |  |
+| sgc / trial-17 | 83.49 (n=1) |  | 75.58 (n=1) |
 | sgc / trial-18 | 84.66 (n=1) |  |  |
 | sgc / trial-19 | 83.06 (n=1) | 79.26 (n=1) | failed: 1 time |
 | sgc / trial-20 | 75.38 (n=1) | 69.78 (n=1) |  |
@@ -710,6 +718,7 @@ Code commit(s) of the runs: 19cbc3dbfd489724f16a7dbce5e369f1ad5d36b4
 | e62091c50858 | photo | graphunet | trial-14 | 2 | 0 | memory | exceeded the 13 GB memory budget while running alone (13344 MB) |
 | d96076bf6c66 | photo | graphunet | trial-14 | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13483 MB) |
 | 7bf415c1b436 | photo | graphunet | trial-18 | 2 | 0 | memory | exceeded the 13 GB memory budget while running alone (13405 MB) |
+| 359e9aeda7e0 | photo | sgc | trial-17 | 30 | 0 | time | stopped after 103 epochs (83.1 min): early stopping needs at least 100 more epochs at >= 40.3 s each, i.e. at least 150 min of training, more than the 150-minut... |
 | a723b263cb61 | photo | sgc | trial-19 | 30 | 0 | time | stopped after 98 epochs (112.5 min): early stopping needs at least 100 more epochs at >= 56.2 s each, i.e. at least 206 min of training, more than the 150-minut... |
 | 4f75884d6889 | pubmed | graphunet | trial-01 | 10 | 0 | time | stopped after 1 epochs (1.8 min): early stopping needs at least 100 more epochs at >= 110.1 s each, i.e. at least 185 min of training, more than the 150-minute ... |
 | 7526915109ce | pubmed | graphunet | trial-07 | 10 | 0 | time | stopped after 1 epochs (1.7 min): early stopping needs at least 100 more epochs at >= 100.0 s each, i.e. at least 168 min of training, more than the 150-minute ... |
@@ -741,7 +750,6 @@ Not attempted, or stopped by the job's deadline.
 | 031a24d2b010 | cora | gcn | trial-03 | 10 | 0 |
 | 2b74d8af41e5 | cora | gcn | trial-04 | 10 | 0 |
 | 833db1534114 | cora | gcn | trial-06 | 10 | 0 |
-| 5b9677757e13 | cora | gcn | trial-07 | 10 | 0 |
 | 22fc61a80fda | cora | gcn | trial-08 | 10 | 0 |
 | 0f3b230f9d8a | cora | gcn | trial-10 | 10 | 0 |
 | 5eba975445ff | cora | gcn | trial-12 | 10 | 0 |
@@ -808,7 +816,6 @@ Not attempted, or stopped by the job's deadline.
 | 64186718ef9b | cora | sgc | trial-13 | 30 | 0 |
 | 441b5034d7de | cora | sgc | trial-14 | 30 | 0 |
 | c947dc9042d0 | cora | sgc | trial-16 | 30 | 0 |
-| bc5f7354c3b5 | cora | sgc | trial-17 | 30 | 0 |
 | e5c4a3a1b7a4 | cora | sgc | trial-18 | 30 | 0 |
 | dfe24aaf8f39 | cora | sgc | trial-20 | 30 | 0 |
 | d71a8366fff6 | cora | appnp | trial-02 | 2 | 0 |
@@ -875,7 +882,6 @@ Not attempted, or stopped by the job's deadline.
 | a70785dd07ba | cora | gcnii | trial-03 | 10 | 0 |
 | ab234e36ffe8 | cora | gcnii | trial-04 | 10 | 0 |
 | be0ad76eed8e | cora | gcnii | trial-06 | 10 | 0 |
-| 57d6e23cc1e3 | cora | gcnii | trial-07 | 10 | 0 |
 | 6d1834c1a3e7 | cora | gcnii | trial-08 | 10 | 0 |
 | 777fa0bd31db | cora | gcnii | trial-10 | 10 | 0 |
 | a8ae1c7d0af3 | cora | gcnii | trial-12 | 10 | 0 |
@@ -942,7 +948,6 @@ Not attempted, or stopped by the job's deadline.
 | 4a571b3dd5db | cora | dropedge | trial-13 | 30 | 0 |
 | 3c6b4b15de64 | cora | dropedge | trial-14 | 30 | 0 |
 | 36068e692483 | cora | dropedge | trial-16 | 30 | 0 |
-| c45b5af121f8 | cora | dropedge | trial-17 | 30 | 0 |
 | 2b0fc880d4b0 | cora | dropedge | trial-18 | 30 | 0 |
 | 00ca83ae2160 | cora | dropedge | trial-20 | 30 | 0 |
 | 34ca5fda8a12 | cora | graphunet | trial-02 | 2 | 0 |
@@ -1009,7 +1014,6 @@ Not attempted, or stopped by the job's deadline.
 | 898e4513b2c4 | citeseer | gcn | trial-03 | 10 | 0 |
 | 20deebbd5607 | citeseer | gcn | trial-04 | 10 | 0 |
 | 74e0b3bc2ba8 | citeseer | gcn | trial-06 | 10 | 0 |
-| 506579197d24 | citeseer | gcn | trial-07 | 10 | 0 |
 | 98be60a6bd17 | citeseer | gcn | trial-08 | 10 | 0 |
 | 33297541b07a | citeseer | gcn | trial-10 | 10 | 0 |
 | 315892de5d7d | citeseer | gcn | trial-12 | 10 | 0 |
@@ -1076,7 +1080,6 @@ Not attempted, or stopped by the job's deadline.
 | a1977d7f65d9 | citeseer | sgc | trial-13 | 30 | 0 |
 | 34c8fc7e704a | citeseer | sgc | trial-14 | 30 | 0 |
 | fa6a9a125038 | citeseer | sgc | trial-16 | 30 | 0 |
-| 2ca05ffe382e | citeseer | sgc | trial-17 | 30 | 0 |
 | d2280a70414d | citeseer | sgc | trial-18 | 30 | 0 |
 | a4c6431c4a90 | citeseer | sgc | trial-20 | 30 | 0 |
 | 091f00a54814 | citeseer | appnp | trial-02 | 2 | 0 |
@@ -1143,7 +1146,6 @@ Not attempted, or stopped by the job's deadline.
 | a2741088a113 | citeseer | gcnii | trial-03 | 10 | 0 |
 | 88f23a025bf4 | citeseer | gcnii | trial-04 | 10 | 0 |
 | 3bb627604c1d | citeseer | gcnii | trial-06 | 10 | 0 |
-| cfca68e67ab4 | citeseer | gcnii | trial-07 | 10 | 0 |
 | d679e2d4db76 | citeseer | gcnii | trial-08 | 10 | 0 |
 | 0517ea0a88fe | citeseer | gcnii | trial-10 | 10 | 0 |
 | af549e12c5b7 | citeseer | gcnii | trial-12 | 10 | 0 |
@@ -1210,7 +1212,6 @@ Not attempted, or stopped by the job's deadline.
 | fd5448621c1b | citeseer | dropedge | trial-13 | 30 | 0 |
 | 1f47ea60a0f9 | citeseer | dropedge | trial-14 | 30 | 0 |
 | c5a4690733e0 | citeseer | dropedge | trial-16 | 30 | 0 |
-| d2d8f27455f4 | citeseer | dropedge | trial-17 | 30 | 0 |
 | 5f81b585e831 | citeseer | dropedge | trial-18 | 30 | 0 |
 | 1921eb4751d6 | citeseer | dropedge | trial-20 | 30 | 0 |
 | 9ad6290a66e4 | citeseer | graphunet | trial-02 | 2 | 0 |
@@ -1277,7 +1278,6 @@ Not attempted, or stopped by the job's deadline.
 | 405d94cf10c8 | pubmed | gcn | trial-03 | 10 | 0 |
 | c51ae4c35f4c | pubmed | gcn | trial-04 | 10 | 0 |
 | b1c2dd0afa25 | pubmed | gcn | trial-06 | 10 | 0 |
-| 6e65b755e156 | pubmed | gcn | trial-07 | 10 | 0 |
 | 4c34b458895d | pubmed | gcn | trial-08 | 10 | 0 |
 | f82c3ce29beb | pubmed | gcn | trial-10 | 10 | 0 |
 | 4cdaf446ba26 | pubmed | gcn | trial-12 | 10 | 0 |
@@ -1344,7 +1344,6 @@ Not attempted, or stopped by the job's deadline.
 | 7200f50afbc3 | pubmed | sgc | trial-13 | 30 | 0 |
 | c8f69d171734 | pubmed | sgc | trial-14 | 30 | 0 |
 | 41f2504b885d | pubmed | sgc | trial-16 | 30 | 0 |
-| cc58297e59e7 | pubmed | sgc | trial-17 | 30 | 0 |
 | a7cc0e9f814e | pubmed | sgc | trial-18 | 30 | 0 |
 | b69f59e336c8 | pubmed | sgc | trial-20 | 30 | 0 |
 | 428d40587ef8 | pubmed | appnp | trial-02 | 2 | 0 |
@@ -1411,7 +1410,6 @@ Not attempted, or stopped by the job's deadline.
 | f89fcbb21e8d | pubmed | gcnii | trial-03 | 10 | 0 |
 | 7011c0d28dfb | pubmed | gcnii | trial-04 | 10 | 0 |
 | 13417e05b7a9 | pubmed | gcnii | trial-06 | 10 | 0 |
-| 46b70ea415d8 | pubmed | gcnii | trial-07 | 10 | 0 |
 | b36072e7548d | pubmed | gcnii | trial-08 | 10 | 0 |
 | fb1fbefa5a09 | pubmed | gcnii | trial-10 | 10 | 0 |
 | bdec924919e7 | pubmed | gcnii | trial-12 | 10 | 0 |
@@ -1478,7 +1476,6 @@ Not attempted, or stopped by the job's deadline.
 | 88756c8d003b | pubmed | dropedge | trial-13 | 30 | 0 |
 | 3169ec281c07 | pubmed | dropedge | trial-14 | 30 | 0 |
 | 592cdc0adc5f | pubmed | dropedge | trial-16 | 30 | 0 |
-| c9aec008bec8 | pubmed | dropedge | trial-17 | 30 | 0 |
 | a996fc54492c | pubmed | dropedge | trial-18 | 30 | 0 |
 | d22b6f9515a0 | pubmed | dropedge | trial-20 | 30 | 0 |
 | eabdca102a4b | pubmed | graphunet | trial-02 | 2 | 0 |
@@ -1545,7 +1542,6 @@ Not attempted, or stopped by the job's deadline.
 | 36d8f3e48229 | photo | gcn | trial-03 | 10 | 0 |
 | 0cc2b20dbbf2 | photo | gcn | trial-04 | 10 | 0 |
 | affa68ff4d0b | photo | gcn | trial-06 | 10 | 0 |
-| 1b8e1ada25f8 | photo | gcn | trial-07 | 10 | 0 |
 | 6ddd2dafdfd0 | photo | gcn | trial-08 | 10 | 0 |
 | 80c60751095a | photo | gcn | trial-10 | 10 | 0 |
 | b293a0aff045 | photo | gcn | trial-12 | 10 | 0 |
@@ -1612,7 +1608,6 @@ Not attempted, or stopped by the job's deadline.
 | 40c96c276dbf | photo | sgc | trial-13 | 30 | 0 |
 | 14961aa3e9b7 | photo | sgc | trial-14 | 30 | 0 |
 | 8feec1345eeb | photo | sgc | trial-16 | 30 | 0 |
-| 359e9aeda7e0 | photo | sgc | trial-17 | 30 | 0 |
 | ab90c82434b0 | photo | sgc | trial-18 | 30 | 0 |
 | e3d4faa21a4d | photo | sgc | trial-20 | 30 | 0 |
 | 0b1c6c71f90a | photo | appnp | trial-02 | 2 | 0 |
@@ -1679,7 +1674,6 @@ Not attempted, or stopped by the job's deadline.
 | 31b1b2fcf82b | photo | gcnii | trial-03 | 10 | 0 |
 | 91f61fc7b443 | photo | gcnii | trial-04 | 10 | 0 |
 | ef8ab510f3e8 | photo | gcnii | trial-06 | 10 | 0 |
-| 2d8aa55bcafd | photo | gcnii | trial-07 | 10 | 0 |
 | db22d8b3aa21 | photo | gcnii | trial-08 | 10 | 0 |
 | b231797d5243 | photo | gcnii | trial-10 | 10 | 0 |
 | 04a280db6572 | photo | gcnii | trial-12 | 10 | 0 |
@@ -1746,7 +1740,6 @@ Not attempted, or stopped by the job's deadline.
 | 4cd4196e303d | photo | dropedge | trial-13 | 30 | 0 |
 | bc3c439b5884 | photo | dropedge | trial-14 | 30 | 0 |
 | 46f0973f44b6 | photo | dropedge | trial-16 | 30 | 0 |
-| 6fd35b837869 | photo | dropedge | trial-17 | 30 | 0 |
 | db28df2981fb | photo | dropedge | trial-18 | 30 | 0 |
 | fe1e08716f60 | photo | dropedge | trial-20 | 30 | 0 |
 | 8373ba0a14d1 | photo | graphunet | trial-02 | 2 | 0 |
