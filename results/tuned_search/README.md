@@ -1,0 +1,997 @@
+# tuned_search
+
+Sweep `configs/tuned_search.toml`: 2400 runs expected, 2240 completed, 160 failed (40 diverged, 76 memory, 44 time), 0 missing.
+
+Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
+
+Failed runs are counted per cell by reason: *diverged*: the selected model gave non-finite outputs (NaN or infinity); *memory*: the run needed more memory than the budget while running alone; *time*: training provably needed more than the time limit (or the run exceeded the wall-clock limit).
+
+Code commit(s) of the runs: 19cbc3dbfd489724f16a7dbce5e369f1ad5d36b4
+
+## val
+
+**citeseer** -- val
+
+| model / tag | 2 | 10 | 30 |
+|---|---|---|---|
+| appnp / trial-01 | 77.03 (n=1) | 76.88 (n=1) | 76.88 (n=1) |
+| appnp / trial-02 | 77.48 (n=1) | 77.18 (n=1) | 77.18 (n=1) |
+| appnp / trial-03 | 76.28 (n=1) | 75.68 (n=1) | 75.08 (n=1) |
+| appnp / trial-04 | 77.33 (n=1) | 77.33 (n=1) | 77.33 (n=1) |
+| appnp / trial-05 | 77.93 (n=1) | 77.93 (n=1) | 77.93 (n=1) |
+| appnp / trial-06 | 76.43 (n=1) | 76.43 (n=1) | 75.98 (n=1) |
+| appnp / trial-07 | 77.48 (n=1) | 77.03 (n=1) | 76.88 (n=1) |
+| appnp / trial-08 | 77.18 (n=1) | 77.03 (n=1) | 77.03 (n=1) |
+| appnp / trial-09 | 77.48 (n=1) | 77.18 (n=1) | 77.18 (n=1) |
+| appnp / trial-10 | 76.58 (n=1) | 76.28 (n=1) | 76.28 (n=1) |
+| appnp / trial-11 | 75.98 (n=1) | 75.98 (n=1) | 75.83 (n=1) |
+| appnp / trial-12 | 76.88 (n=1) | 75.68 (n=1) | 75.08 (n=1) |
+| appnp / trial-13 | 77.93 (n=1) | 77.63 (n=1) | 77.63 (n=1) |
+| appnp / trial-14 | 77.63 (n=1) | 77.78 (n=1) | 77.78 (n=1) |
+| appnp / trial-15 | 77.93 (n=1) | 77.48 (n=1) | 77.48 (n=1) |
+| appnp / trial-16 | 77.03 (n=1) | 77.33 (n=1) | 77.33 (n=1) |
+| appnp / trial-17 | 77.48 (n=1) | 77.03 (n=1) | 77.03 (n=1) |
+| appnp / trial-18 | 77.48 (n=1) | 77.78 (n=1) | 77.78 (n=1) |
+| appnp / trial-19 | 77.18 (n=1) | 76.88 (n=1) | 76.88 (n=1) |
+| appnp / trial-20 | 77.18 (n=1) | 76.73 (n=1) | 76.73 (n=1) |
+| arma / trial-01 | 76.88 (n=1) | 68.17 (n=1) | 21.62 (n=1) |
+| arma / trial-02 | 76.58 (n=1) | 34.38 (n=1) | 21.02 (n=1) |
+| arma / trial-03 | 77.03 (n=1) | 71.02 (n=1) | 69.52 (n=1) |
+| arma / trial-04 | 76.13 (n=1) | 69.67 (n=1) | 34.53 (n=1) |
+| arma / trial-05 | 76.88 (n=1) | 21.62 (n=1) | 20.12 (n=1) |
+| arma / trial-06 | 76.28 (n=1) | 70.57 (n=1) | 21.77 (n=1) |
+| arma / trial-07 | 76.58 (n=1) | 69.67 (n=1) | 26.43 (n=1) |
+| arma / trial-08 | 76.73 (n=1) | 21.02 (n=1) | 21.02 (n=1) |
+| arma / trial-09 | 76.88 (n=1) | 64.71 (n=1) | 21.77 (n=1) |
+| arma / trial-10 | 76.88 (n=1) | 69.67 (n=1) | 69.82 (n=1) |
+| arma / trial-11 | 75.68 (n=1) | 67.57 (n=1) | 26.28 (n=1) |
+| arma / trial-12 | 76.88 (n=1) | 22.07 (n=1) | 22.82 (n=1) |
+| arma / trial-13 | 76.73 (n=1) | 66.07 (n=1) | 21.62 (n=1) |
+| arma / trial-14 | 76.58 (n=1) | 68.47 (n=1) | 27.63 (n=1) |
+| arma / trial-15 | 76.58 (n=1) | 21.17 (n=1) | 20.12 (n=1) |
+| arma / trial-16 | 77.03 (n=1) | 69.37 (n=1) | 46.85 (n=1) |
+| arma / trial-17 | 75.98 (n=1) | 71.47 (n=1) | 47.60 (n=1) |
+| arma / trial-18 | 76.73 (n=1) | 56.01 (n=1) | 21.77 (n=1) |
+| arma / trial-19 | 77.03 (n=1) | 69.97 (n=1) | 35.89 (n=1) |
+| arma / trial-20 | 76.88 (n=1) | 67.12 (n=1) | 22.37 (n=1) |
+| dropedge / trial-01 | 77.03 (n=1) | 73.27 (n=1) | 21.02 (n=1) |
+| dropedge / trial-02 | 77.03 (n=1) | 70.12 (n=1) | 24.62 (n=1) |
+| dropedge / trial-03 | 77.03 (n=1) | 73.72 (n=1) | 70.72 (n=1) |
+| dropedge / trial-04 | 77.18 (n=1) | 72.52 (n=1) | 65.02 (n=1) |
+| dropedge / trial-05 | 77.48 (n=1) | 74.47 (n=1) | 22.37 (n=1) |
+| dropedge / trial-06 | 77.03 (n=1) | 73.27 (n=1) | 23.27 (n=1) |
+| dropedge / trial-07 | 77.03 (n=1) | 73.12 (n=1) | 36.49 (n=1) |
+| dropedge / trial-08 | 77.18 (n=1) | 72.52 (n=1) | 24.62 (n=1) |
+| dropedge / trial-09 | 77.33 (n=1) | 72.52 (n=1) | 29.13 (n=1) |
+| dropedge / trial-10 | 77.03 (n=1) | 74.17 (n=1) | 29.88 (n=1) |
+| dropedge / trial-11 | 77.03 (n=1) | 72.67 (n=1) | 26.13 (n=1) |
+| dropedge / trial-12 | 77.48 (n=1) | 72.82 (n=1) | 23.87 (n=1) |
+| dropedge / trial-13 | 77.03 (n=1) | 74.02 (n=1) | 21.02 (n=1) |
+| dropedge / trial-14 | 77.03 (n=1) | 74.17 (n=1) | 23.42 (n=1) |
+| dropedge / trial-15 | 77.18 (n=1) | 65.32 (n=1) | 23.72 (n=1) |
+| dropedge / trial-16 | 77.03 (n=1) | 73.12 (n=1) | 29.58 (n=1) |
+| dropedge / trial-17 | 76.88 (n=1) | 72.22 (n=1) | 37.69 (n=1) |
+| dropedge / trial-18 | 77.03 (n=1) | 74.47 (n=1) | 23.72 (n=1) |
+| dropedge / trial-19 | 77.18 (n=1) | 73.12 (n=1) | 31.23 (n=1) |
+| dropedge / trial-20 | 77.18 (n=1) | 74.47 (n=1) | 50.75 (n=1) |
+| gat / trial-01 | 76.43 (n=1) | 73.87 (n=1) | 34.53 (n=1) |
+| gat / trial-02 | 76.28 (n=1) | 30.63 (n=1) | 21.02 (n=1) |
+| gat / trial-03 | 76.13 (n=1) | 73.12 (n=1) | 71.77 (n=1) |
+| gat / trial-04 | 76.43 (n=1) | 74.02 (n=1) | 31.23 (n=1) |
+| gat / trial-05 | 76.58 (n=1) | 21.32 (n=1) | 21.02 (n=1) |
+| gat / trial-06 | 75.98 (n=1) | 73.27 (n=1) | 72.67 (n=1) |
+| gat / trial-07 | 75.98 (n=1) | 73.72 (n=1) | 72.82 (n=1) |
+| gat / trial-08 | 76.73 (n=1) | 34.08 (n=1) | 21.02 (n=1) |
+| gat / trial-09 | 76.13 (n=1) | 62.46 (n=1) | 21.02 (n=1) |
+| gat / trial-10 | 76.43 (n=1) | 73.42 (n=1) | 25.98 (n=1) |
+| gat / trial-11 | 75.53 (n=1) | 73.57 (n=1) | 21.02 (n=1) |
+| gat / trial-12 | 76.43 (n=1) | 71.77 (n=1) | 25.83 (n=1) |
+| gat / trial-13 | 76.43 (n=1) | 73.57 (n=1) | 21.02 (n=1) |
+| gat / trial-14 | 76.28 (n=1) | 73.57 (n=1) | 73.12 (n=1) |
+| gat / trial-15 | 77.18 (n=1) | 21.02 (n=1) | 21.02 (n=1) |
+| gat / trial-16 | 76.28 (n=1) | 73.72 (n=1) | 21.17 (n=1) |
+| gat / trial-17 | 76.28 (n=1) | 71.92 (n=1) | 34.68 (n=1) |
+| gat / trial-18 | 76.13 (n=1) | 26.13 (n=1) | 21.02 (n=1) |
+| gat / trial-19 | 76.28 (n=1) | 73.72 (n=1) | 29.73 (n=1) |
+| gat / trial-20 | 76.28 (n=1) | 73.57 (n=1) | 72.22 (n=1) |
+| gcn / trial-01 | 77.18 (n=1) | 72.67 (n=1) | 57.96 (n=1) |
+| gcn / trial-02 | 76.58 (n=1) | 73.27 (n=1) | 22.82 (n=1) |
+| gcn / trial-03 | 76.73 (n=1) | 72.52 (n=1) | 69.67 (n=1) |
+| gcn / trial-04 | 77.63 (n=1) | 71.47 (n=1) | 33.33 (n=1) |
+| gcn / trial-05 | 77.18 (n=1) | 74.32 (n=1) | 21.02 (n=1) |
+| gcn / trial-06 | 76.88 (n=1) | 73.12 (n=1) | 31.53 (n=1) |
+| gcn / trial-07 | 77.03 (n=1) | 72.22 (n=1) | 62.91 (n=1) |
+| gcn / trial-08 | 77.33 (n=1) | 73.57 (n=1) | 21.02 (n=1) |
+| gcn / trial-09 | 77.63 (n=1) | 70.72 (n=1) | 29.43 (n=1) |
+| gcn / trial-10 | 76.88 (n=1) | 71.47 (n=1) | 28.83 (n=1) |
+| gcn / trial-11 | 76.73 (n=1) | 71.77 (n=1) | 30.78 (n=1) |
+| gcn / trial-12 | 77.78 (n=1) | 73.27 (n=1) | 22.82 (n=1) |
+| gcn / trial-13 | 77.33 (n=1) | 72.82 (n=1) | 21.02 (n=1) |
+| gcn / trial-14 | 77.03 (n=1) | 72.67 (n=1) | 54.35 (n=1) |
+| gcn / trial-15 | 77.18 (n=1) | 60.96 (n=1) | 22.97 (n=1) |
+| gcn / trial-16 | 77.03 (n=1) | 73.27 (n=1) | 36.34 (n=1) |
+| gcn / trial-17 | 77.18 (n=1) | 72.22 (n=1) | 27.93 (n=1) |
+| gcn / trial-18 | 76.43 (n=1) | 72.07 (n=1) | 23.72 (n=1) |
+| gcn / trial-19 | 76.88 (n=1) | 72.37 (n=1) | 34.83 (n=1) |
+| gcn / trial-20 | 77.18 (n=1) | 72.37 (n=1) | 50.30 (n=1) |
+| gcnii / trial-01 | 74.32 (n=1) | 75.08 (n=1) | 75.08 (n=1) |
+| gcnii / trial-02 | 74.92 (n=1) | 74.77 (n=1) | 75.98 (n=1) |
+| gcnii / trial-03 | 74.92 (n=1) | 71.47 (n=1) | 72.67 (n=1) |
+| gcnii / trial-04 | 77.78 (n=1) | 77.03 (n=1) | 77.48 (n=1) |
+| gcnii / trial-05 | 76.88 (n=1) | 76.88 (n=1) | 77.93 (n=1) |
+| gcnii / trial-06 | 76.73 (n=1) | 73.27 (n=1) | 73.72 (n=1) |
+| gcnii / trial-07 | 73.57 (n=1) | 73.87 (n=1) | 75.23 (n=1) |
+| gcnii / trial-08 | 75.98 (n=1) | 76.43 (n=1) | 77.18 (n=1) |
+| gcnii / trial-09 | 75.83 (n=1) | 74.77 (n=1) | 75.83 (n=1) |
+| gcnii / trial-10 | 75.83 (n=1) | 75.23 (n=1) | 76.13 (n=1) |
+| gcnii / trial-11 | 76.58 (n=1) | 74.62 (n=1) | 74.47 (n=1) |
+| gcnii / trial-12 | 75.53 (n=1) | 73.57 (n=1) | 74.32 (n=1) |
+| gcnii / trial-13 | 74.92 (n=1) | 73.72 (n=1) | 74.47 (n=1) |
+| gcnii / trial-14 | 73.87 (n=1) | 74.47 (n=1) | 75.53 (n=1) |
+| gcnii / trial-15 | 73.42 (n=1) | 74.02 (n=1) | 75.68 (n=1) |
+| gcnii / trial-16 | 74.47 (n=1) | 75.08 (n=1) | 75.38 (n=1) |
+| gcnii / trial-17 | 72.82 (n=1) | 74.02 (n=1) | 76.13 (n=1) |
+| gcnii / trial-18 | 76.73 (n=1) | 77.33 (n=1) | 78.08 (n=1) |
+| gcnii / trial-19 | 74.77 (n=1) | 74.02 (n=1) | 74.62 (n=1) |
+| gcnii / trial-20 | 75.23 (n=1) | 74.62 (n=1) | 74.77 (n=1) |
+| graphunet / trial-01 | 75.53 (n=1) | 75.53 (n=1) | failed: 1 diverged |
+| graphunet / trial-02 | 75.23 (n=1) | 74.17 (n=1) | failed: 1 diverged |
+| graphunet / trial-03 | 75.23 (n=1) | 73.72 (n=1) | failed: 1 diverged |
+| graphunet / trial-04 | 76.73 (n=1) | 75.98 (n=1) | failed: 1 diverged |
+| graphunet / trial-05 | 76.28 (n=1) | 75.38 (n=1) | failed: 1 diverged |
+| graphunet / trial-06 | 77.33 (n=1) | 74.77 (n=1) | failed: 1 diverged |
+| graphunet / trial-07 | 76.43 (n=1) | 74.02 (n=1) | failed: 1 diverged |
+| graphunet / trial-08 | 75.68 (n=1) | 75.38 (n=1) | failed: 1 diverged |
+| graphunet / trial-09 | 76.73 (n=1) | 75.38 (n=1) | failed: 1 diverged |
+| graphunet / trial-10 | 75.38 (n=1) | 73.87 (n=1) | failed: 1 diverged |
+| graphunet / trial-11 | 76.73 (n=1) | 74.92 (n=1) | failed: 1 diverged |
+| graphunet / trial-12 | 75.53 (n=1) | 76.58 (n=1) | failed: 1 diverged |
+| graphunet / trial-13 | 74.47 (n=1) | 74.92 (n=1) | failed: 1 diverged |
+| graphunet / trial-14 | 77.03 (n=1) | 74.32 (n=1) | failed: 1 diverged |
+| graphunet / trial-15 | 75.83 (n=1) | 76.58 (n=1) | failed: 1 diverged |
+| graphunet / trial-16 | 74.62 (n=1) | 74.77 (n=1) | failed: 1 diverged |
+| graphunet / trial-17 | 77.03 (n=1) | 74.77 (n=1) | failed: 1 diverged |
+| graphunet / trial-18 | 75.83 (n=1) | 75.08 (n=1) | failed: 1 diverged |
+| graphunet / trial-19 | 75.38 (n=1) | 74.02 (n=1) | failed: 1 diverged |
+| graphunet / trial-20 | 75.08 (n=1) | 75.53 (n=1) | failed: 1 diverged |
+| nhdp / trial-01 | 70.42 (n=1) | 68.32 (n=1) | 21.02 (n=1) |
+| nhdp / trial-02 | 72.22 (n=1) | 24.92 (n=1) | 21.02 (n=1) |
+| nhdp / trial-03 | 69.37 (n=1) | 60.21 (n=1) | 21.02 (n=1) |
+| nhdp / trial-04 | 65.17 (n=1) | 53.15 (n=1) | 21.02 (n=1) |
+| nhdp / trial-05 | 72.67 (n=1) | 73.42 (n=1) | 71.77 (n=1) |
+| nhdp / trial-06 | 68.17 (n=1) | 49.55 (n=1) | 21.02 (n=1) |
+| nhdp / trial-07 | 73.87 (n=1) | 67.42 (n=1) | 71.17 (n=1) |
+| nhdp / trial-08 | 70.87 (n=1) | 20.12 (n=1) | 21.02 (n=1) |
+| nhdp / trial-09 | 73.72 (n=1) | 72.97 (n=1) | 21.02 (n=1) |
+| nhdp / trial-10 | 72.82 (n=1) | 72.07 (n=1) | 73.27 (n=1) |
+| nhdp / trial-11 | 71.17 (n=1) | 71.92 (n=1) | 70.57 (n=1) |
+| nhdp / trial-12 | 68.77 (n=1) | 61.41 (n=1) | 21.02 (n=1) |
+| nhdp / trial-13 | 68.92 (n=1) | 67.57 (n=1) | 21.02 (n=1) |
+| nhdp / trial-14 | 67.27 (n=1) | 56.91 (n=1) | 17.87 (n=1) |
+| nhdp / trial-15 | 69.07 (n=1) | 21.02 (n=1) | 21.02 (n=1) |
+| nhdp / trial-16 | 68.62 (n=1) | 64.26 (n=1) | 68.62 (n=1) |
+| nhdp / trial-17 | 69.52 (n=1) | 67.87 (n=1) | 36.64 (n=1) |
+| nhdp / trial-18 | 73.72 (n=1) | 57.06 (n=1) | 21.02 (n=1) |
+| nhdp / trial-19 | 71.02 (n=1) | 72.07 (n=1) | 62.46 (n=1) |
+| nhdp / trial-20 | 68.92 (n=1) | 68.02 (n=1) | 21.02 (n=1) |
+| pairnorm / trial-01 | 76.88 (n=1) | 73.42 (n=1) | 68.17 (n=1) |
+| pairnorm / trial-02 | 76.28 (n=1) | 73.27 (n=1) | 33.48 (n=1) |
+| pairnorm / trial-03 | 76.58 (n=1) | 70.27 (n=1) | 69.97 (n=1) |
+| pairnorm / trial-04 | 76.73 (n=1) | 72.37 (n=1) | 69.97 (n=1) |
+| pairnorm / trial-05 | 76.88 (n=1) | 71.47 (n=1) | 22.52 (n=1) |
+| pairnorm / trial-06 | 77.18 (n=1) | 71.47 (n=1) | 62.01 (n=1) |
+| pairnorm / trial-07 | 77.63 (n=1) | 70.42 (n=1) | 57.36 (n=1) |
+| pairnorm / trial-08 | 77.18 (n=1) | 73.27 (n=1) | 21.47 (n=1) |
+| pairnorm / trial-09 | 76.13 (n=1) | 73.12 (n=1) | 48.80 (n=1) |
+| pairnorm / trial-10 | 76.58 (n=1) | 71.92 (n=1) | 67.72 (n=1) |
+| pairnorm / trial-11 | 75.68 (n=1) | 69.97 (n=1) | 50.30 (n=1) |
+| pairnorm / trial-12 | 76.43 (n=1) | 61.86 (n=1) | 41.89 (n=1) |
+| pairnorm / trial-13 | 77.03 (n=1) | 72.82 (n=1) | 25.08 (n=1) |
+| pairnorm / trial-14 | 77.93 (n=1) | 72.52 (n=1) | 60.81 (n=1) |
+| pairnorm / trial-15 | 77.93 (n=1) | 63.21 (n=1) | 21.32 (n=1) |
+| pairnorm / trial-16 | 76.88 (n=1) | 71.02 (n=1) | 69.67 (n=1) |
+| pairnorm / trial-17 | 77.18 (n=1) | 69.07 (n=1) | 67.57 (n=1) |
+| pairnorm / trial-18 | 76.73 (n=1) | 73.72 (n=1) | 50.90 (n=1) |
+| pairnorm / trial-19 | 76.28 (n=1) | 72.67 (n=1) | 58.71 (n=1) |
+| pairnorm / trial-20 | 76.88 (n=1) | 74.17 (n=1) | 43.54 (n=1) |
+| sgc / trial-01 | 75.68 (n=1) | 73.87 (n=1) | 73.42 (n=1) |
+| sgc / trial-02 | 76.58 (n=1) | 74.47 (n=1) | 73.72 (n=1) |
+| sgc / trial-03 | 75.23 (n=1) | 72.07 (n=1) | 71.17 (n=1) |
+| sgc / trial-04 | 76.58 (n=1) | 74.32 (n=1) | 73.57 (n=1) |
+| sgc / trial-05 | 76.58 (n=1) | 73.87 (n=1) | 73.57 (n=1) |
+| sgc / trial-06 | 75.23 (n=1) | 72.52 (n=1) | 71.32 (n=1) |
+| sgc / trial-07 | 76.28 (n=1) | 73.87 (n=1) | 73.42 (n=1) |
+| sgc / trial-08 | 74.47 (n=1) | 71.92 (n=1) | 70.87 (n=1) |
+| sgc / trial-09 | 76.58 (n=1) | 74.62 (n=1) | 73.72 (n=1) |
+| sgc / trial-10 | 76.58 (n=1) | 74.32 (n=1) | 73.57 (n=1) |
+| sgc / trial-11 | 76.58 (n=1) | 74.62 (n=1) | 73.72 (n=1) |
+| sgc / trial-12 | 76.58 (n=1) | 74.32 (n=1) | 73.57 (n=1) |
+| sgc / trial-13 | 75.23 (n=1) | 73.87 (n=1) | 72.07 (n=1) |
+| sgc / trial-14 | 76.58 (n=1) | 73.87 (n=1) | 73.42 (n=1) |
+| sgc / trial-15 | 75.68 (n=1) | 73.87 (n=1) | 72.97 (n=1) |
+| sgc / trial-16 | 76.58 (n=1) | 74.32 (n=1) | 73.57 (n=1) |
+| sgc / trial-17 | 76.58 (n=1) | 74.32 (n=1) | 73.57 (n=1) |
+| sgc / trial-18 | 76.58 (n=1) | 74.47 (n=1) | 73.57 (n=1) |
+| sgc / trial-19 | 76.58 (n=1) | 74.32 (n=1) | 73.57 (n=1) |
+| sgc / trial-20 | 75.23 (n=1) | 73.87 (n=1) | 71.92 (n=1) |
+
+**cora** -- val
+
+| model / tag | 2 | 10 | 30 |
+|---|---|---|---|
+| appnp / trial-01 | 87.45 (n=1) | 88.01 (n=1) | 88.01 (n=1) |
+| appnp / trial-02 | 86.72 (n=1) | 86.90 (n=1) | 86.90 (n=1) |
+| appnp / trial-03 | 87.64 (n=1) | 86.72 (n=1) | 86.16 (n=1) |
+| appnp / trial-04 | 85.42 (n=1) | 85.42 (n=1) | 85.42 (n=1) |
+| appnp / trial-05 | 85.61 (n=1) | 85.06 (n=1) | 85.61 (n=1) |
+| appnp / trial-06 | 86.90 (n=1) | 85.24 (n=1) | 85.61 (n=1) |
+| appnp / trial-07 | 87.45 (n=1) | 87.82 (n=1) | 87.82 (n=1) |
+| appnp / trial-08 | 83.58 (n=1) | 83.76 (n=1) | 83.76 (n=1) |
+| appnp / trial-09 | 87.45 (n=1) | 87.45 (n=1) | 87.45 (n=1) |
+| appnp / trial-10 | 85.06 (n=1) | 84.69 (n=1) | 84.69 (n=1) |
+| appnp / trial-11 | 87.45 (n=1) | 88.19 (n=1) | 88.19 (n=1) |
+| appnp / trial-12 | 87.64 (n=1) | 87.45 (n=1) | 87.64 (n=1) |
+| appnp / trial-13 | 85.98 (n=1) | 86.53 (n=1) | 86.53 (n=1) |
+| appnp / trial-14 | 86.53 (n=1) | 86.72 (n=1) | 86.72 (n=1) |
+| appnp / trial-15 | 86.35 (n=1) | 86.35 (n=1) | 86.35 (n=1) |
+| appnp / trial-16 | 86.53 (n=1) | 87.08 (n=1) | 87.08 (n=1) |
+| appnp / trial-17 | 84.32 (n=1) | 84.87 (n=1) | 84.87 (n=1) |
+| appnp / trial-18 | 85.79 (n=1) | 85.79 (n=1) | 85.79 (n=1) |
+| appnp / trial-19 | 87.45 (n=1) | 87.64 (n=1) | 87.64 (n=1) |
+| appnp / trial-20 | 87.27 (n=1) | 87.82 (n=1) | 87.82 (n=1) |
+| arma / trial-01 | 87.82 (n=1) | 82.66 (n=1) | 30.26 (n=1) |
+| arma / trial-02 | 88.75 (n=1) | 38.38 (n=1) | 30.26 (n=1) |
+| arma / trial-03 | 86.72 (n=1) | 85.24 (n=1) | 59.04 (n=1) |
+| arma / trial-04 | 87.64 (n=1) | 85.24 (n=1) | 30.26 (n=1) |
+| arma / trial-05 | 88.19 (n=1) | 30.26 (n=1) | 30.26 (n=1) |
+| arma / trial-06 | 87.82 (n=1) | 83.76 (n=1) | 30.26 (n=1) |
+| arma / trial-07 | 88.19 (n=1) | 85.06 (n=1) | 30.26 (n=1) |
+| arma / trial-08 | 88.19 (n=1) | 30.26 (n=1) | 30.26 (n=1) |
+| arma / trial-09 | 88.01 (n=1) | 30.26 (n=1) | 30.26 (n=1) |
+| arma / trial-10 | 86.90 (n=1) | 84.87 (n=1) | 50.92 (n=1) |
+| arma / trial-11 | 86.90 (n=1) | 84.13 (n=1) | 43.36 (n=1) |
+| arma / trial-12 | 88.75 (n=1) | 40.77 (n=1) | 30.26 (n=1) |
+| arma / trial-13 | 88.38 (n=1) | 80.63 (n=1) | 30.26 (n=1) |
+| arma / trial-14 | 87.82 (n=1) | 83.95 (n=1) | 30.26 (n=1) |
+| arma / trial-15 | 88.01 (n=1) | 30.26 (n=1) | 16.61 (n=1) |
+| arma / trial-16 | 87.08 (n=1) | 84.69 (n=1) | 63.84 (n=1) |
+| arma / trial-17 | 86.90 (n=1) | 84.50 (n=1) | 68.08 (n=1) |
+| arma / trial-18 | 88.38 (n=1) | 65.13 (n=1) | 30.26 (n=1) |
+| arma / trial-19 | 86.90 (n=1) | 86.16 (n=1) | 55.90 (n=1) |
+| arma / trial-20 | 87.82 (n=1) | 79.34 (n=1) | 30.26 (n=1) |
+| dropedge / trial-01 | 88.19 (n=1) | 84.50 (n=1) | 30.26 (n=1) |
+| dropedge / trial-02 | 88.19 (n=1) | 72.88 (n=1) | 30.26 (n=1) |
+| dropedge / trial-03 | 87.45 (n=1) | 84.13 (n=1) | 78.41 (n=1) |
+| dropedge / trial-04 | 88.38 (n=1) | 84.32 (n=1) | 30.26 (n=1) |
+| dropedge / trial-05 | 87.82 (n=1) | 84.32 (n=1) | 30.26 (n=1) |
+| dropedge / trial-06 | 86.90 (n=1) | 83.21 (n=1) | 30.26 (n=1) |
+| dropedge / trial-07 | 88.19 (n=1) | 84.13 (n=1) | 30.26 (n=1) |
+| dropedge / trial-08 | 85.61 (n=1) | 76.38 (n=1) | 30.26 (n=1) |
+| dropedge / trial-09 | 88.38 (n=1) | 83.95 (n=1) | 30.26 (n=1) |
+| dropedge / trial-10 | 88.38 (n=1) | 83.95 (n=1) | 49.26 (n=1) |
+| dropedge / trial-11 | 88.38 (n=1) | 84.87 (n=1) | 39.30 (n=1) |
+| dropedge / trial-12 | 88.19 (n=1) | 74.91 (n=1) | 30.26 (n=1) |
+| dropedge / trial-13 | 88.19 (n=1) | 85.24 (n=1) | 30.26 (n=1) |
+| dropedge / trial-14 | 88.38 (n=1) | 82.84 (n=1) | 30.26 (n=1) |
+| dropedge / trial-15 | 86.90 (n=1) | 73.25 (n=1) | 30.26 (n=1) |
+| dropedge / trial-16 | 88.56 (n=1) | 85.42 (n=1) | 45.76 (n=1) |
+| dropedge / trial-17 | 88.38 (n=1) | 85.06 (n=1) | 30.26 (n=1) |
+| dropedge / trial-18 | 88.19 (n=1) | 82.66 (n=1) | 30.26 (n=1) |
+| dropedge / trial-19 | 88.38 (n=1) | 85.06 (n=1) | 42.62 (n=1) |
+| dropedge / trial-20 | 87.64 (n=1) | 84.32 (n=1) | 30.26 (n=1) |
+| gat / trial-01 | 87.27 (n=1) | 84.50 (n=1) | 72.88 (n=1) |
+| gat / trial-02 | 87.82 (n=1) | 30.26 (n=1) | 30.26 (n=1) |
+| gat / trial-03 | 85.06 (n=1) | 84.13 (n=1) | 82.66 (n=1) |
+| gat / trial-04 | 86.72 (n=1) | 85.24 (n=1) | 50.37 (n=1) |
+| gat / trial-05 | 87.27 (n=1) | 30.26 (n=1) | 30.26 (n=1) |
+| gat / trial-06 | 85.42 (n=1) | 84.87 (n=1) | 80.81 (n=1) |
+| gat / trial-07 | 87.45 (n=1) | 84.13 (n=1) | 61.81 (n=1) |
+| gat / trial-08 | 85.61 (n=1) | 83.21 (n=1) | 30.26 (n=1) |
+| gat / trial-09 | 87.45 (n=1) | 47.05 (n=1) | 30.26 (n=1) |
+| gat / trial-10 | 85.42 (n=1) | 85.06 (n=1) | 30.26 (n=1) |
+| gat / trial-11 | 86.16 (n=1) | 84.87 (n=1) | 30.63 (n=1) |
+| gat / trial-12 | 87.45 (n=1) | 83.21 (n=1) | 30.26 (n=1) |
+| gat / trial-13 | 88.01 (n=1) | 84.87 (n=1) | 30.44 (n=1) |
+| gat / trial-14 | 86.53 (n=1) | 84.87 (n=1) | 72.88 (n=1) |
+| gat / trial-15 | 86.16 (n=1) | 75.83 (n=1) | 30.26 (n=1) |
+| gat / trial-16 | 86.53 (n=1) | 85.61 (n=1) | 30.26 (n=1) |
+| gat / trial-17 | 85.24 (n=1) | 85.24 (n=1) | 30.26 (n=1) |
+| gat / trial-18 | 88.01 (n=1) | 30.44 (n=1) | 30.44 (n=1) |
+| gat / trial-19 | 86.35 (n=1) | 84.50 (n=1) | 30.63 (n=1) |
+| gat / trial-20 | 86.72 (n=1) | 83.76 (n=1) | 81.00 (n=1) |
+| gcn / trial-01 | 87.82 (n=1) | 85.79 (n=1) | 30.26 (n=1) |
+| gcn / trial-02 | 87.45 (n=1) | 82.66 (n=1) | 30.44 (n=1) |
+| gcn / trial-03 | 86.72 (n=1) | 85.42 (n=1) | 76.57 (n=1) |
+| gcn / trial-04 | 87.45 (n=1) | 83.95 (n=1) | 45.20 (n=1) |
+| gcn / trial-05 | 87.27 (n=1) | 83.39 (n=1) | 30.26 (n=1) |
+| gcn / trial-06 | 86.53 (n=1) | 83.03 (n=1) | 30.26 (n=1) |
+| gcn / trial-07 | 87.64 (n=1) | 83.58 (n=1) | 30.26 (n=1) |
+| gcn / trial-08 | 86.90 (n=1) | 80.44 (n=1) | 41.51 (n=1) |
+| gcn / trial-09 | 87.64 (n=1) | 81.73 (n=1) | 38.01 (n=1) |
+| gcn / trial-10 | 87.64 (n=1) | 84.13 (n=1) | 31.92 (n=1) |
+| gcn / trial-11 | 87.08 (n=1) | 82.10 (n=1) | 46.31 (n=1) |
+| gcn / trial-12 | 87.45 (n=1) | 82.47 (n=1) | 30.26 (n=1) |
+| gcn / trial-13 | 87.82 (n=1) | 85.24 (n=1) | 30.26 (n=1) |
+| gcn / trial-14 | 87.45 (n=1) | 83.21 (n=1) | 30.26 (n=1) |
+| gcn / trial-15 | 86.90 (n=1) | 74.17 (n=1) | 30.26 (n=1) |
+| gcn / trial-16 | 87.45 (n=1) | 83.03 (n=1) | 50.55 (n=1) |
+| gcn / trial-17 | 87.08 (n=1) | 84.13 (n=1) | 54.24 (n=1) |
+| gcn / trial-18 | 87.27 (n=1) | 83.95 (n=1) | 41.70 (n=1) |
+| gcn / trial-19 | 87.27 (n=1) | 84.69 (n=1) | 30.26 (n=1) |
+| gcn / trial-20 | 87.45 (n=1) | 84.87 (n=1) | 63.47 (n=1) |
+| gcnii / trial-01 | 87.27 (n=1) | 84.87 (n=1) | 86.72 (n=1) |
+| gcnii / trial-02 | 87.45 (n=1) | 86.90 (n=1) | 87.82 (n=1) |
+| gcnii / trial-03 | 85.61 (n=1) | 83.39 (n=1) | 81.73 (n=1) |
+| gcnii / trial-04 | 86.35 (n=1) | 87.64 (n=1) | 87.08 (n=1) |
+| gcnii / trial-05 | 87.08 (n=1) | 88.01 (n=1) | 87.08 (n=1) |
+| gcnii / trial-06 | 87.27 (n=1) | 84.32 (n=1) | 83.39 (n=1) |
+| gcnii / trial-07 | 86.90 (n=1) | 85.61 (n=1) | 88.01 (n=1) |
+| gcnii / trial-08 | 85.61 (n=1) | 86.16 (n=1) | 85.79 (n=1) |
+| gcnii / trial-09 | 86.53 (n=1) | 87.08 (n=1) | 88.19 (n=1) |
+| gcnii / trial-10 | 85.79 (n=1) | 87.64 (n=1) | 86.90 (n=1) |
+| gcnii / trial-11 | 85.98 (n=1) | 85.61 (n=1) | 87.82 (n=1) |
+| gcnii / trial-12 | 86.53 (n=1) | 85.79 (n=1) | 86.72 (n=1) |
+| gcnii / trial-13 | 86.35 (n=1) | 86.72 (n=1) | 87.27 (n=1) |
+| gcnii / trial-14 | 85.61 (n=1) | 86.90 (n=1) | 88.19 (n=1) |
+| gcnii / trial-15 | 85.24 (n=1) | 72.88 (n=1) | 85.42 (n=1) |
+| gcnii / trial-16 | 85.06 (n=1) | 87.64 (n=1) | 87.82 (n=1) |
+| gcnii / trial-17 | 85.24 (n=1) | 87.27 (n=1) | 87.82 (n=1) |
+| gcnii / trial-18 | 86.35 (n=1) | 86.72 (n=1) | 85.98 (n=1) |
+| gcnii / trial-19 | 86.16 (n=1) | 87.45 (n=1) | 88.38 (n=1) |
+| gcnii / trial-20 | 87.08 (n=1) | 83.95 (n=1) | 87.08 (n=1) |
+| graphunet / trial-01 | 88.38 (n=1) | 86.35 (n=1) | failed: 1 diverged |
+| graphunet / trial-02 | 86.72 (n=1) | 85.61 (n=1) | failed: 1 diverged |
+| graphunet / trial-03 | 87.82 (n=1) | 85.98 (n=1) | failed: 1 diverged |
+| graphunet / trial-04 | 87.08 (n=1) | 86.16 (n=1) | failed: 1 diverged |
+| graphunet / trial-05 | 87.27 (n=1) | 86.35 (n=1) | failed: 1 diverged |
+| graphunet / trial-06 | 86.53 (n=1) | 85.42 (n=1) | failed: 1 diverged |
+| graphunet / trial-07 | 87.27 (n=1) | 87.82 (n=1) | failed: 1 diverged |
+| graphunet / trial-08 | 87.45 (n=1) | 86.16 (n=1) | failed: 1 diverged |
+| graphunet / trial-09 | 87.82 (n=1) | 87.45 (n=1) | failed: 1 diverged |
+| graphunet / trial-10 | 88.01 (n=1) | 86.35 (n=1) | failed: 1 diverged |
+| graphunet / trial-11 | 86.53 (n=1) | 86.72 (n=1) | failed: 1 diverged |
+| graphunet / trial-12 | 87.82 (n=1) | 87.45 (n=1) | failed: 1 diverged |
+| graphunet / trial-13 | 85.98 (n=1) | 87.45 (n=1) | failed: 1 diverged |
+| graphunet / trial-14 | 87.08 (n=1) | 88.01 (n=1) | failed: 1 diverged |
+| graphunet / trial-15 | 86.90 (n=1) | 85.24 (n=1) | failed: 1 diverged |
+| graphunet / trial-16 | 87.45 (n=1) | 86.53 (n=1) | failed: 1 diverged |
+| graphunet / trial-17 | 87.27 (n=1) | 86.72 (n=1) | failed: 1 diverged |
+| graphunet / trial-18 | 86.90 (n=1) | 86.72 (n=1) | failed: 1 diverged |
+| graphunet / trial-19 | 87.64 (n=1) | 86.90 (n=1) | failed: 1 diverged |
+| graphunet / trial-20 | 88.01 (n=1) | 86.35 (n=1) | failed: 1 diverged |
+| nhdp / trial-01 | 81.55 (n=1) | 69.74 (n=1) | 30.26 (n=1) |
+| nhdp / trial-02 | 69.56 (n=1) | 30.26 (n=1) | 30.26 (n=1) |
+| nhdp / trial-03 | 80.81 (n=1) | 78.60 (n=1) | 30.26 (n=1) |
+| nhdp / trial-04 | 81.73 (n=1) | 77.86 (n=1) | 30.26 (n=1) |
+| nhdp / trial-05 | 84.13 (n=1) | 82.47 (n=1) | 84.13 (n=1) |
+| nhdp / trial-06 | 77.68 (n=1) | 79.89 (n=1) | 30.26 (n=1) |
+| nhdp / trial-07 | 82.66 (n=1) | 85.42 (n=1) | 83.95 (n=1) |
+| nhdp / trial-08 | 81.37 (n=1) | 30.26 (n=1) | 30.26 (n=1) |
+| nhdp / trial-09 | 85.06 (n=1) | 83.03 (n=1) | 30.26 (n=1) |
+| nhdp / trial-10 | 84.13 (n=1) | 84.13 (n=1) | 81.73 (n=1) |
+| nhdp / trial-11 | 77.86 (n=1) | 79.15 (n=1) | 77.86 (n=1) |
+| nhdp / trial-12 | 81.37 (n=1) | 30.26 (n=1) | 30.26 (n=1) |
+| nhdp / trial-13 | 81.18 (n=1) | 30.26 (n=1) | 30.26 (n=1) |
+| nhdp / trial-14 | 76.01 (n=1) | 76.57 (n=1) | 30.26 (n=1) |
+| nhdp / trial-15 | 71.03 (n=1) | 30.26 (n=1) | 30.26 (n=1) |
+| nhdp / trial-16 | 78.04 (n=1) | 77.12 (n=1) | 30.26 (n=1) |
+| nhdp / trial-17 | 75.65 (n=1) | 73.06 (n=1) | 30.26 (n=1) |
+| nhdp / trial-18 | 84.32 (n=1) | 44.83 (n=1) | 30.26 (n=1) |
+| nhdp / trial-19 | 82.29 (n=1) | 82.66 (n=1) | 81.92 (n=1) |
+| nhdp / trial-20 | 80.63 (n=1) | 80.07 (n=1) | 30.26 (n=1) |
+| pairnorm / trial-01 | 87.08 (n=1) | 85.24 (n=1) | 71.59 (n=1) |
+| pairnorm / trial-02 | 87.08 (n=1) | 85.42 (n=1) | 75.46 (n=1) |
+| pairnorm / trial-03 | 86.35 (n=1) | 85.24 (n=1) | 83.95 (n=1) |
+| pairnorm / trial-04 | 86.35 (n=1) | 85.79 (n=1) | 78.78 (n=1) |
+| pairnorm / trial-05 | 87.82 (n=1) | 81.18 (n=1) | 69.00 (n=1) |
+| pairnorm / trial-06 | 86.35 (n=1) | 85.42 (n=1) | 71.59 (n=1) |
+| pairnorm / trial-07 | 86.16 (n=1) | 85.98 (n=1) | 70.30 (n=1) |
+| pairnorm / trial-08 | 87.45 (n=1) | 81.73 (n=1) | 30.26 (n=1) |
+| pairnorm / trial-09 | 87.08 (n=1) | 85.79 (n=1) | 65.13 (n=1) |
+| pairnorm / trial-10 | 86.72 (n=1) | 85.61 (n=1) | 81.92 (n=1) |
+| pairnorm / trial-11 | 86.16 (n=1) | 85.61 (n=1) | 79.52 (n=1) |
+| pairnorm / trial-12 | 87.82 (n=1) | 85.24 (n=1) | 53.32 (n=1) |
+| pairnorm / trial-13 | 87.82 (n=1) | 85.42 (n=1) | 76.01 (n=1) |
+| pairnorm / trial-14 | 86.35 (n=1) | 85.79 (n=1) | 77.86 (n=1) |
+| pairnorm / trial-15 | 86.35 (n=1) | 78.23 (n=1) | 30.26 (n=1) |
+| pairnorm / trial-16 | 86.53 (n=1) | 85.98 (n=1) | 78.04 (n=1) |
+| pairnorm / trial-17 | 86.35 (n=1) | 85.24 (n=1) | 81.18 (n=1) |
+| pairnorm / trial-18 | 86.72 (n=1) | 85.98 (n=1) | 71.96 (n=1) |
+| pairnorm / trial-19 | 86.53 (n=1) | 85.79 (n=1) | 80.63 (n=1) |
+| pairnorm / trial-20 | 87.45 (n=1) | 84.87 (n=1) | 72.51 (n=1) |
+| sgc / trial-01 | 53.51 (n=1) | 51.11 (n=1) | 43.73 (n=1) |
+| sgc / trial-02 | 85.61 (n=1) | 83.03 (n=1) | 73.62 (n=1) |
+| sgc / trial-03 | 53.69 (n=1) | 51.11 (n=1) | 43.54 (n=1) |
+| sgc / trial-04 | 53.51 (n=1) | 50.74 (n=1) | 43.73 (n=1) |
+| sgc / trial-05 | 53.51 (n=1) | 50.55 (n=1) | 43.36 (n=1) |
+| sgc / trial-06 | 53.69 (n=1) | 51.11 (n=1) | 43.73 (n=1) |
+| sgc / trial-07 | 53.51 (n=1) | 50.55 (n=1) | 43.54 (n=1) |
+| sgc / trial-08 | 53.69 (n=1) | 50.92 (n=1) | 43.36 (n=1) |
+| sgc / trial-09 | 86.90 (n=1) | 82.66 (n=1) | 76.38 (n=1) |
+| sgc / trial-10 | 53.51 (n=1) | 51.29 (n=1) | 43.73 (n=1) |
+| sgc / trial-11 | 87.45 (n=1) | 82.66 (n=1) | 76.94 (n=1) |
+| sgc / trial-12 | 53.69 (n=1) | 51.11 (n=1) | 44.10 (n=1) |
+| sgc / trial-13 | 53.69 (n=1) | 51.11 (n=1) | 43.36 (n=1) |
+| sgc / trial-14 | 53.51 (n=1) | 50.74 (n=1) | 44.10 (n=1) |
+| sgc / trial-15 | 53.69 (n=1) | 50.55 (n=1) | 43.54 (n=1) |
+| sgc / trial-16 | 53.69 (n=1) | 50.18 (n=1) | 42.99 (n=1) |
+| sgc / trial-17 | 53.51 (n=1) | 50.74 (n=1) | 43.54 (n=1) |
+| sgc / trial-18 | 86.35 (n=1) | 82.84 (n=1) | 75.09 (n=1) |
+| sgc / trial-19 | 53.51 (n=1) | 50.55 (n=1) | 43.54 (n=1) |
+| sgc / trial-20 | 53.87 (n=1) | 51.29 (n=1) | 43.36 (n=1) |
+
+**photo** -- val
+
+| model / tag | 2 | 10 | 30 |
+|---|---|---|---|
+| appnp / trial-01 | 92.55 (n=1) | 90.33 (n=1) | 90.13 (n=1) |
+| appnp / trial-02 | 94.64 (n=1) | 94.25 (n=1) | 94.25 (n=1) |
+| appnp / trial-03 | 88.04 (n=1) | 43.14 (n=1) | 43.53 (n=1) |
+| appnp / trial-04 | 93.07 (n=1) | 92.81 (n=1) | 92.81 (n=1) |
+| appnp / trial-05 | 92.88 (n=1) | 92.81 (n=1) | 92.75 (n=1) |
+| appnp / trial-06 | 44.58 (n=1) | 43.46 (n=1) | 43.40 (n=1) |
+| appnp / trial-07 | 91.24 (n=1) | 90.13 (n=1) | 90.00 (n=1) |
+| appnp / trial-08 | 45.16 (n=1) | 44.84 (n=1) | 44.84 (n=1) |
+| appnp / trial-09 | 94.64 (n=1) | 94.18 (n=1) | 94.18 (n=1) |
+| appnp / trial-10 | 92.61 (n=1) | 92.55 (n=1) | 92.55 (n=1) |
+| appnp / trial-11 | 94.51 (n=1) | 94.05 (n=1) | 93.73 (n=1) |
+| appnp / trial-12 | 93.01 (n=1) | 91.24 (n=1) | 90.65 (n=1) |
+| appnp / trial-13 | 92.75 (n=1) | 91.90 (n=1) | 91.90 (n=1) |
+| appnp / trial-14 | 91.90 (n=1) | 91.50 (n=1) | 91.50 (n=1) |
+| appnp / trial-15 | 45.36 (n=1) | 44.51 (n=1) | 44.44 (n=1) |
+| appnp / trial-16 | 93.99 (n=1) | 93.66 (n=1) | 93.66 (n=1) |
+| appnp / trial-17 | 92.75 (n=1) | 92.42 (n=1) | 92.42 (n=1) |
+| appnp / trial-18 | 94.25 (n=1) | 94.18 (n=1) | 94.12 (n=1) |
+| appnp / trial-19 | 93.79 (n=1) | 93.40 (n=1) | 93.40 (n=1) |
+| appnp / trial-20 | 44.51 (n=1) | 43.73 (n=1) | 43.07 (n=1) |
+| arma / trial-01 | 94.18 (n=1) | 48.63 (n=1) | 75.03 (n=1) |
+| arma / trial-02 | 94.90 (n=1) | 50.39 (n=1) | 25.75 (n=1) |
+| arma / trial-03 | 93.01 (n=1) | 94.64 (n=1) | 85.56 (n=1) |
+| arma / trial-04 | 94.51 (n=1) | 83.73 (n=1) | 77.45 (n=1) |
+| arma / trial-05 | 94.71 (n=1) | 26.14 (n=1) | 22.03 (n=1) |
+| arma / trial-06 | 92.81 (n=1) | 91.24 (n=1) | 67.84 (n=1) |
+| arma / trial-07 | 94.05 (n=1) | 63.46 (n=1) | 76.80 (n=1) |
+| arma / trial-08 | 92.16 (n=1) | 25.56 (n=1) | 25.36 (n=1) |
+| arma / trial-09 | 94.97 (n=1) | 46.60 (n=1) | 50.00 (n=1) |
+| arma / trial-10 | 94.44 (n=1) | 92.48 (n=1) | 83.99 (n=1) |
+| arma / trial-11 | 94.25 (n=1) | 81.96 (n=1) | 76.47 (n=1) |
+| arma / trial-12 | 94.64 (n=1) | 44.18 (n=1) | 28.24 (n=1) |
+| arma / trial-13 | 94.25 (n=1) | 88.37 (n=1) | failed: 1 time |
+| arma / trial-14 | 94.25 (n=1) | 88.04 (n=1) | 80.52 (n=1) |
+| arma / trial-15 | 92.16 (n=1) | 27.25 (n=1) | 27.32 (n=1) |
+| arma / trial-16 | 94.05 (n=1) | 84.38 (n=1) | 85.56 (n=1) |
+| arma / trial-17 | 93.92 (n=1) | 92.68 (n=1) | 87.91 (n=1) |
+| arma / trial-18 | 95.16 (n=1) | 70.13 (n=1) | 43.46 (n=1) |
+| arma / trial-19 | 94.64 (n=1) | 92.22 (n=1) | 84.05 (n=1) |
+| arma / trial-20 | 93.66 (n=1) | 91.70 (n=1) | 66.60 (n=1) |
+| dropedge / trial-01 | 91.70 (n=1) | 86.60 (n=1) | 42.35 (n=1) |
+| dropedge / trial-02 | 93.99 (n=1) | 56.93 (n=1) | 40.65 (n=1) |
+| dropedge / trial-03 | 88.56 (n=1) | 89.41 (n=1) | 75.03 (n=1) |
+| dropedge / trial-04 | 93.01 (n=1) | 87.52 (n=1) | 61.24 (n=1) |
+| dropedge / trial-05 | 93.14 (n=1) | 87.19 (n=1) | 55.36 (n=1) |
+| dropedge / trial-06 | 46.08 (n=1) | 86.60 (n=1) | 66.54 (n=1) |
+| dropedge / trial-07 | 90.65 (n=1) | 88.10 (n=1) | 53.73 (n=1) |
+| dropedge / trial-08 | 88.30 (n=1) | 86.14 (n=1) | 40.78 (n=1) |
+| dropedge / trial-09 | 94.12 (n=1) | 62.61 (n=1) | 72.22 (n=1) |
+| dropedge / trial-10 | 93.27 (n=1) | 88.10 (n=1) | 74.71 (n=1) |
+| dropedge / trial-11 | 94.05 (n=1) | 69.22 (n=1) | 70.52 (n=1) |
+| dropedge / trial-12 | 92.75 (n=1) | 82.09 (n=1) | 57.45 (n=1) |
+| dropedge / trial-13 | 91.83 (n=1) | 88.10 (n=1) | 66.21 (n=1) |
+| dropedge / trial-14 | 91.44 (n=1) | 88.56 (n=1) | 70.85 (n=1) |
+| dropedge / trial-15 | 88.50 (n=1) | 82.88 (n=1) | 25.36 (n=1) |
+| dropedge / trial-16 | 93.73 (n=1) | 81.11 (n=1) | 71.11 (n=1) |
+| dropedge / trial-17 | 93.40 (n=1) | 82.61 (n=1) | 61.96 (n=1) |
+| dropedge / trial-18 | 94.12 (n=1) | 51.11 (n=1) | 48.95 (n=1) |
+| dropedge / trial-19 | 93.59 (n=1) | 80.78 (n=1) | 72.35 (n=1) |
+| dropedge / trial-20 | 89.41 (n=1) | 89.35 (n=1) | 58.82 (n=1) |
+| gat / trial-01 | 91.90 (n=1) | 90.20 (n=1) | 35.82 (n=1) |
+| gat / trial-02 | 93.92 (n=1) | 25.36 (n=1) | 25.36 (n=1) |
+| gat / trial-03 | 89.48 (n=1) | 91.11 (n=1) | 44.12 (n=1) |
+| gat / trial-04 | 93.53 (n=1) | 90.92 (n=1) | 25.36 (n=1) |
+| gat / trial-05 | 93.40 (n=1) | 50.78 (n=1) | 25.36 (n=1) |
+| gat / trial-06 | 44.31 (n=1) | 89.02 (n=1) | 57.25 (n=1) |
+| gat / trial-07 | 91.83 (n=1) | 89.93 (n=1) | 25.36 (n=1) |
+| gat / trial-08 | 87.71 (n=1) | 86.80 (n=1) | 25.36 (n=1) |
+| gat / trial-09 | 94.25 (n=1) | 25.49 (n=1) | 25.36 (n=1) |
+| gat / trial-10 | 93.53 (n=1) | 91.83 (n=1) | 37.65 (n=1) |
+| gat / trial-11 | 93.73 (n=1) | 74.38 (n=1) | 25.36 (n=1) |
+| gat / trial-12 | 93.33 (n=1) | 89.61 (n=1) | 41.18 (n=1) |
+| gat / trial-13 | 92.75 (n=1) | 90.65 (n=1) | 41.37 (n=1) |
+| gat / trial-14 | 93.07 (n=1) | 89.87 (n=1) | 25.36 (n=1) |
+| gat / trial-15 | 86.93 (n=1) | 73.99 (n=1) | 25.36 (n=1) |
+| gat / trial-16 | 94.58 (n=1) | 89.08 (n=1) | 25.36 (n=1) |
+| gat / trial-17 | 93.79 (n=1) | 90.78 (n=1) | 25.36 (n=1) |
+| gat / trial-18 | 94.25 (n=1) | 25.36 (n=1) | 25.36 (n=1) |
+| gat / trial-19 | 93.86 (n=1) | 88.95 (n=1) | 25.36 (n=1) |
+| gat / trial-20 | 91.44 (n=1) | 90.52 (n=1) | 25.36 (n=1) |
+| gcn / trial-01 | 91.44 (n=1) | 89.41 (n=1) | 42.48 (n=1) |
+| gcn / trial-02 | 94.38 (n=1) | 66.41 (n=1) | 46.54 (n=1) |
+| gcn / trial-03 | 88.50 (n=1) | 88.04 (n=1) | 74.71 (n=1) |
+| gcn / trial-04 | 93.01 (n=1) | 85.23 (n=1) | 61.96 (n=1) |
+| gcn / trial-05 | 93.14 (n=1) | 74.44 (n=1) | 60.13 (n=1) |
+| gcn / trial-06 | 45.95 (n=1) | 87.06 (n=1) | 49.35 (n=1) |
+| gcn / trial-07 | 90.07 (n=1) | 84.58 (n=1) | 61.44 (n=1) |
+| gcn / trial-08 | 44.84 (n=1) | 87.19 (n=1) | 36.41 (n=1) |
+| gcn / trial-09 | 94.12 (n=1) | 67.12 (n=1) | 57.84 (n=1) |
+| gcn / trial-10 | 93.20 (n=1) | 86.41 (n=1) | 72.94 (n=1) |
+| gcn / trial-11 | 93.86 (n=1) | 65.88 (n=1) | 68.24 (n=1) |
+| gcn / trial-12 | 92.42 (n=1) | 85.36 (n=1) | 67.06 (n=1) |
+| gcn / trial-13 | 91.63 (n=1) | 89.87 (n=1) | 68.89 (n=1) |
+| gcn / trial-14 | 91.31 (n=1) | 86.60 (n=1) | 70.85 (n=1) |
+| gcn / trial-15 | 45.82 (n=1) | 83.86 (n=1) | 30.07 (n=1) |
+| gcn / trial-16 | 93.79 (n=1) | 85.95 (n=1) | 71.90 (n=1) |
+| gcn / trial-17 | 93.14 (n=1) | 77.65 (n=1) | 62.88 (n=1) |
+| gcn / trial-18 | 93.79 (n=1) | 68.63 (n=1) | 51.37 (n=1) |
+| gcn / trial-19 | 93.53 (n=1) | 85.03 (n=1) | 42.03 (n=1) |
+| gcn / trial-20 | 89.28 (n=1) | 86.80 (n=1) | 65.03 (n=1) |
+| gcnii / trial-01 | 93.14 (n=1) | 82.88 (n=1) | 84.12 (n=1) |
+| gcnii / trial-02 | 94.84 (n=1) | 94.84 (n=1) | 94.90 (n=1) |
+| gcnii / trial-03 | 92.09 (n=1) | 80.13 (n=1) | 74.58 (n=1) |
+| gcnii / trial-04 | 94.12 (n=1) | 92.75 (n=1) | 92.48 (n=1) |
+| gcnii / trial-05 | 94.18 (n=1) | 93.92 (n=1) | 93.73 (n=1) |
+| gcnii / trial-06 | 91.18 (n=1) | 30.52 (n=1) | 34.25 (n=1) |
+| gcnii / trial-07 | 93.33 (n=1) | 81.76 (n=1) | 88.76 (n=1) |
+| gcnii / trial-08 | 91.63 (n=1) | 80.13 (n=1) | 86.54 (n=1) |
+| gcnii / trial-09 | 94.64 (n=1) | 94.58 (n=1) | 94.64 (n=1) |
+| gcnii / trial-10 | 94.31 (n=1) | 93.33 (n=1) | 93.79 (n=1) |
+| gcnii / trial-11 | 93.59 (n=1) | 92.03 (n=1) | 92.88 (n=1) |
+| gcnii / trial-12 | 93.14 (n=1) | 71.11 (n=1) | 77.12 (n=1) |
+| gcnii / trial-13 | 93.46 (n=1) | 89.35 (n=1) | 90.46 (n=1) |
+| gcnii / trial-14 | 92.75 (n=1) | 87.39 (n=1) | 90.78 (n=1) |
+| gcnii / trial-15 | 85.62 (n=1) | 29.35 (n=1) | 33.79 (n=1) |
+| gcnii / trial-16 | 93.92 (n=1) | 92.75 (n=1) | 93.59 (n=1) |
+| gcnii / trial-17 | 93.99 (n=1) | 92.61 (n=1) | 93.40 (n=1) |
+| gcnii / trial-18 | 94.64 (n=1) | 94.71 (n=1) | 94.58 (n=1) |
+| gcnii / trial-19 | 93.92 (n=1) | 90.85 (n=1) | 92.55 (n=1) |
+| gcnii / trial-20 | 92.68 (n=1) | 80.00 (n=1) | 77.58 (n=1) |
+| graphunet / trial-01 | failed: 1 memory | failed: 1 memory | failed: 1 memory |
+| graphunet / trial-02 | failed: 1 memory | failed: 1 memory | failed: 1 memory |
+| graphunet / trial-03 | failed: 1 memory | failed: 1 memory | failed: 1 memory |
+| graphunet / trial-04 | failed: 1 memory | failed: 1 memory | failed: 1 memory |
+| graphunet / trial-05 | failed: 1 memory | failed: 1 memory | failed: 1 memory |
+| graphunet / trial-06 | failed: 1 memory | failed: 1 memory | failed: 1 memory |
+| graphunet / trial-07 | failed: 1 memory | failed: 1 memory | failed: 1 memory |
+| graphunet / trial-08 | failed: 1 memory | failed: 1 memory | failed: 1 memory |
+| graphunet / trial-09 | failed: 1 memory | failed: 1 memory | failed: 1 memory |
+| graphunet / trial-10 | failed: 1 memory | failed: 1 memory | failed: 1 memory |
+| graphunet / trial-11 | failed: 1 memory | failed: 1 memory | failed: 1 memory |
+| graphunet / trial-12 | failed: 1 memory | failed: 1 memory | failed: 1 memory |
+| graphunet / trial-13 | failed: 1 memory | failed: 1 memory | failed: 1 memory |
+| graphunet / trial-14 | failed: 1 memory | failed: 1 memory | failed: 1 memory |
+| graphunet / trial-15 | failed: 1 memory | failed: 1 memory | failed: 1 memory |
+| graphunet / trial-16 | failed: 1 memory | failed: 1 memory | failed: 1 memory |
+| graphunet / trial-17 | failed: 1 memory | failed: 1 memory | failed: 1 memory |
+| graphunet / trial-18 | failed: 1 memory | failed: 1 memory | failed: 1 memory |
+| graphunet / trial-19 | failed: 1 memory | failed: 1 memory | failed: 1 memory |
+| graphunet / trial-20 | failed: 1 memory | failed: 1 memory | failed: 1 memory |
+| nhdp / trial-01 | 65.95 (n=1) | 50.00 (n=1) | 25.36 (n=1) |
+| nhdp / trial-02 | 41.11 (n=1) | 25.36 (n=1) | 25.36 (n=1) |
+| nhdp / trial-03 | 88.89 (n=1) | 46.86 (n=1) | 25.36 (n=1) |
+| nhdp / trial-04 | 55.29 (n=1) | 50.78 (n=1) | 25.36 (n=1) |
+| nhdp / trial-05 | 87.84 (n=1) | 25.36 (n=1) | 25.36 (n=1) |
+| nhdp / trial-06 | 83.92 (n=1) | 25.36 (n=1) | 25.36 (n=1) |
+| nhdp / trial-07 | 73.20 (n=1) | 82.22 (n=1) | 25.36 (n=1) |
+| nhdp / trial-08 | 80.78 (n=1) | 61.44 (n=1) | 25.36 (n=1) |
+| nhdp / trial-09 | 54.64 (n=1) | 25.36 (n=1) | 25.36 (n=1) |
+| nhdp / trial-10 | 56.93 (n=1) | 80.13 (n=1) | 25.36 (n=1) |
+| nhdp / trial-11 | 73.27 (n=1) | 62.03 (n=1) | 25.36 (n=1) |
+| nhdp / trial-12 | 87.97 (n=1) | 75.10 (n=1) | 25.36 (n=1) |
+| nhdp / trial-13 | 86.41 (n=1) | 74.18 (n=1) | 22.03 (n=1) |
+| nhdp / trial-14 | 73.01 (n=1) | 40.26 (n=1) | 25.36 (n=1) |
+| nhdp / trial-15 | 78.30 (n=1) | 25.36 (n=1) | 25.36 (n=1) |
+| nhdp / trial-16 | 59.93 (n=1) | 54.84 (n=1) | 25.36 (n=1) |
+| nhdp / trial-17 | 44.12 (n=1) | 30.33 (n=1) | 25.36 (n=1) |
+| nhdp / trial-18 | 81.63 (n=1) | 25.36 (n=1) | 25.36 (n=1) |
+| nhdp / trial-19 | 55.36 (n=1) | 73.99 (n=1) | 25.36 (n=1) |
+| nhdp / trial-20 | 81.37 (n=1) | 79.08 (n=1) | 25.36 (n=1) |
+| pairnorm / trial-01 | 92.81 (n=1) | 92.42 (n=1) | 87.97 (n=1) |
+| pairnorm / trial-02 | 94.38 (n=1) | 93.20 (n=1) | 84.44 (n=1) |
+| pairnorm / trial-03 | 90.13 (n=1) | 88.63 (n=1) | 88.43 (n=1) |
+| pairnorm / trial-04 | 93.86 (n=1) | 92.94 (n=1) | 89.15 (n=1) |
+| pairnorm / trial-05 | 93.66 (n=1) | 92.75 (n=1) | 83.66 (n=1) |
+| pairnorm / trial-06 | 90.52 (n=1) | 89.22 (n=1) | 80.07 (n=1) |
+| pairnorm / trial-07 | 93.01 (n=1) | 92.81 (n=1) | 88.43 (n=1) |
+| pairnorm / trial-08 | 90.00 (n=1) | 89.54 (n=1) | 37.45 (n=1) |
+| pairnorm / trial-09 | 94.12 (n=1) | 93.07 (n=1) | 88.24 (n=1) |
+| pairnorm / trial-10 | 93.59 (n=1) | 93.40 (n=1) | 91.50 (n=1) |
+| pairnorm / trial-11 | 93.53 (n=1) | 93.07 (n=1) | 90.65 (n=1) |
+| pairnorm / trial-12 | 93.99 (n=1) | 92.81 (n=1) | 81.37 (n=1) |
+| pairnorm / trial-13 | 93.14 (n=1) | 91.83 (n=1) | 87.25 (n=1) |
+| pairnorm / trial-14 | 93.20 (n=1) | 92.42 (n=1) | 88.04 (n=1) |
+| pairnorm / trial-15 | 91.31 (n=1) | 89.08 (n=1) | 25.49 (n=1) |
+| pairnorm / trial-16 | 93.40 (n=1) | 93.14 (n=1) | 90.39 (n=1) |
+| pairnorm / trial-17 | 93.33 (n=1) | 92.94 (n=1) | 87.32 (n=1) |
+| pairnorm / trial-18 | 94.12 (n=1) | 93.66 (n=1) | 90.00 (n=1) |
+| pairnorm / trial-19 | 93.66 (n=1) | 93.40 (n=1) | 90.13 (n=1) |
+| pairnorm / trial-20 | 92.61 (n=1) | 89.28 (n=1) | 86.54 (n=1) |
+| sgc / trial-01 | 25.69 (n=1) | 25.36 (n=1) | 25.36 (n=1) |
+| sgc / trial-02 | 81.18 (n=1) | 63.59 (n=1) | failed: 1 time |
+| sgc / trial-03 | 25.56 (n=1) | 25.56 (n=1) | 25.62 (n=1) |
+| sgc / trial-04 | 64.58 (n=1) | 57.06 (n=1) | failed: 1 time |
+| sgc / trial-05 | 52.29 (n=1) | 25.36 (n=1) | 25.36 (n=1) |
+| sgc / trial-06 | 25.56 (n=1) | 25.62 (n=1) | 25.62 (n=1) |
+| sgc / trial-07 | 47.65 (n=1) | 25.36 (n=1) | 25.36 (n=1) |
+| sgc / trial-08 | 25.56 (n=1) | 25.36 (n=1) | 25.36 (n=1) |
+| sgc / trial-09 | 85.36 (n=1) | 68.04 (n=1) | failed: 1 time |
+| sgc / trial-10 | 53.86 (n=1) | 25.36 (n=1) | 25.36 (n=1) |
+| sgc / trial-11 | 86.41 (n=1) | 69.54 (n=1) | failed: 1 time |
+| sgc / trial-12 | 60.59 (n=1) | 56.14 (n=1) | failed: 1 time |
+| sgc / trial-13 | 25.56 (n=1) | 25.36 (n=1) | 25.36 (n=1) |
+| sgc / trial-14 | 50.26 (n=1) | 25.36 (n=1) | 25.36 (n=1) |
+| sgc / trial-15 | 25.69 (n=1) | 25.36 (n=1) | 25.36 (n=1) |
+| sgc / trial-16 | 65.69 (n=1) | 57.39 (n=1) | failed: 1 time |
+| sgc / trial-17 | 63.27 (n=1) | 56.73 (n=1) | failed: 1 time |
+| sgc / trial-18 | 83.27 (n=1) | 65.49 (n=1) | failed: 1 time |
+| sgc / trial-19 | 57.58 (n=1) | 25.36 (n=1) | failed: 1 time |
+| sgc / trial-20 | 25.56 (n=1) | 25.36 (n=1) | 25.36 (n=1) |
+
+**pubmed** -- val
+
+| model / tag | 2 | 10 | 30 |
+|---|---|---|---|
+| appnp / trial-01 | 88.84 (n=1) | 87.98 (n=1) | 87.96 (n=1) |
+| appnp / trial-02 | 89.73 (n=1) | 89.86 (n=1) | 89.83 (n=1) |
+| appnp / trial-03 | 86.54 (n=1) | 84.86 (n=1) | 84.61 (n=1) |
+| appnp / trial-04 | 90.04 (n=1) | 89.96 (n=1) | 89.96 (n=1) |
+| appnp / trial-05 | 89.45 (n=1) | 89.43 (n=1) | 89.45 (n=1) |
+| appnp / trial-06 | 86.46 (n=1) | 85.19 (n=1) | 84.94 (n=1) |
+| appnp / trial-07 | 89.17 (n=1) | 89.05 (n=1) | 89.05 (n=1) |
+| appnp / trial-08 | 87.20 (n=1) | 87.20 (n=1) | 87.20 (n=1) |
+| appnp / trial-09 | 90.16 (n=1) | 89.93 (n=1) | 89.81 (n=1) |
+| appnp / trial-10 | 89.58 (n=1) | 89.93 (n=1) | 89.91 (n=1) |
+| appnp / trial-11 | 89.25 (n=1) | 88.54 (n=1) | 88.54 (n=1) |
+| appnp / trial-12 | 89.07 (n=1) | 87.27 (n=1) | 87.37 (n=1) |
+| appnp / trial-13 | 89.45 (n=1) | 89.27 (n=1) | 89.25 (n=1) |
+| appnp / trial-14 | 89.43 (n=1) | 89.53 (n=1) | 89.53 (n=1) |
+| appnp / trial-15 | 87.80 (n=1) | 87.15 (n=1) | 87.17 (n=1) |
+| appnp / trial-16 | 89.83 (n=1) | 89.78 (n=1) | 89.81 (n=1) |
+| appnp / trial-17 | 89.58 (n=1) | 89.38 (n=1) | 89.66 (n=1) |
+| appnp / trial-18 | 90.24 (n=1) | 90.09 (n=1) | 89.98 (n=1) |
+| appnp / trial-19 | 89.63 (n=1) | 89.66 (n=1) | 89.66 (n=1) |
+| appnp / trial-20 | 87.96 (n=1) | 87.09 (n=1) | 87.17 (n=1) |
+| arma / trial-01 | 89.55 (n=1) | 87.27 (n=1) | 40.80 (n=1) |
+| arma / trial-02 | 88.44 (n=1) | 63.06 (n=1) | 41.15 (n=1) |
+| arma / trial-03 | 89.22 (n=1) | 89.43 (n=1) | 87.09 (n=1) |
+| arma / trial-04 | 89.83 (n=1) | 89.22 (n=1) | 66.99 (n=1) |
+| arma / trial-05 | 86.64 (n=1) | 40.57 (n=1) | 39.93 (n=1) |
+| arma / trial-06 | 88.67 (n=1) | 87.22 (n=1) | 61.64 (n=1) |
+| arma / trial-07 | 89.66 (n=1) | 88.54 (n=1) | 72.11 (n=1) |
+| arma / trial-08 | 86.36 (n=1) | 40.44 (n=1) | 39.93 (n=1) |
+| arma / trial-09 | 89.81 (n=1) | 66.43 (n=1) | 40.34 (n=1) |
+| arma / trial-10 | 89.38 (n=1) | 89.86 (n=1) | 73.96 (n=1) |
+| arma / trial-11 | 89.43 (n=1) | 88.97 (n=1) | 53.30 (n=1) |
+| arma / trial-12 | 87.75 (n=1) | 41.40 (n=1) | 41.13 (n=1) |
+| arma / trial-13 | 89.00 (n=1) | 78.85 (n=1) | 41.48 (n=1) |
+| arma / trial-14 | 89.76 (n=1) | 88.62 (n=1) | 40.80 (n=1) |
+| arma / trial-15 | 85.93 (n=1) | 40.80 (n=1) | 40.75 (n=1) |
+| arma / trial-16 | 89.35 (n=1) | 89.33 (n=1) | 63.34 (n=1) |
+| arma / trial-17 | 89.27 (n=1) | 89.27 (n=1) | 87.35 (n=1) |
+| arma / trial-18 | 89.71 (n=1) | 72.08 (n=1) | 41.18 (n=1) |
+| arma / trial-19 | 89.60 (n=1) | 89.48 (n=1) | 45.13 (n=1) |
+| arma / trial-20 | 89.00 (n=1) | 82.63 (n=1) | 40.95 (n=1) |
+| dropedge / trial-01 | 87.85 (n=1) | 85.37 (n=1) | 40.37 (n=1) |
+| dropedge / trial-02 | 88.97 (n=1) | 84.74 (n=1) | 42.62 (n=1) |
+| dropedge / trial-03 | 86.87 (n=1) | 84.61 (n=1) | 81.62 (n=1) |
+| dropedge / trial-04 | 89.33 (n=1) | 84.48 (n=1) | 47.24 (n=1) |
+| dropedge / trial-05 | 87.85 (n=1) | 83.80 (n=1) | 41.38 (n=1) |
+| dropedge / trial-06 | 86.13 (n=1) | 84.33 (n=1) | 78.98 (n=1) |
+| dropedge / trial-07 | 87.96 (n=1) | 84.76 (n=1) | 41.89 (n=1) |
+| dropedge / trial-08 | 86.21 (n=1) | 83.54 (n=1) | 40.77 (n=1) |
+| dropedge / trial-09 | 89.45 (n=1) | 85.24 (n=1) | 55.07 (n=1) |
+| dropedge / trial-10 | 89.12 (n=1) | 84.89 (n=1) | 44.65 (n=1) |
+| dropedge / trial-11 | 89.55 (n=1) | 85.73 (n=1) | 44.65 (n=1) |
+| dropedge / trial-12 | 88.59 (n=1) | 84.38 (n=1) | 41.10 (n=1) |
+| dropedge / trial-13 | 87.65 (n=1) | 85.27 (n=1) | 79.16 (n=1) |
+| dropedge / trial-14 | 88.26 (n=1) | 85.90 (n=1) | 41.58 (n=1) |
+| dropedge / trial-15 | 86.49 (n=1) | 82.91 (n=1) | 41.58 (n=1) |
+| dropedge / trial-16 | 89.17 (n=1) | 84.86 (n=1) | 45.06 (n=1) |
+| dropedge / trial-17 | 88.77 (n=1) | 84.91 (n=1) | 47.54 (n=1) |
+| dropedge / trial-18 | 89.50 (n=1) | 85.42 (n=1) | 46.10 (n=1) |
+| dropedge / trial-19 | 89.20 (n=1) | 84.56 (n=1) | 44.12 (n=1) |
+| dropedge / trial-20 | 87.15 (n=1) | 84.74 (n=1) | 40.72 (n=1) |
+| gat / trial-01 | 87.37 (n=1) | 84.18 (n=1) | 58.19 (n=1) |
+| gat / trial-02 | 87.45 (n=1) | 51.80 (n=1) | 39.93 (n=1) |
+| gat / trial-03 | 86.18 (n=1) | 83.80 (n=1) | 82.43 (n=1) |
+| gat / trial-04 | 88.49 (n=1) | 84.28 (n=1) | 58.32 (n=1) |
+| gat / trial-05 | 86.26 (n=1) | 83.80 (n=1) | 39.93 (n=1) |
+| gat / trial-06 | 86.03 (n=1) | 84.03 (n=1) | 82.15 (n=1) |
+| gat / trial-07 | 87.47 (n=1) | 84.10 (n=1) | 80.96 (n=1) |
+| gat / trial-08 | 85.88 (n=1) | 84.03 (n=1) | 39.93 (n=1) |
+| gat / trial-09 | 88.59 (n=1) | 39.93 (n=1) | 39.93 (n=1) |
+| gat / trial-10 | 87.35 (n=1) | 83.82 (n=1) | 46.83 (n=1) |
+| gat / trial-11 | 88.11 (n=1) | 85.98 (n=1) | 39.93 (n=1) |
+| gat / trial-12 | 87.12 (n=1) | 84.25 (n=1) | 52.31 (n=1) |
+| gat / trial-13 | 87.17 (n=1) | 84.03 (n=1) | 59.41 (n=1) |
+| gat / trial-14 | 87.60 (n=1) | 84.08 (n=1) | 81.59 (n=1) |
+| gat / trial-15 | 86.08 (n=1) | 84.03 (n=1) | 39.25 (n=1) |
+| gat / trial-16 | 87.42 (n=1) | 84.00 (n=1) | 40.34 (n=1) |
+| gat / trial-17 | 87.37 (n=1) | 84.08 (n=1) | 59.36 (n=1) |
+| gat / trial-18 | 88.03 (n=1) | 39.93 (n=1) | 39.93 (n=1) |
+| gat / trial-19 | 87.88 (n=1) | 83.87 (n=1) | 39.93 (n=1) |
+| gat / trial-20 | 86.89 (n=1) | 84.03 (n=1) | 82.35 (n=1) |
+| gcn / trial-01 | 87.88 (n=1) | 84.15 (n=1) | 41.18 (n=1) |
+| gcn / trial-02 | 88.77 (n=1) | 83.14 (n=1) | 42.82 (n=1) |
+| gcn / trial-03 | 86.59 (n=1) | 84.13 (n=1) | 59.51 (n=1) |
+| gcn / trial-04 | 88.44 (n=1) | 84.79 (n=1) | 43.76 (n=1) |
+| gcn / trial-05 | 88.29 (n=1) | 84.63 (n=1) | 41.56 (n=1) |
+| gcn / trial-06 | 85.95 (n=1) | 84.25 (n=1) | 81.87 (n=1) |
+| gcn / trial-07 | 88.01 (n=1) | 84.36 (n=1) | 79.39 (n=1) |
+| gcn / trial-08 | 86.00 (n=1) | 84.18 (n=1) | 76.67 (n=1) |
+| gcn / trial-09 | 88.87 (n=1) | 84.20 (n=1) | 43.61 (n=1) |
+| gcn / trial-10 | 88.34 (n=1) | 84.10 (n=1) | 43.76 (n=1) |
+| gcn / trial-11 | 88.67 (n=1) | 48.38 (n=1) | 44.50 (n=1) |
+| gcn / trial-12 | 88.59 (n=1) | 84.18 (n=1) | 41.51 (n=1) |
+| gcn / trial-13 | 87.73 (n=1) | 84.31 (n=1) | 40.57 (n=1) |
+| gcn / trial-14 | 88.13 (n=1) | 84.51 (n=1) | 76.45 (n=1) |
+| gcn / trial-15 | 86.36 (n=1) | 84.08 (n=1) | 65.80 (n=1) |
+| gcn / trial-16 | 88.39 (n=1) | 84.28 (n=1) | 42.19 (n=1) |
+| gcn / trial-17 | 88.03 (n=1) | 84.33 (n=1) | 43.13 (n=1) |
+| gcn / trial-18 | 88.87 (n=1) | 85.07 (n=1) | 42.04 (n=1) |
+| gcn / trial-19 | 88.44 (n=1) | 84.20 (n=1) | 45.87 (n=1) |
+| gcn / trial-20 | 87.15 (n=1) | 84.20 (n=1) | 78.60 (n=1) |
+| gcnii / trial-01 | 89.83 (n=1) | 89.02 (n=1) | 88.62 (n=1) |
+| gcnii / trial-02 | 90.47 (n=1) | 90.57 (n=1) | 90.57 (n=1) |
+| gcnii / trial-03 | 88.16 (n=1) | 84.69 (n=1) | 83.75 (n=1) |
+| gcnii / trial-04 | 89.83 (n=1) | 90.06 (n=1) | 90.01 (n=1) |
+| gcnii / trial-05 | 89.68 (n=1) | 89.48 (n=1) | 89.43 (n=1) |
+| gcnii / trial-06 | 88.16 (n=1) | 85.04 (n=1) | 84.00 (n=1) |
+| gcnii / trial-07 | 90.14 (n=1) | 89.58 (n=1) | 89.00 (n=1) |
+| gcnii / trial-08 | 89.35 (n=1) | 88.44 (n=1) | 88.54 (n=1) |
+| gcnii / trial-09 | 90.37 (n=1) | 90.72 (n=1) | 90.44 (n=1) |
+| gcnii / trial-10 | 89.76 (n=1) | 90.01 (n=1) | 89.71 (n=1) |
+| gcnii / trial-11 | 88.95 (n=1) | 89.93 (n=1) | 89.71 (n=1) |
+| gcnii / trial-12 | 88.77 (n=1) | 88.79 (n=1) | 88.46 (n=1) |
+| gcnii / trial-13 | 90.34 (n=1) | 89.76 (n=1) | 89.12 (n=1) |
+| gcnii / trial-14 | 90.29 (n=1) | 90.06 (n=1) | 89.71 (n=1) |
+| gcnii / trial-15 | 88.95 (n=1) | 87.88 (n=1) | 86.82 (n=1) |
+| gcnii / trial-16 | 89.58 (n=1) | 89.58 (n=1) | 89.96 (n=1) |
+| gcnii / trial-17 | 89.30 (n=1) | 89.55 (n=1) | 89.63 (n=1) |
+| gcnii / trial-18 | 90.44 (n=1) | 90.21 (n=1) | 90.24 (n=1) |
+| gcnii / trial-19 | 89.68 (n=1) | 89.86 (n=1) | 89.81 (n=1) |
+| gcnii / trial-20 | 89.22 (n=1) | 87.63 (n=1) | 87.12 (n=1) |
+| graphunet / trial-01 | 88.77 (n=1) | failed: 1 time | failed: 1 memory |
+| graphunet / trial-02 | 89.71 (n=1) | failed: 1 time | failed: 1 memory |
+| graphunet / trial-03 | 88.13 (n=1) | failed: 1 time | failed: 1 time |
+| graphunet / trial-04 | 89.73 (n=1) | failed: 1 memory | failed: 1 time |
+| graphunet / trial-05 | 89.10 (n=1) | failed: 1 time | failed: 1 time |
+| graphunet / trial-06 | 86.69 (n=1) | failed: 1 time | failed: 1 memory |
+| graphunet / trial-07 | 88.87 (n=1) | failed: 1 time | failed: 1 time |
+| graphunet / trial-08 | 87.12 (n=1) | failed: 1 time | failed: 1 time |
+| graphunet / trial-09 | 89.00 (n=1) | failed: 1 time | failed: 1 memory |
+| graphunet / trial-10 | 88.79 (n=1) | failed: 1 time | failed: 1 memory |
+| graphunet / trial-11 | 89.02 (n=1) | failed: 1 memory | failed: 1 memory |
+| graphunet / trial-12 | 89.20 (n=1) | failed: 1 memory | failed: 1 memory |
+| graphunet / trial-13 | 89.00 (n=1) | failed: 1 memory | failed: 1 time |
+| graphunet / trial-14 | 89.17 (n=1) | failed: 1 memory | failed: 1 time |
+| graphunet / trial-15 | 88.03 (n=1) | failed: 1 memory | failed: 1 time |
+| graphunet / trial-16 | 88.24 (n=1) | failed: 1 time | failed: 1 time |
+| graphunet / trial-17 | 88.72 (n=1) | failed: 1 memory | failed: 1 memory |
+| graphunet / trial-18 | 89.45 (n=1) | failed: 1 time | failed: 1 time |
+| graphunet / trial-19 | 88.36 (n=1) | failed: 1 time | failed: 1 time |
+| graphunet / trial-20 | 88.44 (n=1) | failed: 1 memory | failed: 1 time |
+| nhdp / trial-01 | 86.23 (n=1) | 81.87 (n=1) | 39.93 (n=1) |
+| nhdp / trial-02 | 87.12 (n=1) | 44.68 (n=1) | 39.93 (n=1) |
+| nhdp / trial-03 | 85.40 (n=1) | 80.53 (n=1) | 39.96 (n=1) |
+| nhdp / trial-04 | 86.59 (n=1) | 85.07 (n=1) | 84.13 (n=1) |
+| nhdp / trial-05 | 87.30 (n=1) | 87.65 (n=1) | 87.45 (n=1) |
+| nhdp / trial-06 | 87.02 (n=1) | 65.82 (n=1) | 39.93 (n=1) |
+| nhdp / trial-07 | 86.94 (n=1) | 87.20 (n=1) | 87.65 (n=1) |
+| nhdp / trial-08 | 86.61 (n=1) | 57.58 (n=1) | 39.93 (n=1) |
+| nhdp / trial-09 | 87.55 (n=1) | 87.35 (n=1) | 64.78 (n=1) |
+| nhdp / trial-10 | 86.64 (n=1) | 86.74 (n=1) | 87.55 (n=1) |
+| nhdp / trial-11 | 83.82 (n=1) | 87.02 (n=1) | 56.52 (n=1) |
+| nhdp / trial-12 | 87.17 (n=1) | 85.78 (n=1) | 39.93 (n=1) |
+| nhdp / trial-13 | 87.50 (n=1) | 85.62 (n=1) | 43.81 (n=1) |
+| nhdp / trial-14 | 86.71 (n=1) | 84.86 (n=1) | 39.93 (n=1) |
+| nhdp / trial-15 | 82.91 (n=1) | 39.25 (n=1) | 39.93 (n=1) |
+| nhdp / trial-16 | 82.81 (n=1) | 73.86 (n=1) | 39.93 (n=1) |
+| nhdp / trial-17 | 83.54 (n=1) | 71.22 (n=1) | 39.93 (n=1) |
+| nhdp / trial-18 | 88.08 (n=1) | 68.48 (n=1) | 39.93 (n=1) |
+| nhdp / trial-19 | 86.59 (n=1) | 85.85 (n=1) | 87.27 (n=1) |
+| nhdp / trial-20 | 87.53 (n=1) | 85.65 (n=1) | 39.93 (n=1) |
+| pairnorm / trial-01 | 88.51 (n=1) | 86.79 (n=1) | 84.05 (n=1) |
+| pairnorm / trial-02 | 88.72 (n=1) | 86.51 (n=1) | 83.70 (n=1) |
+| pairnorm / trial-03 | 88.08 (n=1) | 85.27 (n=1) | 83.54 (n=1) |
+| pairnorm / trial-04 | 88.69 (n=1) | 86.38 (n=1) | 83.92 (n=1) |
+| pairnorm / trial-05 | 87.93 (n=1) | 85.52 (n=1) | 83.22 (n=1) |
+| pairnorm / trial-06 | 88.03 (n=1) | 84.46 (n=1) | 83.60 (n=1) |
+| pairnorm / trial-07 | 88.56 (n=1) | 86.59 (n=1) | 83.24 (n=1) |
+| pairnorm / trial-08 | 87.27 (n=1) | 84.43 (n=1) | 82.71 (n=1) |
+| pairnorm / trial-09 | 88.69 (n=1) | 86.71 (n=1) | 83.80 (n=1) |
+| pairnorm / trial-10 | 88.62 (n=1) | 86.49 (n=1) | 84.05 (n=1) |
+| pairnorm / trial-11 | 88.54 (n=1) | 86.71 (n=1) | 82.45 (n=1) |
+| pairnorm / trial-12 | 88.59 (n=1) | 85.09 (n=1) | 83.42 (n=1) |
+| pairnorm / trial-13 | 88.18 (n=1) | 86.54 (n=1) | 83.22 (n=1) |
+| pairnorm / trial-14 | 88.74 (n=1) | 86.56 (n=1) | 83.32 (n=1) |
+| pairnorm / trial-15 | 87.53 (n=1) | 83.85 (n=1) | 82.66 (n=1) |
+| pairnorm / trial-16 | 88.67 (n=1) | 86.36 (n=1) | 83.39 (n=1) |
+| pairnorm / trial-17 | 88.31 (n=1) | 85.85 (n=1) | 83.65 (n=1) |
+| pairnorm / trial-18 | 88.64 (n=1) | 86.94 (n=1) | 83.70 (n=1) |
+| pairnorm / trial-19 | 88.51 (n=1) | 86.66 (n=1) | 84.00 (n=1) |
+| pairnorm / trial-20 | 88.08 (n=1) | 84.28 (n=1) | 83.90 (n=1) |
+| sgc / trial-01 | 79.49 (n=1) | 74.57 (n=1) | failed: 1 time |
+| sgc / trial-02 | 84.53 (n=1) | 80.98 (n=1) | 78.04 (n=1) |
+| sgc / trial-03 | 71.45 (n=1) | 67.19 (n=1) | 61.33 (n=1) |
+| sgc / trial-04 | 83.49 (n=1) | 79.94 (n=1) | 75.63 (n=1) |
+| sgc / trial-05 | 82.30 (n=1) | 78.42 (n=1) | failed: 1 time |
+| sgc / trial-06 | 72.62 (n=1) | 67.88 (n=1) | 61.59 (n=1) |
+| sgc / trial-07 | 81.34 (n=1) | 77.28 (n=1) | failed: 1 time |
+| sgc / trial-08 | 69.95 (n=1) | 66.68 (n=1) | 60.83 (n=1) |
+| sgc / trial-09 | 85.04 (n=1) | 81.47 (n=1) | 78.78 (n=1) |
+| sgc / trial-10 | 82.66 (n=1) | 78.88 (n=1) | 72.26 (n=1) |
+| sgc / trial-11 | 85.34 (n=1) | 81.72 (n=1) | 79.16 (n=1) |
+| sgc / trial-12 | 83.37 (n=1) | 79.56 (n=1) | failed: 1 time |
+| sgc / trial-13 | 75.41 (n=1) | 69.83 (n=1) | failed: 1 time |
+| sgc / trial-14 | 81.97 (n=1) | 77.89 (n=1) | failed: 1 time |
+| sgc / trial-15 | 77.36 (n=1) | 71.83 (n=1) | 63.46 (n=1) |
+| sgc / trial-16 | 83.52 (n=1) | 80.05 (n=1) | failed: 1 time |
+| sgc / trial-17 | 83.49 (n=1) | 79.82 (n=1) | 75.58 (n=1) |
+| sgc / trial-18 | 84.66 (n=1) | 81.16 (n=1) | failed: 1 time |
+| sgc / trial-19 | 83.06 (n=1) | 79.26 (n=1) | failed: 1 time |
+| sgc / trial-20 | 75.38 (n=1) | 69.78 (n=1) | failed: 1 time |
+
+## Failed runs
+
+| key | dataset | model | tag | depth | seed | reason | detail |
+|---|---|---|---|---|---|---|---|
+| 9eaadaee5aec | citeseer | graphunet | trial-01 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 3327 of 3327 nodes |
+| 2e86859d1ca0 | citeseer | graphunet | trial-02 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 3327 of 3327 nodes |
+| 1d885fa77b6b | citeseer | graphunet | trial-03 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 3327 of 3327 nodes |
+| 591425b7f453 | citeseer | graphunet | trial-04 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 3327 of 3327 nodes |
+| c6cb3ba2848e | citeseer | graphunet | trial-05 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 3327 of 3327 nodes |
+| ef670a5e4829 | citeseer | graphunet | trial-06 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 3327 of 3327 nodes |
+| cf9d10f3e480 | citeseer | graphunet | trial-07 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 3327 of 3327 nodes |
+| 0551df1a7548 | citeseer | graphunet | trial-08 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 3327 of 3327 nodes |
+| e0658ccab865 | citeseer | graphunet | trial-09 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 3327 of 3327 nodes |
+| 1f6c81890dfe | citeseer | graphunet | trial-10 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 3327 of 3327 nodes |
+| cd4e0c21c984 | citeseer | graphunet | trial-11 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 3327 of 3327 nodes |
+| 682ea665207d | citeseer | graphunet | trial-12 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 3327 of 3327 nodes |
+| a6d68131c243 | citeseer | graphunet | trial-13 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 3327 of 3327 nodes |
+| e62da4dd5282 | citeseer | graphunet | trial-14 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 3327 of 3327 nodes |
+| 3d18fac4358a | citeseer | graphunet | trial-15 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 3327 of 3327 nodes |
+| 9a2e6ca67bc6 | citeseer | graphunet | trial-16 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 3327 of 3327 nodes |
+| 83cb74d9ad1d | citeseer | graphunet | trial-17 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 3327 of 3327 nodes |
+| 08586f7503d8 | citeseer | graphunet | trial-18 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 3327 of 3327 nodes |
+| 9dfaf3062288 | citeseer | graphunet | trial-19 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 3327 of 3327 nodes |
+| c99222efa328 | citeseer | graphunet | trial-20 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 3327 of 3327 nodes |
+| a7d1d5891de9 | cora | graphunet | trial-01 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 2708 of 2708 nodes |
+| ad3bbeab7871 | cora | graphunet | trial-02 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 2708 of 2708 nodes |
+| ef4e5e42fde3 | cora | graphunet | trial-03 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 2708 of 2708 nodes |
+| 8fbc3aa19e14 | cora | graphunet | trial-04 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 2708 of 2708 nodes |
+| 704c963e3695 | cora | graphunet | trial-05 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 2708 of 2708 nodes |
+| 8b4d144ed872 | cora | graphunet | trial-06 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 2708 of 2708 nodes |
+| a58b50802b9a | cora | graphunet | trial-07 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 2708 of 2708 nodes |
+| edc534b71859 | cora | graphunet | trial-08 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 2708 of 2708 nodes |
+| d6aa9b5496c0 | cora | graphunet | trial-09 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 2708 of 2708 nodes |
+| 11eb85105159 | cora | graphunet | trial-10 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 2708 of 2708 nodes |
+| 15215eec5221 | cora | graphunet | trial-11 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 2708 of 2708 nodes |
+| 6e7e6fe357a0 | cora | graphunet | trial-12 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 2708 of 2708 nodes |
+| 26494f0421a6 | cora | graphunet | trial-13 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 2708 of 2708 nodes |
+| f95af5bcddc4 | cora | graphunet | trial-14 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 2708 of 2708 nodes |
+| ca0c965f7421 | cora | graphunet | trial-15 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 2708 of 2708 nodes |
+| 07970acd97bf | cora | graphunet | trial-16 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 2708 of 2708 nodes |
+| 8ccc46c77ac5 | cora | graphunet | trial-17 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 2708 of 2708 nodes |
+| e8e21aebd1c0 | cora | graphunet | trial-18 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 2708 of 2708 nodes |
+| 44bfcc6a7af2 | cora | graphunet | trial-19 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 2708 of 2708 nodes |
+| 2f10789415cf | cora | graphunet | trial-20 | 30 | 0 | diverged | the selected model (epoch 1) gives non-finite outputs (NaN or infinity) for 2708 of 2708 nodes |
+| 1f1d9c4d205f | photo | arma | trial-13 | 30 | 0 | time | stopped after 278 epochs (115.1 min): early stopping needs at least 100 more epochs at >= 21.6 s each, i.e. at least 151 min of training, more than the 150-minu... |
+| de8e3bc59559 | photo | graphunet | trial-01 | 2 | 0 | memory | exceeded the 13 GB memory budget while running alone (13357 MB) |
+| fe8ac1ba83fb | photo | graphunet | trial-01 | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13361 MB) |
+| 4438867886e7 | photo | graphunet | trial-01 | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13369 MB) |
+| 8373ba0a14d1 | photo | graphunet | trial-02 | 2 | 0 | memory | exceeded the 13 GB memory budget while running alone (13380 MB) |
+| 33e8a971f3d1 | photo | graphunet | trial-02 | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13364 MB) |
+| b3ed026e992f | photo | graphunet | trial-02 | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13436 MB) |
+| 0d4582d39ad2 | photo | graphunet | trial-03 | 2 | 0 | memory | exceeded the 13 GB memory budget while running alone (13356 MB) |
+| e348478f29b5 | photo | graphunet | trial-03 | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13411 MB) |
+| e2e911b65da3 | photo | graphunet | trial-03 | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13333 MB) |
+| 6c88a0881c22 | photo | graphunet | trial-04 | 2 | 0 | memory | exceeded the 13 GB memory budget while running alone (13365 MB) |
+| 28b311eb4987 | photo | graphunet | trial-04 | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13322 MB) |
+| cb55f941bbeb | photo | graphunet | trial-04 | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13386 MB) |
+| 2a8412c6258b | photo | graphunet | trial-05 | 2 | 0 | memory | exceeded the 13 GB memory budget while running alone (13344 MB) |
+| d72435677729 | photo | graphunet | trial-05 | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13356 MB) |
+| ae9325801bef | photo | graphunet | trial-05 | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13329 MB) |
+| 36a331867165 | photo | graphunet | trial-06 | 2 | 0 | memory | exceeded the 13 GB memory budget while running alone (13364 MB) |
+| 887c3c2c60a0 | photo | graphunet | trial-06 | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13408 MB) |
+| b561cd141a75 | photo | graphunet | trial-06 | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13362 MB) |
+| fd1f9b6367be | photo | graphunet | trial-07 | 2 | 0 | memory | exceeded the 13 GB memory budget while running alone (13330 MB) |
+| 86eda4a4b418 | photo | graphunet | trial-07 | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13459 MB) |
+| 66b25b5fe690 | photo | graphunet | trial-07 | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13319 MB) |
+| 1969d3eecf49 | photo | graphunet | trial-08 | 2 | 0 | memory | exceeded the 13 GB memory budget while running alone (13361 MB) |
+| be66367be352 | photo | graphunet | trial-08 | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13340 MB) |
+| 63fce53ea64d | photo | graphunet | trial-08 | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13394 MB) |
+| 3446d8860212 | photo | graphunet | trial-09 | 2 | 0 | memory | exceeded the 13 GB memory budget while running alone (13313 MB) |
+| 90ad60964212 | photo | graphunet | trial-09 | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13508 MB) |
+| 850493adc3a2 | photo | graphunet | trial-09 | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13385 MB) |
+| 2de909628365 | photo | graphunet | trial-10 | 2 | 0 | memory | exceeded the 13 GB memory budget while running alone (13326 MB) |
+| 4aa52ca6fe9c | photo | graphunet | trial-10 | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13341 MB) |
+| 187ffbc99e60 | photo | graphunet | trial-10 | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13488 MB) |
+| a6b2b74d015b | photo | graphunet | trial-11 | 2 | 0 | memory | exceeded the 13 GB memory budget while running alone (13364 MB) |
+| 2b3a609fc062 | photo | graphunet | trial-11 | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13321 MB) |
+| 69f5154efc6f | photo | graphunet | trial-11 | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13343 MB) |
+| 2d761d9643f7 | photo | graphunet | trial-12 | 2 | 0 | memory | exceeded the 13 GB memory budget while running alone (13476 MB) |
+| 9413edf7e3c9 | photo | graphunet | trial-12 | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13345 MB) |
+| 935d65f22cb8 | photo | graphunet | trial-12 | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13323 MB) |
+| 1b27a0c7975b | photo | graphunet | trial-13 | 2 | 0 | memory | exceeded the 13 GB memory budget while running alone (13349 MB) |
+| 0b8f15f03eca | photo | graphunet | trial-13 | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13412 MB) |
+| e4a448f6e31e | photo | graphunet | trial-13 | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13432 MB) |
+| e62091c50858 | photo | graphunet | trial-14 | 2 | 0 | memory | exceeded the 13 GB memory budget while running alone (13344 MB) |
+| d96076bf6c66 | photo | graphunet | trial-14 | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13483 MB) |
+| f88fd74b9d9d | photo | graphunet | trial-14 | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13326 MB) |
+| a06444a9e544 | photo | graphunet | trial-15 | 2 | 0 | memory | exceeded the 13 GB memory budget while running alone (13442 MB) |
+| 6d41cb57860a | photo | graphunet | trial-15 | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13438 MB) |
+| e2c6439ad60e | photo | graphunet | trial-15 | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13384 MB) |
+| edad2b84e160 | photo | graphunet | trial-16 | 2 | 0 | memory | exceeded the 13 GB memory budget while running alone (13446 MB) |
+| d6986eb091f8 | photo | graphunet | trial-16 | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13320 MB) |
+| bb282b3a7fcf | photo | graphunet | trial-16 | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13337 MB) |
+| f1c8d3db5c69 | photo | graphunet | trial-17 | 2 | 0 | memory | exceeded the 13 GB memory budget while running alone (13378 MB) |
+| e95966bb1c68 | photo | graphunet | trial-17 | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13373 MB) |
+| 3496d9ed58b5 | photo | graphunet | trial-17 | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13443 MB) |
+| 7bf415c1b436 | photo | graphunet | trial-18 | 2 | 0 | memory | exceeded the 13 GB memory budget while running alone (13405 MB) |
+| 6932aae6e99b | photo | graphunet | trial-18 | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13412 MB) |
+| 2a1226c0b2eb | photo | graphunet | trial-18 | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13335 MB) |
+| 2128e4356171 | photo | graphunet | trial-19 | 2 | 0 | memory | exceeded the 13 GB memory budget while running alone (13331 MB) |
+| 2d217af0d887 | photo | graphunet | trial-19 | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13359 MB) |
+| af87f4f8c9e9 | photo | graphunet | trial-19 | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13314 MB) |
+| 6b0ad6ce58c0 | photo | graphunet | trial-20 | 2 | 0 | memory | exceeded the 13 GB memory budget while running alone (13376 MB) |
+| 8fc68f2612f4 | photo | graphunet | trial-20 | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13467 MB) |
+| 86e505c7b6f9 | photo | graphunet | trial-20 | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13359 MB) |
+| e33747b1a9bf | photo | sgc | trial-02 | 30 | 0 | time | stopped after 71 epochs (71.3 min): early stopping needs at least 100 more epochs at >= 47.2 s each, i.e. at least 150 min of training, more than the 150-minute... |
+| 3dd9b6f9cb48 | photo | sgc | trial-04 | 30 | 0 | time | stopped after 123 epochs (88.0 min): early stopping needs at least 100 more epochs at >= 37.6 s each, i.e. at least 151 min of training, more than the 150-minut... |
+| 0ebf1f422e3a | photo | sgc | trial-09 | 30 | 0 | time | stopped after 127 epochs (92.4 min): early stopping needs at least 100 more epochs at >= 34.8 s each, i.e. at least 150 min of training, more than the 150-minut... |
+| 24348db7b1ae | photo | sgc | trial-11 | 30 | 0 | time | stopped after 78 epochs (72.0 min): early stopping needs at least 100 more epochs at >= 47.1 s each, i.e. at least 150 min of training, more than the 150-minute... |
+| a014c1906ad0 | photo | sgc | trial-12 | 30 | 0 | time | stopped after 86 epochs (94.5 min): early stopping needs at least 100 more epochs at >= 52.4 s each, i.e. at least 182 min of training, more than the 150-minute... |
+| 8feec1345eeb | photo | sgc | trial-16 | 30 | 0 | time | stopped after 76 epochs (83.5 min): early stopping needs at least 100 more epochs at >= 52.1 s each, i.e. at least 170 min of training, more than the 150-minute... |
+| 359e9aeda7e0 | photo | sgc | trial-17 | 30 | 0 | time | stopped after 103 epochs (83.1 min): early stopping needs at least 100 more epochs at >= 40.3 s each, i.e. at least 150 min of training, more than the 150-minut... |
+| ab90c82434b0 | photo | sgc | trial-18 | 30 | 0 | time | stopped after 48 epochs (56.9 min): early stopping needs at least 100 more epochs at >= 56.1 s each, i.e. at least 150 min of training, more than the 150-minute... |
+| a723b263cb61 | photo | sgc | trial-19 | 30 | 0 | time | stopped after 98 epochs (112.5 min): early stopping needs at least 100 more epochs at >= 56.2 s each, i.e. at least 206 min of training, more than the 150-minut... |
+| 4f75884d6889 | pubmed | graphunet | trial-01 | 10 | 0 | time | stopped after 1 epochs (1.8 min): early stopping needs at least 100 more epochs at >= 110.1 s each, i.e. at least 185 min of training, more than the 150-minute ... |
+| eae2fafe93f3 | pubmed | graphunet | trial-01 | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13389 MB) |
+| cd59d67de2bd | pubmed | graphunet | trial-02 | 10 | 0 | time | stopped after 1 epochs (2.2 min): early stopping needs at least 100 more epochs at >= 129.1 s each, i.e. at least 217 min of training, more than the 150-minute ... |
+| 7187bbcc58f1 | pubmed | graphunet | trial-02 | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13441 MB) |
+| db8f66998ff7 | pubmed | graphunet | trial-03 | 10 | 0 | time | stopped after 1 epochs (1.6 min): early stopping needs at least 100 more epochs at >= 94.8 s each, i.e. at least 160 min of training, more than the 150-minute l... |
+| 7d590b9c2563 | pubmed | graphunet | trial-03 | 30 | 0 | time | stopped after 1 epochs (2.2 min): early stopping needs at least 100 more epochs at >= 130.5 s each, i.e. at least 220 min of training, more than the 150-minute ... |
+| 7e30614bc218 | pubmed | graphunet | trial-04 | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13369 MB) |
+| 914808ae6045 | pubmed | graphunet | trial-04 | 30 | 0 | time | stopped after 1 epochs (1.8 min): early stopping needs at least 100 more epochs at >= 107.6 s each, i.e. at least 181 min of training, more than the 150-minute ... |
+| fd8883fff6b6 | pubmed | graphunet | trial-05 | 10 | 0 | time | stopped after 1 epochs (2.0 min): early stopping needs at least 100 more epochs at >= 119.5 s each, i.e. at least 201 min of training, more than the 150-minute ... |
+| d8be302bf7db | pubmed | graphunet | trial-05 | 30 | 0 | time | stopped after 1 epochs (2.1 min): early stopping needs at least 100 more epochs at >= 125.8 s each, i.e. at least 212 min of training, more than the 150-minute ... |
+| 3a9ba3851228 | pubmed | graphunet | trial-06 | 10 | 0 | time | stopped after 1 epochs (1.9 min): early stopping needs at least 100 more epochs at >= 112.0 s each, i.e. at least 189 min of training, more than the 150-minute ... |
+| 0f7513576e62 | pubmed | graphunet | trial-06 | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13354 MB) |
+| 7526915109ce | pubmed | graphunet | trial-07 | 10 | 0 | time | stopped after 1 epochs (1.7 min): early stopping needs at least 100 more epochs at >= 100.0 s each, i.e. at least 168 min of training, more than the 150-minute ... |
+| 98be4266eb24 | pubmed | graphunet | trial-07 | 30 | 0 | time | stopped after 1 epochs (1.5 min): early stopping needs at least 100 more epochs at >= 89.7 s each, i.e. at least 151 min of training, more than the 150-minute l... |
+| 922faba93da0 | pubmed | graphunet | trial-08 | 10 | 0 | time | stopped after 1 epochs (1.6 min): early stopping needs at least 100 more epochs at >= 94.1 s each, i.e. at least 158 min of training, more than the 150-minute l... |
+| b29ad485aeb6 | pubmed | graphunet | trial-08 | 30 | 0 | time | stopped after 1 epochs (2.1 min): early stopping needs at least 100 more epochs at >= 127.3 s each, i.e. at least 214 min of training, more than the 150-minute ... |
+| 6bbdefdf7ab1 | pubmed | graphunet | trial-09 | 10 | 0 | time | stopped after 5 epochs (11.0 min): early stopping needs at least 100 more epochs at >= 85.0 s each, i.e. at least 153 min of training, more than the 150-minute ... |
+| 086dd8eafd4e | pubmed | graphunet | trial-09 | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13336 MB) |
+| f2539f30c245 | pubmed | graphunet | trial-10 | 10 | 0 | time | stopped after 1 epochs (1.9 min): early stopping needs at least 100 more epochs at >= 114.5 s each, i.e. at least 193 min of training, more than the 150-minute ... |
+| 0bd3f7886f79 | pubmed | graphunet | trial-10 | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13438 MB) |
+| 98b0a8c25e3e | pubmed | graphunet | trial-11 | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13367 MB) |
+| cad2424c054d | pubmed | graphunet | trial-11 | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13388 MB) |
+| 6102b4da57dc | pubmed | graphunet | trial-12 | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13441 MB) |
+| e208c07df18c | pubmed | graphunet | trial-12 | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13410 MB) |
+| d3179ddee243 | pubmed | graphunet | trial-13 | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13344 MB) |
+| ef88efa3615a | pubmed | graphunet | trial-13 | 30 | 0 | time | stopped after 1 epochs (1.7 min): early stopping needs at least 100 more epochs at >= 99.7 s each, i.e. at least 168 min of training, more than the 150-minute l... |
+| 0e215b424aa8 | pubmed | graphunet | trial-14 | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13393 MB) |
+| 1c3520e939ff | pubmed | graphunet | trial-14 | 30 | 0 | time | stopped after 1 epochs (1.7 min): early stopping needs at least 100 more epochs at >= 101.6 s each, i.e. at least 171 min of training, more than the 150-minute ... |
+| f668db3c5b0a | pubmed | graphunet | trial-15 | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13321 MB) |
+| 7f9a3277fa43 | pubmed | graphunet | trial-15 | 30 | 0 | time | stopped after 1 epochs (1.5 min): early stopping needs at least 100 more epochs at >= 92.9 s each, i.e. at least 156 min of training, more than the 150-minute l... |
+| e6dc7c124776 | pubmed | graphunet | trial-16 | 10 | 0 | time | stopped after 1 epochs (1.5 min): early stopping needs at least 100 more epochs at >= 90.8 s each, i.e. at least 153 min of training, more than the 150-minute l... |
+| 340912cccde7 | pubmed | graphunet | trial-16 | 30 | 0 | time | stopped after 1 epochs (1.9 min): early stopping needs at least 100 more epochs at >= 114.0 s each, i.e. at least 192 min of training, more than the 150-minute ... |
+| 31524c20c1bf | pubmed | graphunet | trial-17 | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13574 MB) |
+| 9837c1ca080c | pubmed | graphunet | trial-17 | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13400 MB) |
+| c7e312882264 | pubmed | graphunet | trial-18 | 10 | 0 | time | stopped after 1 epochs (2.5 min): early stopping needs at least 100 more epochs at >= 151.9 s each, i.e. at least 256 min of training, more than the 150-minute ... |
+| c3067b84ed35 | pubmed | graphunet | trial-18 | 30 | 0 | time | stopped after 1 epochs (1.7 min): early stopping needs at least 100 more epochs at >= 99.1 s each, i.e. at least 167 min of training, more than the 150-minute l... |
+| 58fd67dc0e43 | pubmed | graphunet | trial-19 | 10 | 0 | time | stopped after 1 epochs (1.6 min): early stopping needs at least 100 more epochs at >= 94.7 s each, i.e. at least 159 min of training, more than the 150-minute l... |
+| 8db892f82c21 | pubmed | graphunet | trial-19 | 30 | 0 | time | stopped after 1 epochs (1.9 min): early stopping needs at least 100 more epochs at >= 114.5 s each, i.e. at least 193 min of training, more than the 150-minute ... |
+| 736d3e928702 | pubmed | graphunet | trial-20 | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13318 MB) |
+| eb0730bf8152 | pubmed | graphunet | trial-20 | 30 | 0 | time | stopped after 1 epochs (1.5 min): early stopping needs at least 100 more epochs at >= 90.1 s each, i.e. at least 152 min of training, more than the 150-minute l... |
+| 4e6405f9d72e | pubmed | sgc | trial-01 | 30 | 0 | time | stopped after 370 epochs (123.9 min): early stopping needs at least 100 more epochs at >= 16.2 s each, i.e. at least 151 min of training, more than the 150-minu... |
+| 2903ecbc46d5 | pubmed | sgc | trial-05 | 30 | 0 | time | stopped after 326 epochs (120.7 min): early stopping needs at least 100 more epochs at >= 17.7 s each, i.e. at least 150 min of training, more than the 150-minu... |
+| d58abf260aee | pubmed | sgc | trial-07 | 30 | 0 | time | stopped after 372 epochs (123.3 min): early stopping needs at least 100 more epochs at >= 16.0 s each, i.e. at least 150 min of training, more than the 150-minu... |
+| c358dbf2dcdc | pubmed | sgc | trial-12 | 30 | 0 | time | stopped after 331 epochs (121.7 min): early stopping needs at least 100 more epochs at >= 17.0 s each, i.e. at least 150 min of training, more than the 150-minu... |
+| 7200f50afbc3 | pubmed | sgc | trial-13 | 30 | 0 | time | stopped after 324 epochs (118.8 min): early stopping needs at least 100 more epochs at >= 21.4 s each, i.e. at least 154 min of training, more than the 150-minu... |
+| c8f69d171734 | pubmed | sgc | trial-14 | 30 | 0 | time | stopped after 339 epochs (121.9 min): early stopping needs at least 100 more epochs at >= 16.9 s each, i.e. at least 150 min of training, more than the 150-minu... |
+| 41f2504b885d | pubmed | sgc | trial-16 | 30 | 0 | time | stopped after 373 epochs (124.9 min): early stopping needs at least 100 more epochs at >= 15.7 s each, i.e. at least 151 min of training, more than the 150-minu... |
+| a7cc0e9f814e | pubmed | sgc | trial-18 | 30 | 0 | time | stopped after 324 epochs (121.1 min): early stopping needs at least 100 more epochs at >= 17.4 s each, i.e. at least 150 min of training, more than the 150-minu... |
+| ff327d25c2ca | pubmed | sgc | trial-19 | 30 | 0 | time | stopped after 307 epochs (119.7 min): early stopping needs at least 100 more epochs at >= 18.2 s each, i.e. at least 150 min of training, more than the 150-minu... |
+| b69f59e336c8 | pubmed | sgc | trial-20 | 30 | 0 | time | stopped after 398 epochs (126.2 min): early stopping needs at least 100 more epochs at >= 14.3 s each, i.e. at least 150 min of training, more than the 150-minu... |
+

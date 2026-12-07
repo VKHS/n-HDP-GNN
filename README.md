@@ -551,8 +551,8 @@ from the saved predictions and that the saved weights give the saved outputs
 | Training-free depth study: linear probe, centroid gap and MADGap of PᴸX for the normalised adjacency and the gated operators | [`artifacts/`](artifacts/README.md) | measured, included |
 | Trained models: Tables 1-8 and Fig. 11 (Cora, CiteSeer, PubMed, Photo; ogbn-arxiv in Table 5 and Fig. 11) | [`results/`](results/README.md) | Table 1 (400 runs), Table 2 (2248 of 2400 runs completed, 152 failed), Table 3 (2241 of 2400, 159 failed), Table 4 (2248 of 2400, 152 failed), Table 5 (190 of 200, 10 out of memory) and Fig. 11 (210 of 250, 40 out of memory or time) complete |
 | Multi-node scaling (Tables 9-12) and OGB-scale depth runs | `results/` | need a CPU cluster (`scripts/launch_cluster.sh`); not included yet |
-| Tuned comparison: every model with the same search budget (not in the article) | [docs/REPRODUCING.md](docs/REPRODUCING.md#the-tuned-comparison) | the trial sweep is running on GitHub's runners; no results yet |
-| Accuracy, bytes and memory with the cut edges dropped or exchanged as a halo (not in the article) | [docs/REPRODUCING.md](docs/REPRODUCING.md#accuracy-against-communication-dropping-the-cut-edges-or-exchanging-the-halo) | a pilot is running on GitHub's runners; no results yet |
+| Tuned comparison: every model with the same search budget (not in the article) | [docs/REPRODUCING.md](docs/REPRODUCING.md#the-tuned-comparison) | trials complete ([results/tuned_search](results/tuned_search/README.md): 2240 of 2400 runs, 160 failed); the final sweep of the chosen settings (`configs/tuned_final.toml`, 113 cells × 10 seeds) is running |
+| Accuracy, bytes and memory with the cut edges dropped or exchanged as a halo (not in the article) | [docs/REPRODUCING.md](docs/REPRODUCING.md#accuracy-against-communication-dropping-the-cut-edges-or-exchanging-the-halo) | the pilot finished; the full study is running on GitHub's runners; no results yet |
 
 [results/README.md](results/README.md) opens with a summary of what the trained runs show,
 including where n-HDP-GNN is below the baselines under the shared hyper-parameters.
