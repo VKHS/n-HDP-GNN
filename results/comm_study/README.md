@@ -1,6 +1,6 @@
 # comm_study
 
-Sweep `configs/comm_study.toml`: 1620 runs expected, 542 completed, 0 failed, 1078 missing.
+Sweep `configs/comm_study.toml`: 1620 runs expected, 553 completed, 0 failed, 1067 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
@@ -31,8 +31,8 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546, 7437ee83b9
 | gcn-drop | 76.26 ± 9.14 (n=3) | 75.83 ± 46.88 (n=2) |
 | gcn-halo | 76.41 ± 9.27 (n=3) | 75.83 ± 43.06 (n=2) |
 | gcnii-drop | 75.25 ± 5.63 (n=3) | 72.89 (n=1) |
-| gcnii-halo | 75.10 ± 4.30 (n=3) | 72.14 (n=1) |
-| nhdp | 74.32 ± 18.18 (n=2) | 72.44 (n=1) |
+| gcnii-halo | 75.10 ± 4.30 (n=3) | 74.40 ± 28.70 (n=2) |
+| nhdp | 74.00 ± 3.82 (n=3) | 72.44 (n=1) |
 | nhdp-louvain | 75.30 ± 38.27 (n=2) | 72.14 (n=1) |
 | nhdp-nogate | 75.38 ± 37.31 (n=2) | 73.49 (n=1) |
 
@@ -44,7 +44,7 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546, 7437ee83b9
 | gat-halo |  | 72.29 (n=1) | 77.26 (n=1) |
 | gcn-drop |  | 74.25 (n=1) | 74.10 (n=1) |
 | gcn-halo |  | 72.59 (n=1) | 77.86 (n=1) |
-| gcnii-drop |  |  | 71.69 ± 1.91 (n=2) |
+| gcnii-drop |  | 71.23 (n=1) | 71.69 ± 1.91 (n=2) |
 | gcnii-halo |  | 72.74 (n=1) | 76.05 ± 19.14 (n=2) |
 | nhdp | 74.25 (n=1) |  | 72.36 ± 6.70 (n=2) |
 | nhdp-louvain | 73.49 (n=1) |  | 73.12 ± 2.87 (n=2) |
@@ -58,7 +58,7 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546, 7437ee83b9
 | gat-halo | 88.07 (n=1) | 87.82 (n=1) | 87.72 ± 0.41 (n=3) | 87.82 (n=1) |
 | gcn-drop | 85.82 (n=1) | 86.33 (n=1) | 85.47 ± 0.51 (n=3) | 86.40 (n=1) |
 | gcn-halo | 84.36 (n=1) | 83.53 (n=1) | 84.08 ± 0.86 (n=3) | 82.95 (n=1) |
-| gcnii-drop | 85.75 (n=1) | 87.24 (n=1) | 87.76 ± 5.78 (n=2) | 87.31 (n=1) |
+| gcnii-drop | 85.75 (n=1) | 87.24 (n=1) | 87.56 ± 1.42 (n=3) | 87.31 (n=1) |
 | gcnii-halo | 84.00 (n=1) | 86.00 (n=1) | 85.95 ± 4.19 (n=3) | 84.29 (n=1) |
 | nhdp | 88.18 (n=1) | 89.27 (n=1) | 88.84 ± 2.31 (n=2) | 88.98 (n=1) |
 | nhdp-louvain | 91.38 (n=1) | 90.76 (n=1) | 90.64 ± 1.62 (n=2) | 90.84 (n=1) |
@@ -74,7 +74,7 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546, 7437ee83b9
 | gcn-halo | 84.91 (n=1) | 84.15 ± 10.16 (n=2) | 84.91 (n=1) | 83.09 (n=1) |
 | gcnii-drop | 87.67 (n=1) | 85.85 ± 4.62 (n=2) | 86.91 ± 15.25 (n=2) | 86.87 (n=1) |
 | gcnii-halo | 86.33 (n=1) | 86.31 ± 19.17 (n=2) | 83.96 (n=1) | 86.25 (n=1) |
-| nhdp | 88.22 (n=1) | 88.62 (n=1) | 88.42 ± 3.00 (n=2) | 88.98 (n=1) |
+| nhdp | 88.22 (n=1) | 88.47 ± 1.85 (n=2) | 88.42 ± 3.00 (n=2) | 88.98 (n=1) |
 | nhdp-louvain | 91.24 (n=1) | 91.02 (n=1) | 90.75 ± 8.09 (n=2) | 90.47 (n=1) |
 | nhdp-nogate | 91.13 (n=1) | 91.13 (n=1) | 91.05 ± 5.54 (n=2) | 91.09 (n=1) |
 
@@ -132,7 +132,7 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546, 7437ee83b9
 | gcnii-halo | 87.16 ± 2.17 (n=3) | 88.70 (n=1) | 88.52 (n=1) | 86.67 ± 9.41 (n=2) |
 | nhdp | 77.72 ± 7.93 (n=3) | 76.30 (n=1) | 77.04 (n=1) | 75.19 ± 4.71 (n=2) |
 | nhdp-louvain | 82.90 ± 0.53 (n=3) | 80.19 (n=1) | 80.37 (n=1) | 78.52 (n=1) |
-| nhdp-nogate | 83.58 ± 0.53 (n=3) | 80.37 (n=1) | 78.52 (n=1) | 77.59 (n=1) |
+| nhdp-nogate | 83.58 ± 0.53 (n=3) | 80.37 (n=1) | 78.52 (n=1) | 76.11 ± 18.82 (n=2) |
 
 **photo / community** -- test
 
@@ -159,7 +159,7 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546, 7437ee83b9
 | gcnii-drop | 93.02 ± 1.60 (n=3) |
 | gcnii-halo | 92.98 ± 2.21 (n=3) |
 | nhdp | 92.22 ± 2.78 (n=3) |
-| nhdp-louvain | 93.20 ± 9.97 (n=2) |
+| nhdp-louvain | 93.18 ± 1.95 (n=3) |
 | nhdp-nogate | 93.70 ± 0.68 (n=3) |
 
 **photo / random** -- test
@@ -169,7 +169,7 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546, 7437ee83b9
 | gat-drop | 92.25 ± 1.25 (n=2) |  |
 | gat-halo | 92.90 ± 5.40 (n=2) |  |
 | gcn-drop | 92.12 ± 2.08 (n=2) |  |
-| gcn-halo | 92.15 ± 4.16 (n=2) |  |
+| gcn-halo | 92.44 ± 1.47 (n=3) |  |
 | gcnii-drop | 92.12 ± 7.06 (n=2) |  |
 | gcnii-halo | 92.51 ± 0.42 (n=2) |  |
 | nhdp | 91.99 ± 2.08 (n=2) |  |
@@ -180,9 +180,9 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546, 7437ee83b9
 
 | tag | 2 | 14 |
 |---|---|---|
-| gat-drop | 86.75 ± 4.35 (n=2) | 86.05 (n=1) |
+| gat-drop | 86.52 ± 1.31 (n=3) | 86.05 (n=1) |
 | gat-halo | 86.80 ± 0.98 (n=3) | 86.63 (n=1) |
-| gcn-drop | 87.78 ± 1.02 (n=3) | 87.40 (n=1) |
+| gcn-drop | 87.78 ± 1.02 (n=3) | 87.45 ± 0.64 (n=2) |
 | gcn-halo | 87.82 ± 0.98 (n=3) | 88.07 ± 3.71 (n=2) |
 | gcnii-drop | 89.15 ± 1.61 (n=2) | 88.71 (n=1) |
 | gcnii-halo | 89.18 ± 0.16 (n=2) | 88.59 (n=1) |
@@ -195,7 +195,7 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546, 7437ee83b9
 | tag | 2 | 8 | 14 |
 |---|---|---|---|
 | gat-drop | 86.38 (n=1) |  | 86.43 ± 9.02 (n=2) |
-| gat-halo |  |  | 86.79 ± 5.80 (n=2) |
+| gat-halo |  | 86.38 (n=1) | 86.79 ± 5.80 (n=2) |
 | gcn-drop |  | 87.42 (n=1) | 87.69 ± 2.09 (n=2) |
 | gcn-halo |  | 87.83 (n=1) | 87.55 (n=1) |
 | gcnii-drop | 88.36 (n=1) |  | 88.74 ± 0.97 (n=2) |
@@ -243,8 +243,8 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546, 7437ee83b9
 | gcn-drop | 927.52 ± 0.00 (n=3) | 1722.54 ± 0.00 (n=2) |
 | gcn-halo | 940.11 ± 0.72 (n=3) | 1737.29 ± 0.00 (n=2) |
 | gcnii-drop | 959.52 ± 0.00 (n=3) | 1781.97 (n=1) |
-| gcnii-halo | 972.11 ± 0.72 (n=3) | 1796.72 (n=1) |
-| nhdp | 1028.52 ± 0.00 (n=2) | 1910.11 (n=1) |
+| gcnii-halo | 972.11 ± 0.72 (n=3) | 1796.72 ± 0.00 (n=2) |
+| nhdp | 1028.52 ± 0.00 (n=3) | 1910.11 (n=1) |
 | nhdp-louvain | 1028.52 ± 0.00 (n=2) | 1910.11 (n=1) |
 | nhdp-nogate | 1028.52 ± 0.00 (n=2) | 1910.11 (n=1) |
 
@@ -256,7 +256,7 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546, 7437ee83b9
 | gat-halo |  | 2011.37 (n=1) | 1981.13 (n=1) |
 | gcn-drop |  | 1623.17 (n=1) | 1722.54 (n=1) |
 | gcn-halo |  | 2010.42 (n=1) | 1980.11 (n=1) |
-| gcnii-drop |  |  | 1781.97 ± 0.00 (n=2) |
+| gcnii-drop |  | 1679.17 (n=1) | 1781.97 ± 0.00 (n=2) |
 | gcnii-halo |  | 2066.42 (n=1) | 2039.45 ± 1.13 (n=2) |
 | nhdp | 1028.52 (n=1) |  | 1910.11 ± 0.00 (n=2) |
 | nhdp-louvain | 1028.52 (n=1) |  | 1910.11 ± 0.00 (n=2) |
@@ -270,7 +270,7 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546, 7437ee83b9
 | gat-halo | 1678.87 (n=1) | 2322.05 (n=1) | 1693.93 ± 80.04 (n=3) | 1540.93 (n=1) |
 | gcn-drop | 194.54 (n=1) | 291.81 (n=1) | 340.44 ± 0.00 (n=3) | 361.29 (n=1) |
 | gcn-halo | 1678.29 (n=1) | 2321.18 (n=1) | 1692.92 ± 80.04 (n=3) | 1539.86 (n=1) |
-| gcnii-drop | 226.54 (n=1) | 339.81 (n=1) | 396.44 ± 0.00 (n=2) | 420.72 (n=1) |
+| gcnii-drop | 226.54 (n=1) | 339.81 (n=1) | 396.44 ± 0.00 (n=3) | 420.72 (n=1) |
 | gcnii-halo | 1710.29 (n=1) | 2369.18 (n=1) | 1748.92 ± 80.04 (n=3) | 1599.29 (n=1) |
 | nhdp | 295.54 (n=1) | 443.31 (n=1) | 517.19 ± 0.00 (n=2) | 548.86 (n=1) |
 | nhdp-louvain | 295.54 (n=1) | 443.31 (n=1) | 517.19 ± 0.00 (n=2) | 548.86 (n=1) |
@@ -286,7 +286,7 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546, 7437ee83b9
 | gcn-halo | 1402.54 (n=1) | 1733.06 ± 0.00 (n=2) | 1667.07 (n=1) | 1486.75 (n=1) |
 | gcnii-drop | 226.54 (n=1) | 339.81 ± 0.00 (n=2) | 396.44 ± 0.00 (n=2) | 420.72 (n=1) |
 | gcnii-halo | 1434.54 (n=1) | 1781.06 ± 0.00 (n=2) | 1723.07 (n=1) | 1546.18 (n=1) |
-| nhdp | 295.54 (n=1) | 443.31 (n=1) | 517.19 ± 0.00 (n=2) | 548.86 (n=1) |
+| nhdp | 295.54 (n=1) | 443.31 ± 0.00 (n=2) | 517.19 ± 0.00 (n=2) | 548.86 (n=1) |
 | nhdp-louvain | 295.54 (n=1) | 443.31 (n=1) | 517.19 ± 0.00 (n=2) | 548.86 (n=1) |
 | nhdp-nogate | 295.54 (n=1) | 443.31 (n=1) | 517.19 ± 0.00 (n=2) | 548.86 (n=1) |
 
@@ -344,7 +344,7 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546, 7437ee83b9
 | gcnii-halo | 945.69 ± 19.72 (n=3) | 1168.67 (n=1) | 1102.49 (n=1) | 1012.93 ± 0.23 (n=2) |
 | nhdp | 461.28 ± 0.00 (n=3) | 691.92 (n=1) | 807.24 (n=1) | 856.66 ± 0.00 (n=2) |
 | nhdp-louvain | 461.28 ± 0.00 (n=3) | 691.92 (n=1) | 807.24 (n=1) | 856.66 (n=1) |
-| nhdp-nogate | 461.28 ± 0.00 (n=3) | 691.92 (n=1) | 807.24 (n=1) | 856.66 (n=1) |
+| nhdp-nogate | 461.28 ± 0.00 (n=3) | 691.92 (n=1) | 807.24 (n=1) | 856.66 ± 0.00 (n=2) |
 
 **photo / community** -- systems.bytes_per_step_sent_per_rank
 
@@ -371,7 +371,7 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546, 7437ee83b9
 | gcnii-drop | 385.93 ± 0.00 (n=3) |
 | gcnii-halo | 895.16 ± 42.85 (n=3) |
 | nhdp | 506.68 ± 0.00 (n=3) |
-| nhdp-louvain | 506.68 ± 0.00 (n=2) |
+| nhdp-louvain | 506.68 ± 0.00 (n=3) |
 | nhdp-nogate | 506.68 ± 0.00 (n=3) |
 
 **photo / random** -- systems.bytes_per_step_sent_per_rank
@@ -381,7 +381,7 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546, 7437ee83b9
 | gat-drop | 283.64 ± 0.00 (n=2) |  |
 | gat-halo | 2879.64 ± 36.53 (n=2) |  |
 | gcn-drop | 282.80 ± 0.00 (n=2) |  |
-| gcn-halo | 2878.80 ± 36.53 (n=2) |  |
+| gcn-halo | 2881.34 ± 13.06 (n=3) |  |
 | gcnii-drop | 330.80 ± 0.00 (n=2) |  |
 | gcnii-halo | 2926.80 ± 36.53 (n=2) |  |
 | nhdp | 434.30 ± 0.00 (n=2) |  |
@@ -392,9 +392,9 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546, 7437ee83b9
 
 | tag | 2 | 14 |
 |---|---|---|
-| gat-drop | 126.54 ± 0.00 (n=2) | 234.99 (n=1) |
+| gat-drop | 126.54 ± 0.00 (n=3) | 234.99 (n=1) |
 | gat-halo | 890.29 ± 207.19 (n=3) | 634.64 (n=1) |
-| gcn-drop | 126.01 ± 0.00 (n=3) | 234.02 (n=1) |
+| gcn-drop | 126.01 ± 0.00 (n=3) | 234.02 ± 0.00 (n=2) |
 | gcn-halo | 889.76 ± 207.19 (n=3) | 631.52 ± 27.23 (n=2) |
 | gcnii-drop | 158.01 ± 0.00 (n=2) | 293.45 (n=1) |
 | gcnii-halo | 968.51 ± 254.12 (n=2) | 693.09 (n=1) |
@@ -407,7 +407,7 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546, 7437ee83b9
 | tag | 2 | 8 | 14 |
 |---|---|---|---|
 | gat-drop | 126.54 (n=1) |  | 234.99 ± 0.00 (n=2) |
-| gat-halo |  |  | 551.76 ± 75.56 (n=2) |
+| gat-halo |  | 619.87 (n=1) | 551.76 ± 75.56 (n=2) |
 | gcn-drop |  | 220.52 (n=1) | 234.02 ± 0.00 (n=2) |
 | gcn-halo |  | 618.96 (n=1) | 544.84 (n=1) |
 | gcnii-drop | 158.01 (n=1) |  | 293.45 ± 0.00 (n=2) |
@@ -455,8 +455,8 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546, 7437ee83b9
 | gcn-drop | 0.01 ± 0.00 (n=3) | 0.07 ± 0.00 (n=2) |
 | gcn-halo | 0.01 ± 0.00 (n=3) | 0.07 ± 0.00 (n=2) |
 | gcnii-drop | 0.01 ± 0.00 (n=3) | 0.07 (n=1) |
-| gcnii-halo | 0.01 ± 0.00 (n=3) | 0.07 (n=1) |
-| nhdp | 0.01 ± 0.00 (n=2) | 0.07 (n=1) |
+| gcnii-halo | 0.01 ± 0.00 (n=3) | 0.07 ± 0.00 (n=2) |
+| nhdp | 0.01 ± 0.00 (n=3) | 0.07 (n=1) |
 | nhdp-louvain | 0.01 ± 0.00 (n=2) | 0.07 (n=1) |
 | nhdp-nogate | 0.01 ± 0.00 (n=2) | 0.07 (n=1) |
 
@@ -468,7 +468,7 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546, 7437ee83b9
 | gat-halo |  | 0.87 (n=1) | 0.93 (n=1) |
 | gcn-drop |  | 0.87 (n=1) | 0.93 (n=1) |
 | gcn-halo |  | 0.87 (n=1) | 0.93 (n=1) |
-| gcnii-drop |  |  | 0.93 ± 0.02 (n=2) |
+| gcnii-drop |  | 0.87 (n=1) | 0.93 ± 0.02 (n=2) |
 | gcnii-halo |  | 0.87 (n=1) | 0.93 ± 0.02 (n=2) |
 | nhdp | 0.51 (n=1) |  | 0.93 ± 0.02 (n=2) |
 | nhdp-louvain | 0.51 (n=1) |  | 0.93 ± 0.02 (n=2) |
@@ -482,7 +482,7 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546, 7437ee83b9
 | gat-halo | 0.07 (n=1) | 0.21 (n=1) | 0.23 ± 0.02 (n=3) | 0.36 (n=1) |
 | gcn-drop | 0.07 (n=1) | 0.21 (n=1) | 0.23 ± 0.02 (n=3) | 0.36 (n=1) |
 | gcn-halo | 0.07 (n=1) | 0.21 (n=1) | 0.23 ± 0.02 (n=3) | 0.36 (n=1) |
-| gcnii-drop | 0.07 (n=1) | 0.21 (n=1) | 0.23 ± 0.09 (n=2) | 0.36 (n=1) |
+| gcnii-drop | 0.07 (n=1) | 0.21 (n=1) | 0.23 ± 0.02 (n=3) | 0.36 (n=1) |
 | gcnii-halo | 0.07 (n=1) | 0.21 (n=1) | 0.23 ± 0.02 (n=3) | 0.36 (n=1) |
 | nhdp | 0.07 (n=1) | 0.21 (n=1) | 0.23 ± 0.09 (n=2) | 0.36 (n=1) |
 | nhdp-louvain | 0.07 (n=1) | 0.21 (n=1) | 0.23 ± 0.09 (n=2) | 0.36 (n=1) |
@@ -498,7 +498,7 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546, 7437ee83b9
 | gcn-halo | 0.06 (n=1) | 0.12 ± 0.00 (n=2) | 0.23 (n=1) | 0.32 (n=1) |
 | gcnii-drop | 0.06 (n=1) | 0.12 ± 0.00 (n=2) | 0.23 ± 0.04 (n=2) | 0.32 (n=1) |
 | gcnii-halo | 0.06 (n=1) | 0.12 ± 0.00 (n=2) | 0.23 (n=1) | 0.32 (n=1) |
-| nhdp | 0.06 (n=1) | 0.12 (n=1) | 0.23 ± 0.04 (n=2) | 0.32 (n=1) |
+| nhdp | 0.06 (n=1) | 0.12 ± 0.00 (n=2) | 0.23 ± 0.04 (n=2) | 0.32 (n=1) |
 | nhdp-louvain | 0.06 (n=1) | 0.12 (n=1) | 0.23 ± 0.04 (n=2) | 0.32 (n=1) |
 | nhdp-nogate | 0.06 (n=1) | 0.12 (n=1) | 0.23 ± 0.04 (n=2) | 0.32 (n=1) |
 
@@ -556,7 +556,7 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546, 7437ee83b9
 | gcnii-halo | 0.50 ± 0.02 (n=3) | 0.74 (n=1) | 0.88 (n=1) | 0.93 ± 0.01 (n=2) |
 | nhdp | 0.50 ± 0.02 (n=3) | 0.74 (n=1) | 0.88 (n=1) | 0.93 ± 0.01 (n=2) |
 | nhdp-louvain | 0.50 ± 0.02 (n=3) | 0.74 (n=1) | 0.88 (n=1) | 0.93 (n=1) |
-| nhdp-nogate | 0.50 ± 0.02 (n=3) | 0.74 (n=1) | 0.88 (n=1) | 0.93 (n=1) |
+| nhdp-nogate | 0.50 ± 0.02 (n=3) | 0.74 (n=1) | 0.88 (n=1) | 0.93 ± 0.01 (n=2) |
 
 **photo / community** -- systems.rho
 
@@ -583,7 +583,7 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546, 7437ee83b9
 | gcnii-drop | 0.17 ± 0.00 (n=3) |
 | gcnii-halo | 0.17 ± 0.00 (n=3) |
 | nhdp | 0.17 ± 0.00 (n=3) |
-| nhdp-louvain | 0.17 ± 0.00 (n=2) |
+| nhdp-louvain | 0.17 ± 0.00 (n=3) |
 | nhdp-nogate | 0.17 ± 0.00 (n=3) |
 
 **photo / random** -- systems.rho
@@ -593,7 +593,7 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546, 7437ee83b9
 | gat-drop | 0.75 ± 0.00 (n=2) |  |
 | gat-halo | 0.75 ± 0.00 (n=2) |  |
 | gcn-drop | 0.75 ± 0.00 (n=2) |  |
-| gcn-halo | 0.75 ± 0.00 (n=2) |  |
+| gcn-halo | 0.75 ± 0.00 (n=3) |  |
 | gcnii-drop | 0.75 ± 0.00 (n=2) |  |
 | gcnii-halo | 0.75 ± 0.00 (n=2) |  |
 | nhdp | 0.75 ± 0.00 (n=2) |  |
@@ -604,9 +604,9 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546, 7437ee83b9
 
 | tag | 2 | 14 |
 |---|---|---|
-| gat-drop | 0.07 ± 0.05 (n=2) | 0.22 (n=1) |
+| gat-drop | 0.07 ± 0.02 (n=3) | 0.22 (n=1) |
 | gat-halo | 0.07 ± 0.02 (n=3) | 0.22 (n=1) |
-| gcn-drop | 0.07 ± 0.02 (n=3) | 0.22 (n=1) |
+| gcn-drop | 0.07 ± 0.02 (n=3) | 0.22 ± 0.03 (n=2) |
 | gcn-halo | 0.07 ± 0.02 (n=3) | 0.22 ± 0.03 (n=2) |
 | gcnii-drop | 0.07 ± 0.05 (n=2) | 0.22 (n=1) |
 | gcnii-halo | 0.07 ± 0.05 (n=2) | 0.22 (n=1) |
@@ -619,7 +619,7 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546, 7437ee83b9
 | tag | 2 | 8 | 14 |
 |---|---|---|---|
 | gat-drop | 0.03 (n=1) |  | 0.16 ± 0.05 (n=2) |
-| gat-halo |  |  | 0.16 ± 0.05 (n=2) |
+| gat-halo |  | 0.12 (n=1) | 0.16 ± 0.05 (n=2) |
 | gcn-drop |  | 0.12 (n=1) | 0.16 ± 0.05 (n=2) |
 | gcn-halo |  | 0.12 (n=1) | 0.16 (n=1) |
 | gcnii-drop | 0.03 (n=1) |  | 0.16 ± 0.05 (n=2) |
@@ -667,8 +667,8 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546, 7437ee83b9
 | gcn-drop | 677.63 ± 1.74 (n=3) | 633.38 ± 0.69 (n=2) |
 | gcn-halo | 679.85 ± 2.79 (n=3) | 633.30 ± 1.12 (n=2) |
 | gcnii-drop | 679.95 ± 1.30 (n=3) | 633.13 (n=1) |
-| gcnii-halo | 682.24 ± 4.29 (n=3) | 633.23 (n=1) |
-| nhdp | 705.92 ± 17.20 (n=2) | 690.22 (n=1) |
+| gcnii-halo | 682.24 ± 4.29 (n=3) | 633.21 ± 0.37 (n=2) |
+| nhdp | 705.46 ± 3.91 (n=3) | 690.22 (n=1) |
 | nhdp-louvain | 700.27 ± 16.68 (n=2) | 633.23 (n=1) |
 | nhdp-nogate | 703.71 ± 12.11 (n=2) | 690.22 (n=1) |
 
@@ -680,7 +680,7 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546, 7437ee83b9
 | gat-halo |  | 661.30 (n=1) | 643.34 (n=1) |
 | gcn-drop |  | 633.21 (n=1) | 633.35 (n=1) |
 | gcn-halo |  | 656.83 (n=1) | 640.78 (n=1) |
-| gcnii-drop |  |  | 633.03 ± 2.53 (n=2) |
+| gcnii-drop |  | 632.98 (n=1) | 633.03 ± 2.53 (n=2) |
 | gcnii-halo |  | 658.20 (n=1) | 640.29 ± 24.35 (n=2) |
 | nhdp | 700.16 (n=1) |  | 688.70 ± 5.36 (n=2) |
 | nhdp-louvain | 714.82 (n=1) |  | 633.12 ± 2.26 (n=2) |
@@ -694,7 +694,7 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546, 7437ee83b9
 | gat-halo | 1122.46 (n=1) | 907.08 (n=1) | 857.08 ± 101.19 (n=3) | 793.75 (n=1) |
 | gcn-drop | 848.02 (n=1) | 708.66 (n=1) | 700.08 ± 52.53 (n=3) | 649.11 (n=1) |
 | gcn-halo | 947.79 (n=1) | 802.50 (n=1) | 747.81 ± 73.45 (n=3) | 717.85 (n=1) |
-| gcnii-drop | 853.11 (n=1) | 712.41 (n=1) | 694.94 ± 116.56 (n=2) | 649.23 (n=1) |
+| gcnii-drop | 853.11 (n=1) | 712.41 (n=1) | 686.97 ± 41.15 (n=3) | 649.23 (n=1) |
 | gcnii-halo | 902.66 (n=1) | 787.99 (n=1) | 746.19 ± 59.38 (n=3) | 713.20 (n=1) |
 | nhdp | 1176.75 (n=1) | 908.61 (n=1) | 820.30 ± 215.39 (n=2) | 747.75 (n=1) |
 | nhdp-louvain | 1169.82 (n=1) | 922.69 (n=1) | 828.07 ± 29.13 (n=2) | 730.76 (n=1) |
@@ -710,7 +710,7 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546, 7437ee83b9
 | gcn-halo | 888.16 (n=1) | 844.40 ± 38.96 (n=2) | 745.09 (n=1) | 720.93 (n=1) |
 | gcnii-drop | 875.88 (n=1) | 758.07 ± 7.94 (n=2) | 669.52 ± 33.20 (n=2) | 648.31 (n=1) |
 | gcnii-halo | 890.84 (n=1) | 814.46 ± 20.03 (n=2) | 738.68 (n=1) | 803.83 (n=1) |
-| nhdp | 1182.89 (n=1) | 962.23 (n=1) | 812.06 ± 0.60 (n=2) | 767.06 (n=1) |
+| nhdp | 1182.89 (n=1) | 966.45 ± 53.58 (n=2) | 812.06 ± 0.60 (n=2) | 767.06 (n=1) |
 | nhdp-louvain | 1173.57 (n=1) | 956.97 (n=1) | 823.88 ± 6.18 (n=2) | 744.06 (n=1) |
 | nhdp-nogate | 1168.94 (n=1) | 971.77 (n=1) | 813.35 ± 30.03 (n=2) | 759.05 (n=1) |
 
@@ -768,7 +768,7 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546, 7437ee83b9
 | gcnii-halo | 617.82 ± 4.62 (n=3) | 600.67 (n=1) | 589.53 (n=1) | 582.25 ± 25.16 (n=2) |
 | nhdp | 614.99 ± 13.83 (n=3) | 603.20 (n=1) | 603.38 (n=1) | 594.47 ± 106.59 (n=2) |
 | nhdp-louvain | 612.50 ± 2.02 (n=3) | 595.79 (n=1) | 582.23 (n=1) | 579.05 (n=1) |
-| nhdp-nogate | 615.17 ± 11.08 (n=3) | 603.22 (n=1) | 610.09 (n=1) | 603.01 (n=1) |
+| nhdp-nogate | 615.17 ± 11.08 (n=3) | 603.22 (n=1) | 610.09 (n=1) | 604.26 ± 15.88 (n=2) |
 
 **photo / community** -- systems.peak_rss_mb.max
 
@@ -795,7 +795,7 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546, 7437ee83b9
 | gcnii-drop | 626.40 ± 9.88 (n=3) |
 | gcnii-halo | 666.52 ± 28.06 (n=3) |
 | nhdp | 688.51 ± 30.56 (n=3) |
-| nhdp-louvain | 673.33 ± 44.27 (n=2) |
+| nhdp-louvain | 673.53 ± 8.70 (n=3) |
 | nhdp-nogate | 676.94 ± 26.74 (n=3) |
 
 **photo / random** -- systems.peak_rss_mb.max
@@ -805,7 +805,7 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546, 7437ee83b9
 | gat-drop | 620.44 ± 16.78 (n=2) |  |
 | gat-halo | 750.58 ± 2.63 (n=2) |  |
 | gcn-drop | 601.63 ± 1.22 (n=2) |  |
-| gcn-halo | 689.54 ± 15.83 (n=2) |  |
+| gcn-halo | 684.76 ± 20.80 (n=3) |  |
 | gcnii-drop | 608.36 ± 10.57 (n=2) |  |
 | gcnii-halo | 710.99 ± 6.73 (n=2) |  |
 | nhdp | 653.48 ± 60.45 (n=2) |  |
@@ -816,9 +816,9 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546, 7437ee83b9
 
 | tag | 2 | 14 |
 |---|---|---|
-| gat-drop | 739.33 ± 165.65 (n=2) | 620.98 (n=1) |
+| gat-drop | 729.86 ± 52.06 (n=3) | 620.98 (n=1) |
 | gat-halo | 756.99 ± 35.30 (n=3) | 641.17 (n=1) |
-| gcn-drop | 682.75 ± 21.27 (n=3) | 610.17 (n=1) |
+| gcn-drop | 682.75 ± 21.27 (n=3) | 608.20 ± 25.11 (n=2) |
 | gcn-halo | 698.88 ± 4.82 (n=3) | 622.53 ± 9.65 (n=2) |
 | gcnii-drop | 712.73 ± 111.87 (n=2) | 608.80 (n=1) |
 | gcnii-halo | 734.09 ± 64.65 (n=2) | 630.98 (n=1) |
@@ -831,7 +831,7 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546, 7437ee83b9
 | tag | 2 | 8 | 14 |
 |---|---|---|---|
 | gat-drop | 722.95 (n=1) |  | 616.73 ± 11.64 (n=2) |
-| gat-halo |  |  | 627.26 ± 43.06 (n=2) |
+| gat-halo |  | 641.44 (n=1) | 627.26 ± 43.06 (n=2) |
 | gcn-drop |  | 613.68 (n=1) | 604.36 ± 9.80 (n=2) |
 | gcn-halo |  | 619.81 (n=1) | 610.17 (n=1) |
 | gcnii-drop | 723.07 (n=1) |  | 606.54 ± 14.82 (n=2) |
@@ -975,7 +975,6 @@ Not attempted, or stopped by the job's deadline.
 | 399401b135a4 | cora | gcnii | gcnii-halo | 2 | 1 |
 | 573fad11b58e | cora | gcnii | gcnii-drop | 2 | 1 |
 | 307967bef050 | cora | nhdp | nhdp | 2 | 1 |
-| 538590e42873 | cora | nhdp | nhdp-nogate | 2 | 1 |
 | b42a77f29166 | cora | nhdp | nhdp-louvain | 2 | 1 |
 | 4ab912858513 | cora | gcn | gcn-halo | 2 | 2 |
 | f41252c38024 | cora | gcn | gcn-drop | 2 | 2 |
@@ -1046,7 +1045,6 @@ Not attempted, or stopped by the job's deadline.
 | 2a175131d252 | citeseer | gat | gat-drop | 2 | 2 |
 | 5e5f7774e1cc | citeseer | gcnii | gcnii-halo | 2 | 2 |
 | ea31eeaa5360 | citeseer | gcnii | gcnii-drop | 2 | 2 |
-| 02d3fe9d8f5d | citeseer | nhdp | nhdp | 2 | 2 |
 | 869c2ab0527a | citeseer | nhdp | nhdp-nogate | 2 | 2 |
 | 9b08f3f6591e | citeseer | nhdp | nhdp-louvain | 2 | 2 |
 | 278181a9c3ca | citeseer | gcn | gcn-halo | 2 | 0 |
@@ -1135,7 +1133,6 @@ Not attempted, or stopped by the job's deadline.
 | 73eb6c89c31e | citeseer | gat | gat-halo | 2 | 0 |
 | b0273a6cdd08 | citeseer | gat | gat-drop | 2 | 0 |
 | b1bf44851feb | citeseer | gcnii | gcnii-halo | 2 | 0 |
-| 01911f748b8b | citeseer | gcnii | gcnii-drop | 2 | 0 |
 | 2b21960190c4 | citeseer | nhdp | nhdp | 2 | 0 |
 | 17de3996d98c | citeseer | nhdp | nhdp-nogate | 2 | 0 |
 | d93d79a4b745 | citeseer | nhdp | nhdp-louvain | 2 | 0 |
@@ -1224,7 +1221,6 @@ Not attempted, or stopped by the job's deadline.
 | 21dacbe4a6d6 | citeseer | gcn | gcn-drop | 2 | 1 |
 | d083fe912c5b | citeseer | gat | gat-halo | 2 | 1 |
 | 301ae96966bb | citeseer | gat | gat-drop | 2 | 1 |
-| 6d0360a671c7 | citeseer | gcnii | gcnii-halo | 2 | 1 |
 | a2361c186171 | citeseer | gcnii | gcnii-drop | 2 | 1 |
 | dcaee11724a1 | citeseer | nhdp | nhdp | 2 | 1 |
 | 275dd6ecf7cb | citeseer | nhdp | nhdp-nogate | 2 | 1 |
@@ -1313,7 +1309,6 @@ Not attempted, or stopped by the job's deadline.
 | c0ceaafba0db | pubmed | gcn | gcn-halo | 2 | 2 |
 | 62bc3e8b5e33 | pubmed | gcn | gcn-drop | 2 | 2 |
 | 92a9f1387bd4 | pubmed | gat | gat-halo | 2 | 2 |
-| eb74e23962f0 | pubmed | gat | gat-drop | 2 | 2 |
 | eaa236531b6a | pubmed | gcnii | gcnii-halo | 2 | 2 |
 | 9e4a9aeee0ab | pubmed | gcnii | gcnii-drop | 2 | 2 |
 | a0dec7718ae5 | pubmed | nhdp | nhdp | 2 | 2 |
@@ -1402,7 +1397,6 @@ Not attempted, or stopped by the job's deadline.
 | 8e6f56692c12 | pubmed | nhdp | nhdp-louvain | 2 | 2 |
 | 5bee3366af71 | pubmed | gcn | gcn-halo | 2 | 0 |
 | e8e7090c4bae | pubmed | gcn | gcn-drop | 2 | 0 |
-| de479c860864 | pubmed | gat | gat-halo | 2 | 0 |
 | 106e476d939d | pubmed | gat | gat-drop | 2 | 0 |
 | edcd330c649d | pubmed | gcnii | gcnii-halo | 2 | 0 |
 | 8c1d044604b0 | pubmed | gcnii | gcnii-drop | 2 | 0 |
@@ -1491,7 +1485,6 @@ Not attempted, or stopped by the job's deadline.
 | b977a84369f6 | pubmed | nhdp | nhdp-nogate | 2 | 0 |
 | e816e245de7e | pubmed | nhdp | nhdp-louvain | 2 | 0 |
 | a3ce002868b1 | pubmed | gcn | gcn-halo | 2 | 1 |
-| bac97fde5601 | pubmed | gcn | gcn-drop | 2 | 1 |
 | b08089ccf6e9 | pubmed | gat | gat-halo | 2 | 1 |
 | 23e683e15d4b | pubmed | gat | gat-drop | 2 | 1 |
 | fbc50e7154cb | pubmed | gcnii | gcnii-halo | 2 | 1 |
@@ -1580,7 +1573,6 @@ Not attempted, or stopped by the job's deadline.
 | 91e82aecc901 | photo | nhdp | nhdp | 2 | 1 |
 | c7af54d130c3 | photo | nhdp | nhdp-nogate | 2 | 1 |
 | 6e2d84cf2e42 | photo | nhdp | nhdp-louvain | 2 | 1 |
-| 11e12bf3a1ed | photo | gcn | gcn-halo | 2 | 2 |
 | e642faae12b7 | photo | gcn | gcn-drop | 2 | 2 |
 | 3001e55697ae | photo | gat | gat-halo | 2 | 2 |
 | da24d834a44a | photo | gat | gat-drop | 2 | 2 |
@@ -1669,7 +1661,6 @@ Not attempted, or stopped by the job's deadline.
 | f1e8c512c41e | photo | gcnii | gcnii-drop | 2 | 2 |
 | 4f7234833bb2 | photo | nhdp | nhdp | 2 | 2 |
 | 2669f0d6b928 | photo | nhdp | nhdp-nogate | 2 | 2 |
-| 6feed6fa17eb | photo | nhdp | nhdp-louvain | 2 | 2 |
 | d0e97ff342e3 | photo | gcn | gcn-halo | 2 | 0 |
 | 1db183b1e514 | photo | gcn | gcn-drop | 2 | 0 |
 | d48e1e7ed902 | photo | gat | gat-halo | 2 | 0 |
@@ -1818,7 +1809,6 @@ Not attempted, or stopped by the job's deadline.
 | 9a1c26e9def7 | computers | gat | gat-drop | 2 | 1 |
 | d179245f29c8 | computers | gcnii | gcnii-halo | 2 | 1 |
 | d4e63ae67aa3 | computers | gcnii | gcnii-drop | 2 | 1 |
-| 15faa1c36e48 | computers | nhdp | nhdp | 2 | 1 |
 | 8669f41c30f5 | computers | nhdp | nhdp-nogate | 2 | 1 |
 | 5f7cc9965a41 | computers | nhdp | nhdp-louvain | 2 | 1 |
 | c87047c8f62d | computers | gcn | gcn-halo | 2 | 2 |
@@ -1880,7 +1870,6 @@ Not attempted, or stopped by the job's deadline.
 | 62af70211683 | computers | gat | gat-halo | 2 | 2 |
 | df01e152c78f | computers | gat | gat-drop | 2 | 2 |
 | 00f46f7329ab | computers | gcnii | gcnii-halo | 2 | 2 |
-| b577b9770767 | computers | gcnii | gcnii-drop | 2 | 2 |
 | 02d13888b944 | computers | nhdp | nhdp | 2 | 2 |
 | 7f6d7ee5b544 | computers | nhdp | nhdp-nogate | 2 | 2 |
 | fa2fa2a480d5 | computers | nhdp | nhdp-louvain | 2 | 2 |
