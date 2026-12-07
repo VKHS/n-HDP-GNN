@@ -1,6 +1,6 @@
 # part_memory
 
-Sweep `configs/part_memory.toml`: 60 runs expected, 10 completed, 40 failed (40 memory), 10 missing.
+Sweep `configs/part_memory.toml`: 60 runs expected, 10 completed, 45 failed (45 memory), 5 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
@@ -14,9 +14,9 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546
 
 | tag | 4 | 8 | 14 |
 |---|---|---|---|
-| gcn-drop | failed: 1 memory |  | failed: 1 memory |
+| gcn-drop | failed: 1 memory | failed: 1 memory | failed: 1 memory |
 | gcn-halo | failed: 1 memory | failed: 1 memory |  |
-| gcnii-drop | failed: 1 memory | failed: 1 memory |  |
+| gcnii-drop | failed: 1 memory | failed: 1 memory | failed: 1 memory |
 | gcnii-halo | failed: 1 memory | failed: 1 memory | failed: 1 memory |
 | nhdp | failed: 1 memory |  | failed: 1 memory |
 
@@ -45,10 +45,10 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546
 | tag | 4 | 8 | 14 |
 |---|---|---|---|
 | gcn-drop | failed: 1 memory |  | 12905.72 (n=1) |
-| gcn-halo | failed: 1 memory |  | failed: 1 memory |
+| gcn-halo | failed: 1 memory | failed: 1 memory | failed: 1 memory |
 | gcnii-drop | failed: 1 memory | 12899.48 (n=1) |  |
-| gcnii-halo | failed: 1 memory | failed: 1 memory |  |
-| nhdp |  | failed: 1 memory | failed: 1 memory |
+| gcnii-halo | failed: 1 memory | failed: 1 memory | failed: 1 memory |
+| nhdp | failed: 1 memory | failed: 1 memory | failed: 1 memory |
 
 ## footprint.peak_rss_mb.after_training (peak resident memory in MB of one rank on the largest part, after its stage outputs, batch, model and three training steps)
 
@@ -56,9 +56,9 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546
 
 | tag | 4 | 8 | 14 |
 |---|---|---|---|
-| gcn-drop | failed: 1 memory |  | failed: 1 memory |
+| gcn-drop | failed: 1 memory | failed: 1 memory | failed: 1 memory |
 | gcn-halo | failed: 1 memory | failed: 1 memory |  |
-| gcnii-drop | failed: 1 memory | failed: 1 memory |  |
+| gcnii-drop | failed: 1 memory | failed: 1 memory | failed: 1 memory |
 | gcnii-halo | failed: 1 memory | failed: 1 memory | failed: 1 memory |
 | nhdp | failed: 1 memory |  | failed: 1 memory |
 
@@ -87,10 +87,10 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546
 | tag | 4 | 8 | 14 |
 |---|---|---|---|
 | gcn-drop | failed: 1 memory |  | 12905.72 (n=1) |
-| gcn-halo | failed: 1 memory |  | failed: 1 memory |
+| gcn-halo | failed: 1 memory | failed: 1 memory | failed: 1 memory |
 | gcnii-drop | failed: 1 memory | 12899.48 (n=1) |  |
-| gcnii-halo | failed: 1 memory | failed: 1 memory |  |
-| nhdp |  | failed: 1 memory | failed: 1 memory |
+| gcnii-halo | failed: 1 memory | failed: 1 memory | failed: 1 memory |
+| nhdp | failed: 1 memory | failed: 1 memory | failed: 1 memory |
 
 ## footprint.part_nodes (nodes of the largest part)
 
@@ -98,9 +98,9 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546
 
 | tag | 4 | 8 | 14 |
 |---|---|---|---|
-| gcn-drop | failed: 1 memory |  | failed: 1 memory |
+| gcn-drop | failed: 1 memory | failed: 1 memory | failed: 1 memory |
 | gcn-halo | failed: 1 memory | failed: 1 memory |  |
-| gcnii-drop | failed: 1 memory | failed: 1 memory |  |
+| gcnii-drop | failed: 1 memory | failed: 1 memory | failed: 1 memory |
 | gcnii-halo | failed: 1 memory | failed: 1 memory | failed: 1 memory |
 | nhdp | failed: 1 memory |  | failed: 1 memory |
 
@@ -129,10 +129,10 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546
 | tag | 4 | 8 | 14 |
 |---|---|---|---|
 | gcn-drop | failed: 1 memory |  | 9751.00 (n=1) |
-| gcn-halo | failed: 1 memory |  | failed: 1 memory |
+| gcn-halo | failed: 1 memory | failed: 1 memory | failed: 1 memory |
 | gcnii-drop | failed: 1 memory | 16568.00 (n=1) |  |
-| gcnii-halo | failed: 1 memory | failed: 1 memory |  |
-| nhdp |  | failed: 1 memory | failed: 1 memory |
+| gcnii-halo | failed: 1 memory | failed: 1 memory | failed: 1 memory |
+| nhdp | failed: 1 memory | failed: 1 memory | failed: 1 memory |
 
 ## footprint.halo_nodes (remote neighbours it copies (halo arms))
 
@@ -140,9 +140,9 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546
 
 | tag | 4 | 8 | 14 |
 |---|---|---|---|
-| gcn-drop | failed: 1 memory |  | failed: 1 memory |
+| gcn-drop | failed: 1 memory | failed: 1 memory | failed: 1 memory |
 | gcn-halo | failed: 1 memory | failed: 1 memory |  |
-| gcnii-drop | failed: 1 memory | failed: 1 memory |  |
+| gcnii-drop | failed: 1 memory | failed: 1 memory | failed: 1 memory |
 | gcnii-halo | failed: 1 memory | failed: 1 memory | failed: 1 memory |
 | nhdp | failed: 1 memory |  | failed: 1 memory |
 
@@ -171,10 +171,10 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546
 | tag | 4 | 8 | 14 |
 |---|---|---|---|
 | gcn-drop | failed: 1 memory |  | 0.00 (n=1) |
-| gcn-halo | failed: 1 memory |  | failed: 1 memory |
+| gcn-halo | failed: 1 memory | failed: 1 memory | failed: 1 memory |
 | gcnii-drop | failed: 1 memory | 0.00 (n=1) |  |
-| gcnii-halo | failed: 1 memory | failed: 1 memory |  |
-| nhdp |  | failed: 1 memory | failed: 1 memory |
+| gcnii-halo | failed: 1 memory | failed: 1 memory | failed: 1 memory |
+| nhdp | failed: 1 memory | failed: 1 memory | failed: 1 memory |
 
 ## footprint.part_edges (edges of the largest part's batch)
 
@@ -182,9 +182,9 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546
 
 | tag | 4 | 8 | 14 |
 |---|---|---|---|
-| gcn-drop | failed: 1 memory |  | failed: 1 memory |
+| gcn-drop | failed: 1 memory | failed: 1 memory | failed: 1 memory |
 | gcn-halo | failed: 1 memory | failed: 1 memory |  |
-| gcnii-drop | failed: 1 memory | failed: 1 memory |  |
+| gcnii-drop | failed: 1 memory | failed: 1 memory | failed: 1 memory |
 | gcnii-halo | failed: 1 memory | failed: 1 memory | failed: 1 memory |
 | nhdp | failed: 1 memory |  | failed: 1 memory |
 
@@ -213,10 +213,10 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546
 | tag | 4 | 8 | 14 |
 |---|---|---|---|
 | gcn-drop | failed: 1 memory |  | 6506168.00 (n=1) |
-| gcn-halo | failed: 1 memory |  | failed: 1 memory |
+| gcn-halo | failed: 1 memory | failed: 1 memory | failed: 1 memory |
 | gcnii-drop | failed: 1 memory | 7071480.00 (n=1) |  |
-| gcnii-halo | failed: 1 memory | failed: 1 memory |  |
-| nhdp |  | failed: 1 memory | failed: 1 memory |
+| gcnii-halo | failed: 1 memory | failed: 1 memory | failed: 1 memory |
+| nhdp | failed: 1 memory | failed: 1 memory | failed: 1 memory |
 
 ## footprint.time_per_step_s (seconds per training step on the largest part, one process)
 
@@ -224,9 +224,9 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546
 
 | tag | 4 | 8 | 14 |
 |---|---|---|---|
-| gcn-drop | failed: 1 memory |  | failed: 1 memory |
+| gcn-drop | failed: 1 memory | failed: 1 memory | failed: 1 memory |
 | gcn-halo | failed: 1 memory | failed: 1 memory |  |
-| gcnii-drop | failed: 1 memory | failed: 1 memory |  |
+| gcnii-drop | failed: 1 memory | failed: 1 memory | failed: 1 memory |
 | gcnii-halo | failed: 1 memory | failed: 1 memory | failed: 1 memory |
 | nhdp | failed: 1 memory |  | failed: 1 memory |
 
@@ -255,15 +255,16 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546
 | tag | 4 | 8 | 14 |
 |---|---|---|---|
 | gcn-drop | failed: 1 memory |  | 109.40 (n=1) |
-| gcn-halo | failed: 1 memory |  | failed: 1 memory |
+| gcn-halo | failed: 1 memory | failed: 1 memory | failed: 1 memory |
 | gcnii-drop | failed: 1 memory | 95.99 (n=1) |  |
-| gcnii-halo | failed: 1 memory | failed: 1 memory |  |
-| nhdp |  | failed: 1 memory | failed: 1 memory |
+| gcnii-halo | failed: 1 memory | failed: 1 memory | failed: 1 memory |
+| nhdp | failed: 1 memory | failed: 1 memory | failed: 1 memory |
 
 ## Failed runs
 
 | key | dataset | model | tag | depth | seed | reason | detail |
 |---|---|---|---|---|---|---|---|
+| 0e0af9d396d0 | ogbn-products | gcn | gcn-drop | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13936 MB) |
 | 47b37fb4ff27 | ogbn-products | gcn | gcn-drop | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13431 MB) |
 | e69c9c15568a | ogbn-products | gcn | gcn-drop | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13747 MB) |
 | 435d3109621d | ogbn-products | gcn | gcn-drop | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13743 MB) |
@@ -276,6 +277,7 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546
 | d8009454cd1f | ogbn-products | gcn | gcn-halo | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13342 MB) |
 | 02996ebed2e2 | ogbn-products | gcnii | gcnii-drop | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13520 MB) |
 | 81358f5994d5 | ogbn-products | gcnii | gcnii-drop | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13657 MB) |
+| 85da1db95031 | ogbn-products | gcnii | gcnii-drop | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13839 MB) |
 | 230a53c31c7d | ogbn-products | gcnii | gcnii-drop | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13315 MB) |
 | 8848e000505e | ogbn-products | gcnii | gcnii-drop | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13350 MB) |
 | c83aa37102f6 | ogbn-products | gcnii | gcnii-drop | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13374 MB) |
@@ -296,14 +298,17 @@ Code commit(s) of the runs: 66270525eaf5bd3cbaf19a7238233ef6655d5546
 | cdcc81d83941 | ogbn-proteins | gcn | gcn-halo | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13535 MB) |
 | 17bf3139cd92 | ogbn-proteins | gcn | gcn-halo | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13558 MB) |
 | 5467897de63e | ogbn-proteins | gcn | gcn-halo | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13576 MB) |
+| b3a3936fec8a | ogbn-proteins | gcn | gcn-halo | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13750 MB) |
 | 4f68957d014c | ogbn-proteins | gcnii | gcnii-drop | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13475 MB) |
 | 06b9bca89bde | ogbn-proteins | gcnii | gcnii-halo | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13391 MB) |
+| 55956768afbf | ogbn-proteins | gcnii | gcnii-halo | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13329 MB) |
 | a67f3787bb06 | ogbn-proteins | gcnii | gcnii-halo | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13425 MB) |
 | 4177d5cbc040 | ogbn-proteins | nhdp | nhdp | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13521 MB) |
 | 86812c12e0cd | ogbn-proteins | nhdp | nhdp | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13372 MB) |
 | 8bffbea3558e | ogbn-proteins | nhdp | nhdp | 10 | 0 | memory | exceeded the 13 GB memory budget while running alone (13538 MB) |
 | c1a7ed35279f | ogbn-proteins | nhdp | nhdp | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13512 MB) |
 | d1027cb17f06 | ogbn-proteins | nhdp | nhdp | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13479 MB) |
+| e3dc4a548af1 | ogbn-proteins | nhdp | nhdp | 30 | 0 | memory | exceeded the 13 GB memory budget while running alone (13344 MB) |
 
 ## Missing runs
 
@@ -312,12 +317,7 @@ Not attempted, or stopped by the job's deadline.
 | key | dataset | model | tag | depth | seed |
 |---|---|---|---|---|---|
 | 946feca170da | ogbn-products | nhdp | nhdp | 10 | 0 |
-| 0e0af9d396d0 | ogbn-products | gcn | gcn-drop | 10 | 0 |
 | cc04c6e2e3f6 | ogbn-products | gcn | gcn-halo | 10 | 0 |
-| 85da1db95031 | ogbn-products | gcnii | gcnii-drop | 10 | 0 |
 | 85895234410c | ogbn-proteins | gcnii | gcnii-halo | 10 | 0 |
-| e3dc4a548af1 | ogbn-proteins | nhdp | nhdp | 30 | 0 |
 | 6305a2ea678a | ogbn-proteins | gcn | gcn-drop | 30 | 0 |
-| b3a3936fec8a | ogbn-proteins | gcn | gcn-halo | 30 | 0 |
 | 72030b320728 | ogbn-proteins | gcnii | gcnii-drop | 30 | 0 |
-| 55956768afbf | ogbn-proteins | gcnii | gcnii-halo | 30 | 0 |
