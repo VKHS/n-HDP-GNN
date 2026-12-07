@@ -97,6 +97,7 @@ Single runs should be compared through means over seeds, as the tables do.
 | [`table4_scarce`](table4_scarce/README.md) | Tables 4, 6-8 | 2248 / 2400 completed, 152 failed (92 memory, 20 time, 40 diverged) | complete | [43678490785](https://github.com/VKHS/n-HDP-GNN/actions/runs/43678490785), continuing [43645890551](https://github.com/VKHS/n-HDP-GNN/actions/runs/43645890551); the 40 diverged runs re-run in [43855293851](https://github.com/VKHS/n-HDP-GNN/actions/runs/43855293851) |
 | [`table5_clustering`](table5_clustering/README.md) | Table 5 | 190 / 200 completed, 10 failed (memory); without ogbn-products and ogbn-proteins | complete | [43658886877](https://github.com/VKHS/n-HDP-GNN/actions/runs/43658886877) |
 | [`fig11_heads`](fig11_heads/README.md) | Fig. 11 | 210 / 250 completed, 40 failed (30 memory, 10 time); without ogbn-products and ogbn-proteins | complete | [43678422172](https://github.com/VKHS/n-HDP-GNN/actions/runs/43678422172), continuing [43658893455](https://github.com/VKHS/n-HDP-GNN/actions/runs/43658893455) |
+| [`tuned_final`](tuned_final/README.md) | not in the article: the chosen setting of every cell of the tuned comparison with seeds 0 to 9 ([Tuned comparison](#tuned-comparison-one-search-budget-for-every-model-full-supervision-depths-2-10-and-30)) | 1121 / 1130 completed, 9 failed (9 time) | complete | [47764238097](https://github.com/VKHS/n-HDP-GNN/actions/runs/47764238097) |
 | [`tuned_search`](tuned_search/README.md) | not in the article: the trials of the tuned comparison ([docs/REPRODUCING.md](../docs/REPRODUCING.md#the-tuned-comparison)) | 2240 / 2400 completed, 160 failed (76 memory, 44 time, 40 diverged); the chosen setting of every cell in [`choices.json`](tuned_search/choices.json): 113 of 120 cells, none for 7 Graph U-Net cells whose 20 trials all failed | complete | [47678570167](https://github.com/VKHS/n-HDP-GNN/actions/runs/47678570167) |
 | [`variance`](variance/README.md) | not in the article: where the variance comes from (five split seeds × five seeds, Cora and CiteSeer, four models, depths 2 and 10) | 400 / 400 | complete; the split seed accounts for 84-98 % of the test-accuracy variance of APPNP and GAT, 48-97 % of GCN's and 11-70 % of n-HDP-GNN's, whose residual (the split × seed interaction and what one run per pair cannot separate) is 27-89 %; the CPU model of the runner lines up with no share of the residual at p < 0.05 (smallest p 0.11) | [47685506242](https://github.com/VKHS/n-HDP-GNN/actions/runs/47685506242) |
 | [`part_memory`](part_memory/README.md) | not in the article: what one rank of a 4-, 8- or 14-rank run holds in memory, on the largest METIS part ([docs/CLUSTER.md](../docs/CLUSTER.md)) | 13 / 60 completed, 47 failed (memory) | complete; within the 13 GB budget of a 16 GB runner no ogbn-products measurement fits, and loading the whole of ogbn-proteins, as every rank does, peaks at 12.9 GB: 13 of its 30 measurements fit (GCN and GCNII arms), none of n-HDP-GNN's six | [47685504299](https://github.com/VKHS/n-HDP-GNN/actions/runs/47685504299) |
@@ -134,6 +135,10 @@ sections below have the numbers and the exceptions.
 * **Heads (Fig. 11).** One head is the worst setting on Cora, CiteSeer, PubMed and ogbn-arxiv.
   From two heads on the means are within 3.7 points on Cora, CiteSeer and PubMed; on Photo
   accuracy is highest with two heads and unstable with more.
+* **Tuned comparison.** With one budget of 20 settings per model and cell, chosen on the validation accuracy of
+  seed 0, tuning lowers n-HDP-GNN's mean by 3.37 points on average over its twelve cells, while every other
+  model with all twelve cells gains, and APPNP and GCNII are above n-HDP-GNN at depth 30 on all four
+  graphs (p = 0.002 each); see [Tuned comparison](#tuned-comparison-one-search-budget-for-every-model-full-supervision-depths-2-10-and-30).
 * **Cells without an accuracy.** Graph U-Net has none where it needed more than 13 GB or 150
   minutes or gave NaN outputs, and SGC's accuracy is low where early stopping ended its training
   early (Tables 2-5); failed runs are listed with their reason, not filled in.
@@ -410,3 +415,35 @@ head count is in [fig11_heads/README.md](fig11_heads/README.md).
 * On ogbn-arxiv only one and two heads finished: with 4 and 6 heads an epoch took 16-52 s,
   so training provably needed more than 150 minutes; with 8 or more heads a run needed more
   than 13 GB.
+
+## Tuned comparison: one search budget for every model (full supervision, depths 2, 10 and 30)
+
+Not in the article. Every model gets the same 20 settings on every cell; the setting of a cell is the trial with the
+highest validation accuracy with seed 0, and the final runs repeat it with seeds 0 to 9
+([docs/REPRODUCING.md](../docs/REPRODUCING.md#the-tuned-comparison)). Test accuracy (%), mean over 10 seeds;
+[tuned_final/README.md](tuned_final/README.md) has every cell with 95% intervals and the paired comparisons with
+n-HDP-GNN, and [tuned_search/README.md](tuned_search/README.md) the validation accuracy of every trial. The shared
+settings are those of Table 2. Rank: n-HDP-GNN's place (1 = highest mean) among the models with results in the cell
+under both settings, tuned / shared.
+
+| Dataset | n-HDP-GNN tuned, depth 2 / 10 / 30 | n-HDP-GNN with shared settings | Rank at depth 2, 10, 30 | Highest other tuned models at depth 30 |
+|---|---|---|---|---|
+| Cora | 81.20 / 83.41 / 79.24 | 80.30 / 82.91 / 82.87 | 10 / 9 of 10, 10 / 7 of 10, 7 / 3 of 9 | APPNP 88.24, GCNII 88.06 |
+| CiteSeer | 71.05 / 73.72 / 71.51 | 71.49 / 70.77 / 71.79 | 10 / 10 of 10, 5 / 9 of 10, 4 / 3 of 9 | APPNP 78.24, GCNII 77.98 |
+| PubMed | 87.99 / 87.70 / 87.46 | 87.59 / 87.66 / 87.83 | 8 / 8 of 10, 4 / 3 of 9, 3 / 3 of 9 | GCNII 90.35, APPNP 90.06 |
+| Photo | 84.04 / 78.55 / 25.38 | 86.94 / 86.30 / 55.28 | 9 / 8 of 9, 8 / 4 of 9, 9 / 6 of 9 | APPNP 94.98, GCNII 94.92 |
+
+* Tuning moves the models' means by these amounts, tuned minus shared, averaged over the twelve cells: ARMA +28.29, SGC +19.95, DropEdge +13.44, GAT +12.91, GCN +11.49, PairNorm +4.09, GCNII +3.08, APPNP +1.47, Graph U-Net -0.41 (5 cells), n-HDP-GNN -3.37.
+  Every other model with all twelve cells gains; n-HDP-GNN loses on average.
+* At depth 30 APPNP and GCNII are above n-HDP-GNN on all four graphs (p = 0.002 each, Wilcoxon over 10 seeds), by
+  Cora 9.00 and 8.81; CiteSeer 6.73 and 6.48; PubMed 2.60 and 2.89; Photo 69.60 and 69.55 points.
+* On Photo at depth 30 every one of n-HDP-GNN's 20 trial settings reached at most 25.36% validation
+  accuracy with seed 0, and the chosen one gives 25.38% test accuracy with every seed; with the
+  shared settings the cell is 55.28 ± 21.19 (Table 2).
+* The seed-0 run of a cell repeats its chosen trial run (the same key). Its validation accuracy equals the trial's
+  in 81 of the 112 cells whose seed 0 completed; in the other 31 it differs, by up to 7.32 points
+  (Photo, n-HDP-GNN, depth 10: 82.22 in the trial, 74.90 in the final run). Runs on different machines can differ
+  ([docs/REPRODUCING.md](../docs/REPRODUCING.md#checking-that-a-run-repeats)).
+* Failed: 9 of the 1,130 final runs needed more than 150 minutes (SGC: 4 on Photo at depth 10, 4 on PubMed at depth
+  30, 1 on Photo at depth 30). Seven Graph U-Net cells have no setting, because all 20 of their trials failed
+  (CiteSeer and Cora at depth 30, Photo at depths 2, 10 and 30, PubMed at depths 10 and 30). Nothing is imputed.

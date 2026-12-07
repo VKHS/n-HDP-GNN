@@ -1,0 +1,49 @@
+{
+  "sweep": "configs/tuned_final.toml",
+  "name": "tuned_final",
+  "only": {},
+  "overrides": {},
+  "expected": 1130,
+  "completed": 1121,
+  "failed": 9,
+  "failed_by_reason": {
+    "time": 9
+  },
+  "missing": 0,
+  "failed_keys": [
+    "4b4b5a255a02",
+    "4bb4ca7fc6c3",
+    "5d1fb7ec3ff3",
+    "86585c82d440",
+    "8f80c373e859",
+    "bd09f978219f",
+    "c0473f06f4f0",
+    "c20d70da4529",
+    "e95df209741f"
+  ],
+  "missing_keys": [],
+  "code_commits": [
+    "18dd5a61846d48cb40f508d6a0102e6504c02b23"
+  ],
+  "base": {
+    "regime": "full",
+    "epochs": 500,
+    "patience": 100,
+    "save_predictions": true,
+    "checkpoint_seeds": 1
+  },
+  "grid": {
+    "seed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  }
+}

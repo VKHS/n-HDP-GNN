@@ -251,6 +251,8 @@ On GitHub: `git push origin HEAD:reproduce/tuned_search`; after the selection, c
 push `reproduce/tuned_final`. The shared-settings tables and the tuned tables answer different questions, and both are
 kept.
 
+**Measured** (trials: run [47678570167](https://github.com/VKHS/n-HDP-GNN/actions/runs/47678570167), 2,240 of 2,400 runs; final: run [47764238097](https://github.com/VKHS/n-HDP-GNN/actions/runs/47764238097), dispatched on `main` with `config=configs/tuned_final.toml`, 1,121 of 1,130 runs, 9 failed for time). Tuning moves the models' means by these amounts, tuned minus shared settings, averaged over the twelve cells: ARMA +28.29, SGC +19.95, DropEdge +13.44, GAT +12.91, GCN +11.49, PairNorm +4.09, GCNII +3.08, APPNP +1.47, Graph U-Net -0.41 (5 cells), n-HDP-GNN -3.37. At depth 30 APPNP and GCNII are above n-HDP-GNN on all four graphs (p = 0.002 each). [results/README.md](../results/README.md#tuned-comparison-one-search-budget-for-every-model-full-supervision-depths-2-10-and-30) has the tables, the cells without a setting and the failures.
+
 ## Accuracy against communication: dropping the cut edges or exchanging the halo
 
 n-HDP-GNN trains every part on its induced subgraph: the edges that the partition cuts are dropped, and the ranks
