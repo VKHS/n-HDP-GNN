@@ -1,6 +1,6 @@
 # variance
 
-Sweep `configs/variance.toml`: 400 runs expected, 368 completed, 0 failed, 32 missing.
+Sweep `configs/variance.toml`: 400 runs expected, 384 completed, 0 failed, 16 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
@@ -35,35 +35,19 @@ Not attempted, or stopped by the job's deadline.
 
 | key | dataset | model | tag | depth | seed |
 |---|---|---|---|---|---|
-| eb6d728eb27b | cora | nhdp |  | 2 | 2 |
 | a7c4cf0ea480 | cora | nhdp |  | 2 | 4 |
-| 0c5cb01c549f | cora | nhdp |  | 10 | 2 |
 | 3d1aca471089 | cora | nhdp |  | 10 | 4 |
-| b72853c10c8c | cora | gcn |  | 2 | 2 |
 | 772e53fb72be | cora | gcn |  | 2 | 4 |
-| 0990618baf95 | cora | gcn |  | 10 | 2 |
 | e563ea96a3b5 | cora | gcn |  | 10 | 4 |
-| eeaffdca8633 | cora | gat |  | 2 | 2 |
 | ff21b20f8a88 | cora | gat |  | 2 | 4 |
-| d000aa101b13 | cora | gat |  | 10 | 2 |
 | f7d31679796c | cora | gat |  | 10 | 4 |
-| cbe549d39006 | cora | appnp |  | 2 | 2 |
 | a365644aa872 | cora | appnp |  | 2 | 4 |
-| 37e6b276ff32 | cora | appnp |  | 10 | 2 |
 | 74257f2ea02f | cora | appnp |  | 10 | 4 |
-| fc8ce9404411 | citeseer | nhdp |  | 2 | 2 |
 | 884cb46e97c4 | citeseer | nhdp |  | 2 | 4 |
-| 83915ca2e30c | citeseer | nhdp |  | 10 | 2 |
 | 3c422ca95f9c | citeseer | nhdp |  | 10 | 4 |
-| 12c099bb45ba | citeseer | gcn |  | 2 | 2 |
 | 36d62e553b78 | citeseer | gcn |  | 2 | 4 |
-| eec5f4134b21 | citeseer | gcn |  | 10 | 2 |
 | bba116eb31af | citeseer | gcn |  | 10 | 4 |
-| 0498a4824d27 | citeseer | gat |  | 2 | 2 |
 | 22da47737fac | citeseer | gat |  | 2 | 4 |
-| 5485e97b2709 | citeseer | gat |  | 10 | 2 |
 | e8c03aebf757 | citeseer | gat |  | 10 | 4 |
-| f393b6ccf20a | citeseer | appnp |  | 2 | 2 |
 | 96f432c74cc3 | citeseer | appnp |  | 2 | 4 |
-| 9eb8057f3159 | citeseer | appnp |  | 10 | 2 |
 | 5cb8cb3efbbb | citeseer | appnp |  | 10 | 4 |
