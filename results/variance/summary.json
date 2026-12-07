@@ -1,0 +1,55 @@
+{
+  "sweep": "configs/variance.toml",
+  "name": "variance",
+  "only": {},
+  "overrides": {},
+  "expected": 400,
+  "completed": 400,
+  "failed": 0,
+  "failed_by_reason": {},
+  "missing": 0,
+  "failed_keys": [],
+  "missing_keys": [],
+  "code_commits": [
+    "66270525eaf5bd3cbaf19a7238233ef6655d5546"
+  ],
+  "base": {
+    "regime": "full",
+    "hidden": 64,
+    "heads": 4,
+    "epochs": 500,
+    "patience": 100,
+    "lr": 0.005,
+    "weight_decay": 0.0005
+  },
+  "grid": {
+    "dataset": [
+      "cora",
+      "citeseer"
+    ],
+    "model": [
+      "nhdp",
+      "gcn",
+      "gat",
+      "appnp"
+    ],
+    "depth": [
+      2,
+      10
+    ],
+    "split_seed": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "seed": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  }
+}

@@ -306,6 +306,7 @@ as every rank does, then builds the largest METIS part of a 4-, 8- or 14-way cut
 with its stage outputs and batch (and the halo, for the halo arms), the model, and runs three training steps; the
 record gives the part's nodes, halo nodes and edges and the peak memory after each phase. No rank exchanges anything
 in that measurement, so it gives memory and the time of a step's computation, not network time.
+Measured on GitHub runners (16 GB, a 13 GB budget per measurement; [results/part_memory](../results/part_memory/README.md)): no ogbn-products measurement fits, and loading the whole of ogbn-proteins peaks at 12.9 GB, so 13 of its 30 measurements fit (GCN and GCNII arms) and none of n-HDP-GNN's six. As long as every rank loads the whole dataset, a worker for these runs needs more memory than that budget.
 
 The commands it runs can also be run one by one:
 
