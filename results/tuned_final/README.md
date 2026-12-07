@@ -1,0 +1,1314 @@
+# tuned_final
+
+Sweep `configs/tuned_final.toml`: 1130 runs expected, 16 completed, 0 failed, 1114 missing.
+
+Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
+
+Code commit(s) of the runs: 18dd5a61846d48cb40f508d6a0102e6504c02b23
+
+## test (accuracy in %)
+
+**citeseer** -- test
+
+| model | 2 | 30 |
+|---|---|---|
+| appnp |  | 79.52 (n=1) |
+| arma |  | 31.02 (n=1) |
+| gcnii | 72.74 (n=1) |  |
+| graphunet | 76.20 (n=1) |  |
+
+**cora** -- test
+
+| model | 2 | 30 |
+|---|---|---|
+| appnp |  | 88.52 (n=1) |
+| arma |  | 65.37 (n=1) |
+| gcnii | 86.67 (n=1) |  |
+| graphunet | 88.33 (n=1) |  |
+
+**photo** -- test
+
+| model | 2 | 30 |
+|---|---|---|
+| appnp |  | 94.38 (n=1) |
+| arma |  | 80.84 (n=1) |
+| gcnii | 95.23 (n=1) |  |
+| nhdp | 88.55 (n=1) |  |
+
+**pubmed** -- test
+
+| model | 10 | 30 |
+|---|---|---|
+| appnp | 89.68 (n=1) |  |
+| arma | 89.80 (n=1) |  |
+| gcnii |  | 89.93 (n=1) |
+| nhdp | 87.27 (n=1) |  |
+
+**Paired comparison with nhdp** -- test
+
+Row minus nhdp, in points, over the seeds both completed: mean difference [95% t-interval], Cohen's d_z, seeds above / equal / below. Then the p-values: paired t-test, Holm-adjusted over the 0 comparisons of this table, and the raw two-sided Wilcoxon signed-rank test.
+
+*photo*
+
+| model | 2 |
+|---|---|
+| gcnii | no pairs |
+
+| model | 2 |
+|---|---|
+| gcnii | no pairs |
+
+*pubmed*
+
+| model | 10 |
+|---|---|
+| appnp | no pairs |
+| arma | no pairs |
+
+| model | 10 |
+|---|---|
+| appnp | no pairs |
+| arma | no pairs |
+
+‡ Seeds left out of the pair because one of the two runs failed or is missing. *Shift*: the mean over the paired seeds minus the mean over all completed seeds, for the row and for nhdp; a large shift means the comparison rests on unrepresentative seeds.
+
+| group | row | column | pairs | seeds only the row has | seeds only the reference has | failed (row; reference) | shift of the row | shift of the reference |
+|---|---|---|---|---|---|---|---|---|
+| photo | gcnii | 2 | 0 | 1 | 1 | -; - | +0.00 | +0.00 |
+| pubmed | appnp | 10 | 0 | 1 | 1 | -; - | +0.00 | +0.00 |
+| pubmed | arma | 10 | 0 | 1 | 1 | -; - | +0.00 | +0.00 |
+
+## val
+
+**citeseer** -- val
+
+| model | 2 | 30 |
+|---|---|---|
+| appnp |  | 77.63 (n=1) |
+| arma |  | 30.63 (n=1) |
+| gcnii | 77.78 (n=1) |  |
+| graphunet | 77.63 (n=1) |  |
+
+**cora** -- val
+
+| model | 2 | 30 |
+|---|---|---|
+| appnp |  | 89.11 (n=1) |
+| arma |  | 65.31 (n=1) |
+| gcnii | 87.08 (n=1) |  |
+| graphunet | 89.67 (n=1) |  |
+
+**photo** -- val
+
+| model | 2 | 30 |
+|---|---|---|
+| appnp |  | 95.62 (n=1) |
+| arma |  | 81.31 (n=1) |
+| gcnii | 95.82 (n=1) |  |
+| nhdp | 89.41 (n=1) |  |
+
+**pubmed** -- val
+
+| model | 10 | 30 |
+|---|---|---|
+| appnp | 90.04 (n=1) |  |
+| arma | 88.79 (n=1) |  |
+| gcnii |  | 90.95 (n=1) |
+| nhdp | 87.35 (n=1) |  |
+
+## timings.epoch_s_mean (seconds per training epoch (one thread))
+
+**citeseer** -- timings.epoch_s_mean
+
+| model | 2 | 30 |
+|---|---|---|
+| appnp |  | 0.29 (n=1) |
+| arma |  | 0.74 (n=1) |
+| gcnii | 0.20 (n=1) |  |
+| graphunet | 0.22 (n=1) |  |
+
+**cora** -- timings.epoch_s_mean
+
+| model | 2 | 30 |
+|---|---|---|
+| appnp |  | 0.07 (n=1) |
+| arma |  | 0.28 (n=1) |
+| gcnii | 0.12 (n=1) |  |
+| graphunet | 0.08 (n=1) |  |
+
+**photo** -- timings.epoch_s_mean
+
+| model | 2 | 30 |
+|---|---|---|
+| appnp |  | 0.64 (n=1) |
+| arma |  | 2.23 (n=1) |
+| gcnii | 0.79 (n=1) |  |
+| nhdp | 0.63 (n=1) |  |
+
+**pubmed** -- timings.epoch_s_mean
+
+| model | 10 | 30 |
+|---|---|---|
+| appnp | 0.31 (n=1) |  |
+| arma | 1.19 (n=1) |  |
+| gcnii |  | 4.35 (n=1) |
+| nhdp | 2.45 (n=1) |  |
+
+## peak_rss_mb (peak resident memory of the run's process in MB)
+
+**citeseer** -- peak_rss_mb
+
+| model | 2 | 30 |
+|---|---|---|
+| appnp |  | 759.29 (n=1) |
+| arma |  | 1037.07 (n=1) |
+| gcnii | 746.82 (n=1) |  |
+| graphunet | 1180.93 (n=1) |  |
+
+**cora** -- peak_rss_mb
+
+| model | 2 | 30 |
+|---|---|---|
+| appnp |  | 633.57 (n=1) |
+| arma |  | 774.80 (n=1) |
+| gcnii | 652.56 (n=1) |  |
+| graphunet | 1225.14 (n=1) |  |
+
+**photo** -- peak_rss_mb
+
+| model | 2 | 30 |
+|---|---|---|
+| appnp |  | 825.09 (n=1) |
+| arma |  | 1170.20 (n=1) |
+| gcnii | 945.70 (n=1) |  |
+| nhdp | 1121.41 (n=1) |  |
+
+**pubmed** -- peak_rss_mb
+
+| model | 10 | 30 |
+|---|---|---|
+| appnp | 1009.90 (n=1) |  |
+| arma | 1329.32 (n=1) |  |
+| gcnii |  | 2608.74 (n=1) |
+| nhdp | 2580.03 (n=1) |  |
+
+## Missing runs
+
+Not attempted, or stopped by the job's deadline.
+
+| key | dataset | model | tag | depth | seed |
+|---|---|---|---|---|---|
+| 62f52d984848 | citeseer | appnp | tuned | 2 | 0 |
+| b432f1956cc9 | citeseer | appnp | tuned | 10 | 0 |
+| 13d3fe063a70 | citeseer | appnp | tuned | 30 | 0 |
+| 1d354447afea | citeseer | arma | tuned | 2 | 0 |
+| 1fd4530ba4a8 | citeseer | arma | tuned | 10 | 0 |
+| f4fbc3372f68 | citeseer | arma | tuned | 30 | 0 |
+| aebb511a5dbe | citeseer | dropedge | tuned | 2 | 0 |
+| 8241cddbeeff | citeseer | dropedge | tuned | 10 | 0 |
+| b9443b337225 | citeseer | dropedge | tuned | 30 | 0 |
+| 7a497108f122 | citeseer | gat | tuned | 2 | 0 |
+| a28363f8313d | citeseer | gat | tuned | 10 | 0 |
+| 6fb9148a2a86 | citeseer | gat | tuned | 30 | 0 |
+| 869fb0ff92e0 | citeseer | gcn | tuned | 2 | 0 |
+| 91fc52d7ce46 | citeseer | gcn | tuned | 10 | 0 |
+| b1bca89d44eb | citeseer | gcn | tuned | 30 | 0 |
+| e3f8d4df188c | citeseer | gcnii | tuned | 10 | 0 |
+| 61fe132f4351 | citeseer | gcnii | tuned | 30 | 0 |
+| 7b3e9edbf34f | citeseer | graphunet | tuned | 2 | 0 |
+| 3c343c895ef0 | citeseer | graphunet | tuned | 10 | 0 |
+| aa1eac0a4174 | citeseer | nhdp | tuned | 2 | 0 |
+| a9998b603772 | citeseer | nhdp | tuned | 10 | 0 |
+| d9f950c9bbb2 | citeseer | nhdp | tuned | 30 | 0 |
+| 7c50450d701e | citeseer | pairnorm | tuned | 2 | 0 |
+| a830f6955d4c | citeseer | pairnorm | tuned | 10 | 0 |
+| af21138b0089 | citeseer | pairnorm | tuned | 30 | 0 |
+| 4adeb4c46a8f | citeseer | sgc | tuned | 2 | 0 |
+| c9c2bbc8051e | citeseer | sgc | tuned | 10 | 0 |
+| dc1ab647052e | citeseer | sgc | tuned | 30 | 0 |
+| 82a82fecb67e | cora | appnp | tuned | 2 | 0 |
+| ae2914926b2c | cora | appnp | tuned | 10 | 0 |
+| 1469be4014c6 | cora | appnp | tuned | 30 | 0 |
+| 74a3225503b7 | cora | arma | tuned | 2 | 0 |
+| cb7cd5bd05c3 | cora | arma | tuned | 10 | 0 |
+| cf7b28568c6c | cora | arma | tuned | 30 | 0 |
+| f538131d5f75 | cora | dropedge | tuned | 2 | 0 |
+| 51569407af2c | cora | dropedge | tuned | 10 | 0 |
+| e712d4f9ed31 | cora | dropedge | tuned | 30 | 0 |
+| 313d420a9296 | cora | gat | tuned | 2 | 0 |
+| 63a7622fa145 | cora | gat | tuned | 10 | 0 |
+| e595c4858dd4 | cora | gat | tuned | 30 | 0 |
+| 2e3b631d1b28 | cora | gcn | tuned | 2 | 0 |
+| 5c0a3b0d5f00 | cora | gcn | tuned | 10 | 0 |
+| c4affb29f4c5 | cora | gcn | tuned | 30 | 0 |
+| e203ef58ff09 | cora | gcnii | tuned | 2 | 0 |
+| 0ec4354bf2a2 | cora | gcnii | tuned | 10 | 0 |
+| 35da99549be3 | cora | gcnii | tuned | 30 | 0 |
+| 50f89efe2d9a | cora | graphunet | tuned | 2 | 0 |
+| f5a5c48c1825 | cora | graphunet | tuned | 10 | 0 |
+| 53f249830ce6 | cora | nhdp | tuned | 2 | 0 |
+| b3a8a3092e53 | cora | nhdp | tuned | 10 | 0 |
+| 269ee1314f81 | cora | nhdp | tuned | 30 | 0 |
+| 884eccf06ace | cora | pairnorm | tuned | 2 | 0 |
+| 20e31ef47e46 | cora | pairnorm | tuned | 10 | 0 |
+| f13f59fa55c9 | cora | pairnorm | tuned | 30 | 0 |
+| 6bebbb29df54 | cora | sgc | tuned | 2 | 0 |
+| 40959a52d414 | cora | sgc | tuned | 10 | 0 |
+| f954cca3eac5 | cora | sgc | tuned | 30 | 0 |
+| 0b1c6c71f90a | photo | appnp | tuned | 2 | 0 |
+| efcde0dcdaf0 | photo | appnp | tuned | 10 | 0 |
+| 37f580eb04a9 | photo | appnp | tuned | 30 | 0 |
+| 2a270f02929e | photo | arma | tuned | 2 | 0 |
+| 000510223a19 | photo | arma | tuned | 10 | 0 |
+| 4e7178d22686 | photo | arma | tuned | 30 | 0 |
+| 3c03e584339c | photo | dropedge | tuned | 2 | 0 |
+| 801861dff73a | photo | dropedge | tuned | 10 | 0 |
+| fa5ff86487df | photo | dropedge | tuned | 30 | 0 |
+| d7b53ef211bf | photo | gat | tuned | 2 | 0 |
+| 18c738980080 | photo | gat | tuned | 10 | 0 |
+| b41abae6927a | photo | gat | tuned | 30 | 0 |
+| 1f817b68e5c9 | photo | gcn | tuned | 2 | 0 |
+| b7d26e71139f | photo | gcn | tuned | 10 | 0 |
+| cb573aed47de | photo | gcn | tuned | 30 | 0 |
+| c797b29a2c68 | photo | gcnii | tuned | 2 | 0 |
+| 56393786b120 | photo | gcnii | tuned | 10 | 0 |
+| d79a2111e6ff | photo | gcnii | tuned | 30 | 0 |
+| 632669ae1e05 | photo | nhdp | tuned | 2 | 0 |
+| f3447bb644d5 | photo | nhdp | tuned | 10 | 0 |
+| cad06dcb5d4b | photo | nhdp | tuned | 30 | 0 |
+| aa2856229f11 | photo | pairnorm | tuned | 2 | 0 |
+| d88030aca405 | photo | pairnorm | tuned | 10 | 0 |
+| ddbb35e6886a | photo | pairnorm | tuned | 30 | 0 |
+| 6fe668903d1b | photo | sgc | tuned | 2 | 0 |
+| 1a6b1c1500e2 | photo | sgc | tuned | 10 | 0 |
+| e32e30477ada | photo | sgc | tuned | 30 | 0 |
+| 2cf9e9601215 | pubmed | appnp | tuned | 2 | 0 |
+| 628bbe82ed70 | pubmed | appnp | tuned | 30 | 0 |
+| 384e867496f0 | pubmed | arma | tuned | 2 | 0 |
+| 89a38e773a7c | pubmed | arma | tuned | 10 | 0 |
+| 5ce83509467a | pubmed | arma | tuned | 30 | 0 |
+| c5b4225848e1 | pubmed | dropedge | tuned | 2 | 0 |
+| b28d7774128c | pubmed | dropedge | tuned | 10 | 0 |
+| 76f998854957 | pubmed | dropedge | tuned | 30 | 0 |
+| a88f3b65e93c | pubmed | gat | tuned | 2 | 0 |
+| 81beacdced9c | pubmed | gat | tuned | 10 | 0 |
+| e11a5962ec18 | pubmed | gat | tuned | 30 | 0 |
+| f8c89b2a0c72 | pubmed | gcn | tuned | 2 | 0 |
+| 58047507c21a | pubmed | gcn | tuned | 10 | 0 |
+| 79b3c5a826f0 | pubmed | gcn | tuned | 30 | 0 |
+| bd0bf20e6f53 | pubmed | gcnii | tuned | 2 | 0 |
+| 5b732059eab4 | pubmed | gcnii | tuned | 10 | 0 |
+| ab4056ae8638 | pubmed | gcnii | tuned | 30 | 0 |
+| 89c1c5bd7917 | pubmed | graphunet | tuned | 2 | 0 |
+| 656e4945cb20 | pubmed | nhdp | tuned | 2 | 0 |
+| a7fc96334761 | pubmed | nhdp | tuned | 10 | 0 |
+| 94dbfb11e1a3 | pubmed | nhdp | tuned | 30 | 0 |
+| 122a64069d57 | pubmed | pairnorm | tuned | 2 | 0 |
+| c0bb4ae87bfb | pubmed | pairnorm | tuned | 10 | 0 |
+| 463f9827a56e | pubmed | pairnorm | tuned | 30 | 0 |
+| bd97931f51a9 | pubmed | sgc | tuned | 2 | 0 |
+| 3f017ecf1937 | pubmed | sgc | tuned | 10 | 0 |
+| 8f80c373e859 | pubmed | sgc | tuned | 30 | 0 |
+| f83f40aba240 | citeseer | appnp | tuned | 2 | 1 |
+| 3bbc95f65797 | citeseer | appnp | tuned | 10 | 1 |
+| 20848d64bef9 | citeseer | appnp | tuned | 30 | 1 |
+| d9fdc7bbe67a | citeseer | arma | tuned | 2 | 1 |
+| fd01db256184 | citeseer | arma | tuned | 10 | 1 |
+| 0e5207f05b48 | citeseer | arma | tuned | 30 | 1 |
+| da0ba13ac69b | citeseer | dropedge | tuned | 2 | 1 |
+| d463209f77f6 | citeseer | dropedge | tuned | 10 | 1 |
+| 59311dbc55ce | citeseer | dropedge | tuned | 30 | 1 |
+| 4303a90fdfcf | citeseer | gat | tuned | 2 | 1 |
+| 01f27f944064 | citeseer | gat | tuned | 10 | 1 |
+| a25643fb7370 | citeseer | gat | tuned | 30 | 1 |
+| daf4d831ccdd | citeseer | gcn | tuned | 2 | 1 |
+| 00b08c37e5a8 | citeseer | gcn | tuned | 10 | 1 |
+| f9451fed3db5 | citeseer | gcn | tuned | 30 | 1 |
+| 79c005375410 | citeseer | gcnii | tuned | 2 | 1 |
+| 9aa54ea88b9b | citeseer | gcnii | tuned | 10 | 1 |
+| 556e8bf9e90a | citeseer | gcnii | tuned | 30 | 1 |
+| 15aaba1aae07 | citeseer | graphunet | tuned | 2 | 1 |
+| 45d3d6c9dfbd | citeseer | graphunet | tuned | 10 | 1 |
+| 1ec513d57cf7 | citeseer | nhdp | tuned | 2 | 1 |
+| 01c0a6fa5460 | citeseer | nhdp | tuned | 10 | 1 |
+| 86822e909868 | citeseer | nhdp | tuned | 30 | 1 |
+| c1af6e7b7c51 | citeseer | pairnorm | tuned | 2 | 1 |
+| e95d3b1c63a0 | citeseer | pairnorm | tuned | 10 | 1 |
+| ed6bf4198d20 | citeseer | pairnorm | tuned | 30 | 1 |
+| 3db67b30f5a0 | citeseer | sgc | tuned | 2 | 1 |
+| f877c87d840a | citeseer | sgc | tuned | 10 | 1 |
+| feacd3255a6c | citeseer | sgc | tuned | 30 | 1 |
+| b1d6a0637271 | cora | appnp | tuned | 2 | 1 |
+| f9e94813e081 | cora | appnp | tuned | 10 | 1 |
+| 125cae6b9fcd | cora | appnp | tuned | 30 | 1 |
+| 0b897f6daac5 | cora | arma | tuned | 2 | 1 |
+| e94540631b46 | cora | arma | tuned | 10 | 1 |
+| 0195626ee177 | cora | arma | tuned | 30 | 1 |
+| 04bb58306fab | cora | dropedge | tuned | 2 | 1 |
+| 5ca3482a3606 | cora | dropedge | tuned | 10 | 1 |
+| 918cf55f6332 | cora | dropedge | tuned | 30 | 1 |
+| 0426ee385c91 | cora | gat | tuned | 2 | 1 |
+| 34cf41c1dd7e | cora | gat | tuned | 10 | 1 |
+| 26bd0dec186b | cora | gat | tuned | 30 | 1 |
+| 105b614a4a3e | cora | gcn | tuned | 2 | 1 |
+| 00aa85a545b8 | cora | gcn | tuned | 10 | 1 |
+| 8251483e4d1a | cora | gcn | tuned | 30 | 1 |
+| 4225760d53e8 | cora | gcnii | tuned | 10 | 1 |
+| a3761ab7eb35 | cora | gcnii | tuned | 30 | 1 |
+| 52496bd10c37 | cora | graphunet | tuned | 2 | 1 |
+| dd3dac12829e | cora | graphunet | tuned | 10 | 1 |
+| 2de71324aa85 | cora | nhdp | tuned | 2 | 1 |
+| 021003254a08 | cora | nhdp | tuned | 10 | 1 |
+| 8d7746e34843 | cora | nhdp | tuned | 30 | 1 |
+| d995d78e808f | cora | pairnorm | tuned | 2 | 1 |
+| 03ffd7448419 | cora | pairnorm | tuned | 10 | 1 |
+| 18fcad746eec | cora | pairnorm | tuned | 30 | 1 |
+| 25d450da0c8f | cora | sgc | tuned | 2 | 1 |
+| 028ad9c93b79 | cora | sgc | tuned | 10 | 1 |
+| 55e75f5bf153 | cora | sgc | tuned | 30 | 1 |
+| 21eb55629767 | photo | appnp | tuned | 2 | 1 |
+| 45f6218e6288 | photo | appnp | tuned | 10 | 1 |
+| 17a1ae0c5049 | photo | appnp | tuned | 30 | 1 |
+| fb96c8a60e2b | photo | arma | tuned | 2 | 1 |
+| 108cd092b4be | photo | arma | tuned | 10 | 1 |
+| 7bb0394ac211 | photo | arma | tuned | 30 | 1 |
+| f41e3ca28020 | photo | dropedge | tuned | 2 | 1 |
+| 46c59849da7e | photo | dropedge | tuned | 10 | 1 |
+| ff9421651d36 | photo | dropedge | tuned | 30 | 1 |
+| 6ed4b52cbeae | photo | gat | tuned | 2 | 1 |
+| 21c8b1413f9f | photo | gat | tuned | 10 | 1 |
+| b6154f0ee6ca | photo | gat | tuned | 30 | 1 |
+| 9352ec81eda4 | photo | gcn | tuned | 2 | 1 |
+| 695c4aa13f15 | photo | gcn | tuned | 10 | 1 |
+| d6b360fc3a80 | photo | gcn | tuned | 30 | 1 |
+| 37531d537c67 | photo | gcnii | tuned | 2 | 1 |
+| 875f54c26225 | photo | gcnii | tuned | 10 | 1 |
+| 26d25dbf3045 | photo | gcnii | tuned | 30 | 1 |
+| 296e4fef8a16 | photo | nhdp | tuned | 2 | 1 |
+| 309f9c0a2a92 | photo | nhdp | tuned | 10 | 1 |
+| 57dba8cf7d7e | photo | nhdp | tuned | 30 | 1 |
+| 3c6f8ad13354 | photo | pairnorm | tuned | 2 | 1 |
+| df6ac36ac98a | photo | pairnorm | tuned | 10 | 1 |
+| 458dd285d959 | photo | pairnorm | tuned | 30 | 1 |
+| 909fde76a089 | photo | sgc | tuned | 2 | 1 |
+| c20d70da4529 | photo | sgc | tuned | 10 | 1 |
+| 984e0150f86a | photo | sgc | tuned | 30 | 1 |
+| 68d7274ca896 | pubmed | appnp | tuned | 2 | 1 |
+| ca842d1e29de | pubmed | appnp | tuned | 10 | 1 |
+| 0d567187db06 | pubmed | appnp | tuned | 30 | 1 |
+| 7b6e45f4065c | pubmed | arma | tuned | 2 | 1 |
+| 0266aab3c0c8 | pubmed | arma | tuned | 10 | 1 |
+| e3da522f7422 | pubmed | arma | tuned | 30 | 1 |
+| aaf568627bfb | pubmed | dropedge | tuned | 2 | 1 |
+| 444ae01e6f54 | pubmed | dropedge | tuned | 10 | 1 |
+| 32a6df5a3d1d | pubmed | dropedge | tuned | 30 | 1 |
+| ac5754a0ccb8 | pubmed | gat | tuned | 2 | 1 |
+| d9b0e71880ba | pubmed | gat | tuned | 10 | 1 |
+| df3e442f8541 | pubmed | gat | tuned | 30 | 1 |
+| 1a13d25cebac | pubmed | gcn | tuned | 2 | 1 |
+| 4be6451bd821 | pubmed | gcn | tuned | 10 | 1 |
+| 85cce4f3e5ac | pubmed | gcn | tuned | 30 | 1 |
+| 41a6d24a2c21 | pubmed | gcnii | tuned | 2 | 1 |
+| bd490b742ef1 | pubmed | gcnii | tuned | 10 | 1 |
+| ed6d8996d9d1 | pubmed | gcnii | tuned | 30 | 1 |
+| 8101c937c71a | pubmed | graphunet | tuned | 2 | 1 |
+| 3705f1fe0069 | pubmed | nhdp | tuned | 2 | 1 |
+| 98c60e379ca7 | pubmed | nhdp | tuned | 10 | 1 |
+| bf607aa48ecd | pubmed | nhdp | tuned | 30 | 1 |
+| f4d28c37fcf8 | pubmed | pairnorm | tuned | 2 | 1 |
+| a94f00eb9abe | pubmed | pairnorm | tuned | 10 | 1 |
+| 17cb36c97e9f | pubmed | pairnorm | tuned | 30 | 1 |
+| c74b874903b3 | pubmed | sgc | tuned | 2 | 1 |
+| 1bb7b28e852c | pubmed | sgc | tuned | 10 | 1 |
+| d0fec85a4deb | pubmed | sgc | tuned | 30 | 1 |
+| a718b7e5266f | citeseer | appnp | tuned | 2 | 2 |
+| 4e8dc9e36f61 | citeseer | appnp | tuned | 10 | 2 |
+| 43f625bd5d6e | citeseer | arma | tuned | 2 | 2 |
+| 584ae6c54c37 | citeseer | arma | tuned | 10 | 2 |
+| 7a2ef27603b3 | citeseer | arma | tuned | 30 | 2 |
+| bebd2881a7c4 | citeseer | dropedge | tuned | 2 | 2 |
+| 2b11fdceece8 | citeseer | dropedge | tuned | 10 | 2 |
+| d844152ac7e9 | citeseer | dropedge | tuned | 30 | 2 |
+| e59ae99ec386 | citeseer | gat | tuned | 2 | 2 |
+| 148f26626baf | citeseer | gat | tuned | 10 | 2 |
+| ec2b557f539c | citeseer | gat | tuned | 30 | 2 |
+| 6a82c7155781 | citeseer | gcn | tuned | 2 | 2 |
+| 15445a563f68 | citeseer | gcn | tuned | 10 | 2 |
+| d4a40b5fa4e2 | citeseer | gcn | tuned | 30 | 2 |
+| 1ebc8f89252e | citeseer | gcnii | tuned | 2 | 2 |
+| 493f6335e2b9 | citeseer | gcnii | tuned | 10 | 2 |
+| 9cff218fd999 | citeseer | gcnii | tuned | 30 | 2 |
+| 193e6f1c4cf1 | citeseer | graphunet | tuned | 2 | 2 |
+| e8f2daafc2e6 | citeseer | graphunet | tuned | 10 | 2 |
+| dd29925d058e | citeseer | nhdp | tuned | 2 | 2 |
+| 1b67eaf68ca6 | citeseer | nhdp | tuned | 10 | 2 |
+| 16813ccbfc82 | citeseer | nhdp | tuned | 30 | 2 |
+| 6d15ec5c3c17 | citeseer | pairnorm | tuned | 2 | 2 |
+| bf469aedbd85 | citeseer | pairnorm | tuned | 10 | 2 |
+| 4cdf2c490ff7 | citeseer | pairnorm | tuned | 30 | 2 |
+| dcab7a8cd637 | citeseer | sgc | tuned | 2 | 2 |
+| b2914f6adc8b | citeseer | sgc | tuned | 10 | 2 |
+| cabc4cafd5a5 | citeseer | sgc | tuned | 30 | 2 |
+| 518f20c46c0b | cora | appnp | tuned | 2 | 2 |
+| fd71558044ab | cora | appnp | tuned | 10 | 2 |
+| 162180d5d3f3 | cora | appnp | tuned | 30 | 2 |
+| 4435283596f1 | cora | arma | tuned | 2 | 2 |
+| 882d829fc804 | cora | arma | tuned | 10 | 2 |
+| 6a0fd851d9d3 | cora | arma | tuned | 30 | 2 |
+| 360710593ed1 | cora | dropedge | tuned | 2 | 2 |
+| 3a74f402972d | cora | dropedge | tuned | 10 | 2 |
+| e5e335c9bb44 | cora | dropedge | tuned | 30 | 2 |
+| ef09ff41b161 | cora | gat | tuned | 2 | 2 |
+| d856ea7ca2b6 | cora | gat | tuned | 10 | 2 |
+| bef7f2f79209 | cora | gat | tuned | 30 | 2 |
+| 8ff571dc4a61 | cora | gcn | tuned | 2 | 2 |
+| b06a4ebbdcf9 | cora | gcn | tuned | 10 | 2 |
+| fd517f7253ac | cora | gcn | tuned | 30 | 2 |
+| e60279cecea0 | cora | gcnii | tuned | 2 | 2 |
+| 6aadec58ead6 | cora | gcnii | tuned | 10 | 2 |
+| 5328d9a31bb9 | cora | gcnii | tuned | 30 | 2 |
+| b29637ea99e5 | cora | graphunet | tuned | 2 | 2 |
+| 945185532ccc | cora | graphunet | tuned | 10 | 2 |
+| 5a8ab2a96bb2 | cora | nhdp | tuned | 2 | 2 |
+| a54f255d41bb | cora | nhdp | tuned | 10 | 2 |
+| fd759096dea8 | cora | nhdp | tuned | 30 | 2 |
+| ddc51911071f | cora | pairnorm | tuned | 2 | 2 |
+| 3b59e7d86d22 | cora | pairnorm | tuned | 10 | 2 |
+| bd05f43bd217 | cora | pairnorm | tuned | 30 | 2 |
+| 935d257d0abe | cora | sgc | tuned | 2 | 2 |
+| 18cf2a243495 | cora | sgc | tuned | 10 | 2 |
+| e6ce4cdb782b | cora | sgc | tuned | 30 | 2 |
+| 18017d46defd | photo | appnp | tuned | 2 | 2 |
+| c991d1087e0b | photo | appnp | tuned | 10 | 2 |
+| e305bcd328b1 | photo | appnp | tuned | 30 | 2 |
+| eb809bb38973 | photo | arma | tuned | 2 | 2 |
+| a73444be21f6 | photo | arma | tuned | 10 | 2 |
+| 39355ef12c42 | photo | arma | tuned | 30 | 2 |
+| 7eb8310c8f16 | photo | dropedge | tuned | 2 | 2 |
+| 18a795070d74 | photo | dropedge | tuned | 10 | 2 |
+| ba664083d039 | photo | dropedge | tuned | 30 | 2 |
+| ae70b35547d1 | photo | gat | tuned | 2 | 2 |
+| 37557e5d8244 | photo | gat | tuned | 10 | 2 |
+| f8f519125d3f | photo | gat | tuned | 30 | 2 |
+| 10b1e18ea1a6 | photo | gcn | tuned | 2 | 2 |
+| 9192d397c52b | photo | gcn | tuned | 10 | 2 |
+| ef554d8e8f14 | photo | gcn | tuned | 30 | 2 |
+| b051ada39160 | photo | gcnii | tuned | 10 | 2 |
+| 934d9035aa1c | photo | gcnii | tuned | 30 | 2 |
+| a1395f16f9af | photo | nhdp | tuned | 2 | 2 |
+| 68a1fb3a2795 | photo | nhdp | tuned | 10 | 2 |
+| d9c041ca1ee7 | photo | nhdp | tuned | 30 | 2 |
+| c97233861ecd | photo | pairnorm | tuned | 2 | 2 |
+| 4faf18d45ad4 | photo | pairnorm | tuned | 10 | 2 |
+| 364614ad7e7f | photo | pairnorm | tuned | 30 | 2 |
+| ffdd78740007 | photo | sgc | tuned | 2 | 2 |
+| 000a7c1a029b | photo | sgc | tuned | 10 | 2 |
+| fef7cf7c1621 | photo | sgc | tuned | 30 | 2 |
+| 382356c8dc56 | pubmed | appnp | tuned | 2 | 2 |
+| cef46dcc6825 | pubmed | appnp | tuned | 10 | 2 |
+| 67e4fa1a08ec | pubmed | appnp | tuned | 30 | 2 |
+| d3516d7b7323 | pubmed | arma | tuned | 2 | 2 |
+| 56b68f50f527 | pubmed | arma | tuned | 10 | 2 |
+| 5a130dafe48f | pubmed | arma | tuned | 30 | 2 |
+| b4305fad6c4f | pubmed | dropedge | tuned | 2 | 2 |
+| fb5fa748d422 | pubmed | dropedge | tuned | 10 | 2 |
+| 095715b0f951 | pubmed | dropedge | tuned | 30 | 2 |
+| a136bffb9bff | pubmed | gat | tuned | 2 | 2 |
+| 8705e638b092 | pubmed | gat | tuned | 10 | 2 |
+| 33fe8bdb14bd | pubmed | gat | tuned | 30 | 2 |
+| 9734fe6d03e2 | pubmed | gcn | tuned | 2 | 2 |
+| 71cd39143663 | pubmed | gcn | tuned | 10 | 2 |
+| d164eb362776 | pubmed | gcn | tuned | 30 | 2 |
+| d91e0b183af1 | pubmed | gcnii | tuned | 2 | 2 |
+| 90bf15d0295e | pubmed | gcnii | tuned | 10 | 2 |
+| c7f5f54bba35 | pubmed | gcnii | tuned | 30 | 2 |
+| a5595e900eae | pubmed | graphunet | tuned | 2 | 2 |
+| 87f2167def27 | pubmed | nhdp | tuned | 2 | 2 |
+| 0653160f08b1 | pubmed | nhdp | tuned | 10 | 2 |
+| 37c3c7ec2ec6 | pubmed | nhdp | tuned | 30 | 2 |
+| c0c857e91322 | pubmed | pairnorm | tuned | 2 | 2 |
+| 325d7737a074 | pubmed | pairnorm | tuned | 10 | 2 |
+| 4a707998bf56 | pubmed | pairnorm | tuned | 30 | 2 |
+| 21a1f1a01053 | pubmed | sgc | tuned | 2 | 2 |
+| 7e02283fcc1f | pubmed | sgc | tuned | 10 | 2 |
+| 5d1fb7ec3ff3 | pubmed | sgc | tuned | 30 | 2 |
+| afca03652ad2 | citeseer | appnp | tuned | 2 | 3 |
+| 3b28b047f21e | citeseer | appnp | tuned | 10 | 3 |
+| 7569f64e5eb6 | citeseer | appnp | tuned | 30 | 3 |
+| f187d92ad91f | citeseer | arma | tuned | 2 | 3 |
+| f00d17abe0c5 | citeseer | arma | tuned | 10 | 3 |
+| 007aff120c80 | citeseer | arma | tuned | 30 | 3 |
+| 6c875198d405 | citeseer | dropedge | tuned | 2 | 3 |
+| dc3b7f11e373 | citeseer | dropedge | tuned | 10 | 3 |
+| 53477f0cfda0 | citeseer | dropedge | tuned | 30 | 3 |
+| 20383d35d6ca | citeseer | gat | tuned | 2 | 3 |
+| 9c3608b5d8ed | citeseer | gat | tuned | 10 | 3 |
+| e31333418fe1 | citeseer | gat | tuned | 30 | 3 |
+| 3d67033d81c0 | citeseer | gcn | tuned | 2 | 3 |
+| f9c09bdc50fe | citeseer | gcn | tuned | 10 | 3 |
+| c5ded40ad41d | citeseer | gcn | tuned | 30 | 3 |
+| 8473d15b9db6 | citeseer | gcnii | tuned | 2 | 3 |
+| 078cbb3e48aa | citeseer | gcnii | tuned | 10 | 3 |
+| f3f7706b4a12 | citeseer | gcnii | tuned | 30 | 3 |
+| 38b7862a20f2 | citeseer | graphunet | tuned | 2 | 3 |
+| a989c6a72b2e | citeseer | graphunet | tuned | 10 | 3 |
+| a7541837cca3 | citeseer | nhdp | tuned | 2 | 3 |
+| 13be10bef407 | citeseer | nhdp | tuned | 10 | 3 |
+| aecf6099b937 | citeseer | nhdp | tuned | 30 | 3 |
+| 9892328d9804 | citeseer | pairnorm | tuned | 2 | 3 |
+| f6bf181ed934 | citeseer | pairnorm | tuned | 10 | 3 |
+| 7cc573489392 | citeseer | pairnorm | tuned | 30 | 3 |
+| 293e1f2f9146 | citeseer | sgc | tuned | 2 | 3 |
+| 0bfb46422420 | citeseer | sgc | tuned | 10 | 3 |
+| 8827f6e5501d | citeseer | sgc | tuned | 30 | 3 |
+| 6c5e2e51dd8d | cora | appnp | tuned | 2 | 3 |
+| 8f041d51870b | cora | appnp | tuned | 10 | 3 |
+| 7c47ecc297d3 | cora | arma | tuned | 2 | 3 |
+| 46f729d20e76 | cora | arma | tuned | 10 | 3 |
+| 02e134f15a05 | cora | arma | tuned | 30 | 3 |
+| 1336b65621d2 | cora | dropedge | tuned | 2 | 3 |
+| b935b119c7b7 | cora | dropedge | tuned | 10 | 3 |
+| 902ad1a05bf0 | cora | dropedge | tuned | 30 | 3 |
+| 725a762f4564 | cora | gat | tuned | 2 | 3 |
+| 2b287eec5e08 | cora | gat | tuned | 10 | 3 |
+| 7250c4f87019 | cora | gat | tuned | 30 | 3 |
+| 37dd767026ab | cora | gcn | tuned | 2 | 3 |
+| f2f622b53758 | cora | gcn | tuned | 10 | 3 |
+| 5a1a71dfdd99 | cora | gcn | tuned | 30 | 3 |
+| 47b6552faf35 | cora | gcnii | tuned | 2 | 3 |
+| 0ea7d780f28a | cora | gcnii | tuned | 10 | 3 |
+| be23c758504b | cora | gcnii | tuned | 30 | 3 |
+| ba69d173cae3 | cora | graphunet | tuned | 2 | 3 |
+| 7a7c884a1854 | cora | graphunet | tuned | 10 | 3 |
+| 74cca1e2df1e | cora | nhdp | tuned | 2 | 3 |
+| 2d57e0964a2d | cora | nhdp | tuned | 10 | 3 |
+| c445b2e6eed4 | cora | nhdp | tuned | 30 | 3 |
+| 0571463a7ff3 | cora | pairnorm | tuned | 2 | 3 |
+| c1b59d5f32cf | cora | pairnorm | tuned | 10 | 3 |
+| e538efdfc666 | cora | pairnorm | tuned | 30 | 3 |
+| b00f8f05bb40 | cora | sgc | tuned | 2 | 3 |
+| 7cf8a0ef22c0 | cora | sgc | tuned | 10 | 3 |
+| 03c50df7fde5 | cora | sgc | tuned | 30 | 3 |
+| d42f532bb77f | photo | appnp | tuned | 2 | 3 |
+| 76e5870dd555 | photo | appnp | tuned | 10 | 3 |
+| 33f4939c760f | photo | appnp | tuned | 30 | 3 |
+| 47c5146e765f | photo | arma | tuned | 2 | 3 |
+| f0c29243e282 | photo | arma | tuned | 10 | 3 |
+| 3d2b8c9b32f5 | photo | arma | tuned | 30 | 3 |
+| 4e3d30f641db | photo | dropedge | tuned | 2 | 3 |
+| de3f7376c6c6 | photo | dropedge | tuned | 10 | 3 |
+| e2b42a707b88 | photo | dropedge | tuned | 30 | 3 |
+| 27c0e4b62e99 | photo | gat | tuned | 2 | 3 |
+| fddf18a2ac9c | photo | gat | tuned | 10 | 3 |
+| a8d39a429167 | photo | gat | tuned | 30 | 3 |
+| da213549ef16 | photo | gcn | tuned | 2 | 3 |
+| dc632f8b117b | photo | gcn | tuned | 10 | 3 |
+| 33819c6edc0d | photo | gcn | tuned | 30 | 3 |
+| b2f850e02e8c | photo | gcnii | tuned | 2 | 3 |
+| c52929d8c9a1 | photo | gcnii | tuned | 10 | 3 |
+| ef6ca20308d1 | photo | gcnii | tuned | 30 | 3 |
+| e243afd59b4a | photo | nhdp | tuned | 2 | 3 |
+| 536151ba1a8f | photo | nhdp | tuned | 10 | 3 |
+| 3d98f5a6db04 | photo | nhdp | tuned | 30 | 3 |
+| 57ac489991b0 | photo | pairnorm | tuned | 2 | 3 |
+| e4db884fe2f6 | photo | pairnorm | tuned | 10 | 3 |
+| 1ce07d96be65 | photo | pairnorm | tuned | 30 | 3 |
+| 2463a04a8d27 | photo | sgc | tuned | 2 | 3 |
+| 94dbdc13351b | photo | sgc | tuned | 10 | 3 |
+| 97c535ddbe5e | photo | sgc | tuned | 30 | 3 |
+| f296bcca3d6d | pubmed | appnp | tuned | 2 | 3 |
+| 4115046a7bd4 | pubmed | appnp | tuned | 10 | 3 |
+| f2206642f2c7 | pubmed | appnp | tuned | 30 | 3 |
+| 254f0fc4d6bf | pubmed | arma | tuned | 2 | 3 |
+| 3af0224a5d32 | pubmed | arma | tuned | 10 | 3 |
+| 08dda014e71d | pubmed | arma | tuned | 30 | 3 |
+| 0b106715a4aa | pubmed | dropedge | tuned | 2 | 3 |
+| 8657105d4b13 | pubmed | dropedge | tuned | 10 | 3 |
+| 0bab85cae20d | pubmed | dropedge | tuned | 30 | 3 |
+| 544c89f0d623 | pubmed | gat | tuned | 2 | 3 |
+| 0fed480f80be | pubmed | gat | tuned | 10 | 3 |
+| b040166dcbcd | pubmed | gat | tuned | 30 | 3 |
+| 2939b1687720 | pubmed | gcn | tuned | 2 | 3 |
+| f3b7702edc85 | pubmed | gcn | tuned | 10 | 3 |
+| b0093c36ee9c | pubmed | gcn | tuned | 30 | 3 |
+| 3877507b4ea7 | pubmed | gcnii | tuned | 2 | 3 |
+| 67934dba276d | pubmed | gcnii | tuned | 10 | 3 |
+| 0ecd874353e8 | pubmed | graphunet | tuned | 2 | 3 |
+| 0170aeb52425 | pubmed | nhdp | tuned | 2 | 3 |
+| 2910084892d5 | pubmed | nhdp | tuned | 10 | 3 |
+| d4f735908776 | pubmed | nhdp | tuned | 30 | 3 |
+| fd989deb57e5 | pubmed | pairnorm | tuned | 2 | 3 |
+| c52421bd00e7 | pubmed | pairnorm | tuned | 10 | 3 |
+| 489735635d0e | pubmed | pairnorm | tuned | 30 | 3 |
+| 3b269c4654bf | pubmed | sgc | tuned | 2 | 3 |
+| 69ef75099f5c | pubmed | sgc | tuned | 10 | 3 |
+| 502bbf7b9087 | pubmed | sgc | tuned | 30 | 3 |
+| 989cc638e1ce | citeseer | appnp | tuned | 2 | 4 |
+| a4d7aa9122f8 | citeseer | appnp | tuned | 10 | 4 |
+| 2075f129a17d | citeseer | appnp | tuned | 30 | 4 |
+| 16bb22b3aa00 | citeseer | arma | tuned | 2 | 4 |
+| 0f8e10d60e22 | citeseer | arma | tuned | 10 | 4 |
+| 05a5e3b8cdb7 | citeseer | arma | tuned | 30 | 4 |
+| b158416e3e21 | citeseer | dropedge | tuned | 2 | 4 |
+| d1545bb08182 | citeseer | dropedge | tuned | 10 | 4 |
+| 7ebd833b2c55 | citeseer | dropedge | tuned | 30 | 4 |
+| 43e820ede551 | citeseer | gat | tuned | 2 | 4 |
+| 5e0da8297c96 | citeseer | gat | tuned | 10 | 4 |
+| a3ce89f51950 | citeseer | gat | tuned | 30 | 4 |
+| 8bf8e271844c | citeseer | gcn | tuned | 2 | 4 |
+| 67e1a13bf839 | citeseer | gcn | tuned | 10 | 4 |
+| f9cebfaf9884 | citeseer | gcn | tuned | 30 | 4 |
+| afca7c5e6e76 | citeseer | gcnii | tuned | 2 | 4 |
+| 2742f3e2ee0e | citeseer | gcnii | tuned | 10 | 4 |
+| 1b23c13cb89d | citeseer | gcnii | tuned | 30 | 4 |
+| 89d4e11edba2 | citeseer | graphunet | tuned | 2 | 4 |
+| f07e32bbfb4a | citeseer | graphunet | tuned | 10 | 4 |
+| f5fd371257f4 | citeseer | nhdp | tuned | 2 | 4 |
+| 5a166df12860 | citeseer | nhdp | tuned | 10 | 4 |
+| 833418df3109 | citeseer | nhdp | tuned | 30 | 4 |
+| 6b436ea9c36e | citeseer | pairnorm | tuned | 2 | 4 |
+| be6e6e47d5d8 | citeseer | pairnorm | tuned | 10 | 4 |
+| 7139efb2baf8 | citeseer | pairnorm | tuned | 30 | 4 |
+| e78cba582f73 | citeseer | sgc | tuned | 2 | 4 |
+| d2888d9e5981 | citeseer | sgc | tuned | 10 | 4 |
+| 9dac7d4e454b | citeseer | sgc | tuned | 30 | 4 |
+| 1048f84a00b5 | cora | appnp | tuned | 2 | 4 |
+| c5fa2c0e5d88 | cora | appnp | tuned | 10 | 4 |
+| 2e609b64b338 | cora | appnp | tuned | 30 | 4 |
+| b5913c76a55a | cora | arma | tuned | 2 | 4 |
+| 5a86220d4c29 | cora | arma | tuned | 10 | 4 |
+| f5a5eaefff7d | cora | arma | tuned | 30 | 4 |
+| b86a4e1d852f | cora | dropedge | tuned | 2 | 4 |
+| 6bd00d6b09f6 | cora | dropedge | tuned | 10 | 4 |
+| 8fdd4ae979d4 | cora | dropedge | tuned | 30 | 4 |
+| 93673a5f60f2 | cora | gat | tuned | 2 | 4 |
+| 62a813954c9e | cora | gat | tuned | 10 | 4 |
+| 53ecdbb20440 | cora | gat | tuned | 30 | 4 |
+| d2f8da2a4817 | cora | gcn | tuned | 2 | 4 |
+| 20116e66fb2d | cora | gcn | tuned | 10 | 4 |
+| a835fff36a2e | cora | gcn | tuned | 30 | 4 |
+| abf2c7925988 | cora | gcnii | tuned | 2 | 4 |
+| e77f39d0a273 | cora | gcnii | tuned | 10 | 4 |
+| 9f3af1ada42b | cora | gcnii | tuned | 30 | 4 |
+| 2df12501c8cb | cora | graphunet | tuned | 2 | 4 |
+| f438e6b95b12 | cora | graphunet | tuned | 10 | 4 |
+| fe09edd5a75a | cora | nhdp | tuned | 2 | 4 |
+| 9464461fa89e | cora | nhdp | tuned | 10 | 4 |
+| ec2fff81c350 | cora | nhdp | tuned | 30 | 4 |
+| 7f7a846d7d34 | cora | pairnorm | tuned | 2 | 4 |
+| 13a24b4f2ba3 | cora | pairnorm | tuned | 10 | 4 |
+| dde343e32785 | cora | pairnorm | tuned | 30 | 4 |
+| 5e5cac088b3e | cora | sgc | tuned | 2 | 4 |
+| a6541a57c368 | cora | sgc | tuned | 10 | 4 |
+| 72704018e3e9 | cora | sgc | tuned | 30 | 4 |
+| cf991534d27b | photo | appnp | tuned | 2 | 4 |
+| 1c26ee546952 | photo | appnp | tuned | 10 | 4 |
+| 726347a2368f | photo | arma | tuned | 2 | 4 |
+| 17c832fecd7b | photo | arma | tuned | 10 | 4 |
+| 573283eb1407 | photo | arma | tuned | 30 | 4 |
+| 70ee0ace9015 | photo | dropedge | tuned | 2 | 4 |
+| 0df3499f5898 | photo | dropedge | tuned | 10 | 4 |
+| 83b92bacee05 | photo | dropedge | tuned | 30 | 4 |
+| 1ab5e8eb5bae | photo | gat | tuned | 2 | 4 |
+| 8ef606557956 | photo | gat | tuned | 10 | 4 |
+| 00dfd682d322 | photo | gat | tuned | 30 | 4 |
+| a34520b29b00 | photo | gcn | tuned | 2 | 4 |
+| 2c3e3e1823af | photo | gcn | tuned | 10 | 4 |
+| 9e7b02b53010 | photo | gcn | tuned | 30 | 4 |
+| 29d2a0a7cda8 | photo | gcnii | tuned | 2 | 4 |
+| 9da4fa372565 | photo | gcnii | tuned | 10 | 4 |
+| 30f15a69b305 | photo | gcnii | tuned | 30 | 4 |
+| 3c4857b8b017 | photo | nhdp | tuned | 2 | 4 |
+| f76979360774 | photo | nhdp | tuned | 10 | 4 |
+| 61fcf85ca801 | photo | nhdp | tuned | 30 | 4 |
+| 21ffb68cedf0 | photo | pairnorm | tuned | 2 | 4 |
+| f9aaef703780 | photo | pairnorm | tuned | 10 | 4 |
+| a0418085ec45 | photo | pairnorm | tuned | 30 | 4 |
+| db8586504138 | photo | sgc | tuned | 2 | 4 |
+| 2ecd6d6fffc2 | photo | sgc | tuned | 10 | 4 |
+| 9b5c65b8f802 | photo | sgc | tuned | 30 | 4 |
+| 084ab768d070 | pubmed | appnp | tuned | 2 | 4 |
+| c944960fbc04 | pubmed | appnp | tuned | 10 | 4 |
+| 1841aaf6bacc | pubmed | appnp | tuned | 30 | 4 |
+| d8d7b57f738f | pubmed | arma | tuned | 2 | 4 |
+| aec9327e0163 | pubmed | arma | tuned | 10 | 4 |
+| d4ac50aaccd6 | pubmed | arma | tuned | 30 | 4 |
+| 601e0784f037 | pubmed | dropedge | tuned | 2 | 4 |
+| 9020c8fd7027 | pubmed | dropedge | tuned | 10 | 4 |
+| abb4bc4d9cae | pubmed | dropedge | tuned | 30 | 4 |
+| c32f028cbe80 | pubmed | gat | tuned | 2 | 4 |
+| 54b53d0d8b27 | pubmed | gat | tuned | 10 | 4 |
+| 16ee1cea7079 | pubmed | gat | tuned | 30 | 4 |
+| 06263cffa537 | pubmed | gcn | tuned | 2 | 4 |
+| ad75b49e2c67 | pubmed | gcn | tuned | 10 | 4 |
+| 1f4aa41ea748 | pubmed | gcn | tuned | 30 | 4 |
+| 1757165af8a2 | pubmed | gcnii | tuned | 2 | 4 |
+| 219202b18d58 | pubmed | gcnii | tuned | 10 | 4 |
+| 7829a17ab4bb | pubmed | gcnii | tuned | 30 | 4 |
+| 3968c8f65b36 | pubmed | graphunet | tuned | 2 | 4 |
+| 9bac7bb1eb38 | pubmed | nhdp | tuned | 2 | 4 |
+| 64a09ee0caee | pubmed | nhdp | tuned | 10 | 4 |
+| 4e49b7cab309 | pubmed | nhdp | tuned | 30 | 4 |
+| 75a704b149c1 | pubmed | pairnorm | tuned | 2 | 4 |
+| d2387039a8cf | pubmed | pairnorm | tuned | 10 | 4 |
+| e7596a0339ad | pubmed | pairnorm | tuned | 30 | 4 |
+| 0386e9013eb9 | pubmed | sgc | tuned | 2 | 4 |
+| cd5ba1da1a40 | pubmed | sgc | tuned | 10 | 4 |
+| b93aeb186b2c | pubmed | sgc | tuned | 30 | 4 |
+| b6047ee1f88d | citeseer | appnp | tuned | 2 | 5 |
+| 0d97be73e810 | citeseer | appnp | tuned | 10 | 5 |
+| 62400f5e595c | citeseer | appnp | tuned | 30 | 5 |
+| b58789b4fd0c | citeseer | arma | tuned | 2 | 5 |
+| 4f7f4482b0c0 | citeseer | arma | tuned | 10 | 5 |
+| 1389f489716e | citeseer | arma | tuned | 30 | 5 |
+| 7c672f8c7443 | citeseer | dropedge | tuned | 2 | 5 |
+| 188c65899065 | citeseer | dropedge | tuned | 10 | 5 |
+| b27204810b6f | citeseer | dropedge | tuned | 30 | 5 |
+| 6582d040d666 | citeseer | gat | tuned | 2 | 5 |
+| c363216c186e | citeseer | gat | tuned | 10 | 5 |
+| 4eceef9dca42 | citeseer | gat | tuned | 30 | 5 |
+| 4dc2738f62f4 | citeseer | gcn | tuned | 2 | 5 |
+| 123757ac85c2 | citeseer | gcn | tuned | 10 | 5 |
+| d54b2d247cdf | citeseer | gcn | tuned | 30 | 5 |
+| 43745a45f35a | citeseer | gcnii | tuned | 2 | 5 |
+| 6701e8899a6d | citeseer | gcnii | tuned | 10 | 5 |
+| 8d1e73541096 | citeseer | gcnii | tuned | 30 | 5 |
+| f2c71fb4c95a | citeseer | graphunet | tuned | 10 | 5 |
+| 6563b5cf0db5 | citeseer | nhdp | tuned | 2 | 5 |
+| 4560aa4aa16f | citeseer | nhdp | tuned | 10 | 5 |
+| 3a8a619abb0d | citeseer | nhdp | tuned | 30 | 5 |
+| f06f157fb41a | citeseer | pairnorm | tuned | 2 | 5 |
+| f6942ceacf18 | citeseer | pairnorm | tuned | 10 | 5 |
+| 32c2794bf6cf | citeseer | pairnorm | tuned | 30 | 5 |
+| 4222bf1169d9 | citeseer | sgc | tuned | 2 | 5 |
+| 914fed81c89a | citeseer | sgc | tuned | 10 | 5 |
+| 1e591b25caeb | citeseer | sgc | tuned | 30 | 5 |
+| 96018be3504a | cora | appnp | tuned | 2 | 5 |
+| f8720353dba7 | cora | appnp | tuned | 10 | 5 |
+| be51ad2eb56f | cora | appnp | tuned | 30 | 5 |
+| 803e6beacfab | cora | arma | tuned | 2 | 5 |
+| 62e0d154dae3 | cora | arma | tuned | 10 | 5 |
+| 8084a51e6f89 | cora | arma | tuned | 30 | 5 |
+| 7385f7126ce2 | cora | dropedge | tuned | 2 | 5 |
+| 6dab06363076 | cora | dropedge | tuned | 10 | 5 |
+| eecc3e7086fc | cora | dropedge | tuned | 30 | 5 |
+| cad1450898e4 | cora | gat | tuned | 2 | 5 |
+| 0d3f13932d5c | cora | gat | tuned | 10 | 5 |
+| 7b16db1a08d4 | cora | gat | tuned | 30 | 5 |
+| 988820f4aeca | cora | gcn | tuned | 2 | 5 |
+| 4318ad522aac | cora | gcn | tuned | 10 | 5 |
+| 3677c3a2327d | cora | gcn | tuned | 30 | 5 |
+| 50612b3a7a53 | cora | gcnii | tuned | 2 | 5 |
+| db001b61bb3a | cora | gcnii | tuned | 10 | 5 |
+| fa2b9ee1ef37 | cora | gcnii | tuned | 30 | 5 |
+| c1108ef54faf | cora | graphunet | tuned | 2 | 5 |
+| 1db20c946228 | cora | graphunet | tuned | 10 | 5 |
+| de9c7e808fca | cora | nhdp | tuned | 2 | 5 |
+| 8c70dfea9ae8 | cora | nhdp | tuned | 10 | 5 |
+| 4872a81f73a2 | cora | nhdp | tuned | 30 | 5 |
+| ed3a6982dfcc | cora | pairnorm | tuned | 2 | 5 |
+| ff275428bc3e | cora | pairnorm | tuned | 10 | 5 |
+| 6a54a0d006bf | cora | pairnorm | tuned | 30 | 5 |
+| 75a3e40aa4f1 | cora | sgc | tuned | 2 | 5 |
+| 6e5e69c79a3c | cora | sgc | tuned | 10 | 5 |
+| 896de7623f04 | cora | sgc | tuned | 30 | 5 |
+| 1acedcf4f1cc | photo | appnp | tuned | 2 | 5 |
+| 351dc4153c5f | photo | appnp | tuned | 10 | 5 |
+| 1dbba5605114 | photo | appnp | tuned | 30 | 5 |
+| e5992c4e3fbf | photo | arma | tuned | 2 | 5 |
+| 16258250c0fb | photo | arma | tuned | 10 | 5 |
+| 105bf17bd240 | photo | arma | tuned | 30 | 5 |
+| 56275f47f395 | photo | dropedge | tuned | 2 | 5 |
+| f0f25fb73689 | photo | dropedge | tuned | 10 | 5 |
+| 004cd77764e5 | photo | dropedge | tuned | 30 | 5 |
+| 34d04506aac5 | photo | gat | tuned | 2 | 5 |
+| 150da5d6631c | photo | gat | tuned | 10 | 5 |
+| 7e6bd7b375f3 | photo | gat | tuned | 30 | 5 |
+| faa64175057f | photo | gcn | tuned | 2 | 5 |
+| d804eda88ba0 | photo | gcn | tuned | 10 | 5 |
+| 15a44edae7c9 | photo | gcn | tuned | 30 | 5 |
+| 79602737f610 | photo | gcnii | tuned | 2 | 5 |
+| 95abb6e79f98 | photo | gcnii | tuned | 10 | 5 |
+| 6727c070515a | photo | gcnii | tuned | 30 | 5 |
+| c4b5d96e6476 | photo | nhdp | tuned | 2 | 5 |
+| 959ecf1e9af6 | photo | nhdp | tuned | 10 | 5 |
+| e9f4720e99cf | photo | nhdp | tuned | 30 | 5 |
+| aea06804ea6b | photo | pairnorm | tuned | 2 | 5 |
+| 710df4930770 | photo | pairnorm | tuned | 10 | 5 |
+| 3689a8a7ef1d | photo | pairnorm | tuned | 30 | 5 |
+| de0f05c3217f | photo | sgc | tuned | 2 | 5 |
+| c0473f06f4f0 | photo | sgc | tuned | 10 | 5 |
+| 7d622515dcb3 | photo | sgc | tuned | 30 | 5 |
+| 1f93230c69cf | pubmed | appnp | tuned | 2 | 5 |
+| 7a15ff13d509 | pubmed | appnp | tuned | 10 | 5 |
+| 9df1ba497118 | pubmed | appnp | tuned | 30 | 5 |
+| d774db4e7051 | pubmed | arma | tuned | 2 | 5 |
+| 37e29a2e919d | pubmed | arma | tuned | 30 | 5 |
+| 4632d80e2f59 | pubmed | dropedge | tuned | 2 | 5 |
+| c3711cd63027 | pubmed | dropedge | tuned | 10 | 5 |
+| b419082a20d5 | pubmed | dropedge | tuned | 30 | 5 |
+| 4168ca0f1d78 | pubmed | gat | tuned | 2 | 5 |
+| e0941b0111dc | pubmed | gat | tuned | 10 | 5 |
+| e728e17ac913 | pubmed | gat | tuned | 30 | 5 |
+| 3e3cd9ccd12e | pubmed | gcn | tuned | 2 | 5 |
+| ff4c2ebd8865 | pubmed | gcn | tuned | 10 | 5 |
+| bf4ac6cd1794 | pubmed | gcn | tuned | 30 | 5 |
+| 0f58750d0c61 | pubmed | gcnii | tuned | 2 | 5 |
+| aaa0152c5ad9 | pubmed | gcnii | tuned | 10 | 5 |
+| 812c90f43694 | pubmed | gcnii | tuned | 30 | 5 |
+| f0e1820747d8 | pubmed | graphunet | tuned | 2 | 5 |
+| 1c050ea890b8 | pubmed | nhdp | tuned | 2 | 5 |
+| 1834dae44280 | pubmed | nhdp | tuned | 10 | 5 |
+| 359b44488263 | pubmed | nhdp | tuned | 30 | 5 |
+| 73bfd2328304 | pubmed | pairnorm | tuned | 2 | 5 |
+| aafd5d1f0aae | pubmed | pairnorm | tuned | 10 | 5 |
+| 400884f017aa | pubmed | pairnorm | tuned | 30 | 5 |
+| bdbb1e5249e9 | pubmed | sgc | tuned | 2 | 5 |
+| 56d1ccf9a840 | pubmed | sgc | tuned | 10 | 5 |
+| 4f5d0e98a64c | pubmed | sgc | tuned | 30 | 5 |
+| 8149cb8f3b9b | citeseer | appnp | tuned | 2 | 6 |
+| 1764d66bb07d | citeseer | appnp | tuned | 10 | 6 |
+| 035a53c253b5 | citeseer | appnp | tuned | 30 | 6 |
+| b0eb13831b8f | citeseer | arma | tuned | 2 | 6 |
+| 8b416c6a143a | citeseer | arma | tuned | 10 | 6 |
+| 1aff51fed221 | citeseer | arma | tuned | 30 | 6 |
+| 2ac27f0f0dd9 | citeseer | dropedge | tuned | 2 | 6 |
+| 8ec004893f2b | citeseer | dropedge | tuned | 10 | 6 |
+| b1037304102b | citeseer | dropedge | tuned | 30 | 6 |
+| 90742df8a367 | citeseer | gat | tuned | 2 | 6 |
+| e0ce6833faf2 | citeseer | gat | tuned | 10 | 6 |
+| 615723fa2088 | citeseer | gat | tuned | 30 | 6 |
+| 4f415e7b57eb | citeseer | gcn | tuned | 2 | 6 |
+| 6f4eebd4e79b | citeseer | gcn | tuned | 10 | 6 |
+| 53b8c6629052 | citeseer | gcn | tuned | 30 | 6 |
+| cd8da429e753 | citeseer | gcnii | tuned | 2 | 6 |
+| c6ea836e89ff | citeseer | gcnii | tuned | 10 | 6 |
+| 6ff6bfb8c7ab | citeseer | gcnii | tuned | 30 | 6 |
+| 836af755d945 | citeseer | graphunet | tuned | 2 | 6 |
+| 9d0a05905342 | citeseer | graphunet | tuned | 10 | 6 |
+| 33a08fb21f7a | citeseer | nhdp | tuned | 2 | 6 |
+| 2668a962623f | citeseer | nhdp | tuned | 10 | 6 |
+| 75533c7bfaa5 | citeseer | nhdp | tuned | 30 | 6 |
+| 96ea49cdaa8b | citeseer | pairnorm | tuned | 2 | 6 |
+| 6f919d8de443 | citeseer | pairnorm | tuned | 10 | 6 |
+| bd0b02b0eb2e | citeseer | pairnorm | tuned | 30 | 6 |
+| 3a1d900ae709 | citeseer | sgc | tuned | 2 | 6 |
+| fd76d4351366 | citeseer | sgc | tuned | 10 | 6 |
+| 0f56075adc73 | citeseer | sgc | tuned | 30 | 6 |
+| cb62da761009 | cora | appnp | tuned | 2 | 6 |
+| 178717ac3d81 | cora | appnp | tuned | 10 | 6 |
+| b0c0e334e3bd | cora | appnp | tuned | 30 | 6 |
+| 2e5b3e506d57 | cora | arma | tuned | 2 | 6 |
+| 47cc5e4dbb5a | cora | arma | tuned | 10 | 6 |
+| 7361b1533bf7 | cora | arma | tuned | 30 | 6 |
+| c3ba9de28a9a | cora | dropedge | tuned | 2 | 6 |
+| 45082f5c3e37 | cora | dropedge | tuned | 10 | 6 |
+| e8ce67be1ebb | cora | dropedge | tuned | 30 | 6 |
+| c387f671d853 | cora | gat | tuned | 2 | 6 |
+| 7223504ab4f0 | cora | gat | tuned | 10 | 6 |
+| fe6c16442568 | cora | gat | tuned | 30 | 6 |
+| f00690cffc74 | cora | gcn | tuned | 2 | 6 |
+| d2ebf5b52485 | cora | gcn | tuned | 10 | 6 |
+| 0dd5458f10fc | cora | gcn | tuned | 30 | 6 |
+| baf92ba4b880 | cora | gcnii | tuned | 2 | 6 |
+| 11279b6f04d5 | cora | gcnii | tuned | 10 | 6 |
+| f3afd8cf69bd | cora | gcnii | tuned | 30 | 6 |
+| fa355c665b8d | cora | graphunet | tuned | 10 | 6 |
+| 9bb393673ec2 | cora | nhdp | tuned | 2 | 6 |
+| c3cdac208264 | cora | nhdp | tuned | 10 | 6 |
+| f5ce95ef810f | cora | nhdp | tuned | 30 | 6 |
+| a5c6bfed453d | cora | pairnorm | tuned | 2 | 6 |
+| 527bde1a500b | cora | pairnorm | tuned | 10 | 6 |
+| 6db45167f298 | cora | pairnorm | tuned | 30 | 6 |
+| da0673e73ff1 | cora | sgc | tuned | 2 | 6 |
+| 638281c216e3 | cora | sgc | tuned | 10 | 6 |
+| 027da55379a2 | cora | sgc | tuned | 30 | 6 |
+| 38f576d1631a | photo | appnp | tuned | 2 | 6 |
+| 5dedc80ce92e | photo | appnp | tuned | 10 | 6 |
+| a20f92133faa | photo | appnp | tuned | 30 | 6 |
+| 1c8efec734df | photo | arma | tuned | 2 | 6 |
+| a06825adc453 | photo | arma | tuned | 10 | 6 |
+| 59dc532d741a | photo | arma | tuned | 30 | 6 |
+| 9319da630e96 | photo | dropedge | tuned | 2 | 6 |
+| da7ef63b1b35 | photo | dropedge | tuned | 10 | 6 |
+| 7c69c5a61dce | photo | dropedge | tuned | 30 | 6 |
+| 2c21421185b5 | photo | gat | tuned | 2 | 6 |
+| b64d27a80fae | photo | gat | tuned | 10 | 6 |
+| f27ce0c6f280 | photo | gat | tuned | 30 | 6 |
+| ebda1b18b03d | photo | gcn | tuned | 2 | 6 |
+| 76ba4279a1a8 | photo | gcn | tuned | 10 | 6 |
+| 26b94f9ea199 | photo | gcn | tuned | 30 | 6 |
+| 10b4b5e308c9 | photo | gcnii | tuned | 2 | 6 |
+| 44f13345152d | photo | gcnii | tuned | 10 | 6 |
+| 9b48f0d0c2fa | photo | gcnii | tuned | 30 | 6 |
+| 62e8322bb461 | photo | nhdp | tuned | 2 | 6 |
+| 437c009452f9 | photo | nhdp | tuned | 10 | 6 |
+| 7d4ff7b16316 | photo | nhdp | tuned | 30 | 6 |
+| d690b10b741e | photo | pairnorm | tuned | 2 | 6 |
+| 3d5b2af0c6e5 | photo | pairnorm | tuned | 10 | 6 |
+| 5bafe77b7750 | photo | pairnorm | tuned | 30 | 6 |
+| 6018ba6ca26a | photo | sgc | tuned | 2 | 6 |
+| 4b4b5a255a02 | photo | sgc | tuned | 10 | 6 |
+| a8e7ac7b7e05 | photo | sgc | tuned | 30 | 6 |
+| 1a62dbeca744 | pubmed | appnp | tuned | 2 | 6 |
+| 779677365df2 | pubmed | appnp | tuned | 10 | 6 |
+| 5d0da4a833ef | pubmed | appnp | tuned | 30 | 6 |
+| 267ef08814af | pubmed | arma | tuned | 2 | 6 |
+| 29bc64ddc9e9 | pubmed | arma | tuned | 10 | 6 |
+| 13755249df3b | pubmed | arma | tuned | 30 | 6 |
+| 1eaea4d0bfb5 | pubmed | dropedge | tuned | 2 | 6 |
+| 4b73d189f646 | pubmed | dropedge | tuned | 10 | 6 |
+| 17155d170079 | pubmed | dropedge | tuned | 30 | 6 |
+| 5eb1c81d9930 | pubmed | gat | tuned | 2 | 6 |
+| 27f753790616 | pubmed | gat | tuned | 10 | 6 |
+| 39c4e14a5e97 | pubmed | gat | tuned | 30 | 6 |
+| 8ad3e7bbaf89 | pubmed | gcn | tuned | 2 | 6 |
+| 4742bf67edfe | pubmed | gcn | tuned | 10 | 6 |
+| 090d7993b8ed | pubmed | gcn | tuned | 30 | 6 |
+| 5fd55d60be9d | pubmed | gcnii | tuned | 2 | 6 |
+| 38fd258961a8 | pubmed | gcnii | tuned | 10 | 6 |
+| ba47900eddf0 | pubmed | gcnii | tuned | 30 | 6 |
+| 7ed1e1dcc771 | pubmed | graphunet | tuned | 2 | 6 |
+| fc55bd20820c | pubmed | nhdp | tuned | 2 | 6 |
+| f3f27a397aa1 | pubmed | nhdp | tuned | 10 | 6 |
+| bcd974e155f6 | pubmed | nhdp | tuned | 30 | 6 |
+| ae6b3f9d0e8b | pubmed | pairnorm | tuned | 2 | 6 |
+| bd4378acf989 | pubmed | pairnorm | tuned | 10 | 6 |
+| 5ed3e55c0bac | pubmed | pairnorm | tuned | 30 | 6 |
+| c1eaa00418bc | pubmed | sgc | tuned | 2 | 6 |
+| a5122b5577de | pubmed | sgc | tuned | 10 | 6 |
+| e95df209741f | pubmed | sgc | tuned | 30 | 6 |
+| 9a98f4067234 | citeseer | appnp | tuned | 2 | 7 |
+| caf620642ee9 | citeseer | appnp | tuned | 10 | 7 |
+| a7e8940c185e | citeseer | appnp | tuned | 30 | 7 |
+| bfa5448c2711 | citeseer | arma | tuned | 2 | 7 |
+| f51b7d6f5a95 | citeseer | arma | tuned | 10 | 7 |
+| 7d66c5540b0e | citeseer | dropedge | tuned | 2 | 7 |
+| 7993bdf833ef | citeseer | dropedge | tuned | 10 | 7 |
+| 23c7ee7a95aa | citeseer | dropedge | tuned | 30 | 7 |
+| 03375922bb6b | citeseer | gat | tuned | 2 | 7 |
+| 2fe6444f1026 | citeseer | gat | tuned | 10 | 7 |
+| 57dfc75d661f | citeseer | gat | tuned | 30 | 7 |
+| f35e1df3ed21 | citeseer | gcn | tuned | 2 | 7 |
+| f83b74a3899e | citeseer | gcn | tuned | 10 | 7 |
+| 7442b7c5662a | citeseer | gcn | tuned | 30 | 7 |
+| e5ea3f7ae7c0 | citeseer | gcnii | tuned | 2 | 7 |
+| 105d584b9fa5 | citeseer | gcnii | tuned | 10 | 7 |
+| e7a8b8cc2195 | citeseer | gcnii | tuned | 30 | 7 |
+| da7012c3e27c | citeseer | graphunet | tuned | 2 | 7 |
+| 2eb3400181a0 | citeseer | graphunet | tuned | 10 | 7 |
+| e750f206b8bb | citeseer | nhdp | tuned | 2 | 7 |
+| 26202442dc18 | citeseer | nhdp | tuned | 10 | 7 |
+| ad24de5f4fad | citeseer | nhdp | tuned | 30 | 7 |
+| 55b192dcc6f3 | citeseer | pairnorm | tuned | 2 | 7 |
+| 0e974c0fabce | citeseer | pairnorm | tuned | 10 | 7 |
+| cb829013ba75 | citeseer | pairnorm | tuned | 30 | 7 |
+| 12f47e32c4c2 | citeseer | sgc | tuned | 2 | 7 |
+| 79587460e83e | citeseer | sgc | tuned | 10 | 7 |
+| a50b00c1b9b7 | citeseer | sgc | tuned | 30 | 7 |
+| 6b35347c8ce8 | cora | appnp | tuned | 2 | 7 |
+| 0798fc8d9a13 | cora | appnp | tuned | 10 | 7 |
+| 06ed8bea9d70 | cora | appnp | tuned | 30 | 7 |
+| df02f9ae26d2 | cora | arma | tuned | 2 | 7 |
+| da2dde2d5fa2 | cora | arma | tuned | 10 | 7 |
+| 10399bf16796 | cora | arma | tuned | 30 | 7 |
+| e512488493fa | cora | dropedge | tuned | 2 | 7 |
+| 5e7ef2407788 | cora | dropedge | tuned | 10 | 7 |
+| 55fe7556c202 | cora | dropedge | tuned | 30 | 7 |
+| 467330f01c00 | cora | gat | tuned | 2 | 7 |
+| e4494ac4d8af | cora | gat | tuned | 10 | 7 |
+| 5a79cfaea143 | cora | gat | tuned | 30 | 7 |
+| 8af54bdabcf8 | cora | gcn | tuned | 2 | 7 |
+| a096e1334059 | cora | gcn | tuned | 10 | 7 |
+| b9e01217dbaa | cora | gcn | tuned | 30 | 7 |
+| 707c7f19dbc9 | cora | gcnii | tuned | 2 | 7 |
+| a61823c3f0e0 | cora | gcnii | tuned | 10 | 7 |
+| e0b7a8122a3d | cora | gcnii | tuned | 30 | 7 |
+| b9a6ac600af5 | cora | graphunet | tuned | 2 | 7 |
+| b59f5bab3ec4 | cora | graphunet | tuned | 10 | 7 |
+| 094add625cab | cora | nhdp | tuned | 2 | 7 |
+| e810aed4a4d9 | cora | nhdp | tuned | 10 | 7 |
+| 94aa21dd859e | cora | nhdp | tuned | 30 | 7 |
+| 619b8c05c81a | cora | pairnorm | tuned | 2 | 7 |
+| dbf7d9b090a8 | cora | pairnorm | tuned | 10 | 7 |
+| 2f72f5ecfc83 | cora | pairnorm | tuned | 30 | 7 |
+| 4e7271c3f271 | cora | sgc | tuned | 2 | 7 |
+| 9375ac3d4003 | cora | sgc | tuned | 10 | 7 |
+| 51109b9adac8 | cora | sgc | tuned | 30 | 7 |
+| 92d7d6d4c033 | photo | appnp | tuned | 2 | 7 |
+| 53e52d5b4ac5 | photo | appnp | tuned | 10 | 7 |
+| 9f5d9d413d24 | photo | appnp | tuned | 30 | 7 |
+| 0816b61a2169 | photo | arma | tuned | 2 | 7 |
+| 11d308eae8a2 | photo | arma | tuned | 10 | 7 |
+| 8111dd7f5ad4 | photo | arma | tuned | 30 | 7 |
+| 4ba050bacf02 | photo | dropedge | tuned | 2 | 7 |
+| 17fd719f11e7 | photo | dropedge | tuned | 10 | 7 |
+| 19232dc59389 | photo | dropedge | tuned | 30 | 7 |
+| b0e67ff7f552 | photo | gat | tuned | 2 | 7 |
+| 9e9294acc9d5 | photo | gat | tuned | 10 | 7 |
+| 0f597f9f87f4 | photo | gat | tuned | 30 | 7 |
+| adfb1cbc5e2e | photo | gcn | tuned | 2 | 7 |
+| 5331a6206386 | photo | gcn | tuned | 10 | 7 |
+| e905c70076f8 | photo | gcn | tuned | 30 | 7 |
+| 2e7d19319f9d | photo | gcnii | tuned | 2 | 7 |
+| 7dd89da299de | photo | gcnii | tuned | 10 | 7 |
+| 5b1d79998cdf | photo | gcnii | tuned | 30 | 7 |
+| 772ce9e5b1a5 | photo | nhdp | tuned | 10 | 7 |
+| 97fc1f41b0c7 | photo | nhdp | tuned | 30 | 7 |
+| 158d2d100978 | photo | pairnorm | tuned | 2 | 7 |
+| 1fa7284ec478 | photo | pairnorm | tuned | 10 | 7 |
+| ac9696a90740 | photo | pairnorm | tuned | 30 | 7 |
+| 82401ad503f6 | photo | sgc | tuned | 2 | 7 |
+| 937e7fbafc8e | photo | sgc | tuned | 10 | 7 |
+| 86585c82d440 | photo | sgc | tuned | 30 | 7 |
+| c1439c67c09d | pubmed | appnp | tuned | 2 | 7 |
+| 007ef8c763ff | pubmed | appnp | tuned | 10 | 7 |
+| 357a2fdc0aab | pubmed | appnp | tuned | 30 | 7 |
+| aba1d6b33ad1 | pubmed | arma | tuned | 2 | 7 |
+| 68b5ac78ecd1 | pubmed | arma | tuned | 10 | 7 |
+| 85ba34525387 | pubmed | arma | tuned | 30 | 7 |
+| 0341a824754f | pubmed | dropedge | tuned | 2 | 7 |
+| f50dce6324b1 | pubmed | dropedge | tuned | 10 | 7 |
+| 16c8e77c3e00 | pubmed | dropedge | tuned | 30 | 7 |
+| 794632781091 | pubmed | gat | tuned | 2 | 7 |
+| f55f217b312c | pubmed | gat | tuned | 10 | 7 |
+| b8a481497fea | pubmed | gat | tuned | 30 | 7 |
+| e5b87f286461 | pubmed | gcn | tuned | 2 | 7 |
+| b52e19755676 | pubmed | gcn | tuned | 10 | 7 |
+| c6ada5676844 | pubmed | gcn | tuned | 30 | 7 |
+| 9094ef054809 | pubmed | gcnii | tuned | 2 | 7 |
+| eded9190718f | pubmed | gcnii | tuned | 10 | 7 |
+| df36350f5764 | pubmed | gcnii | tuned | 30 | 7 |
+| 4fe4ea23802f | pubmed | graphunet | tuned | 2 | 7 |
+| 07554116f1aa | pubmed | nhdp | tuned | 2 | 7 |
+| 243c9410e728 | pubmed | nhdp | tuned | 10 | 7 |
+| 7a4ef6fd44cd | pubmed | nhdp | tuned | 30 | 7 |
+| 1c7e7f947262 | pubmed | pairnorm | tuned | 2 | 7 |
+| d5b2b7470ce8 | pubmed | pairnorm | tuned | 10 | 7 |
+| 9936d1fa0f24 | pubmed | pairnorm | tuned | 30 | 7 |
+| 3bccdcdfc9ff | pubmed | sgc | tuned | 2 | 7 |
+| 7f5971765ed6 | pubmed | sgc | tuned | 10 | 7 |
+| bd09f978219f | pubmed | sgc | tuned | 30 | 7 |
+| a23c851c6634 | citeseer | appnp | tuned | 2 | 8 |
+| c601c45ce5e2 | citeseer | appnp | tuned | 10 | 8 |
+| c77ee63b3fb1 | citeseer | appnp | tuned | 30 | 8 |
+| 7134322ebd2d | citeseer | arma | tuned | 2 | 8 |
+| ece4b0545821 | citeseer | arma | tuned | 10 | 8 |
+| 487a09bca3a2 | citeseer | arma | tuned | 30 | 8 |
+| ed3da8137d16 | citeseer | dropedge | tuned | 2 | 8 |
+| 8dd8fee3e541 | citeseer | dropedge | tuned | 10 | 8 |
+| b1e44aa454c9 | citeseer | dropedge | tuned | 30 | 8 |
+| 1ac7334baca1 | citeseer | gat | tuned | 2 | 8 |
+| 02d25daa53a4 | citeseer | gat | tuned | 10 | 8 |
+| 3c7def741494 | citeseer | gat | tuned | 30 | 8 |
+| ae6badc7a375 | citeseer | gcn | tuned | 2 | 8 |
+| 888ce106f211 | citeseer | gcn | tuned | 10 | 8 |
+| 13784dbabbfb | citeseer | gcn | tuned | 30 | 8 |
+| 68c8eb5fdbeb | citeseer | gcnii | tuned | 2 | 8 |
+| 263057a618d2 | citeseer | gcnii | tuned | 10 | 8 |
+| 2195895a1027 | citeseer | gcnii | tuned | 30 | 8 |
+| 61cfe31bcff6 | citeseer | graphunet | tuned | 2 | 8 |
+| 1c1e1fd7e28b | citeseer | graphunet | tuned | 10 | 8 |
+| fd4e87bff96b | citeseer | nhdp | tuned | 2 | 8 |
+| caa182fc2e63 | citeseer | nhdp | tuned | 10 | 8 |
+| 9a8b348bc4bb | citeseer | nhdp | tuned | 30 | 8 |
+| aadfe1998946 | citeseer | pairnorm | tuned | 2 | 8 |
+| 339ac4861a9b | citeseer | pairnorm | tuned | 10 | 8 |
+| 8adf68c0e539 | citeseer | pairnorm | tuned | 30 | 8 |
+| 9e078b637c96 | citeseer | sgc | tuned | 2 | 8 |
+| ed0d706986f1 | citeseer | sgc | tuned | 10 | 8 |
+| ab481123932a | citeseer | sgc | tuned | 30 | 8 |
+| 427b25e3d41d | cora | appnp | tuned | 2 | 8 |
+| 7bce9fb46fd8 | cora | appnp | tuned | 10 | 8 |
+| 56f524b2b1c9 | cora | appnp | tuned | 30 | 8 |
+| 6257f976f04d | cora | arma | tuned | 2 | 8 |
+| a3816d094e62 | cora | arma | tuned | 10 | 8 |
+| dd653441c22c | cora | dropedge | tuned | 2 | 8 |
+| 100e7e24fa12 | cora | dropedge | tuned | 10 | 8 |
+| cbcd99d1e5ee | cora | dropedge | tuned | 30 | 8 |
+| f48d79eb351a | cora | gat | tuned | 2 | 8 |
+| 5b891eb2c7fb | cora | gat | tuned | 10 | 8 |
+| 49cacaa48aaf | cora | gat | tuned | 30 | 8 |
+| 35a24f4cdbe6 | cora | gcn | tuned | 2 | 8 |
+| 64e2111570a7 | cora | gcn | tuned | 10 | 8 |
+| 933561b8125e | cora | gcn | tuned | 30 | 8 |
+| 9811a0660e6a | cora | gcnii | tuned | 2 | 8 |
+| 5eeabd994de2 | cora | gcnii | tuned | 10 | 8 |
+| e3ef05a05878 | cora | gcnii | tuned | 30 | 8 |
+| 3df9f9466c55 | cora | graphunet | tuned | 2 | 8 |
+| 32cf374d1513 | cora | graphunet | tuned | 10 | 8 |
+| e9d2cb64e694 | cora | nhdp | tuned | 2 | 8 |
+| 6bf833639281 | cora | nhdp | tuned | 10 | 8 |
+| 54ad04d70ea3 | cora | nhdp | tuned | 30 | 8 |
+| 40e4a3eb6194 | cora | pairnorm | tuned | 2 | 8 |
+| d304a4c4f2af | cora | pairnorm | tuned | 10 | 8 |
+| 030f3fa8fbab | cora | pairnorm | tuned | 30 | 8 |
+| bae043a56f4b | cora | sgc | tuned | 2 | 8 |
+| 7aef183b2702 | cora | sgc | tuned | 10 | 8 |
+| ccd070d5e5e8 | cora | sgc | tuned | 30 | 8 |
+| 58869ea3b24b | photo | appnp | tuned | 2 | 8 |
+| ea145f0e0af3 | photo | appnp | tuned | 10 | 8 |
+| 0d67eadb81d4 | photo | appnp | tuned | 30 | 8 |
+| 741af779ec5a | photo | arma | tuned | 2 | 8 |
+| deffc13bf5fb | photo | arma | tuned | 10 | 8 |
+| 02cd8d7ed834 | photo | arma | tuned | 30 | 8 |
+| 91c58a3ae4a9 | photo | dropedge | tuned | 2 | 8 |
+| 6968dd069046 | photo | dropedge | tuned | 10 | 8 |
+| 7a4708a0fee4 | photo | dropedge | tuned | 30 | 8 |
+| b73b6e4ab40a | photo | gat | tuned | 2 | 8 |
+| 3057415a96da | photo | gat | tuned | 10 | 8 |
+| e2ed1cf7b5e4 | photo | gat | tuned | 30 | 8 |
+| f2ee15fd10f2 | photo | gcn | tuned | 2 | 8 |
+| 4372b623b6c7 | photo | gcn | tuned | 10 | 8 |
+| 5f66bb60ed79 | photo | gcn | tuned | 30 | 8 |
+| eac55b6ac164 | photo | gcnii | tuned | 2 | 8 |
+| 852c72763511 | photo | gcnii | tuned | 10 | 8 |
+| 422309b0044b | photo | gcnii | tuned | 30 | 8 |
+| 9bd557e75971 | photo | nhdp | tuned | 2 | 8 |
+| 250f4f36e885 | photo | nhdp | tuned | 10 | 8 |
+| a5fce3b7d566 | photo | nhdp | tuned | 30 | 8 |
+| f12bc2d648ec | photo | pairnorm | tuned | 2 | 8 |
+| 9b1f1e3949b2 | photo | pairnorm | tuned | 10 | 8 |
+| c32f8ecdb644 | photo | pairnorm | tuned | 30 | 8 |
+| d883b720b940 | photo | sgc | tuned | 2 | 8 |
+| 4bb4ca7fc6c3 | photo | sgc | tuned | 10 | 8 |
+| 82426df2a43d | photo | sgc | tuned | 30 | 8 |
+| c1c3a66183bc | pubmed | appnp | tuned | 2 | 8 |
+| 6c15a3f58d09 | pubmed | appnp | tuned | 10 | 8 |
+| 18f5c46c4229 | pubmed | appnp | tuned | 30 | 8 |
+| 5d9d20d1fc22 | pubmed | arma | tuned | 2 | 8 |
+| f86bbc4bd7a7 | pubmed | arma | tuned | 10 | 8 |
+| 23f7284b07ea | pubmed | arma | tuned | 30 | 8 |
+| ff115d5b3d06 | pubmed | dropedge | tuned | 2 | 8 |
+| e1b06a3b563d | pubmed | dropedge | tuned | 10 | 8 |
+| 27d923a093b4 | pubmed | dropedge | tuned | 30 | 8 |
+| f16a600e5334 | pubmed | gat | tuned | 2 | 8 |
+| 6ef0fb3cb3a8 | pubmed | gat | tuned | 10 | 8 |
+| 6448ae051ad3 | pubmed | gat | tuned | 30 | 8 |
+| 64a6beeb883c | pubmed | gcn | tuned | 2 | 8 |
+| a0db233f315c | pubmed | gcn | tuned | 10 | 8 |
+| e63d643b297c | pubmed | gcn | tuned | 30 | 8 |
+| 24a6b3ef7bba | pubmed | gcnii | tuned | 2 | 8 |
+| 48455c543104 | pubmed | gcnii | tuned | 10 | 8 |
+| 84eb968c720f | pubmed | gcnii | tuned | 30 | 8 |
+| 86b1b9cee545 | pubmed | graphunet | tuned | 2 | 8 |
+| 033ca70fbdb9 | pubmed | nhdp | tuned | 2 | 8 |
+| 967b820a2953 | pubmed | nhdp | tuned | 30 | 8 |
+| ec4f8eb0979e | pubmed | pairnorm | tuned | 2 | 8 |
+| 7521f0e49553 | pubmed | pairnorm | tuned | 10 | 8 |
+| 176281147491 | pubmed | pairnorm | tuned | 30 | 8 |
+| 30266a95e0ba | pubmed | sgc | tuned | 2 | 8 |
+| 1ae7438c24aa | pubmed | sgc | tuned | 10 | 8 |
+| 3759332c6cd6 | pubmed | sgc | tuned | 30 | 8 |
+| 116ee0e59eeb | citeseer | appnp | tuned | 2 | 9 |
+| af3d356468fd | citeseer | appnp | tuned | 10 | 9 |
+| 28d08c16dc64 | citeseer | appnp | tuned | 30 | 9 |
+| 374c15250f24 | citeseer | arma | tuned | 2 | 9 |
+| 3e29b8ee527e | citeseer | arma | tuned | 10 | 9 |
+| cc76fc9a1328 | citeseer | arma | tuned | 30 | 9 |
+| aa58661433f0 | citeseer | dropedge | tuned | 2 | 9 |
+| 0dd4d9a8d323 | citeseer | dropedge | tuned | 10 | 9 |
+| 6cfdc0a143a1 | citeseer | dropedge | tuned | 30 | 9 |
+| 7bf749cdc65e | citeseer | gat | tuned | 2 | 9 |
+| 9bc98fd570ad | citeseer | gat | tuned | 10 | 9 |
+| e125e63d2b09 | citeseer | gat | tuned | 30 | 9 |
+| 532814d34eff | citeseer | gcn | tuned | 2 | 9 |
+| b0882e7c103c | citeseer | gcn | tuned | 10 | 9 |
+| 2edac99c4a33 | citeseer | gcn | tuned | 30 | 9 |
+| 15cb1b976509 | citeseer | gcnii | tuned | 2 | 9 |
+| 0eecf0694e21 | citeseer | gcnii | tuned | 10 | 9 |
+| 24f82865b118 | citeseer | gcnii | tuned | 30 | 9 |
+| e86b51f6e118 | citeseer | graphunet | tuned | 2 | 9 |
+| 876832a72660 | citeseer | graphunet | tuned | 10 | 9 |
+| c950884f6aa0 | citeseer | nhdp | tuned | 2 | 9 |
+| f7bcc44e26a6 | citeseer | nhdp | tuned | 10 | 9 |
+| b3857937c60f | citeseer | nhdp | tuned | 30 | 9 |
+| 8db74fd71912 | citeseer | pairnorm | tuned | 2 | 9 |
+| d0be62bc87ca | citeseer | pairnorm | tuned | 10 | 9 |
+| c2db0f858953 | citeseer | pairnorm | tuned | 30 | 9 |
+| 81d0713d46fb | citeseer | sgc | tuned | 2 | 9 |
+| ae334622ce6a | citeseer | sgc | tuned | 10 | 9 |
+| 9c1dbae4c177 | citeseer | sgc | tuned | 30 | 9 |
+| f1dbca05bffe | cora | appnp | tuned | 2 | 9 |
+| f056f469e4be | cora | appnp | tuned | 10 | 9 |
+| 51fc8a715eb6 | cora | appnp | tuned | 30 | 9 |
+| e3c2cff6e10d | cora | arma | tuned | 2 | 9 |
+| e204370fbd11 | cora | arma | tuned | 10 | 9 |
+| f7f4335fc882 | cora | arma | tuned | 30 | 9 |
+| 3243ce71633e | cora | dropedge | tuned | 2 | 9 |
+| b928bf5c6dc2 | cora | dropedge | tuned | 10 | 9 |
+| 96018ea3ab86 | cora | dropedge | tuned | 30 | 9 |
+| c3e16ec1aec4 | cora | gat | tuned | 2 | 9 |
+| 7653473e70df | cora | gat | tuned | 10 | 9 |
+| 83abe599e91e | cora | gat | tuned | 30 | 9 |
+| 2514117b907e | cora | gcn | tuned | 2 | 9 |
+| f3726e63a4bc | cora | gcn | tuned | 10 | 9 |
+| 7fe74ee6a84e | cora | gcn | tuned | 30 | 9 |
+| 10fa21fb3be6 | cora | gcnii | tuned | 2 | 9 |
+| 2025d1946ac8 | cora | gcnii | tuned | 10 | 9 |
+| 4e06a4d19836 | cora | gcnii | tuned | 30 | 9 |
+| e47880e1a722 | cora | graphunet | tuned | 2 | 9 |
+| 951182c32fdc | cora | graphunet | tuned | 10 | 9 |
+| 28f0d2e97a90 | cora | nhdp | tuned | 2 | 9 |
+| 9efe558d9c5d | cora | nhdp | tuned | 10 | 9 |
+| 29ac1353528f | cora | nhdp | tuned | 30 | 9 |
+| d52cc2200334 | cora | pairnorm | tuned | 2 | 9 |
+| 7e302181644f | cora | pairnorm | tuned | 10 | 9 |
+| 6281e58f4217 | cora | pairnorm | tuned | 30 | 9 |
+| 7260bfcb8ddc | cora | sgc | tuned | 2 | 9 |
+| 7694549ab23a | cora | sgc | tuned | 10 | 9 |
+| 2818f77585f9 | cora | sgc | tuned | 30 | 9 |
+| 043f8516f619 | photo | appnp | tuned | 2 | 9 |
+| 4703a12bd1ed | photo | appnp | tuned | 10 | 9 |
+| 88b3a0736902 | photo | appnp | tuned | 30 | 9 |
+| f760c76ffaf2 | photo | arma | tuned | 2 | 9 |
+| c064c946869c | photo | arma | tuned | 10 | 9 |
+| 9c4e0a2ec339 | photo | dropedge | tuned | 2 | 9 |
+| 0058f45a874a | photo | dropedge | tuned | 10 | 9 |
+| b64ac5ef7afa | photo | dropedge | tuned | 30 | 9 |
+| 80cf98afb7a1 | photo | gat | tuned | 2 | 9 |
+| 7e41004e9647 | photo | gat | tuned | 10 | 9 |
+| 93b2fa5c01d9 | photo | gat | tuned | 30 | 9 |
+| 3cd80e7b9a37 | photo | gcn | tuned | 2 | 9 |
+| b977a51fa165 | photo | gcn | tuned | 10 | 9 |
+| 271db05c1ba4 | photo | gcn | tuned | 30 | 9 |
+| 93bc53a37f2e | photo | gcnii | tuned | 2 | 9 |
+| f37dabca2486 | photo | gcnii | tuned | 10 | 9 |
+| 1ffdacaaabfe | photo | gcnii | tuned | 30 | 9 |
+| c870131a20bc | photo | nhdp | tuned | 2 | 9 |
+| 65adc902b5f8 | photo | nhdp | tuned | 10 | 9 |
+| 640ef40872a9 | photo | nhdp | tuned | 30 | 9 |
+| b96c6b7d74b4 | photo | pairnorm | tuned | 2 | 9 |
+| c03b97e073c5 | photo | pairnorm | tuned | 10 | 9 |
+| 7da2c12bf9a4 | photo | pairnorm | tuned | 30 | 9 |
+| 10388e0b9409 | photo | sgc | tuned | 2 | 9 |
+| 681a4e6de09f | photo | sgc | tuned | 10 | 9 |
+| cc1d11a2b785 | photo | sgc | tuned | 30 | 9 |
+| c9438de6d423 | pubmed | appnp | tuned | 2 | 9 |
+| 2b98dddfdcf7 | pubmed | appnp | tuned | 10 | 9 |
+| 679448bc8df3 | pubmed | appnp | tuned | 30 | 9 |
+| 94c9c569db01 | pubmed | arma | tuned | 2 | 9 |
+| 40fa10bc3319 | pubmed | arma | tuned | 10 | 9 |
+| 9d432a648bf7 | pubmed | arma | tuned | 30 | 9 |
+| 75dcb922f96f | pubmed | dropedge | tuned | 2 | 9 |
+| 6073107b45b4 | pubmed | dropedge | tuned | 10 | 9 |
+| ddcdd8bc6666 | pubmed | dropedge | tuned | 30 | 9 |
+| 6dc2c727b144 | pubmed | gat | tuned | 2 | 9 |
+| 9d9b871d3f3f | pubmed | gat | tuned | 10 | 9 |
+| 2a59c4506083 | pubmed | gat | tuned | 30 | 9 |
+| 43fa34b7fc2d | pubmed | gcn | tuned | 2 | 9 |
+| 60a29fe733c1 | pubmed | gcn | tuned | 10 | 9 |
+| 88a89b93ad1a | pubmed | gcn | tuned | 30 | 9 |
+| 31ec91fa5ca7 | pubmed | gcnii | tuned | 2 | 9 |
+| bbc755d1fced | pubmed | gcnii | tuned | 10 | 9 |
+| f4c00187a7c3 | pubmed | gcnii | tuned | 30 | 9 |
+| eec17f845a8a | pubmed | graphunet | tuned | 2 | 9 |
+| 06f01eb5bfd7 | pubmed | nhdp | tuned | 2 | 9 |
+| 13af4d4e750e | pubmed | nhdp | tuned | 10 | 9 |
+| 160b6c96ccc6 | pubmed | nhdp | tuned | 30 | 9 |
+| 682fa5101a9f | pubmed | pairnorm | tuned | 2 | 9 |
+| ac5336f7a677 | pubmed | pairnorm | tuned | 10 | 9 |
+| 4b92be487cc1 | pubmed | pairnorm | tuned | 30 | 9 |
+| c6b30fb09e9a | pubmed | sgc | tuned | 2 | 9 |
+| c6626b58ecb6 | pubmed | sgc | tuned | 10 | 9 |
+| 1d413e9648c6 | pubmed | sgc | tuned | 30 | 9 |
