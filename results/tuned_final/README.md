@@ -1,6 +1,6 @@
 # tuned_final
 
-Sweep `configs/tuned_final.toml`: 1130 runs expected, 16 completed, 0 failed, 1114 missing.
+Sweep `configs/tuned_final.toml`: 1130 runs expected, 32 completed, 0 failed, 1098 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
@@ -10,39 +10,41 @@ Code commit(s) of the runs: 18dd5a61846d48cb40f508d6a0102e6504c02b23
 
 **citeseer** -- test
 
-| model | 2 | 30 |
-|---|---|---|
-| appnp |  | 79.52 (n=1) |
-| arma |  | 31.02 (n=1) |
-| gcnii | 72.74 (n=1) |  |
-| graphunet | 76.20 (n=1) |  |
+| model | 2 | 10 | 30 |
+|---|---|---|---|
+| appnp | 75.60 (n=1) |  | 79.52 (n=1) |
+| arma | 77.26 (n=1) |  | 31.02 (n=1) |
+| gcnii | 72.74 (n=1) | 77.11 (n=1) |  |
+| graphunet | 76.20 (n=1) | 72.14 (n=1) |  |
 
 **cora** -- test
 
-| model | 2 | 30 |
-|---|---|---|
-| appnp |  | 88.52 (n=1) |
-| arma |  | 65.37 (n=1) |
-| gcnii | 86.67 (n=1) |  |
-| graphunet | 88.33 (n=1) |  |
+| model | 2 | 10 | 30 |
+|---|---|---|---|
+| appnp | 87.96 (n=1) |  | 88.52 (n=1) |
+| arma | 89.26 (n=1) |  | 65.37 (n=1) |
+| gcnii | 86.67 (n=1) | 89.26 (n=1) |  |
+| graphunet | 88.33 (n=1) | 86.67 (n=1) |  |
 
 **photo** -- test
 
-| model | 2 | 30 |
-|---|---|---|
-| appnp |  | 94.38 (n=1) |
-| arma |  | 80.84 (n=1) |
-| gcnii | 95.23 (n=1) |  |
-| nhdp | 88.55 (n=1) |  |
+| model | 2 | 10 | 30 |
+|---|---|---|---|
+| appnp | 95.03 (n=1) |  | 94.38 (n=1) |
+| arma | 95.42 (n=1) |  | 80.84 (n=1) |
+| gcn |  | 88.16 (n=1) |  |
+| gcnii | 95.23 (n=1) | 96.08 (n=1) |  |
+| nhdp | 88.55 (n=1) |  |  |
 
 **pubmed** -- test
 
-| model | 10 | 30 |
-|---|---|---|
-| appnp | 89.68 (n=1) |  |
-| arma | 89.80 (n=1) |  |
-| gcnii |  | 89.93 (n=1) |
-| nhdp | 87.27 (n=1) |  |
+| model | 2 | 10 | 30 |
+|---|---|---|---|
+| appnp |  | 89.68 (n=1) | 90.26 (n=1) |
+| arma |  | 89.80 (n=1) | 87.93 (n=1) |
+| gcnii | 90.39 (n=1) |  | 89.93 (n=1) |
+| graphunet | 88.44 (n=1) |  |  |
+| nhdp |  | 87.27 (n=1) |  |
 
 **Paired comparison with nhdp** -- test
 
@@ -52,10 +54,14 @@ Row minus nhdp, in points, over the seeds both completed: mean difference [95% t
 
 | model | 2 |
 |---|---|
+| appnp | no pairs |
+| arma | +6.87, 1/0/0 |
 | gcnii | no pairs |
 
 | model | 2 |
 |---|---|
+| appnp | no pairs |
+| arma | - / - |
 | gcnii | no pairs |
 
 *pubmed*
@@ -74,6 +80,7 @@ Row minus nhdp, in points, over the seeds both completed: mean difference [95% t
 
 | group | row | column | pairs | seeds only the row has | seeds only the reference has | failed (row; reference) | shift of the row | shift of the reference |
 |---|---|---|---|---|---|---|---|---|
+| photo | appnp | 2 | 0 | 1 | 1 | -; - | +0.00 | +0.00 |
 | photo | gcnii | 2 | 0 | 1 | 1 | -; - | +0.00 | +0.00 |
 | pubmed | appnp | 10 | 0 | 1 | 1 | -; - | +0.00 | +0.00 |
 | pubmed | arma | 10 | 0 | 1 | 1 | -; - | +0.00 | +0.00 |
@@ -82,115 +89,121 @@ Row minus nhdp, in points, over the seeds both completed: mean difference [95% t
 
 **citeseer** -- val
 
-| model | 2 | 30 |
-|---|---|---|
-| appnp |  | 77.63 (n=1) |
-| arma |  | 30.63 (n=1) |
-| gcnii | 77.78 (n=1) |  |
-| graphunet | 77.63 (n=1) |  |
+| model | 2 | 10 | 30 |
+|---|---|---|---|
+| appnp | 77.93 (n=1) |  | 77.63 (n=1) |
+| arma | 78.23 (n=1) |  | 30.63 (n=1) |
+| gcnii | 77.78 (n=1) | 78.38 (n=1) |  |
+| graphunet | 77.63 (n=1) | 75.83 (n=1) |  |
 
 **cora** -- val
 
-| model | 2 | 30 |
-|---|---|---|
-| appnp |  | 89.11 (n=1) |
-| arma |  | 65.31 (n=1) |
-| gcnii | 87.08 (n=1) |  |
-| graphunet | 89.67 (n=1) |  |
+| model | 2 | 10 | 30 |
+|---|---|---|---|
+| appnp | 89.11 (n=1) |  | 89.11 (n=1) |
+| arma | 89.11 (n=1) |  | 65.31 (n=1) |
+| gcnii | 87.08 (n=1) | 87.45 (n=1) |  |
+| graphunet | 89.67 (n=1) | 90.22 (n=1) |  |
 
 **photo** -- val
 
-| model | 2 | 30 |
-|---|---|---|
-| appnp |  | 95.62 (n=1) |
-| arma |  | 81.31 (n=1) |
-| gcnii | 95.82 (n=1) |  |
-| nhdp | 89.41 (n=1) |  |
+| model | 2 | 10 | 30 |
+|---|---|---|---|
+| appnp | 95.49 (n=1) |  | 95.62 (n=1) |
+| arma | 95.49 (n=1) |  | 81.31 (n=1) |
+| gcn |  | 89.74 (n=1) |  |
+| gcnii | 95.82 (n=1) | 96.27 (n=1) |  |
+| nhdp | 89.41 (n=1) |  |  |
 
 **pubmed** -- val
 
-| model | 10 | 30 |
-|---|---|---|
-| appnp | 90.04 (n=1) |  |
-| arma | 88.79 (n=1) |  |
-| gcnii |  | 90.95 (n=1) |
-| nhdp | 87.35 (n=1) |  |
+| model | 2 | 10 | 30 |
+|---|---|---|---|
+| appnp |  | 90.04 (n=1) | 90.52 (n=1) |
+| arma |  | 88.79 (n=1) | 88.21 (n=1) |
+| gcnii | 90.82 (n=1) |  | 90.95 (n=1) |
+| graphunet | 88.46 (n=1) |  |  |
+| nhdp |  | 87.35 (n=1) |  |
 
 ## timings.epoch_s_mean (seconds per training epoch (one thread))
 
 **citeseer** -- timings.epoch_s_mean
 
-| model | 2 | 30 |
-|---|---|---|
-| appnp |  | 0.29 (n=1) |
-| arma |  | 0.74 (n=1) |
-| gcnii | 0.20 (n=1) |  |
-| graphunet | 0.22 (n=1) |  |
+| model | 2 | 10 | 30 |
+|---|---|---|---|
+| appnp | 0.34 (n=1) |  | 0.29 (n=1) |
+| arma | 0.46 (n=1) |  | 0.74 (n=1) |
+| gcnii | 0.20 (n=1) | 0.53 (n=1) |  |
+| graphunet | 0.22 (n=1) | 0.38 (n=1) |  |
 
 **cora** -- timings.epoch_s_mean
 
-| model | 2 | 30 |
-|---|---|---|
-| appnp |  | 0.07 (n=1) |
-| arma |  | 0.28 (n=1) |
-| gcnii | 0.12 (n=1) |  |
-| graphunet | 0.08 (n=1) |  |
+| model | 2 | 10 | 30 |
+|---|---|---|---|
+| appnp | 0.06 (n=1) |  | 0.07 (n=1) |
+| arma | 0.23 (n=1) |  | 0.28 (n=1) |
+| gcnii | 0.12 (n=1) | 0.24 (n=1) |  |
+| graphunet | 0.08 (n=1) | 0.24 (n=1) |  |
 
 **photo** -- timings.epoch_s_mean
 
-| model | 2 | 30 |
-|---|---|---|
-| appnp |  | 0.64 (n=1) |
-| arma |  | 2.23 (n=1) |
-| gcnii | 0.79 (n=1) |  |
-| nhdp | 0.63 (n=1) |  |
+| model | 2 | 10 | 30 |
+|---|---|---|---|
+| appnp | 0.22 (n=1) |  | 0.64 (n=1) |
+| arma | 0.82 (n=1) |  | 2.23 (n=1) |
+| gcn |  | 3.22 (n=1) |  |
+| gcnii | 0.79 (n=1) | 3.44 (n=1) |  |
+| nhdp | 0.63 (n=1) |  |  |
 
 **pubmed** -- timings.epoch_s_mean
 
-| model | 10 | 30 |
-|---|---|---|
-| appnp | 0.31 (n=1) |  |
-| arma | 1.19 (n=1) |  |
-| gcnii |  | 4.35 (n=1) |
-| nhdp | 2.45 (n=1) |  |
+| model | 2 | 10 | 30 |
+|---|---|---|---|
+| appnp |  | 0.31 (n=1) | 0.45 (n=1) |
+| arma |  | 1.19 (n=1) | 1.46 (n=1) |
+| gcnii | 0.91 (n=1) |  | 4.35 (n=1) |
+| graphunet | 0.41 (n=1) |  |  |
+| nhdp |  | 2.45 (n=1) |  |
 
 ## peak_rss_mb (peak resident memory of the run's process in MB)
 
 **citeseer** -- peak_rss_mb
 
-| model | 2 | 30 |
-|---|---|---|
-| appnp |  | 759.29 (n=1) |
-| arma |  | 1037.07 (n=1) |
-| gcnii | 746.82 (n=1) |  |
-| graphunet | 1180.93 (n=1) |  |
+| model | 2 | 10 | 30 |
+|---|---|---|---|
+| appnp | 754.82 (n=1) |  | 759.29 (n=1) |
+| arma | 801.06 (n=1) |  | 1037.07 (n=1) |
+| gcnii | 746.82 (n=1) | 822.88 (n=1) |  |
+| graphunet | 1180.93 (n=1) | 1975.02 (n=1) |  |
 
 **cora** -- peak_rss_mb
 
-| model | 2 | 30 |
-|---|---|---|
-| appnp |  | 633.57 (n=1) |
-| arma |  | 774.80 (n=1) |
-| gcnii | 652.56 (n=1) |  |
-| graphunet | 1225.14 (n=1) |  |
+| model | 2 | 10 | 30 |
+|---|---|---|---|
+| appnp | 630.68 (n=1) |  | 633.57 (n=1) |
+| arma | 677.36 (n=1) |  | 774.80 (n=1) |
+| gcnii | 652.56 (n=1) | 690.15 (n=1) |  |
+| graphunet | 1225.14 (n=1) | 6006.01 (n=1) |  |
 
 **photo** -- peak_rss_mb
 
-| model | 2 | 30 |
-|---|---|---|
-| appnp |  | 825.09 (n=1) |
-| arma |  | 1170.20 (n=1) |
-| gcnii | 945.70 (n=1) |  |
-| nhdp | 1121.41 (n=1) |  |
+| model | 2 | 10 | 30 |
+|---|---|---|---|
+| appnp | 756.01 (n=1) |  | 825.09 (n=1) |
+| arma | 946.26 (n=1) |  | 1170.20 (n=1) |
+| gcn |  | 1065.21 (n=1) |  |
+| gcnii | 945.70 (n=1) | 1145.42 (n=1) |  |
+| nhdp | 1121.41 (n=1) |  |  |
 
 **pubmed** -- peak_rss_mb
 
-| model | 10 | 30 |
-|---|---|---|
-| appnp | 1009.90 (n=1) |  |
-| arma | 1329.32 (n=1) |  |
-| gcnii |  | 2608.74 (n=1) |
-| nhdp | 2580.03 (n=1) |  |
+| model | 2 | 10 | 30 |
+|---|---|---|---|
+| appnp |  | 1009.90 (n=1) | 1036.59 (n=1) |
+| arma |  | 1329.32 (n=1) | 1638.16 (n=1) |
+| gcnii | 1036.07 (n=1) |  | 2608.74 (n=1) |
+| graphunet | 10536.99 (n=1) |  |  |
+| nhdp |  | 2580.03 (n=1) |  |
 
 ## Missing runs
 
@@ -198,7 +211,6 @@ Not attempted, or stopped by the job's deadline.
 
 | key | dataset | model | tag | depth | seed |
 |---|---|---|---|---|---|
-| 62f52d984848 | citeseer | appnp | tuned | 2 | 0 |
 | b432f1956cc9 | citeseer | appnp | tuned | 10 | 0 |
 | 13d3fe063a70 | citeseer | appnp | tuned | 30 | 0 |
 | 1d354447afea | citeseer | arma | tuned | 2 | 0 |
@@ -268,7 +280,6 @@ Not attempted, or stopped by the job's deadline.
 | 18c738980080 | photo | gat | tuned | 10 | 0 |
 | b41abae6927a | photo | gat | tuned | 30 | 0 |
 | 1f817b68e5c9 | photo | gcn | tuned | 2 | 0 |
-| b7d26e71139f | photo | gcn | tuned | 10 | 0 |
 | cb573aed47de | photo | gcn | tuned | 30 | 0 |
 | c797b29a2c68 | photo | gcnii | tuned | 2 | 0 |
 | 56393786b120 | photo | gcnii | tuned | 10 | 0 |
@@ -338,7 +349,6 @@ Not attempted, or stopped by the job's deadline.
 | 3db67b30f5a0 | citeseer | sgc | tuned | 2 | 1 |
 | f877c87d840a | citeseer | sgc | tuned | 10 | 1 |
 | feacd3255a6c | citeseer | sgc | tuned | 30 | 1 |
-| b1d6a0637271 | cora | appnp | tuned | 2 | 1 |
 | f9e94813e081 | cora | appnp | tuned | 10 | 1 |
 | 125cae6b9fcd | cora | appnp | tuned | 30 | 1 |
 | 0b897f6daac5 | cora | arma | tuned | 2 | 1 |
@@ -408,7 +418,6 @@ Not attempted, or stopped by the job's deadline.
 | 1a13d25cebac | pubmed | gcn | tuned | 2 | 1 |
 | 4be6451bd821 | pubmed | gcn | tuned | 10 | 1 |
 | 85cce4f3e5ac | pubmed | gcn | tuned | 30 | 1 |
-| 41a6d24a2c21 | pubmed | gcnii | tuned | 2 | 1 |
 | bd490b742ef1 | pubmed | gcnii | tuned | 10 | 1 |
 | ed6d8996d9d1 | pubmed | gcnii | tuned | 30 | 1 |
 | 8101c937c71a | pubmed | graphunet | tuned | 2 | 1 |
@@ -478,7 +487,6 @@ Not attempted, or stopped by the job's deadline.
 | 935d257d0abe | cora | sgc | tuned | 2 | 2 |
 | 18cf2a243495 | cora | sgc | tuned | 10 | 2 |
 | e6ce4cdb782b | cora | sgc | tuned | 30 | 2 |
-| 18017d46defd | photo | appnp | tuned | 2 | 2 |
 | c991d1087e0b | photo | appnp | tuned | 10 | 2 |
 | e305bcd328b1 | photo | appnp | tuned | 30 | 2 |
 | eb809bb38973 | photo | arma | tuned | 2 | 2 |
@@ -548,7 +556,6 @@ Not attempted, or stopped by the job's deadline.
 | f9c09bdc50fe | citeseer | gcn | tuned | 10 | 3 |
 | c5ded40ad41d | citeseer | gcn | tuned | 30 | 3 |
 | 8473d15b9db6 | citeseer | gcnii | tuned | 2 | 3 |
-| 078cbb3e48aa | citeseer | gcnii | tuned | 10 | 3 |
 | f3f7706b4a12 | citeseer | gcnii | tuned | 30 | 3 |
 | 38b7862a20f2 | citeseer | graphunet | tuned | 2 | 3 |
 | a989c6a72b2e | citeseer | graphunet | tuned | 10 | 3 |
@@ -618,7 +625,6 @@ Not attempted, or stopped by the job's deadline.
 | 97c535ddbe5e | photo | sgc | tuned | 30 | 3 |
 | f296bcca3d6d | pubmed | appnp | tuned | 2 | 3 |
 | 4115046a7bd4 | pubmed | appnp | tuned | 10 | 3 |
-| f2206642f2c7 | pubmed | appnp | tuned | 30 | 3 |
 | 254f0fc4d6bf | pubmed | arma | tuned | 2 | 3 |
 | 3af0224a5d32 | pubmed | arma | tuned | 10 | 3 |
 | 08dda014e71d | pubmed | arma | tuned | 30 | 3 |
@@ -688,7 +694,6 @@ Not attempted, or stopped by the job's deadline.
 | 20116e66fb2d | cora | gcn | tuned | 10 | 4 |
 | a835fff36a2e | cora | gcn | tuned | 30 | 4 |
 | abf2c7925988 | cora | gcnii | tuned | 2 | 4 |
-| e77f39d0a273 | cora | gcnii | tuned | 10 | 4 |
 | 9f3af1ada42b | cora | gcnii | tuned | 30 | 4 |
 | 2df12501c8cb | cora | graphunet | tuned | 2 | 4 |
 | f438e6b95b12 | cora | graphunet | tuned | 10 | 4 |
@@ -758,7 +763,6 @@ Not attempted, or stopped by the job's deadline.
 | b6047ee1f88d | citeseer | appnp | tuned | 2 | 5 |
 | 0d97be73e810 | citeseer | appnp | tuned | 10 | 5 |
 | 62400f5e595c | citeseer | appnp | tuned | 30 | 5 |
-| b58789b4fd0c | citeseer | arma | tuned | 2 | 5 |
 | 4f7f4482b0c0 | citeseer | arma | tuned | 10 | 5 |
 | 1389f489716e | citeseer | arma | tuned | 30 | 5 |
 | 7c672f8c7443 | citeseer | dropedge | tuned | 2 | 5 |
@@ -828,7 +832,6 @@ Not attempted, or stopped by the job's deadline.
 | d804eda88ba0 | photo | gcn | tuned | 10 | 5 |
 | 15a44edae7c9 | photo | gcn | tuned | 30 | 5 |
 | 79602737f610 | photo | gcnii | tuned | 2 | 5 |
-| 95abb6e79f98 | photo | gcnii | tuned | 10 | 5 |
 | 6727c070515a | photo | gcnii | tuned | 30 | 5 |
 | c4b5d96e6476 | photo | nhdp | tuned | 2 | 5 |
 | 959ecf1e9af6 | photo | nhdp | tuned | 10 | 5 |
@@ -898,7 +901,6 @@ Not attempted, or stopped by the job's deadline.
 | cb62da761009 | cora | appnp | tuned | 2 | 6 |
 | 178717ac3d81 | cora | appnp | tuned | 10 | 6 |
 | b0c0e334e3bd | cora | appnp | tuned | 30 | 6 |
-| 2e5b3e506d57 | cora | arma | tuned | 2 | 6 |
 | 47cc5e4dbb5a | cora | arma | tuned | 10 | 6 |
 | 7361b1533bf7 | cora | arma | tuned | 30 | 6 |
 | c3ba9de28a9a | cora | dropedge | tuned | 2 | 6 |
@@ -968,7 +970,6 @@ Not attempted, or stopped by the job's deadline.
 | 5fd55d60be9d | pubmed | gcnii | tuned | 2 | 6 |
 | 38fd258961a8 | pubmed | gcnii | tuned | 10 | 6 |
 | ba47900eddf0 | pubmed | gcnii | tuned | 30 | 6 |
-| 7ed1e1dcc771 | pubmed | graphunet | tuned | 2 | 6 |
 | fc55bd20820c | pubmed | nhdp | tuned | 2 | 6 |
 | f3f27a397aa1 | pubmed | nhdp | tuned | 10 | 6 |
 | bcd974e155f6 | pubmed | nhdp | tuned | 30 | 6 |
@@ -1038,7 +1039,6 @@ Not attempted, or stopped by the job's deadline.
 | 92d7d6d4c033 | photo | appnp | tuned | 2 | 7 |
 | 53e52d5b4ac5 | photo | appnp | tuned | 10 | 7 |
 | 9f5d9d413d24 | photo | appnp | tuned | 30 | 7 |
-| 0816b61a2169 | photo | arma | tuned | 2 | 7 |
 | 11d308eae8a2 | photo | arma | tuned | 10 | 7 |
 | 8111dd7f5ad4 | photo | arma | tuned | 30 | 7 |
 | 4ba050bacf02 | photo | dropedge | tuned | 2 | 7 |
@@ -1108,7 +1108,6 @@ Not attempted, or stopped by the job's deadline.
 | 263057a618d2 | citeseer | gcnii | tuned | 10 | 8 |
 | 2195895a1027 | citeseer | gcnii | tuned | 30 | 8 |
 | 61cfe31bcff6 | citeseer | graphunet | tuned | 2 | 8 |
-| 1c1e1fd7e28b | citeseer | graphunet | tuned | 10 | 8 |
 | fd4e87bff96b | citeseer | nhdp | tuned | 2 | 8 |
 | caa182fc2e63 | citeseer | nhdp | tuned | 10 | 8 |
 | 9a8b348bc4bb | citeseer | nhdp | tuned | 30 | 8 |
@@ -1178,7 +1177,6 @@ Not attempted, or stopped by the job's deadline.
 | 18f5c46c4229 | pubmed | appnp | tuned | 30 | 8 |
 | 5d9d20d1fc22 | pubmed | arma | tuned | 2 | 8 |
 | f86bbc4bd7a7 | pubmed | arma | tuned | 10 | 8 |
-| 23f7284b07ea | pubmed | arma | tuned | 30 | 8 |
 | ff115d5b3d06 | pubmed | dropedge | tuned | 2 | 8 |
 | e1b06a3b563d | pubmed | dropedge | tuned | 10 | 8 |
 | 27d923a093b4 | pubmed | dropedge | tuned | 30 | 8 |
@@ -1248,7 +1246,6 @@ Not attempted, or stopped by the job's deadline.
 | 2025d1946ac8 | cora | gcnii | tuned | 10 | 9 |
 | 4e06a4d19836 | cora | gcnii | tuned | 30 | 9 |
 | e47880e1a722 | cora | graphunet | tuned | 2 | 9 |
-| 951182c32fdc | cora | graphunet | tuned | 10 | 9 |
 | 28f0d2e97a90 | cora | nhdp | tuned | 2 | 9 |
 | 9efe558d9c5d | cora | nhdp | tuned | 10 | 9 |
 | 29ac1353528f | cora | nhdp | tuned | 30 | 9 |
