@@ -1,6 +1,6 @@
 # tuned_final
 
-Sweep `configs/tuned_final.toml`: 1130 runs expected, 128 completed, 0 failed, 1002 missing.
+Sweep `configs/tuned_final.toml`: 1130 runs expected, 144 completed, 0 failed, 986 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
@@ -14,14 +14,14 @@ Code commit(s) of the runs: 18dd5a61846d48cb40f508d6a0102e6504c02b23
 |---|---|---|---|
 | appnp | 75.60 (n=1) | 79.22 (n=1) | 77.56 ± 24.88 (n=2) |
 | arma | 75.38 ± 23.92 (n=2) |  | 44.53 ± 48.41 (n=3) |
-| dropedge | 74.47 ± 22.01 (n=2) | 68.52 (n=1) | 69.43 (n=1) |
-| gat | 77.41 (n=1) | 72.44 (n=1) | 68.07 (n=1) |
+| dropedge | 74.47 ± 22.01 (n=2) | 68.52 (n=1) | 67.77 ± 21.05 (n=2) |
+| gat | 77.41 (n=1) | 72.44 (n=1) | 64.38 ± 46.88 (n=2) |
 | gcn |  |  | 61.45 (n=1) |
 | gcnii | 72.74 (n=1) | 77.11 (n=1) |  |
 | graphunet | 75.15 ± 13.40 (n=2) | 73.80 ± 21.05 (n=2) |  |
 | nhdp |  | 73.19 ± 21.05 (n=2) | 70.18 ± 15.31 (n=2) |
-| pairnorm | 73.95 (n=1) | 72.44 (n=1) | 65.96 (n=1) |
-| sgc | 73.49 (n=1) | 74.55 (n=1) |  |
+| pairnorm | 73.95 (n=1) | 72.29 ± 1.91 (n=2) | 65.96 (n=1) |
+| sgc | 73.49 (n=1) | 73.64 ± 11.48 (n=2) |  |
 
 **cora** -- test
 
@@ -29,14 +29,14 @@ Code commit(s) of the runs: 18dd5a61846d48cb40f508d6a0102e6504c02b23
 |---|---|---|---|
 | appnp | 87.96 (n=1) | 87.96 (n=1) | 87.69 ± 10.59 (n=2) |
 | arma | 87.87 ± 17.65 (n=2) |  | 62.84 ± 5.45 (n=3) |
-| dropedge | 88.06 ± 15.29 (n=2) | 82.59 (n=1) | 75.00 (n=1) |
-| gat | 89.44 (n=1) | 87.96 (n=1) | 82.78 (n=1) |
+| dropedge | 88.06 ± 15.29 (n=2) | 82.59 (n=1) | 75.83 ± 10.59 (n=2) |
+| gat | 89.44 (n=1) | 87.96 (n=1) | 83.43 ± 8.24 (n=2) |
 | gcn |  |  | 84.07 (n=1) |
 | gcnii | 86.67 (n=1) | 89.26 (n=1) |  |
 | graphunet | 88.06 ± 3.53 (n=2) | 87.31 ± 8.24 (n=2) |  |
 | nhdp |  | 83.52 ± 7.06 (n=2) | 76.20 ± 111.77 (n=2) |
-| pairnorm | 88.33 (n=1) | 85.56 (n=1) | 83.33 (n=1) |
-| sgc | 87.96 (n=1) | 85.74 (n=1) |  |
+| pairnorm | 88.33 (n=1) | 86.02 ± 5.88 (n=2) | 83.33 (n=1) |
+| sgc | 87.96 (n=1) | 85.74 ± 0.00 (n=2) |  |
 
 **photo** -- test
 
@@ -44,13 +44,13 @@ Code commit(s) of the runs: 18dd5a61846d48cb40f508d6a0102e6504c02b23
 |---|---|---|---|
 | appnp | 95.03 (n=1) | 95.36 (n=1) | 94.70 ± 4.16 (n=2) |
 | arma | 95.16 ± 3.32 (n=2) |  | 83.58 ± 6.59 (n=3) |
-| dropedge | 94.02 ± 0.42 (n=2) | 90.39 (n=1) | 71.42 (n=1) |
-| gat | 94.05 (n=1) | 90.19 (n=1) | 51.01 (n=1) |
+| dropedge | 94.02 ± 0.42 (n=2) | 90.39 (n=1) | 56.67 ± 187.39 (n=2) |
+| gat | 94.05 (n=1) | 90.19 (n=1) | 43.59 ± 94.32 (n=2) |
 | gcn |  | 88.16 (n=1) | 66.12 (n=1) |
 | gcnii | 94.54 ± 8.73 (n=2) | 95.36 ± 9.14 (n=2) |  |
 | nhdp | 83.61 ± 25.48 (n=3) | 81.33 ± 73.54 (n=2) | 25.38 (n=1) |
-| pairnorm | 94.57 (n=1) | 93.07 (n=1) | 90.97 (n=1) |
-| sgc | 86.00 (n=1) |  |  |
+| pairnorm | 94.02 ± 7.06 (n=2) | 93.07 (n=1) | 90.97 (n=1) |
+| sgc | 85.94 ± 0.83 (n=2) |  |  |
 
 **pubmed** -- test
 
@@ -59,17 +59,17 @@ Code commit(s) of the runs: 18dd5a61846d48cb40f508d6a0102e6504c02b23
 | appnp | 90.21 (n=1) | 89.68 (n=1) | 90.26 (n=1) |
 | arma |  | 89.61 ± 2.42 (n=2) | 70.64 ± 219.61 (n=2) |
 | dropedge |  | 85.38 ± 7.25 (n=2) | 82.16 ± 6.93 (n=2) |
-| gat | 87.57 (n=1) | 85.06 (n=1) | 83.74 (n=1) |
-| gcn | 89.63 (n=1) | 84.12 (n=1) |  |
+| gat | 87.57 (n=1) | 85.09 ± 0.32 (n=2) | 83.74 (n=1) |
+| gcn | 89.63 (n=1) | 83.90 ± 2.90 (n=2) |  |
 | gcnii | 90.39 (n=1) | 90.64 (n=1) | 90.05 ± 1.45 (n=2) |
 | graphunet | 88.61 ± 2.26 (n=2) |  |  |
 | nhdp |  | 87.35 ± 0.19 (n=3) | 87.74 ± 4.35 (n=2) |
-| pairnorm | 88.49 (n=1) | 85.87 (n=1) | 84.30 (n=1) |
-| sgc | 85.34 (n=1) | 81.69 (n=1) |  |
+| pairnorm | 88.49 (n=1) | 86.43 ± 7.09 (n=2) | 84.30 (n=1) |
+| sgc | 85.34 (n=1) | 81.46 ± 2.90 (n=2) |  |
 
 **Paired comparison with nhdp** -- test
 
-Row minus nhdp, in points, over the seeds both completed: mean difference [95% t-interval], Cohen's d_z, seeds above / equal / below. Then the p-values: paired t-test, Holm-adjusted over the 2 comparisons of this table, and the raw two-sided Wilcoxon signed-rank test. With 2 pairs the smallest possible Wilcoxon p-value is 0.5.
+Row minus nhdp, in points, over the seeds both completed: mean difference [95% t-interval], Cohen's d_z, seeds above / equal / below. Then the p-values: paired t-test, Holm-adjusted over the 10 comparisons of this table, and the raw two-sided Wilcoxon signed-rank test. With 2 pairs the smallest possible Wilcoxon p-value is 0.5.
 
 *citeseer*
 
@@ -82,8 +82,8 @@ Row minus nhdp, in points, over the seeds both completed: mean difference [95% t
 | gcn |  | no pairs |
 | gcnii | +2.26, 1/0/0 ‡ |  |
 | graphunet | +0.60 [+0.60, +0.60], 2/0/0 |  |
-| pairnorm | +0.90, 1/0/0 ‡ | -3.01, 0/0/1 ‡ |
-| sgc | -0.30, 0/0/1 ‡ |  |
+| pairnorm | -0.90 [-23.87, +22.06], d -0.35, 1/0/1 | -3.01, 0/0/1 ‡ |
+| sgc | +0.45 [-9.12, +10.02], d +0.42, 1/0/1 |  |
 
 | model | 10 | 30 |
 |---|---|---|
@@ -94,8 +94,8 @@ Row minus nhdp, in points, over the seeds both completed: mean difference [95% t
 | gcn |  | no pairs |
 | gcnii | - / - ‡ |  |
 | graphunet | - / 0.5 |  |
-| pairnorm | - / - ‡ | - / - ‡ |
-| sgc | - / - ‡ |  |
+| pairnorm | 1 / 1 | - / - ‡ |
+| sgc | 1 / 1 |  |
 
 *cora*
 
@@ -108,8 +108,8 @@ Row minus nhdp, in points, over the seeds both completed: mean difference [95% t
 | gcn |  | no pairs |
 | gcnii | +5.19, 1/0/0 ‡ |  |
 | graphunet | +3.80 [+2.62, +4.97], d +28.99, 2/0/0 |  |
-| pairnorm | +2.59, 1/0/0 ‡ | -1.67, 0/0/1 ‡ |
-| sgc | +1.67, 1/0/0 ‡ |  |
+| pairnorm | +2.50 [+1.32, +3.68], d +19.09, 2/0/0 | -1.67, 0/0/1 ‡ |
+| sgc | +2.22 [-4.84, +9.28], d +2.83, 2/0/0 |  |
 
 | model | 10 | 30 |
 |---|---|---|
@@ -119,9 +119,9 @@ Row minus nhdp, in points, over the seeds both completed: mean difference [95% t
 | gat | no pairs | no pairs |
 | gcn |  | no pairs |
 | gcnii | - / - ‡ |  |
-| graphunet | 0.031 / 0.5 |  |
-| pairnorm | - / - ‡ | - / - ‡ |
-| sgc | - / - ‡ |  |
+| graphunet | 0.155 / 0.5 |  |
+| pairnorm | 0.212 / 0.5 | - / - ‡ |
+| sgc | 1 / 0.5 |  |
 
 *photo*
 
@@ -133,8 +133,8 @@ Row minus nhdp, in points, over the seeds both completed: mean difference [95% t
 | gat | +5.49, 1/0/0 ‡ | no pairs | no pairs |
 | gcn |  | +12.62, 1/0/0 ‡ | no pairs |
 | gcnii | +3.40, 1/0/0 ‡ | +14.03 [-50.37, +78.43], d +1.96, 2/0/0 |  |
-| pairnorm | +22.76, 1/0/0 ‡ | +5.95, 1/0/0 ‡ | no pairs |
-| sgc | -4.45, 0/0/1 ‡ |  |  |
+| pairnorm | +12.88 [-112.60, +138.37], d +0.92, 2/0/0 ‡ | +5.95, 1/0/0 ‡ | no pairs |
+| sgc | +4.81 [-112.78, +122.40], d +0.37, 1/0/1 ‡ |  |  |
 
 | model | 2 | 10 | 30 |
 |---|---|---|---|
@@ -143,9 +143,9 @@ Row minus nhdp, in points, over the seeds both completed: mean difference [95% t
 | dropedge | - / - ‡ | no pairs | no pairs |
 | gat | - / - ‡ | no pairs | no pairs |
 | gcn |  | - / - ‡ | no pairs |
-| gcnii | - / - ‡ | 0.221 / 0.5 |  |
-| pairnorm | - / - ‡ | - / - ‡ | no pairs |
-| sgc | - / - ‡ |  |  |
+| gcnii | - / - ‡ | 1 / 0.5 |  |
+| pairnorm | 1 / 0.5 ‡ | - / - ‡ | no pairs |
+| sgc | 1 / 1 ‡ |  |  |
 
 *pubmed*
 
@@ -155,10 +155,10 @@ Row minus nhdp, in points, over the seeds both completed: mean difference [95% t
 | arma | no pairs | no pairs |
 | dropedge | -1.32, 0/0/1 ‡ | no pairs |
 | gat | -2.21, 0/0/1 ‡ | no pairs |
-| gcn | no pairs |  |
+| gcn | -3.60, 0/0/1 ‡ |  |
 | gcnii | +3.37, 1/0/0 ‡ | +2.08, 1/0/0 ‡ |
-| pairnorm | -1.55, 0/0/1 ‡ | -3.09, 0/0/1 ‡ |
-| sgc | -5.68, 0/0/1 ‡ |  |
+| pairnorm | -0.96 [-8.38, +6.45], d -1.17, 0/0/2 ‡ | -3.09, 0/0/1 ‡ |
+| sgc | -5.93 [-9.16, -2.71], d -16.55, 0/0/2 ‡ |  |
 
 | model | 10 | 30 |
 |---|---|---|
@@ -166,10 +166,10 @@ Row minus nhdp, in points, over the seeds both completed: mean difference [95% t
 | arma | no pairs | no pairs |
 | dropedge | - / - ‡ | no pairs |
 | gat | - / - ‡ | no pairs |
-| gcn | no pairs |  |
+| gcn | - / - ‡ |  |
 | gcnii | - / - ‡ | - / - ‡ |
-| pairnorm | - / - ‡ | - / - ‡ |
-| sgc | - / - ‡ |  |
+| pairnorm | 1 / 0.5 ‡ | - / - ‡ |
+| sgc | 0.218 / 0.5 ‡ |  |
 
 ‡ Seeds left out of the pair because one of the two runs failed or is missing. *Shift*: the mean over the paired seeds minus the mean over all completed seeds, for the row and for nhdp; a large shift means the comparison rests on unrepresentative seeds.
 
@@ -179,26 +179,22 @@ Row minus nhdp, in points, over the seeds both completed: mean difference [95% t
 | citeseer | appnp | 30 | 0 | 2 | 2 | -; - | +0.00 | +0.00 |
 | citeseer | arma | 30 | 0 | 3 | 2 | -; - | +0.00 | +0.00 |
 | citeseer | dropedge | 10 | 0 | 1 | 2 | -; - | +0.00 | +0.00 |
-| citeseer | dropedge | 30 | 0 | 1 | 2 | -; - | +0.00 | +0.00 |
+| citeseer | dropedge | 30 | 0 | 2 | 2 | -; - | +0.00 | +0.00 |
 | citeseer | gat | 10 | 0 | 1 | 2 | -; - | +0.00 | +0.00 |
-| citeseer | gat | 30 | 0 | 1 | 2 | -; - | +0.00 | +0.00 |
+| citeseer | gat | 30 | 0 | 2 | 2 | -; - | +0.00 | +0.00 |
 | citeseer | gcn | 30 | 0 | 1 | 2 | -; - | +0.00 | +0.00 |
 | citeseer | gcnii | 10 | 1 | 0 | 1 | -; - | +0.00 | +1.66 |
-| citeseer | pairnorm | 10 | 1 | 0 | 1 | -; - | +0.00 | -1.66 |
 | citeseer | pairnorm | 30 | 1 | 0 | 1 | -; - | +0.00 | -1.20 |
-| citeseer | sgc | 10 | 1 | 0 | 1 | -; - | +0.00 | +1.66 |
 | cora | appnp | 10 | 0 | 1 | 2 | -; - | +0.00 | +0.00 |
 | cora | appnp | 30 | 0 | 2 | 2 | -; - | +0.00 | +0.00 |
 | cora | arma | 30 | 0 | 3 | 2 | -; - | +0.00 | +0.00 |
 | cora | dropedge | 10 | 0 | 1 | 2 | -; - | +0.00 | +0.00 |
-| cora | dropedge | 30 | 0 | 1 | 2 | -; - | +0.00 | +0.00 |
+| cora | dropedge | 30 | 0 | 2 | 2 | -; - | +0.00 | +0.00 |
 | cora | gat | 10 | 0 | 1 | 2 | -; - | +0.00 | +0.00 |
-| cora | gat | 30 | 0 | 1 | 2 | -; - | +0.00 | +0.00 |
+| cora | gat | 30 | 0 | 2 | 2 | -; - | +0.00 | +0.00 |
 | cora | gcn | 30 | 0 | 1 | 2 | -; - | +0.00 | +0.00 |
 | cora | gcnii | 10 | 1 | 0 | 1 | -; - | +0.00 | +0.56 |
-| cora | pairnorm | 10 | 1 | 0 | 1 | -; - | +0.00 | -0.56 |
 | cora | pairnorm | 30 | 1 | 0 | 1 | -; - | +0.00 | +8.80 |
-| cora | sgc | 10 | 1 | 0 | 1 | -; - | +0.00 | +0.56 |
 | photo | appnp | 2 | 0 | 1 | 3 | -; - | +0.00 | +0.00 |
 | photo | appnp | 10 | 0 | 1 | 2 | -; - | +0.00 | +0.00 |
 | photo | appnp | 30 | 0 | 2 | 1 | -; - | +0.00 | +0.00 |
@@ -206,31 +202,31 @@ Row minus nhdp, in points, over the seeds both completed: mean difference [95% t
 | photo | arma | 30 | 0 | 3 | 1 | -; - | +0.00 | +0.00 |
 | photo | dropedge | 2 | 1 | 1 | 2 | -; - | +0.03 | +4.95 |
 | photo | dropedge | 10 | 0 | 1 | 2 | -; - | +0.00 | +0.00 |
-| photo | dropedge | 30 | 0 | 1 | 1 | -; - | +0.00 | +0.00 |
+| photo | dropedge | 30 | 0 | 2 | 1 | -; - | +0.00 | +0.00 |
 | photo | gat | 2 | 1 | 0 | 2 | -; - | +0.00 | +4.95 |
 | photo | gat | 10 | 0 | 1 | 2 | -; - | +0.00 | +0.00 |
-| photo | gat | 30 | 0 | 1 | 1 | -; - | +0.00 | +0.00 |
+| photo | gat | 30 | 0 | 2 | 1 | -; - | +0.00 | +0.00 |
 | photo | gcn | 10 | 1 | 0 | 1 | -; - | +0.00 | -5.79 |
 | photo | gcn | 30 | 0 | 1 | 1 | -; - | +0.00 | +0.00 |
 | photo | gcnii | 2 | 1 | 1 | 2 | -; - | -0.69 | +6.85 |
-| photo | pairnorm | 2 | 1 | 0 | 2 | -; - | +0.00 | -11.79 |
+| photo | pairnorm | 2 | 2 | 0 | 1 | -; - | +0.00 | -2.47 |
 | photo | pairnorm | 10 | 1 | 0 | 1 | -; - | +0.00 | +5.79 |
 | photo | pairnorm | 30 | 0 | 1 | 1 | -; - | +0.00 | +0.00 |
-| photo | sgc | 2 | 1 | 0 | 2 | -; - | +0.00 | +6.85 |
+| photo | sgc | 2 | 2 | 0 | 1 | -; - | +0.00 | -2.47 |
 | pubmed | appnp | 10 | 0 | 1 | 3 | -; - | +0.00 | +0.00 |
 | pubmed | appnp | 30 | 0 | 1 | 2 | -; - | +0.00 | +0.00 |
 | pubmed | arma | 10 | 0 | 2 | 3 | -; - | +0.00 | +0.00 |
 | pubmed | arma | 30 | 0 | 2 | 2 | -; - | +0.00 | +0.00 |
 | pubmed | dropedge | 10 | 1 | 1 | 2 | -; - | +0.57 | -0.08 |
 | pubmed | dropedge | 30 | 0 | 2 | 2 | -; - | +0.00 | +0.00 |
-| pubmed | gat | 10 | 1 | 0 | 2 | -; - | +0.00 | -0.08 |
+| pubmed | gat | 10 | 1 | 1 | 2 | -; - | -0.03 | -0.08 |
 | pubmed | gat | 30 | 0 | 1 | 2 | -; - | +0.00 | +0.00 |
-| pubmed | gcn | 10 | 0 | 1 | 3 | -; - | +0.00 | +0.00 |
+| pubmed | gcn | 10 | 1 | 1 | 2 | -; - | -0.23 | -0.08 |
 | pubmed | gcnii | 10 | 1 | 0 | 2 | -; - | +0.00 | -0.08 |
 | pubmed | gcnii | 30 | 1 | 1 | 1 | -; - | +0.11 | +0.34 |
-| pubmed | pairnorm | 10 | 1 | 0 | 2 | -; - | +0.00 | +0.07 |
+| pubmed | pairnorm | 10 | 2 | 0 | 1 | -; - | +0.00 | +0.04 |
 | pubmed | pairnorm | 30 | 1 | 0 | 1 | -; - | +0.00 | -0.34 |
-| pubmed | sgc | 10 | 1 | 0 | 2 | -; - | +0.00 | +0.02 |
+| pubmed | sgc | 10 | 2 | 0 | 1 | -; - | +0.00 | +0.04 |
 
 ## val
 
@@ -240,14 +236,14 @@ Row minus nhdp, in points, over the seeds both completed: mean difference [95% t
 |---|---|---|---|
 | appnp | 77.93 (n=1) | 81.08 (n=1) | 77.78 ± 1.91 (n=2) |
 | arma | 77.63 ± 7.63 (n=2) |  | 45.45 ± 52.84 (n=3) |
-| dropedge | 78.00 ± 6.68 (n=2) | 74.47 (n=1) | 70.12 (n=1) |
-| gat | 78.53 (n=1) | 75.23 (n=1) | 73.12 (n=1) |
+| dropedge | 78.00 ± 6.68 (n=2) | 74.47 (n=1) | 70.20 ± 0.95 (n=2) |
+| gat | 78.53 (n=1) | 75.23 (n=1) | 67.57 ± 70.59 (n=2) |
 | gcn |  |  | 63.21 (n=1) |
 | gcnii | 77.78 (n=1) | 78.38 (n=1) |  |
 | graphunet | 76.88 ± 9.54 (n=2) | 75.90 ± 0.95 (n=2) |  |
 | nhdp |  | 74.55 ± 6.68 (n=2) | 70.42 ± 0.00 (n=2) |
-| pairnorm | 75.38 (n=1) | 69.82 (n=1) | 68.17 (n=1) |
-| sgc | 76.58 (n=1) | 75.08 (n=1) |  |
+| pairnorm | 75.38 (n=1) | 71.32 ± 19.08 (n=2) | 68.17 (n=1) |
+| sgc | 76.58 (n=1) | 74.17 ± 11.45 (n=2) |  |
 
 **cora** -- val
 
@@ -255,14 +251,14 @@ Row minus nhdp, in points, over the seeds both completed: mean difference [95% t
 |---|---|---|---|
 | appnp | 89.11 (n=1) | 89.85 (n=1) | 89.58 ± 5.86 (n=2) |
 | arma | 89.21 ± 1.17 (n=2) |  | 63.22 ± 4.70 (n=3) |
-| dropedge | 89.58 ± 1.17 (n=2) | 88.38 (n=1) | 75.46 (n=1) |
-| gat | 90.41 (n=1) | 89.85 (n=1) | 87.08 (n=1) |
+| dropedge | 89.58 ± 1.17 (n=2) | 88.38 (n=1) | 78.23 ± 35.16 (n=2) |
+| gat | 90.41 (n=1) | 89.85 (n=1) | 85.89 ± 15.24 (n=2) |
 | gcn |  |  | 81.55 (n=1) |
 | gcnii | 87.08 (n=1) | 87.45 (n=1) |  |
 | graphunet | 88.01 ± 21.10 (n=2) | 88.19 ± 25.79 (n=2) |  |
 | nhdp |  | 84.32 ± 2.34 (n=2) | 77.31 ± 126.59 (n=2) |
-| pairnorm | 86.90 (n=1) | 86.72 (n=1) | 86.90 (n=1) |
-| sgc | 89.30 (n=1) | 83.39 (n=1) |  |
+| pairnorm | 86.90 (n=1) | 86.44 ± 3.52 (n=2) | 86.90 (n=1) |
+| sgc | 89.30 (n=1) | 85.70 ± 29.30 (n=2) |  |
 
 **photo** -- val
 
@@ -270,13 +266,13 @@ Row minus nhdp, in points, over the seeds both completed: mean difference [95% t
 |---|---|---|---|
 | appnp | 95.49 (n=1) | 95.23 (n=1) | 95.65 ± 0.42 (n=2) |
 | arma | 95.78 ± 3.74 (n=2) |  | 83.88 ± 7.48 (n=3) |
-| dropedge | 94.64 ± 4.98 (n=2) | 90.13 (n=1) | 70.46 (n=1) |
-| gat | 93.92 (n=1) | 90.65 (n=1) | 51.96 (n=1) |
+| dropedge | 94.64 ± 4.98 (n=2) | 90.13 (n=1) | 56.67 ± 175.23 (n=2) |
+| gat | 93.92 (n=1) | 90.65 (n=1) | 44.12 ± 99.66 (n=2) |
 | gcn |  | 89.74 (n=1) | 67.58 (n=1) |
 | gcnii | 95.26 ± 7.06 (n=2) | 95.52 ± 9.55 (n=2) |  |
 | nhdp | 84.18 ± 24.06 (n=3) | 81.90 ± 88.86 (n=2) | 25.36 (n=1) |
-| pairnorm | 95.36 (n=1) | 94.97 (n=1) | 92.35 (n=1) |
-| sgc | 86.41 (n=1) |  |  |
+| pairnorm | 94.84 ± 6.64 (n=2) | 94.97 (n=1) | 92.35 (n=1) |
+| sgc | 86.67 ± 3.32 (n=2) |  |  |
 
 **pubmed** -- val
 
@@ -285,13 +281,13 @@ Row minus nhdp, in points, over the seeds both completed: mean difference [95% t
 | appnp | 89.60 (n=1) | 90.04 (n=1) | 90.52 (n=1) |
 | arma |  | 89.40 ± 7.73 (n=2) | 71.23 ± 215.69 (n=2) |
 | dropedge |  | 85.10 ± 2.74 (n=2) | 81.96 ± 7.89 (n=2) |
-| gat | 88.13 (n=1) | 84.84 (n=1) | 83.32 (n=1) |
-| gcn | 89.55 (n=1) | 84.84 (n=1) |  |
+| gat | 88.13 (n=1) | 85.10 ± 3.38 (n=2) | 83.32 (n=1) |
+| gcn | 89.55 (n=1) | 84.51 ± 4.19 (n=2) |  |
 | gcnii | 90.82 (n=1) | 91.13 (n=1) | 90.86 ± 1.13 (n=2) |
 | graphunet | 88.91 ± 5.64 (n=2) |  |  |
 | nhdp |  | 87.89 ± 1.71 (n=3) | 88.29 ± 5.15 (n=2) |
-| pairnorm | 88.39 (n=1) | 86.71 (n=1) | 84.10 (n=1) |
-| sgc | 84.61 (n=1) | 81.47 (n=1) |  |
+| pairnorm | 88.39 (n=1) | 86.82 ± 1.29 (n=2) | 84.10 (n=1) |
+| sgc | 84.61 (n=1) | 81.31 ± 1.93 (n=2) |  |
 
 ## timings.epoch_s_mean (seconds per training epoch (one thread))
 
@@ -301,14 +297,14 @@ Row minus nhdp, in points, over the seeds both completed: mean difference [95% t
 |---|---|---|---|
 | appnp | 0.34 (n=1) | 0.25 (n=1) | 0.30 ± 0.02 (n=2) |
 | arma | 0.51 ± 0.62 (n=2) |  | 0.79 ± 0.18 (n=3) |
-| dropedge | 0.39 ± 0.23 (n=2) | 0.38 (n=1) | 0.39 (n=1) |
-| gat | 0.34 (n=1) | 0.25 (n=1) | 0.41 (n=1) |
+| dropedge | 0.39 ± 0.23 (n=2) | 0.38 (n=1) | 0.41 ± 0.33 (n=2) |
+| gat | 0.34 (n=1) | 0.25 (n=1) | 0.58 ± 2.17 (n=2) |
 | gcn |  |  | 0.27 (n=1) |
 | gcnii | 0.20 (n=1) | 0.53 (n=1) |  |
 | graphunet | 0.22 ± 0.01 (n=2) | 0.41 ± 0.32 (n=2) |  |
 | nhdp |  | 0.65 ± 0.52 (n=2) | 0.97 ± 1.29 (n=2) |
-| pairnorm | 0.20 (n=1) | 0.34 (n=1) | 0.57 (n=1) |
-| sgc | 0.46 (n=1) | 2.23 (n=1) |  |
+| pairnorm | 0.20 (n=1) | 0.38 ± 0.52 (n=2) | 0.57 (n=1) |
+| sgc | 0.46 (n=1) | 2.65 ± 5.23 (n=2) |  |
 
 **cora** -- timings.epoch_s_mean
 
@@ -316,14 +312,14 @@ Row minus nhdp, in points, over the seeds both completed: mean difference [95% t
 |---|---|---|---|
 | appnp | 0.06 (n=1) | 0.04 (n=1) | 0.07 ± 0.00 (n=2) |
 | arma | 0.24 ± 0.14 (n=2) |  | 0.29 ± 0.04 (n=3) |
-| dropedge | 0.08 ± 0.04 (n=2) | 0.09 (n=1) | 0.20 (n=1) |
-| gat | 0.13 (n=1) | 0.15 (n=1) | 0.23 (n=1) |
+| dropedge | 0.08 ± 0.04 (n=2) | 0.09 (n=1) | 0.22 ± 0.29 (n=2) |
+| gat | 0.13 (n=1) | 0.15 (n=1) | 0.34 ± 1.41 (n=2) |
 | gcn |  |  | 0.14 (n=1) |
 | gcnii | 0.12 (n=1) | 0.24 (n=1) |  |
 | graphunet | 0.08 ± 0.00 (n=2) | 0.27 ± 0.33 (n=2) |  |
 | nhdp |  | 0.15 ± 0.02 (n=2) | 1.17 ± 1.55 (n=2) |
-| pairnorm | 0.09 (n=1) | 0.10 (n=1) | 0.32 (n=1) |
-| sgc | 0.17 (n=1) | 0.88 (n=1) |  |
+| pairnorm | 0.09 (n=1) | 0.11 ± 0.12 (n=2) | 0.32 (n=1) |
+| sgc | 0.17 (n=1) | 0.96 ± 1.13 (n=2) |  |
 
 **photo** -- timings.epoch_s_mean
 
@@ -331,13 +327,13 @@ Row minus nhdp, in points, over the seeds both completed: mean difference [95% t
 |---|---|---|---|
 | appnp | 0.22 (n=1) | 0.21 (n=1) | 0.64 ± 0.01 (n=2) |
 | arma | 0.89 ± 0.85 (n=2) |  | 2.52 ± 1.04 (n=3) |
-| dropedge | 0.35 ± 0.00 (n=2) | 1.22 (n=1) | 3.57 (n=1) |
-| gat | 0.54 (n=1) | 1.76 (n=1) | 1.41 (n=1) |
+| dropedge | 0.35 ± 0.00 (n=2) | 1.22 (n=1) | 4.27 ± 8.98 (n=2) |
+| gat | 0.54 (n=1) | 1.76 (n=1) | 1.94 ± 6.77 (n=2) |
 | gcn |  | 3.22 (n=1) | 3.62 (n=1) |
 | gcnii | 0.79 ± 0.01 (n=2) | 3.70 ± 3.42 (n=2) |  |
 | nhdp | 0.66 ± 0.11 (n=3) | 1.22 ± 2.16 (n=2) | 7.52 (n=1) |
-| pairnorm | 0.57 (n=1) | 4.24 (n=1) | 3.96 (n=1) |
-| sgc | 1.66 (n=1) |  |  |
+| pairnorm | 0.61 ± 0.58 (n=2) | 4.24 (n=1) | 3.96 (n=1) |
+| sgc | 2.00 ± 4.31 (n=2) |  |  |
 
 **pubmed** -- timings.epoch_s_mean
 
@@ -346,13 +342,13 @@ Row minus nhdp, in points, over the seeds both completed: mean difference [95% t
 | appnp | 0.27 (n=1) | 0.31 (n=1) | 0.45 (n=1) |
 | arma |  | 1.19 ± 0.02 (n=2) | 1.95 ± 6.17 (n=2) |
 | dropedge |  | 0.43 ± 0.16 (n=2) | 1.80 ± 0.87 (n=2) |
-| gat | 0.33 (n=1) | 0.56 (n=1) | 2.76 (n=1) |
-| gcn | 0.28 (n=1) | 1.82 (n=1) |  |
+| gat | 0.33 (n=1) | 0.62 ± 0.80 (n=2) | 2.76 (n=1) |
+| gcn | 0.28 (n=1) | 2.25 ± 5.47 (n=2) |  |
 | gcnii | 0.91 (n=1) | 0.85 (n=1) | 4.57 ± 2.82 (n=2) |
 | graphunet | 0.40 ± 0.05 (n=2) |  |  |
 | nhdp |  | 2.55 ± 0.33 (n=3) | 2.51 ± 4.10 (n=2) |
-| pairnorm | 0.22 (n=1) | 2.60 (n=1) | 3.23 (n=1) |
-| sgc | 0.54 (n=1) | 2.67 (n=1) |  |
+| pairnorm | 0.22 (n=1) | 2.88 ± 3.56 (n=2) | 3.23 (n=1) |
+| sgc | 0.54 (n=1) | 3.10 ± 5.57 (n=2) |  |
 
 ## peak_rss_mb (peak resident memory of the run's process in MB)
 
@@ -362,14 +358,14 @@ Row minus nhdp, in points, over the seeds both completed: mean difference [95% t
 |---|---|---|---|
 | appnp | 754.82 (n=1) | 758.71 (n=1) | 759.05 ± 3.08 (n=2) |
 | arma | 802.35 ± 16.33 (n=2) |  | 1033.33 ± 10.06 (n=3) |
-| dropedge | 767.15 ± 3.70 (n=2) | 818.81 (n=1) | 851.17 (n=1) |
-| gat | 749.38 (n=1) | 803.91 (n=1) | 941.44 (n=1) |
+| dropedge | 767.15 ± 3.70 (n=2) | 818.81 (n=1) | 849.61 ± 19.75 (n=2) |
+| gat | 749.38 (n=1) | 803.91 (n=1) | 942.69 ± 15.88 (n=2) |
 | gcn |  |  | 860.02 (n=1) |
 | gcnii | 746.82 (n=1) | 822.88 (n=1) |  |
 | graphunet | 1104.24 ± 974.43 (n=2) | 1718.03 ± 3265.32 (n=2) |  |
 | nhdp |  | 1073.12 ± 14.29 (n=2) | 1213.21 ± 31.27 (n=2) |
-| pairnorm | 744.66 (n=1) | 806.96 (n=1) | 952.65 (n=1) |
-| sgc | 1085.92 (n=1) | 1085.75 (n=1) |  |
+| pairnorm | 744.66 (n=1) | 804.83 ± 27.12 (n=2) | 952.65 (n=1) |
+| sgc | 1085.92 (n=1) | 1084.90 ± 10.75 (n=2) |  |
 
 **cora** -- peak_rss_mb
 
@@ -377,14 +373,14 @@ Row minus nhdp, in points, over the seeds both completed: mean difference [95% t
 |---|---|---|---|
 | appnp | 630.68 (n=1) | 629.96 (n=1) | 634.54 ± 12.26 (n=2) |
 | arma | 682.93 ± 70.80 (n=2) |  | 767.50 ± 15.97 (n=3) |
-| dropedge | 632.31 ± 17.45 (n=2) | 655.85 (n=1) | 701.92 (n=1) |
-| gat | 639.00 (n=1) | 733.32 (n=1) | 962.73 (n=1) |
+| dropedge | 632.31 ± 17.45 (n=2) | 655.85 (n=1) | 701.20 ± 9.18 (n=2) |
+| gat | 639.00 (n=1) | 733.32 (n=1) | 959.73 ± 38.12 (n=2) |
 | gcn |  |  | 707.23 (n=1) |
 | gcnii | 652.56 (n=1) | 690.15 (n=1) |  |
 | graphunet | 1164.40 ± 771.75 (n=2) | 5472.62 ± 6777.30 (n=2) |  |
 | nhdp |  | 707.75 ± 34.45 (n=2) | 1392.01 ± 7.12 (n=2) |
-| pairnorm | 637.06 (n=1) | 654.24 (n=1) | 773.71 (n=1) |
-| sgc | 751.12 (n=1) | 777.79 (n=1) |  |
+| pairnorm | 637.06 (n=1) | 651.89 ± 29.93 (n=2) | 773.71 (n=1) |
+| sgc | 751.12 (n=1) | 776.98 ± 10.30 (n=2) |  |
 
 **photo** -- peak_rss_mb
 
@@ -392,13 +388,13 @@ Row minus nhdp, in points, over the seeds both completed: mean difference [95% t
 |---|---|---|---|
 | appnp | 756.01 (n=1) | 763.54 (n=1) | 828.78 ± 46.90 (n=2) |
 | arma | 951.08 ± 61.27 (n=2) |  | 1234.09 ± 165.77 (n=3) |
-| dropedge | 783.15 ± 27.17 (n=2) | 865.15 (n=1) | 1103.52 (n=1) |
-| gat | 969.37 (n=1) | 1622.63 (n=1) | 3136.62 (n=1) |
+| dropedge | 783.15 ± 27.17 (n=2) | 865.15 (n=1) | 1095.86 ± 97.38 (n=2) |
+| gat | 969.37 (n=1) | 1622.63 (n=1) | 3112.35 ± 308.45 (n=2) |
 | gcn |  | 1065.21 (n=1) | 1154.71 (n=1) |
 | gcnii | 945.97 ± 3.55 (n=2) | 1149.27 ± 48.96 (n=2) |  |
 | nhdp | 1118.14 ± 12.16 (n=3) | 1469.60 ± 193.03 (n=2) | 3402.50 (n=1) |
-| pairnorm | 927.06 (n=1) | 1208.93 (n=1) | 1378.57 (n=1) |
-| sgc | 2054.61 (n=1) |  |  |
+| pairnorm | 928.65 ± 20.28 (n=2) | 1208.93 (n=1) | 1378.57 (n=1) |
+| sgc | 2055.50 ± 11.29 (n=2) |  |  |
 
 **pubmed** -- peak_rss_mb
 
@@ -407,13 +403,13 @@ Row minus nhdp, in points, over the seeds both completed: mean difference [95% t
 | appnp | 988.79 (n=1) | 1009.90 (n=1) | 1036.59 (n=1) |
 | arma |  | 1370.02 ± 517.11 (n=2) | 1654.92 ± 212.90 (n=2) |
 | dropedge |  | 1044.81 ± 70.41 (n=2) | 1463.29 ± 73.68 (n=2) |
-| gat | 1019.94 (n=1) | 1334.17 (n=1) | 3417.67 (n=1) |
-| gcn | 1003.18 (n=1) | 1198.79 (n=1) |  |
+| gat | 1019.94 (n=1) | 1305.99 ± 357.98 (n=2) | 3417.67 (n=1) |
+| gcn | 1003.18 (n=1) | 1198.31 ± 6.15 (n=2) |  |
 | gcnii | 1036.07 (n=1) | 1223.93 (n=1) | 2627.69 ± 240.72 (n=2) |
 | graphunet | 10370.18 ± 2119.50 (n=2) |  |  |
 | nhdp |  | 2589.10 ± 50.95 (n=3) | 2422.14 ± 14.44 (n=2) |
-| pairnorm | 999.04 (n=1) | 1516.43 (n=1) | 1969.55 (n=1) |
-| sgc | 1123.12 (n=1) | 1117.98 (n=1) |  |
+| pairnorm | 999.04 (n=1) | 1520.48 ± 51.49 (n=2) | 1969.55 (n=1) |
+| sgc | 1123.12 (n=1) | 1117.83 ± 1.89 (n=2) |  |
 
 ## Missing runs
 
@@ -423,7 +419,6 @@ Not attempted, or stopped by the job's deadline.
 |---|---|---|---|---|---|
 | b432f1956cc9 | citeseer | appnp | tuned | 10 | 0 |
 | 1fd4530ba4a8 | citeseer | arma | tuned | 10 | 0 |
-| b9443b337225 | citeseer | dropedge | tuned | 30 | 0 |
 | 7a497108f122 | citeseer | gat | tuned | 2 | 0 |
 | a28363f8313d | citeseer | gat | tuned | 10 | 0 |
 | 869fb0ff92e0 | citeseer | gcn | tuned | 2 | 0 |
@@ -486,7 +481,6 @@ Not attempted, or stopped by the job's deadline.
 | 1f817b68e5c9 | photo | gcn | tuned | 2 | 0 |
 | cb573aed47de | photo | gcn | tuned | 30 | 0 |
 | d79a2111e6ff | photo | gcnii | tuned | 30 | 0 |
-| aa2856229f11 | photo | pairnorm | tuned | 2 | 0 |
 | d88030aca405 | photo | pairnorm | tuned | 10 | 0 |
 | ddbb35e6886a | photo | pairnorm | tuned | 30 | 0 |
 | 1a6b1c1500e2 | photo | sgc | tuned | 10 | 0 |
@@ -549,7 +543,6 @@ Not attempted, or stopped by the job's deadline.
 | feacd3255a6c | citeseer | sgc | tuned | 30 | 1 |
 | f9e94813e081 | cora | appnp | tuned | 10 | 1 |
 | e94540631b46 | cora | arma | tuned | 10 | 1 |
-| 918cf55f6332 | cora | dropedge | tuned | 30 | 1 |
 | 0426ee385c91 | cora | gat | tuned | 2 | 1 |
 | 34cf41c1dd7e | cora | gat | tuned | 10 | 1 |
 | 105b614a4a3e | cora | gcn | tuned | 2 | 1 |
@@ -612,7 +605,6 @@ Not attempted, or stopped by the job's deadline.
 | 85cce4f3e5ac | pubmed | gcn | tuned | 30 | 1 |
 | bd490b742ef1 | pubmed | gcnii | tuned | 10 | 1 |
 | 3705f1fe0069 | pubmed | nhdp | tuned | 2 | 1 |
-| a94f00eb9abe | pubmed | pairnorm | tuned | 10 | 1 |
 | 17cb36c97e9f | pubmed | pairnorm | tuned | 30 | 1 |
 | c74b874903b3 | pubmed | sgc | tuned | 2 | 1 |
 | d0fec85a4deb | pubmed | sgc | tuned | 30 | 1 |
@@ -675,7 +667,6 @@ Not attempted, or stopped by the job's deadline.
 | e6ce4cdb782b | cora | sgc | tuned | 30 | 2 |
 | c991d1087e0b | photo | appnp | tuned | 10 | 2 |
 | a73444be21f6 | photo | arma | tuned | 10 | 2 |
-| ba664083d039 | photo | dropedge | tuned | 30 | 2 |
 | ae70b35547d1 | photo | gat | tuned | 2 | 2 |
 | 37557e5d8244 | photo | gat | tuned | 10 | 2 |
 | 10b1e18ea1a6 | photo | gcn | tuned | 2 | 2 |
@@ -738,7 +729,6 @@ Not attempted, or stopped by the job's deadline.
 | 8473d15b9db6 | citeseer | gcnii | tuned | 2 | 3 |
 | f3f7706b4a12 | citeseer | gcnii | tuned | 30 | 3 |
 | a7541837cca3 | citeseer | nhdp | tuned | 2 | 3 |
-| f6bf181ed934 | citeseer | pairnorm | tuned | 10 | 3 |
 | 7cc573489392 | citeseer | pairnorm | tuned | 30 | 3 |
 | 293e1f2f9146 | citeseer | sgc | tuned | 2 | 3 |
 | 8827f6e5501d | citeseer | sgc | tuned | 30 | 3 |
@@ -801,7 +791,6 @@ Not attempted, or stopped by the job's deadline.
 | 4115046a7bd4 | pubmed | appnp | tuned | 10 | 3 |
 | 254f0fc4d6bf | pubmed | arma | tuned | 2 | 3 |
 | 0b106715a4aa | pubmed | dropedge | tuned | 2 | 3 |
-| 0fed480f80be | pubmed | gat | tuned | 10 | 3 |
 | b040166dcbcd | pubmed | gat | tuned | 30 | 3 |
 | 2939b1687720 | pubmed | gcn | tuned | 2 | 3 |
 | b0093c36ee9c | pubmed | gcn | tuned | 30 | 3 |
@@ -864,7 +853,6 @@ Not attempted, or stopped by the job's deadline.
 | abf2c7925988 | cora | gcnii | tuned | 2 | 4 |
 | 9f3af1ada42b | cora | gcnii | tuned | 30 | 4 |
 | fe09edd5a75a | cora | nhdp | tuned | 2 | 4 |
-| 13a24b4f2ba3 | cora | pairnorm | tuned | 10 | 4 |
 | dde343e32785 | cora | pairnorm | tuned | 30 | 4 |
 | 5e5cac088b3e | cora | sgc | tuned | 2 | 4 |
 | 72704018e3e9 | cora | sgc | tuned | 30 | 4 |
@@ -927,7 +915,6 @@ Not attempted, or stopped by the job's deadline.
 | 62400f5e595c | citeseer | appnp | tuned | 30 | 5 |
 | 4f7f4482b0c0 | citeseer | arma | tuned | 10 | 5 |
 | 188c65899065 | citeseer | dropedge | tuned | 10 | 5 |
-| 4eceef9dca42 | citeseer | gat | tuned | 30 | 5 |
 | 4dc2738f62f4 | citeseer | gcn | tuned | 2 | 5 |
 | 123757ac85c2 | citeseer | gcn | tuned | 10 | 5 |
 | 43745a45f35a | citeseer | gcnii | tuned | 2 | 5 |
@@ -990,7 +977,6 @@ Not attempted, or stopped by the job's deadline.
 | 79602737f610 | photo | gcnii | tuned | 2 | 5 |
 | 6727c070515a | photo | gcnii | tuned | 30 | 5 |
 | e9f4720e99cf | photo | nhdp | tuned | 30 | 5 |
-| de0f05c3217f | photo | sgc | tuned | 2 | 5 |
 | c0473f06f4f0 | photo | sgc | tuned | 10 | 5 |
 | 7d622515dcb3 | photo | sgc | tuned | 30 | 5 |
 | 7a15ff13d509 | pubmed | appnp | tuned | 10 | 5 |
@@ -1053,7 +1039,6 @@ Not attempted, or stopped by the job's deadline.
 | b0c0e334e3bd | cora | appnp | tuned | 30 | 6 |
 | 47cc5e4dbb5a | cora | arma | tuned | 10 | 6 |
 | 45082f5c3e37 | cora | dropedge | tuned | 10 | 6 |
-| fe6c16442568 | cora | gat | tuned | 30 | 6 |
 | f00690cffc74 | cora | gcn | tuned | 2 | 6 |
 | d2ebf5b52485 | cora | gcn | tuned | 10 | 6 |
 | baf92ba4b880 | cora | gcnii | tuned | 2 | 6 |
@@ -1116,7 +1101,6 @@ Not attempted, or stopped by the job's deadline.
 | ba47900eddf0 | pubmed | gcnii | tuned | 30 | 6 |
 | fc55bd20820c | pubmed | nhdp | tuned | 2 | 6 |
 | ae6b3f9d0e8b | pubmed | pairnorm | tuned | 2 | 6 |
-| a5122b5577de | pubmed | sgc | tuned | 10 | 6 |
 | e95df209741f | pubmed | sgc | tuned | 30 | 6 |
 | 9a98f4067234 | citeseer | appnp | tuned | 2 | 7 |
 | a7e8940c185e | citeseer | appnp | tuned | 30 | 7 |
@@ -1179,7 +1163,6 @@ Not attempted, or stopped by the job's deadline.
 | 9f5d9d413d24 | photo | appnp | tuned | 30 | 7 |
 | 11d308eae8a2 | photo | arma | tuned | 10 | 7 |
 | 17fd719f11e7 | photo | dropedge | tuned | 10 | 7 |
-| 0f597f9f87f4 | photo | gat | tuned | 30 | 7 |
 | adfb1cbc5e2e | photo | gcn | tuned | 2 | 7 |
 | 5331a6206386 | photo | gcn | tuned | 10 | 7 |
 | 2e7d19319f9d | photo | gcnii | tuned | 2 | 7 |
@@ -1242,7 +1225,6 @@ Not attempted, or stopped by the job's deadline.
 | 61cfe31bcff6 | citeseer | graphunet | tuned | 2 | 8 |
 | fd4e87bff96b | citeseer | nhdp | tuned | 2 | 8 |
 | aadfe1998946 | citeseer | pairnorm | tuned | 2 | 8 |
-| ed0d706986f1 | citeseer | sgc | tuned | 10 | 8 |
 | ab481123932a | citeseer | sgc | tuned | 30 | 8 |
 | 427b25e3d41d | cora | appnp | tuned | 2 | 8 |
 | 56f524b2b1c9 | cora | appnp | tuned | 30 | 8 |
@@ -1305,7 +1287,6 @@ Not attempted, or stopped by the job's deadline.
 | f86bbc4bd7a7 | pubmed | arma | tuned | 10 | 8 |
 | ff115d5b3d06 | pubmed | dropedge | tuned | 2 | 8 |
 | f16a600e5334 | pubmed | gat | tuned | 2 | 8 |
-| a0db233f315c | pubmed | gcn | tuned | 10 | 8 |
 | e63d643b297c | pubmed | gcn | tuned | 30 | 8 |
 | 24a6b3ef7bba | pubmed | gcnii | tuned | 2 | 8 |
 | 84eb968c720f | pubmed | gcnii | tuned | 30 | 8 |
@@ -1368,7 +1349,6 @@ Not attempted, or stopped by the job's deadline.
 | e47880e1a722 | cora | graphunet | tuned | 2 | 9 |
 | 28f0d2e97a90 | cora | nhdp | tuned | 2 | 9 |
 | d52cc2200334 | cora | pairnorm | tuned | 2 | 9 |
-| 7694549ab23a | cora | sgc | tuned | 10 | 9 |
 | 2818f77585f9 | cora | sgc | tuned | 30 | 9 |
 | 043f8516f619 | photo | appnp | tuned | 2 | 9 |
 | 88b3a0736902 | photo | appnp | tuned | 30 | 9 |
