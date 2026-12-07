@@ -1,6 +1,9 @@
 dataset,model,depth,n,mean,ci95,dz,wins,ties,losses,p_t,p_holm,p_wilcoxon,only_row,only_ref,shift_row,shift_ref,failed_row,failed_ref
 photo,appnp,2,0,nan,nan,nan,0,0,0,nan,nan,nan,1,1,0.0,0.0,,
+photo,appnp,30,0,nan,nan,nan,0,0,0,nan,nan,nan,1,1,0.0,0.0,,
 photo,arma,2,1,6.867233485938518,nan,nan,1,0,0,nan,nan,nan,0,0,0.0,0.0,,
+photo,arma,30,0,nan,nan,nan,0,0,0,nan,nan,nan,1,1,0.0,0.0,,
 photo,gcnii,2,0,nan,nan,nan,0,0,0,nan,nan,nan,1,1,0.0,0.0,,
+photo,pairnorm,30,0,nan,nan,nan,0,0,0,nan,nan,nan,1,1,0.0,0.0,,
 pubmed,appnp,10,0,nan,nan,nan,0,0,0,nan,nan,nan,1,1,0.0,0.0,,
 pubmed,arma,10,0,nan,nan,nan,0,0,0,nan,nan,nan,1,1,0.0,0.0,,
