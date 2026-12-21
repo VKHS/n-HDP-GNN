@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import platform
 import re
 import shlex
@@ -37,6 +38,10 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+
+# ip, tc and ethtool live in /usr/sbin, which a shell that is not a login shell may leave out of PATH
+_path = os.environ.get("PATH", "").split(os.pathsep)
+os.environ["PATH"] = os.pathsep.join(_path + [d for d in ("/usr/sbin", "/sbin") if d not in _path])
 
 PORT0 = 5301
 

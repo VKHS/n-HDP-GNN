@@ -41,6 +41,7 @@ CONGESTION=${CONGESTION:-cubic}
 ONLY=${ONLY:-""}
 STAR=(python3 scripts/emulate_star.py --state "$OUT/star.json")
 export PYTHONPATH="$REPO${PYTHONPATH:+:$PYTHONPATH}"
+export PATH="$PATH:/usr/sbin:/sbin"          # ip, tc, ethtool
 
 [[ $(id -u) == 0 ]] || { echo "needs root (network namespaces, veth pairs, a bridge, qdiscs)" >&2; exit 2; }
 mkdir -p "$OUT" "$LOGS" "$OUTPUTS"
@@ -66,8 +67,11 @@ step() {
   fi
 }
 
-star() {   # star NODES [more emulate_star.py up options]: (re)build the emulated star
-  "${STAR[@]}" up --replace --congestion "$CONGESTION" --nodes "$@" > "$LOGS/star.out" 2>> "$LOGS/star.err"
+star() {   # star NODES [more emulate_star.py up options]: (re)build the emulated star; nothing runs without it
+  if ! "${STAR[@]}" up --replace --congestion "$CONGESTION" --nodes "$@" >> "$LOGS/star.out" 2>> "$LOGS/star.err"; then
+    say "FAILED to build the emulated star ($*); see $LOGS/star.err"; record "star $*" failed 0 -; exit 1
+  fi
+  say "emulated star: $(tail -1 "$LOGS/star.out")"
 }
 
 ranks() {  # ranks ID WORLD MODULE ARGS...: one process per node under emulate_star.py run
@@ -76,6 +80,7 @@ ranks() {  # ranks ID WORLD MODULE ARGS...: one process per node under emulate_s
 }
 
 say "emulated campaign: code $(git rev-parse --short HEAD 2>/dev/null || echo unknown); $(nproc) processors; $(uname -r)"
+"${STAR[@]}" down > /dev/null 2>&1          # never measure on a star left from an earlier session
 
 # --- e0: the emulated link alone, for four token buckets -------------------------------------------------------
 for b in 8 16 32 64; do
