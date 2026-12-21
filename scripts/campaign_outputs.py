@@ -4,12 +4,14 @@
     python scripts/campaign_outputs.py pack --runs runs/campaign --logs logs --out outputs --configs configs/hpc_*.toml
     python scripts/campaign_outputs.py ingest outputs/minimal.zip --out results/cluster_campaign
 
-pack     outputs/minimal.zip (``campaign-minimal/``): every result record (``runs/``), the inventory of the machines,
-         the list of steps with their last status (``steps.tsv``), the configurations, the scaling table, README.md,
-         MANIFEST.json and SHA256SUMS.  outputs/full.zip (``campaign-full/``): the same and every log (``logs/``).
+pack     outputs/minimal.zip (``campaign-minimal/``): every result record (``runs/``), the network records of steps
+         02-05 (``net/``), the inventory of the machines, the list of steps with their last status (``steps.tsv``),
+         the configurations, the scaling table, README.md, MANIFEST.json and SHA256SUMS.  outputs/full.zip
+         (``campaign-full/``): the same and every log (``logs/``).
 ingest   checks a zip against its manifest (``python -m nhdp_gnn.verify``, files level), then writes README.md (the
-         steps that ran, failed or were skipped, and the scaling of every arm), scaling.csv, runs.jsonl.gz and the
-         inventory to ``--out``.  A step that failed or did not run is listed, never filled in.
+         steps that ran, failed or were skipped, and the scaling of every arm), scaling.csv, runs.jsonl.gz, the
+         network records (``net/``) and the inventory to ``--out``.  A step that failed or did not run is listed,
+         never filled in.
 
 Speed-up and efficiency of a run are computed against the one-rank run of the same graph, depth, model and seed (one
 rank has no partition and no cut edges, so the campaign makes that run once and it serves every arm of the model);
@@ -136,6 +138,9 @@ def pack(runs: Path, logs: Path, out: Path, configs: list[Path]) -> None:
     minimal: dict[str, Path | bytes] = {}
     for f, _ in records:
         minimal[f"runs/{f.relative_to(runs).as_posix()}"] = f
+    net = sorted((runs / "net").rglob("*.json")) if (runs / "net").is_dir() else []
+    for f in net:
+        minimal[f"net/{f.relative_to(runs / 'net').as_posix()}"] = f
     for name in ("inventory.json", "inventory.md", "steps.tsv"):
         if (logs / name).exists():
             minimal[name] = logs / name
@@ -154,8 +159,8 @@ def pack(runs: Path, logs: Path, out: Path, configs: list[Path]) -> None:
         if failed:
             text += ["Steps whose last attempt failed (their logs are in the full bundle):", ""]
             text += [f"- `{k}` (exit {steps[k]['exit']})" for k in failed] + [""]
-        text += ["`runs/` holds the records, `steps.tsv` every step's last status, `inventory.md` the machines, "
-                 "`scaling.md` the scaling of every arm. `python scripts/campaign_outputs.py ingest` turns this zip "
+        text += ["`runs/` holds the records, `net/` the network measurements, `steps.tsv` every step's last "
+                 "status, `inventory.md` the machines, `scaling.md` the scaling of every arm. `python scripts/campaign_outputs.py ingest` turns this zip "
                  "into tables; `python -m nhdp_gnn.verify` checks it against MANIFEST.json.", ""]
         files["README.md"] = "\n".join(text).encode()
         listing = []
@@ -193,6 +198,11 @@ def ingest(source: Path, out: Path) -> int:
         inventory = (base / "inventory.md").read_text() if (base / "inventory.md").exists() else None
         if inventory is not None:
             (out / "inventory.md").write_text(inventory)
+        net_files = sorted((base / "net").rglob("*.json")) if (base / "net").is_dir() else []
+        for f in net_files:
+            dst = out / "net" / f.relative_to(base / "net")
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            dst.write_bytes(f.read_bytes())
     counts = step_counts(steps)
     lines = ["# Cluster campaign", "",
              f"Ingested from `{source.name}` by `scripts/campaign_outputs.py`: {len(records)} result records; steps by "
@@ -200,6 +210,10 @@ def ingest(source: Path, out: Path) -> int:
              "Every timing below was measured by the runs on the machines that "
              + ("[inventory.md](inventory.md) lists." if inventory is not None else "the campaign ran on (no inventory "
                                                                                    "was recorded)."), ""]
+    if net_files:
+        lines += [f"Network measurements (steps 02-05): {len(net_files)} records in `net/`; "
+                  "`python scripts/make_net_figures.py --cluster " + str(out / "net") + "` draws them next to the "
+                  "emulated ones ([docs/NETWORK.md](../../docs/NETWORK.md)).", ""]
     bad = sorted((k, v) for k, v in steps.items() if v["status"] in ("failed", "skipped"))
     if bad:
         lines += ["## Steps that failed or were skipped", "", "| step | status | exit | seconds |", "|---|---|---|---|"]

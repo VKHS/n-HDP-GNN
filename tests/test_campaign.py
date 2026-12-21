@@ -23,7 +23,7 @@ def _env(tmp: Path, **extra) -> dict:
     env = dict(os.environ, LAUNCHER="local", PYTHON=sys.executable, PYTHONPATH=str(ROOT),
                CONFIGS="configs/campaign_rehearsal.toml", DEPTHS="2", WORLD_SIZES="1 2", PARTITIONS="community random",
                ARMS="nhdp:drop gcn:drop gcn:halo nhdp:halo", SEEDS="0", EPOCHS="4", EVAL_EVERY="2", THREADS="1",
-               OUT=str(tmp / "runs"), LOGS=str(tmp / "logs"), OUTPUTS=str(tmp / "outputs"))
+               OUT=str(tmp / "runs"), LOGS=str(tmp / "logs"), OUTPUTS=str(tmp / "outputs"), NET="no")
     env.update(extra)
     return env
 
@@ -123,3 +123,30 @@ def test_the_zips_hold_the_records_and_the_logs_and_ingest_checks_them(campaign,
                               "--out", str(tmp_path / "bad")], cwd=ROOT, capture_output=True, text=True, timeout=300)
     assert refused.returncode == 1 and "nothing ingested" in refused.stdout
     shutil.rmtree(tmp_path / "bad", ignore_errors=True)
+
+
+@needs_torch
+def test_the_network_steps_run_on_their_own_and_their_records_reach_the_zips(tmp_path):
+    traffic = tmp_path / "traffic.json"
+    rows = [[0, 3], [4, 0]]
+    g = {"models": {m: {"bucket_bytes": [2048], "hidden": 8, "heads": 1, "depth": 2}
+                    for m in ("gcn", "gat", "gcnii", "nhdp")},
+         "splits": {"random/2/0": {"rows": rows}}}
+    traffic.write_text(json.dumps({"meta": {"partitions": ["random"]}, "graphs": {"toy": g}}))
+    done = _run(tmp_path, NET="yes", ONLY="net", WORLD_SIZES="2", CHECK="no", NET_TRAFFIC=str(traffic),
+                NETBENCH_ARGS="--sizes 8 4096 --budget 0.02 --min-iters 3 --max-iters 4 --counter-calls 2",
+                REPLAY_ARGS="--steps 2 --warmup 1 --counter-steps 1")
+    assert done.returncode == 0, done.stdout[-3000:] + done.stderr[-3000:]
+    status = {s["id"]: s["status"] for s in _steps(tmp_path)}
+    assert status == {"02-net-matrix": "skipped", "03-netbench-p2": "ok", "04-netreplay-p2": "ok"}
+    with zipfile.ZipFile(tmp_path / "outputs" / "minimal.zip") as z:
+        names = z.namelist()
+    assert "campaign-minimal/net/netbench-p2.json" in names and "campaign-minimal/net/replay-p2.json" in names
+    out = tmp_path / "ingested"
+    ing = subprocess.run([sys.executable, str(ROOT / "scripts" / "campaign_outputs.py"), "ingest",
+                          str(tmp_path / "outputs" / "minimal.zip"), "--out", str(out)], cwd=ROOT,
+                         capture_output=True, text=True, timeout=300)
+    assert ing.returncode == 0, ing.stdout + ing.stderr
+    rec = json.loads((out / "net" / "replay-p2.json").read_text())
+    assert {a["name"] for a in rec["arms"]} >= {"toy/gcn-drop", "toy/gcn-halo/random", "stage-b/packed"}
+    assert "Network measurements" in (out / "README.md").read_text()

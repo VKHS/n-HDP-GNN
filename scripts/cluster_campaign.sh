@@ -11,6 +11,18 @@
 # Steps, in order (each id names its logs: logs/<id>.out and logs/<id>.err):
 #   00-inventory                                  scripts/cluster_inventory.py: hardware, OS, addresses, software
 #   01-check-p<p>                                 configs/cluster_check.toml at every world size (no download)
+#   02-net-matrix                                 scripts/net_matrix.py: ping between every pair, TCP throughput
+#                                                 of every link alone, of all links at once (ring) and of every node
+#                                                 into one (incast) -> OUT/net/matrix.json
+#   03-netbench-p<p>                              nhdp_gnn.netbench at every world size >= 2: the collectives over
+#                                                 the network, 8 B to 16 MiB, with Hockney fits and the bytes on the
+#                                                 wire per call -> OUT/net/netbench-p<p>.json
+#   04-netreplay-p<p>                             nhdp_gnn.netreplay at every world size >= 2: the communication of
+#                                                 every arm of the communication study, without computation
+#                                                 -> OUT/net/replay-p<p>.json
+#   05-netem-<setting>-p<p>                       only with NETEM_SETTINGS and password-less sudo on every node: the
+#                                                 interface of every node slowed on purpose (tc netem), then 03 and
+#                                                 04 at the largest world size; removed after each setting
 #   10-<config>-d<depth>-<model>-<cut edges>-<partition>-p<p>-s<seed>
 #                                                 one distributed run: nhdp_gnn.distributed with one process per
 #                                                 worker node (torchrun, gloo), result in OUT/<key>-ddp<p>.json; the
@@ -42,6 +54,16 @@
 #   EXTRA         more `--field value` pairs for every run, e.g. "--hidden 64 --heads 4" [""]
 #   STEP_TIMEOUT  minutes per step, 0 for none [0]
 #   CHECK         run the inventory and the cluster check [yes]
+#   NET           run the network steps 02-04 [yes]; they need GLOO_SOCKET_IFNAME for the counters of the right
+#                 interface (else the interface that reaches rank 0 is used) and iperf3 on every node for 02
+#   NET_TRAFFIC   the traffic of the communication study that 04 replays [results/net_traffic/traffic.json]
+#   NETBENCH_ARGS, REPLAY_ARGS  more arguments for nhdp_gnn.netbench and nhdp_gnn.netreplay, e.g.
+#                 NETBENCH_ARGS="--max-bytes 4194304" REPLAY_ARGS="--datasets cora pubmed" [""]
+#   NETEM_SETTINGS  netem settings for step 05, separated by ';', e.g. "delay 200us;rate 100mbit" [""; step 05 off].
+#                 Each is applied with `sudo -n tc qdisc replace dev $GLOO_SOCKET_IFNAME root netem <setting>` on
+#                 every node and removed afterwards; every node also removes it by itself after NETEM_GUARD
+#                 seconds [1800], so that a lost launcher cannot leave a node slowed. Without password-less sudo
+#                 on every node the setting is recorded as skipped.
 #   OUT, LOGS, OUTPUTS  [runs/campaign, logs, outputs]
 #   PYTHON        the Python of the launcher [python3]
 set -uo pipefail
@@ -62,6 +84,12 @@ THREADS=${THREADS:-6}
 EXTRA=${EXTRA:-""}
 STEP_TIMEOUT=${STEP_TIMEOUT:-0}
 CHECK=${CHECK:-yes}
+NET=${NET:-yes}
+NET_TRAFFIC=${NET_TRAFFIC:-results/net_traffic/traffic.json}
+NETBENCH_ARGS=${NETBENCH_ARGS:-""}
+REPLAY_ARGS=${REPLAY_ARGS:-""}
+NETEM_SETTINGS=${NETEM_SETTINGS:-""}
+NETEM_GUARD=${NETEM_GUARD:-1800}
 OUT=${OUT:-runs/campaign}
 LOGS=${LOGS:-logs}
 OUTPUTS=${OUTPUTS:-outputs}
@@ -198,6 +226,134 @@ if [[ "$CHECK" == yes ]]; then
   for p in $WORLD_SIZES; do
     run_step "01-check-p$p" "$p" --config configs/cluster_check.toml --threads "$THREADS" \
       --out_dir "$OUT/cluster-check" --cache_dir "$OUT/cluster-check/cache"
+  done
+fi
+
+# --- 02-05: the network on its own (docs/NETWORK.md) -------------------------------------------------------------
+NET_OUT="$OUT/net"
+# run_on_ranks ID WORLD OUTFILE MODULE ARGS...: one process per host running `python -m MODULE ARGS`, under torchrun,
+# skipped when OUTFILE exists; ARGS may contain @WORLD@, replaced by the world size
+run_on_ranks() {
+  local id=$1 world=$2 outfile=$3 module=$4; shift 4
+  STEP_INDEX=$((STEP_INDEX + 1))
+  [[ -n "$ONLY" && "$id" != *"$ONLY"* ]] && return 0
+  if (( world > MAX_WORLD )); then
+    [[ "$PLAN" == yes ]] && echo "skip     $id (only $MAX_WORLD hosts)" && return 0
+    say "skip $id: world size $world, only $MAX_WORLD hosts"; record "$id" skipped - 0 -; return 0
+  fi
+  if [[ -f "$outfile" ]]; then
+    [[ "$PLAN" == yes ]] && echo "done     $id -> $outfile" && return 0
+    say "done already: $id ($outfile)"; return 0
+  fi
+  [[ "$PLAN" == yes ]] && echo "to run   $id ($world ranks)" && return 0
+  local port=$((PORT + STEP_INDEX % 1000)) start=$SECONDS status=0 args=()
+  local a; for a in "$@"; do args+=("${a//@WORLD@/$world}"); done
+  local tmo=()
+  (( STEP_TIMEOUT > 0 )) && tmo=(timeout --kill-after=60 "${STEP_TIMEOUT}m")
+  say "start $id ($world ranks)"
+  : > "$LOGS/$id.out"; : > "$LOGS/$id.err"
+  mkdir -p "$(dirname "$outfile")"
+  if [[ "$LAUNCHER" == local ]]; then
+    "${tmo[@]}" "$PYTHON" -m torch.distributed.run --standalone --nnodes 1 --nproc-per-node "$world" \
+      -m "$module" "${args[@]}" >> "$LOGS/$id.out" 2>> "$LOGS/$id.err" || status=$?
+  else
+    local pids=() i quoted
+    quoted=$(printf '%q ' "${args[@]}")
+    for (( i = 0; i < world; i++ )); do
+      "${tmo[@]}" ssh -o BatchMode=yes "${HOSTS[$i]}" "source '$ENV_ACTIVATE' && ${NIC_EXPORT}cd '$REPO' && \
+        torchrun --nnodes $world --nproc-per-node 1 --node-rank $i --master-addr ${HOSTS[0]} --master-port $port \
+                 -m $module $quoted" \
+        > >(sed -u "s/^/[rank $i] /" >> "$LOGS/$id.out") 2> >(sed -u "s/^/[rank $i] /" >> "$LOGS/$id.err") < /dev/null &
+      pids+=($!)
+    done
+    for pid in "${pids[@]}"; do wait "$pid" || status=$?; done
+  fi
+  local took=$((SECONDS - start))
+  if (( status == 0 )) && [[ -f "$outfile" ]]; then
+    say "ok $id in ${took}s -> $outfile"; record "$id" ok 0 "$took" "$(basename "$outfile")"
+  else
+    (( status == 0 )) && status=missing
+    say "FAILED $id after ${took}s (exit $status); see $LOGS/$id.err"; record "$id" failed "$status" "$took" -
+    if [[ "$LAUNCHER" == ssh ]]; then
+      for h in "${HOSTS[@]}"; do ssh -o BatchMode=yes "$h" "pkill -f '$module' || true" < /dev/null; done
+    else
+      pkill -f "$module" || true
+    fi
+  fi
+}
+
+net_round() {      # net_round SUFFIX WORLDS: netbench and replay at the given world sizes
+  local suffix=$1 worlds=$2 p
+  for p in $worlds; do
+    (( p < 2 )) && continue
+    # shellcheck disable=SC2086  # NETBENCH_ARGS holds several words on purpose
+    run_on_ranks "03-netbench${suffix}-p$p" "$p" "$NET_OUT/netbench${suffix}-p$p.json" nhdp_gnn.netbench \
+      --out "$NET_OUT/netbench${suffix}-p$p.json" --label "cluster${suffix}" $NETBENCH_ARGS
+  done
+  for p in $worlds; do
+    (( p < 2 )) && continue
+    # shellcheck disable=SC2086  # REPLAY_ARGS holds several words on purpose
+    run_on_ranks "04-netreplay${suffix}-p$p" "$p" "$NET_OUT/replay${suffix}-p$p.json" nhdp_gnn.netreplay \
+      --plan-from "$NET_TRAFFIC" --out "$NET_OUT/replay${suffix}-p$p.json" --label "cluster${suffix}" $REPLAY_ARGS
+  done
+}
+
+if [[ "$NET" == yes ]]; then
+  if [[ -z "$ONLY" || "02-net-matrix" == *"$ONLY"* ]]; then
+    if [[ "$LAUNCHER" != ssh ]]; then
+      [[ "$PLAN" == yes ]] && echo "skip     02-net-matrix (needs LAUNCHER=ssh)" || { say "skip 02-net-matrix: needs LAUNCHER=ssh"; record 02-net-matrix skipped - 0 -; }
+    elif [[ -f "$NET_OUT/matrix.json" ]]; then
+      [[ "$PLAN" == yes ]] && echo "done     02-net-matrix -> $NET_OUT/matrix.json" || say "done already: 02-net-matrix"
+    elif [[ "$PLAN" == yes ]]; then
+      echo "to run   02-net-matrix"
+    else
+      say "start 02-net-matrix"; mkdir -p "$NET_OUT"; t0=$SECONDS
+      if "$PYTHON" scripts/net_matrix.py --hosts "$HOSTFILE" --out "$NET_OUT/matrix.json" --label cluster \
+           > "$LOGS/02-net-matrix.out" 2> "$LOGS/02-net-matrix.err"; then
+        say "ok 02-net-matrix"; record 02-net-matrix ok 0 $((SECONDS - t0)) matrix.json
+      else
+        say "FAILED 02-net-matrix; see $LOGS/02-net-matrix.err"; record 02-net-matrix failed $? $((SECONDS - t0)) -
+      fi
+    fi
+  fi
+  net_round "" "$WORLD_SIZES"
+fi
+
+if [[ -n "$NETEM_SETTINGS" ]]; then
+  BIG=0; for p in $WORLD_SIZES; do (( p > BIG && p <= MAX_WORLD )) && BIG=$p; done
+  IFS=';' read -r -a NETEM_LIST <<< "$NETEM_SETTINGS"
+  for setting in "${NETEM_LIST[@]}"; do
+    setting=$(echo "$setting" | sed -e 's/^ *//' -e 's/ *$//'); [[ -z "$setting" ]] && continue
+    tag="-netem-$(echo "$setting" | tr -c 'A-Za-z0-9' '_' | sed -e 's/_*$//')"
+    if [[ "$LAUNCHER" != ssh || -z "${GLOO_SOCKET_IFNAME:-}" ]]; then
+      say "skip 05$tag: needs LAUNCHER=ssh and GLOO_SOCKET_IFNAME"; record "05$tag" skipped - 0 -; continue
+    fi
+    if [[ -f "$NET_OUT/netbench$tag-p$BIG.json" && -f "$NET_OUT/replay$tag-p$BIG.json" ]]; then
+      say "done already: 05$tag"; continue
+    fi
+    [[ "$PLAN" == yes ]] && { echo "to run   05$tag (netem '$setting' on every node, then 03/04 at p=$BIG)"; continue; }
+    ok=yes
+    for (( i = 0; i < BIG; i++ )); do
+      ssh -o BatchMode=yes "${HOSTS[$i]}" "sudo -n true" < /dev/null 2>/dev/null || { ok=no; break; }
+    done
+    if [[ "$ok" != yes ]]; then
+      say "skip 05$tag: password-less sudo is missing on ${HOSTS[$i]}"; record "05$tag" skipped no-sudo 0 -; continue
+    fi
+    say "start 05$tag: netem '$setting' on $GLOO_SOCKET_IFNAME of $BIG nodes (removed by every node after ${NETEM_GUARD}s)"
+    for (( i = 0; i < BIG; i++ )); do
+      ssh -o BatchMode=yes "${HOSTS[$i]}" "sudo -n tc qdisc replace dev '$GLOO_SOCKET_IFNAME' root netem $setting && \
+        (sudo -n sh -c 'sleep $NETEM_GUARD; tc qdisc del dev $GLOO_SOCKET_IFNAME root' > /dev/null 2>&1 &)" < /dev/null \
+        || ok=no
+    done
+    if [[ "$ok" == yes ]]; then
+      net_round "$tag" "$BIG"
+    else
+      say "FAILED 05$tag: netem could not be set on every node"; record "05$tag" failed tc 0 -
+    fi
+    for (( i = 0; i < BIG; i++ )); do
+      ssh -o BatchMode=yes "${HOSTS[$i]}" "sudo -n tc qdisc del dev '$GLOO_SOCKET_IFNAME' root" < /dev/null 2>/dev/null || true
+    done
+    say "removed netem from $BIG nodes"
   done
 fi
 
