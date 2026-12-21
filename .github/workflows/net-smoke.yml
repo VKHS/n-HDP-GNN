@@ -1,0 +1,94 @@
+name: net-smoke
+
+# The network smoke test (scripts/net_smoke.sh) on a GitHub runner: an emulated copy of the testbed's star in network
+# namespaces (scripts/emulate_star.py), and on it ping, every link, incast, the collectives, the traffic replay of the
+# communication study, distributed training with a halo and with n-HDP-GNN, one slow link, a killed rank and a pulled
+# cable. Every check's value and criterion is in the run summary and in the artifact "net-smoke"; the criteria catch
+# what does not work, not differences in speed between machines (docs/NETWORK.md, "Smoke test").
+#
+# It runs on pushes to main that change the networking code, and by hand (Actions tab -> "net-smoke" -> "Run workflow").
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/emulate_star.py"
+      - "scripts/net_*.py"
+      - "scripts/net_smoke.sh"
+      - "nhdp_gnn/net*.py"
+      - "nhdp_gnn/distributed.py"
+      - "nhdp_gnn/halo.py"
+      - ".github/workflows/net-smoke.yml"
+  workflow_dispatch:
+    inputs:
+      nodes:
+        description: "emulated nodes (and ranks)"
+        default: "4"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: net-smoke-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  net-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq iperf3 ethtool iproute2 iputils-ping
+          python -m pip install --upgrade pip
+          pip install "torch<2.16" --index-url https://download.pytorch.org/whl/cpu   # 2.16 removed torch.jit.script, which torch_geometric 2.8 calls on import
+          pip install torch_geometric
+          pip install -e .
+          python -c "import torch, torch_geometric; print('torch', torch.__version__, 'pyg', torch_geometric.__version__)"
+      - uses: actions/cache@v4
+        with:
+          path: data
+          key: datasets-v1-${{ hashFiles('nhdp_gnn/data.py') }}
+          restore-keys: datasets-v1-
+      - name: Machine
+        run: |
+          lscpu | grep -E 'Model name|^CPU\(s\)|Vendor'
+          uname -r
+          echo "bridge-nf-call-iptables: $(cat /proc/sys/net/bridge/bridge-nf-call-iptables 2>/dev/null || echo absent)"
+          sudo iptables -S FORWARD | head -3 || true
+      - name: Let frames between the emulated nodes through the runner's firewall
+        # Where br_netfilter is loaded (Docker loads it), frames between the emulated nodes pass the FORWARD chain,
+        # whose policy Docker sets to DROP: one rule accepts those on the emulated switch, and only those
+        run: sudo iptables -I FORWARD -i nhdpbr -o nhdpbr -j ACCEPT || true
+      - name: Cora
+        run: python -c "from nhdp_gnn.data import load_dataset; d = load_dataset('cora', root='data'); print(d)"
+      - name: Network smoke test
+        env:
+          NODES: ${{ inputs.nodes || '4' }}
+        run: |
+          sudo git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          sudo -E env "PATH=$PATH" PYTHON="$(command -v python)" NODES="$NODES" ./scripts/net_smoke.sh
+      - name: Report in the run summary
+        if: always()
+        run: |
+          if [ -f runs/net/smoke/report.md ]; then cat runs/net/smoke/report.md >> "$GITHUB_STEP_SUMMARY"
+          else echo "The network smoke test wrote no report." >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: net-smoke
+          path: |
+            outputs/net_smoke/minimal.zip
+            outputs/net_smoke/full.zip
+          if-no-files-found: ignore
+          retention-days: 30

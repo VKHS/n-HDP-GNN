@@ -5,6 +5,8 @@ link to one switch, every link shaped to a chosen rate with the real Ethernet fr
     sudo python scripts/emulate_star.py run --world 4 --out-dir runs/net/emulated/p4 -- \\
         python -m nhdp_gnn.netbench --out runs/net/emulated/netbench-p4.json
     sudo python scripts/emulate_star.py status                         # links, shaping, drops per port
+    sudo python scripts/emulate_star.py link --node 3 --rate 100mbit   # one slow link (both directions)
+    sudo python scripts/emulate_star.py link --node 3 --down           # node 3's cable pulled; --up restores it
     sudo python scripts/emulate_star.py down                           # remove everything it made
 
 What it builds (every name starts with ``nhdp``, and nothing else on the machine is touched):
@@ -167,12 +169,24 @@ def up(a) -> dict:
             "tcp": {k: sh(in_ns(0, ["sysctl", "-n", f"net.ipv4.{k}"]), check=False, quiet=True).stdout.strip()
                     for k in ("tcp_congestion_control", "tcp_timestamps", "tcp_sack", "tcp_rmem", "tcp_wmem")},
             "offloads": {"node_side": offloads(inner(0), 0), "switch_side": offloads(outer(0))},
-            "kernel": platform.release(), "cpus": os.cpu_count()}
+            "kernel": platform.release(), "cpus": os.cpu_count(), "bridge_netfilter": bridge_netfilter()}
+    if spec["bridge_netfilter"] == "1":
+        print("note: br_netfilter is loaded with bridge-nf-call-iptables = 1 (Docker does this), so the frames between "
+              "the emulated nodes pass this machine's iptables FORWARD chain; if its policy drops them (Docker sets "
+              "DROP), the nodes cannot reach each other. `sysctl -w net.bridge.bridge-nf-call-iptables=0`, or a "
+              f"rule that accepts -i {BRIDGE} -o {BRIDGE}, lets them through", file=sys.stderr)
     Path(a.state).parent.mkdir(parents=True, exist_ok=True)
     Path(a.state).write_text(json.dumps(spec, indent=1) + "\n")
     print(f"emulated star up: {a.nodes} nodes, {a.rate} links (+{a.overhead} B per frame), delay {a.delay_us} us, "
           f"queue {a.limit} frames per port, bucket {a.burst} frames; state in {a.state}")
     return spec
+
+
+def bridge_netfilter() -> str:
+    """bridge-nf-call-iptables of this machine: "1" when bridged frames pass iptables, "0" when not, "absent" when
+    br_netfilter is not loaded."""
+    path = Path("/proc/sys/net/bridge/bridge-nf-call-iptables")
+    return path.read_text().strip() if path.exists() else "absent"
 
 
 def down(a) -> None:
@@ -257,9 +271,10 @@ def run(a) -> int:
         files += [fo, fe]
         procs.append(subprocess.Popen(full, stdout=fo, stderr=fe, cwd=a.cwd))
     codes = []
+    deadline = t0 + a.timeout if a.timeout > 0 else None           # one limit for the whole run, not per rank
     for p in procs:
         try:
-            codes.append(p.wait(timeout=a.timeout if a.timeout > 0 else None))
+            codes.append(p.wait(timeout=None if deadline is None else max(0.0, deadline - time.time())))
         except subprocess.TimeoutExpired:
             for q in procs:
                 q.kill()
@@ -277,6 +292,34 @@ def run(a) -> int:
     if bad:
         print(f"ranks {bad} failed (exit codes {[codes[r] for r in bad]}); see {out_dir}/rank<r>.err", file=sys.stderr)
         return 1
+    return 0
+
+
+def link(a) -> int:
+    """Change one node's link: both shapers to a new rate (the build's other settings kept), or the switch's end of the
+    cable down or up. The change is recorded in the state file under ``changed_links``."""
+    require_root()
+    if a.node not in existing_nodes():
+        sys.exit(f"node {a.node} is not part of the emulated star")
+    state = Path(a.state)
+    spec = json.loads(state.read_text()) if state.exists() else {}
+    if a.rate:
+        s = argparse.Namespace(rate=a.rate, overhead=spec.get("overhead_bytes", WIRE_OVERHEAD),
+                               burst=spec.get("burst_frames", 32), limit=spec.get("limit_frames", 1000),
+                               mtu=spec.get("mtu", 1500), delay_us=spec.get("delay_us", 0.0))
+        shaper(outer(a.node), s)
+        shaper(inner(a.node), s, node=a.node)
+    if a.down or a.up:
+        sh(["ip", "link", "set", outer(a.node), "down" if a.down else "up"])
+    if spec:
+        entry = spec.setdefault("changed_links", {}).setdefault(str(a.node), {})
+        if a.rate:
+            entry["rate"] = a.rate
+        if a.down or a.up:
+            entry["state"] = "down" if a.down else "up"
+        state.write_text(json.dumps(spec, indent=1) + "\n")
+    what = [f"rate {a.rate}"] * bool(a.rate) + (["down"] if a.down else ["up"] if a.up else [])
+    print(f"node {a.node} ({address(a.node)}): link {', '.join(what) or 'unchanged'}")
     return 0
 
 
@@ -306,6 +349,12 @@ def main(argv=None) -> int:
     r.add_argument("--cwd", default=os.getcwd())
     r.add_argument("--timeout", type=float, default=0, help="seconds, 0 for none")
     r.add_argument("command", nargs=argparse.REMAINDER)
+    k = sub.add_parser("link", help="change one node's link: its rate, or pull its cable (down) and plug it back (up)")
+    k.add_argument("--node", type=int, required=True)
+    k.add_argument("--rate", help="new bit rate of both directions, in tc's units (e.g. 100mbit, 1gbit)")
+    updown = k.add_mutually_exclusive_group()
+    updown.add_argument("--down", action="store_true", help="take the switch's end of the node's link down")
+    updown.add_argument("--up", action="store_true", help="bring it up again")
     a = ap.parse_args(argv)
     if a.cmd == "up":
         up(a)
@@ -313,6 +362,8 @@ def main(argv=None) -> int:
         down(a)
     elif a.cmd == "status":
         status(a)
+    elif a.cmd == "link":
+        return link(a)
     else:
         return run(a)
     return 0
