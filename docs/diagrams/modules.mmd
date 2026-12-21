@@ -18,7 +18,9 @@ python -m nhdp_gnn.report`"):::cli
 verify.py: checks saved outputs`"):::cli
     C6("`scripts/ and examples/
 tables, bundles, smoke, demo`"):::cli
-    C1 ~~~ C2 ~~~ C3 ~~~ C4 ~~~ C5 ~~~ C6
+    C7("`python -m nhdp_gnn.netbench
+python -m nhdp_gnn.netreplay`"):::cli
+    C1 ~~~ C2 ~~~ C3 ~~~ C4 ~~~ C5 ~~~ C6 ~~~ C7
   end
 
   subgraph L4["4  ·  Runners"]
@@ -27,7 +29,9 @@ tables, bundles, smoke, demo`"):::cli
 train.py, distributed.py`"):::torch
     EX("`**Experiment tools**  ·  torch-free
 sweep.py, report.py, artifacts.py`"):::free
-    TR ~~~ EX
+    NM("`**Network measurement**  ·  torch inside the functions
+netbench.py, netreplay.py`"):::free
+    TR ~~~ EX ~~~ NM
   end
 
   subgraph L3["3  ·  Run configuration and saved outputs  ·  torch-free"]
@@ -62,7 +66,10 @@ splits.py`"):::free
     MO("`**Models**  ·  needs PyTorch
 model.py, layers.py
 baselines.py, losses.py`"):::torch
-    SA ~~~ SB ~~~ GM ~~~ DA ~~~ MO
+    NW("`**Network**
+netmodel.py
+netcounters.py`"):::free
+    SA ~~~ SB ~~~ GM ~~~ DA ~~~ MO ~~~ NW
   end
 
   subgraph L0["0  ·  Shared helpers  ·  torch-free"]

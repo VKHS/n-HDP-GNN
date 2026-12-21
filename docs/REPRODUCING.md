@@ -387,8 +387,9 @@ is pushed.
 
 ## Hardware notes
 
-* The platform of Tables 9-12 (14 worker nodes, a master host, a 1 GbE switch), an example addressing plan and the tool
-  that records the real inventory of the machines are in [CLUSTER.md](CLUSTER.md).
+* The platform of Tables 9-12 (14 worker nodes, a master host, a 1 GbE switch), the addressing plan and the tool
+  that records the inventory of the machines are in [CLUSTER.md](CLUSTER.md); the network study in
+  [NETWORK.md](NETWORK.md).
 * `pip install pymetis` enables METIS partitions (otherwise BFS chunks are used).
 * `pip install igraph` makes Louvain fast enough for ogbn-products.
 * `ogb_depth.toml` trains ogbn-products in 16 parts on one node. The distributed

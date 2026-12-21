@@ -1,0 +1,109 @@
+2026-12-21T11:30:25Z emulated campaign: code 7e4f62a; 2 processors; 6.18.44-fc-v3140
+2026-12-21T11:30:25Z emulated star: emulated star up: 2 nodes, 1gbit links (+24 B per frame), delay 0.0 us, queue 1000 frames per port, bucket 8 frames; state in results/net_emulated/star.json
+2026-12-21T11:30:25Z start e0-calibration-b8
+2026-12-21T11:30:36Z ok e0-calibration-b8 in 11s -> results/net_emulated/calibration-b8.json
+2026-12-21T11:30:37Z emulated star: emulated star up: 2 nodes, 1gbit links (+24 B per frame), delay 0.0 us, queue 1000 frames per port, bucket 16 frames; state in results/net_emulated/star.json
+2026-12-21T11:30:37Z start e0-calibration-b16
+2026-12-21T11:30:48Z ok e0-calibration-b16 in 11s -> results/net_emulated/calibration-b16.json
+2026-12-21T11:30:48Z emulated star: emulated star up: 2 nodes, 1gbit links (+24 B per frame), delay 0.0 us, queue 1000 frames per port, bucket 32 frames; state in results/net_emulated/star.json
+2026-12-21T11:30:48Z start e0-calibration-b32
+2026-12-21T11:30:59Z ok e0-calibration-b32 in 11s -> results/net_emulated/calibration-b32.json
+2026-12-21T11:30:59Z emulated star: emulated star up: 2 nodes, 1gbit links (+24 B per frame), delay 0.0 us, queue 1000 frames per port, bucket 64 frames; state in results/net_emulated/star.json
+2026-12-21T11:30:59Z start e0-calibration-b64
+2026-12-21T11:31:11Z ok e0-calibration-b64 in 12s -> results/net_emulated/calibration-b64.json
+2026-12-21T11:31:11Z emulated star: emulated star up: 14 nodes, 1gbit links (+24 B per frame), delay 0.0 us, queue 1000 frames per port, bucket 32 frames; state in results/net_emulated/star.json
+2026-12-21T11:31:11Z start e1-matrix-p14
+2026-12-21T11:33:53Z ok e1-matrix-p14 in 162s -> results/net_emulated/matrix-p14.json
+2026-12-21T11:33:53Z start e3-netbench-p2
+2026-12-21T11:34:48Z ok e3-netbench-p2 in 55s -> results/net_emulated/netbench-p2.json
+2026-12-21T11:34:48Z start e4-netbench-p4
+2026-12-21T11:34:57Z ok e4-netbench-p4 in 9s -> results/net_emulated/netbench-p4.json
+2026-12-21T11:34:57Z start e4-netbench-p8
+2026-12-21T11:35:16Z ok e4-netbench-p8 in 19s -> results/net_emulated/netbench-p8.json
+2026-12-21T11:35:16Z start e4-netbench-p14
+2026-12-21T11:35:45Z ok e4-netbench-p14 in 29s -> results/net_emulated/netbench-p14.json
+2026-12-21T11:35:45Z start e5-traffic
+2026-12-21T11:37:51Z ok e5-traffic in 126s -> results/net_traffic/traffic.json
+2026-12-21T11:37:51Z start e6-replay-p2
+2026-12-21T11:38:27Z ok e6-replay-p2 in 36s -> results/net_emulated/replay-p2.json
+2026-12-21T11:38:27Z start e6-replay-p4
+2026-12-21T11:39:43Z ok e6-replay-p4 in 76s -> results/net_emulated/replay-p4.json
+2026-12-21T11:39:43Z start e6-replay-p8
+2026-12-21T11:42:12Z ok e6-replay-p8 in 149s -> results/net_emulated/replay-p8.json
+2026-12-21T11:42:12Z start e6-replay-p14
+2026-12-21T11:46:06Z ok e6-replay-p14 in 234s -> results/net_emulated/replay-p14.json
+2026-12-21T11:46:06Z start e7-connections
+2026-12-21T11:46:46Z ok e7-connections in 40s -> results/net_emulated/connections-p14.json
+2026-12-21T11:46:47Z emulated star: emulated star up: 14 nodes, 1gbit links (+24 B per frame), delay 0.0 us, queue 16 frames per port, bucket 32 frames; state in results/net_emulated/star.json
+2026-12-21T11:46:47Z start e2-incast-limit16
+2026-12-21T11:46:54Z ok e2-incast-limit16 in 7s -> results/net_emulated/incast-limit16.json
+2026-12-21T11:46:55Z emulated star: emulated star up: 14 nodes, 1gbit links (+24 B per frame), delay 0.0 us, queue 64 frames per port, bucket 32 frames; state in results/net_emulated/star.json
+2026-12-21T11:46:55Z start e2-incast-limit64
+2026-12-21T11:47:01Z ok e2-incast-limit64 in 6s -> results/net_emulated/incast-limit64.json
+2026-12-21T11:47:02Z emulated star: emulated star up: 14 nodes, 1gbit links (+24 B per frame), delay 0.0 us, queue 256 frames per port, bucket 32 frames; state in results/net_emulated/star.json
+2026-12-21T11:47:02Z start e2-incast-limit256
+2026-12-21T11:47:07Z ok e2-incast-limit256 in 5s -> results/net_emulated/incast-limit256.json
+2026-12-21T11:47:08Z start e9-outputs
+wrote outputs/emulated/minimal.zip: 29 files
+wrote outputs/emulated/full.zip: 220 files
+2026-12-21T11:47:08Z emulated campaign finished: 0 step(s) failed at their last attempt (logs/emulated/steps.tsv)
+2026-12-21T13:02:05Z emulated campaign: code 87bface; 2 processors; 6.18.44-fc-v3140
+2026-12-21T13:02:06Z emulated star p14: emulated star up: 14 nodes, 1gbit links (+24 B per frame), delay 0.0 us, queue 1000 frames per port, bucket 32 frames; state in results/net_emulated/star.json
+2026-12-21T13:02:06Z start e1-matrix-p14
+2026-12-21T13:04:47Z ok e1-matrix-p14 in 161s -> results/net_emulated/matrix-p14.json
+2026-12-21T13:04:47Z done already: e3-netbench-p2 (results/net_emulated/netbench-p2.json)
+2026-12-21T13:04:47Z done already: e4-netbench-p4 (results/net_emulated/netbench-p4.json)
+2026-12-21T13:04:47Z done already: e4-netbench-p8 (results/net_emulated/netbench-p8.json)
+2026-12-21T13:04:47Z done already: e4-netbench-p14 (results/net_emulated/netbench-p14.json)
+2026-12-21T13:04:47Z done already: e5-traffic (results/net_traffic/traffic.json)
+2026-12-21T13:04:47Z done already: e6-replay-p2 (results/net_emulated/replay-p2.json)
+2026-12-21T13:04:47Z done already: e6-replay-p4 (results/net_emulated/replay-p4.json)
+2026-12-21T13:04:47Z done already: e6-replay-p8 (results/net_emulated/replay-p8.json)
+2026-12-21T13:04:47Z done already: e6-replay-p14 (results/net_emulated/replay-p14.json)
+2026-12-21T13:04:47Z done already: e7-connections (results/net_emulated/connections-p14.json)
+2026-12-21T13:04:48Z emulated star p14-limit16: emulated star up: 14 nodes, 1gbit links (+24 B per frame), delay 0.0 us, queue 16 frames per port, bucket 32 frames; state in results/net_emulated/star.json
+2026-12-21T13:04:48Z start e2-incast-limit16
+2026-12-21T13:04:57Z ok e2-incast-limit16 in 9s -> results/net_emulated/incast-limit16.json
+2026-12-21T13:04:58Z emulated star p14-limit64: emulated star up: 14 nodes, 1gbit links (+24 B per frame), delay 0.0 us, queue 64 frames per port, bucket 32 frames; state in results/net_emulated/star.json
+2026-12-21T13:04:58Z start e2-incast-limit64
+2026-12-21T13:05:09Z ok e2-incast-limit64 in 11s -> results/net_emulated/incast-limit64.json
+2026-12-21T13:05:10Z emulated star p14-limit256: emulated star up: 14 nodes, 1gbit links (+24 B per frame), delay 0.0 us, queue 256 frames per port, bucket 32 frames; state in results/net_emulated/star.json
+2026-12-21T13:05:10Z start e2-incast-limit256
+2026-12-21T13:05:19Z ok e2-incast-limit256 in 9s -> results/net_emulated/incast-limit256.json
+2026-12-21T13:05:20Z emulated star p14-limit1000: emulated star up: 14 nodes, 1gbit links (+24 B per frame), delay 0.0 us, queue 1000 frames per port, bucket 32 frames; state in results/net_emulated/star.json
+2026-12-21T13:05:20Z start e2-incast-limit1000
+2026-12-21T13:05:29Z ok e2-incast-limit1000 in 9s -> results/net_emulated/incast-limit1000.json
+2026-12-21T13:05:30Z start e9-outputs
+wrote outputs/emulated/minimal.zip: 26 files
+wrote outputs/emulated/full.zip: 41 files
+2026-12-21T13:05:30Z emulated campaign finished: 0 step(s) failed at their last attempt (logs/emulated/steps.tsv)
+2026-12-21T13:08:11Z emulated campaign: code 6877b25; 2 processors; 6.18.44-fc-v3140
+2026-12-21T13:08:11Z emulated star p14: emulated star up: 14 nodes, 1gbit links (+24 B per frame), delay 0.0 us, queue 1000 frames per port, bucket 32 frames; state in results/net_emulated/star.json
+2026-12-21T13:08:11Z start e1-matrix-p14
+2026-12-21T13:10:52Z ok e1-matrix-p14 in 161s -> results/net_emulated/matrix-p14.json
+2026-12-21T13:10:52Z done already: e3-netbench-p2 (results/net_emulated/netbench-p2.json)
+2026-12-21T13:10:52Z done already: e4-netbench-p4 (results/net_emulated/netbench-p4.json)
+2026-12-21T13:10:52Z done already: e4-netbench-p8 (results/net_emulated/netbench-p8.json)
+2026-12-21T13:10:52Z done already: e4-netbench-p14 (results/net_emulated/netbench-p14.json)
+2026-12-21T13:10:52Z done already: e5-traffic (results/net_traffic/traffic.json)
+2026-12-21T13:10:52Z done already: e6-replay-p2 (results/net_emulated/replay-p2.json)
+2026-12-21T13:10:52Z done already: e6-replay-p4 (results/net_emulated/replay-p4.json)
+2026-12-21T13:10:52Z done already: e6-replay-p8 (results/net_emulated/replay-p8.json)
+2026-12-21T13:10:52Z done already: e6-replay-p14 (results/net_emulated/replay-p14.json)
+2026-12-21T13:10:52Z done already: e7-connections (results/net_emulated/connections-p14.json)
+2026-12-21T13:10:53Z emulated star p14-limit16: emulated star up: 14 nodes, 1gbit links (+24 B per frame), delay 0.0 us, queue 16 frames per port, bucket 32 frames; state in results/net_emulated/star.json
+2026-12-21T13:10:53Z start e2-incast-limit16
+2026-12-21T13:11:02Z ok e2-incast-limit16 in 9s -> results/net_emulated/incast-limit16.json
+2026-12-21T13:11:03Z emulated star p14-limit64: emulated star up: 14 nodes, 1gbit links (+24 B per frame), delay 0.0 us, queue 64 frames per port, bucket 32 frames; state in results/net_emulated/star.json
+2026-12-21T13:11:03Z start e2-incast-limit64
+2026-12-21T13:11:12Z ok e2-incast-limit64 in 9s -> results/net_emulated/incast-limit64.json
+2026-12-21T13:11:13Z emulated star p14-limit256: emulated star up: 14 nodes, 1gbit links (+24 B per frame), delay 0.0 us, queue 256 frames per port, bucket 32 frames; state in results/net_emulated/star.json
+2026-12-21T13:11:13Z start e2-incast-limit256
+2026-12-21T13:11:22Z ok e2-incast-limit256 in 9s -> results/net_emulated/incast-limit256.json
+2026-12-21T13:11:23Z emulated star p14-limit1000: emulated star up: 14 nodes, 1gbit links (+24 B per frame), delay 0.0 us, queue 1000 frames per port, bucket 32 frames; state in results/net_emulated/star.json
+2026-12-21T13:11:23Z start e2-incast-limit1000
+2026-12-21T13:11:32Z ok e2-incast-limit1000 in 9s -> results/net_emulated/incast-limit1000.json
+2026-12-21T13:11:32Z start e9-outputs
+wrote outputs/emulated/minimal.zip: 26 files
+wrote outputs/emulated/full.zip: 41 files
+2026-12-21T13:11:32Z emulated campaign finished: 0 step(s) failed at their last attempt (logs/emulated/steps.tsv)

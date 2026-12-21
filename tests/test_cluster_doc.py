@@ -1,8 +1,8 @@
-"""docs/CLUSTER.md and its diagrams: the example addressing plan is one rule applied consistently everywhere,
-nothing in the article-only diagram looks like an address, and the files the page names exist.
+"""docs/CLUSTER.md and its diagrams: the addressing plan is one rule applied consistently everywhere, nothing in the
+article-only diagram looks like an address, and the files the page names exist.
 
-The addresses are an example (the article gives none); these tests keep the table, the diagram, the hosts file and
-the configuration snippets from drifting apart, and keep the example labelled as one.
+The repository assigns the addresses (the article gives none); these tests keep the table, the diagram, the hosts
+file, the configuration snippets and the emulated star from drifting apart.
 """
 import importlib.util
 import ipaddress
@@ -40,12 +40,16 @@ def test_the_example_table_follows_one_rule():
     assert all(a not in (SUBNET.network_address, SUBNET.broadcast_address) for a in addresses)
 
 
-def test_the_page_says_the_addresses_are_an_example():
-    assert "## 5. A reference addressing plan (example values)" in DOC
-    assert "**These are example values, not the addresses of the original cluster.**" in DOC
+def test_the_page_assigns_the_plan_and_the_emulated_star_follows_it():
+    assert "## 5. The addressing plan" in DOC
+    assert "The repository assigns the master and the 14 workers internal addresses" in re.sub(r"\s+", " ", DOC)
     assert "gives no HP model numbers, CPU model, memory size, host names or IP" in re.sub(r"\s+", " ", DOC.replace("> ", ""))
-    assert "Example addressing plan, not the addresses of the original cluster" in (
-        ROOT / "docs" / "diagrams" / "addressing.mmd").read_text()
+    assert "The addressing plan of this repository" in (ROOT / "docs" / "diagrams" / "addressing.mmd").read_text()
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from emulate_star import address
+
+    workers = example_table()[1:]
+    assert [address(r) for r in range(14)] == [a for *_, a in workers]
 
 
 def test_the_not_stated_table_lists_what_the_article_leaves_out():

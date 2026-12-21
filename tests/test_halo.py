@@ -138,6 +138,11 @@ def test_a_distributed_run_with_a_halo_counts_its_bytes_exactly(tmp_path, model)
     assert results["halo"]["key"] != results["drop"]["key"]
     for s in (halo, drop):
         assert len(s["peak_rss_mb"]["per_rank"]) == 2 and s["peak_rss_mb"]["max"] > 0
+        w = s["wire"]
+        assert w["steps"] == 3 and len(w["per_rank"]) == 2 and w["ranks_per_counter_group"] == 2
+        if w["interface"] and "tx_bytes" in w["per_rank"][0]:     # Linux: both ranks share loopback's counters
+            # every rank's payload went through the shared interface during the three steps
+            assert w["per_rank"][0]["tx_bytes"] >= 3 * s["bytes_per_step_sent_per_rank"]
 
 
 def test_the_default_keeps_the_keys_of_earlier_configurations():

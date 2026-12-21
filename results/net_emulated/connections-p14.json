@@ -1,0 +1,20 @@
+{
+ "nodes": 14,
+ "max_established_tcp_per_node": [
+  41,
+  27,
+  27,
+  27,
+  27,
+  27,
+  27,
+  27,
+  27,
+  27,
+  27,
+  27,
+  27,
+  27
+ ],
+ "note": "sampled every 0.5 s with `ss -Htn state established` in each node's namespace during a replay"
+}

@@ -1,0 +1,40 @@
+flowchart TB
+  classDef app fill:#e2f3e9,stroke:#1f8a55,color:#0b0b0b
+  classDef lib fill:#e7f0fb,stroke:#2a78d6,color:#0b0b0b
+  classDef os fill:#fdf1d6,stroke:#c98a00,color:#0b0b0b
+  classDef wire fill:#efe9f7,stroke:#7a5bb5,color:#0b0b0b
+  classDef sw fill:#f1f0ec,stroke:#8a8985,color:#0b0b0b
+
+  subgraph RANK["One rank, one node: what a message passes through on its way out"]
+    direction TB
+    APP("`**This repository**
+gradient bucket, float32: one all-reduce per step (DDP)
+halo rows, float32: one exchange per layer after the first
+stage B statistics, float64: five all-reduces per n-HDP iteration`"):::app
+    PG("`**torch.distributed, gloo backend**
+default group: gradients, stage B, evaluation counts
+the halo's own group; rendezvous through a key-value
+store on rank 0, port 29500`"):::lib
+    GLOO("`**Gloo**
+all-reduce: a ring, rank r sends to rank r−1, 2(p−1) steps,
+2(p−1)/p of the buffer out of every rank
+one TCP connection per pair of ranks and group,
+TCP_NODELAY on every one`"):::lib
+    TCP("`**Linux TCP**
+CUBIC (Ubuntu's default), timestamps on:
+1448 bytes of data per segment
+an acknowledgement about every second segment`"):::os
+    IP("`**IPv4**: 20-byte header, packets of 1500 bytes (MTU)`"):::os
+    ETH("`**Ethernet, 1000BASE-T**
+14-byte header and 4-byte check sequence around the packet;
+8 bytes of preamble and 12 of inter-frame gap on the cable:
+1538 byte times per full frame, 1448 of them data
+= 941.5 Mbit/s of data at most, 8.497 ns per byte`"):::wire
+    APP --> PG --> GLOO --> TCP --> IP --> ETH
+  end
+
+  SW("`**24-port Gigabit Ethernet switch**
+one full-duplex port per node: 1 Gbit/s in and
+1 Gbit/s out at once; a frame is received whole,
+then sent on (store and forward)`"):::sw
+  ETH === SW

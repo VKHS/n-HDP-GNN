@@ -1,0 +1,235 @@
+{
+ "world": 2,
+ "command": "python -m nhdp_gnn.netbench --out results/net_emulated/netbench-p2.json --label 'emulated 1 Gbit/s star'",
+ "exit_codes": [
+  0,
+  0
+ ],
+ "seconds": 55.40458607673645,
+ "delta": {
+  "0": {
+   "node_to_switch": {
+    "bytes": 3086410786,
+    "packets": 2303856,
+    "dropped": 31,
+    "overlimits": 719935,
+    "requeues": 0
+   },
+   "switch_to_node": {
+    "bytes": 2260523994,
+    "packets": 1769386,
+    "dropped": 0,
+    "overlimits": 1088016,
+    "requeues": 0
+   }
+  },
+  "1": {
+   "node_to_switch": {
+    "bytes": 2218448952,
+    "packets": 1769386,
+    "dropped": 0,
+    "overlimits": 548389,
+    "requeues": 0
+   },
+   "switch_to_node": {
+    "bytes": 3143520052,
+    "packets": 2303856,
+    "dropped": 0,
+    "overlimits": 1663980,
+    "requeues": 0
+   }
+  },
+  "2": {
+   "node_to_switch": {
+    "bytes": 0,
+    "packets": 0,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   },
+   "switch_to_node": {
+    "bytes": 0,
+    "packets": 0,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   }
+  },
+  "3": {
+   "node_to_switch": {
+    "bytes": 0,
+    "packets": 0,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   },
+   "switch_to_node": {
+    "bytes": 0,
+    "packets": 0,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   }
+  },
+  "4": {
+   "node_to_switch": {
+    "bytes": 0,
+    "packets": 0,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   },
+   "switch_to_node": {
+    "bytes": 0,
+    "packets": 0,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   }
+  },
+  "5": {
+   "node_to_switch": {
+    "bytes": 0,
+    "packets": 0,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   },
+   "switch_to_node": {
+    "bytes": 0,
+    "packets": 0,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   }
+  },
+  "6": {
+   "node_to_switch": {
+    "bytes": 0,
+    "packets": 0,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   },
+   "switch_to_node": {
+    "bytes": 0,
+    "packets": 0,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   }
+  },
+  "7": {
+   "node_to_switch": {
+    "bytes": 0,
+    "packets": 0,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   },
+   "switch_to_node": {
+    "bytes": 0,
+    "packets": 0,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   }
+  },
+  "8": {
+   "node_to_switch": {
+    "bytes": 0,
+    "packets": 0,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   },
+   "switch_to_node": {
+    "bytes": 0,
+    "packets": 0,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   }
+  },
+  "9": {
+   "node_to_switch": {
+    "bytes": 0,
+    "packets": 0,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   },
+   "switch_to_node": {
+    "bytes": 0,
+    "packets": 0,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   }
+  },
+  "10": {
+   "node_to_switch": {
+    "bytes": 0,
+    "packets": 0,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   },
+   "switch_to_node": {
+    "bytes": 0,
+    "packets": 0,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   }
+  },
+  "11": {
+   "node_to_switch": {
+    "bytes": 0,
+    "packets": 0,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   },
+   "switch_to_node": {
+    "bytes": 0,
+    "packets": 0,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   }
+  },
+  "12": {
+   "node_to_switch": {
+    "bytes": 0,
+    "packets": 0,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   },
+   "switch_to_node": {
+    "bytes": 0,
+    "packets": 0,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   }
+  },
+  "13": {
+   "node_to_switch": {
+    "bytes": 0,
+    "packets": 0,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   },
+   "switch_to_node": {
+    "bytes": 0,
+    "packets": 0,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   }
+  }
+ }
+}

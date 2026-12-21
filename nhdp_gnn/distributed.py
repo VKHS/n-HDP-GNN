@@ -28,7 +28,11 @@ step (all-reduce payload and the ring-all-reduce wire estimate 2(p-1)/p x payloa
 all-reduce wall time per step (launch to completion; it overlaps backward, so
 Comms% is an upper bound of exposed communication), and the partition's
 cross-partition edge ratio rho and super-graph edge reduction r_E; with a halo, the
-bytes each rank sends for it per step; and the peak resident memory of every rank.
+bytes each rank sends for it per step; the peak resident memory of every rank; and,
+per rank, what its network interface and TCP stack counted during training (evaluations
+included): bytes and packets sent and received, segments retransmitted, retransmission
+timeouts (``systems.wire``, ``nhdp_gnn.netcounters``; ranks that share a machine share
+its counters, which ``ranks_per_counter_group`` tells).
 The Louvain auxiliary loss is disabled here because community ids are local to
 each part.
 """
@@ -51,6 +55,7 @@ from .config import RunConfig, config_from_dict, parse_args
 from .data import load_dataset
 from .halo import HALO_MODELS, attach_halo, build_halo_batch
 from .losses import supervised_loss
+from .netcounters import counter_group, delta, interface_for, snapshot
 from .pipeline import build_batches, compute_partition, run_stages
 from .splits import split_for
 from .train import build_model, class_weights, has_batchnorm, part_statistics, score
@@ -181,6 +186,8 @@ def worker(cfg: RunConfig) -> dict | None:
     best_val, best_epoch, best_state = -np.inf, 0, None
     step_times, comm_times, comm_bytes, curves = [], [], [], []
     halo_bytes, halo_times = [], []
+    iface = interface_for()
+    wire_start = snapshot(iface)
     for epoch in range(1, cfg.epochs + 1):
         ddp.train()
         comm.reset()
@@ -212,6 +219,7 @@ def worker(cfg: RunConfig) -> dict | None:
             elif epoch - best_epoch >= cfg.patience:
                 break
 
+    wire = delta(wire_start, snapshot(iface))
     if best_state is not None:
         ddp.module.load_state_dict(best_state)
     val = _global_score(ddp.module, batch, y_np, val_mask, data.multilabel)
@@ -232,6 +240,8 @@ def worker(cfg: RunConfig) -> dict | None:
                       "exchanges_per_step": len(model.convs) - 1 if halo_bytes else 0}
     peaks = [None] * world
     dist.all_gather_object(peaks, peak_rss_mb())                    # every rank's peak resident memory
+    wires = [None] * world
+    dist.all_gather_object(wires, {**wire, "group": counter_group()})
     if rank != 0:
         return None
     result = {
@@ -252,6 +262,9 @@ def worker(cfg: RunConfig) -> dict | None:
             "bytes_per_step_sent_per_rank": payload * 2.0 * (world - 1) / world
             + (halo_stats["bytes_per_step_sent_mean"] if halo_stats else 0.0),
             "peak_rss_mb": {"per_rank": peaks, "max": max(peaks), "sum": float(sum(peaks))},
+            "wire": {"interface": iface, "steps": len(step_times),
+                     "ranks_per_counter_group": max(sum(1 for v in wires if v["group"] == w["group"]) for w in wires),
+                     "per_rank": [{k: v for k, v in w.items() if k != "group"} for w in wires]},
         },
         "stages": stages.diagnostics, "curves": curves,
     }

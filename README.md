@@ -18,7 +18,7 @@ CPU clusters.
 <p align="center"><sub>The cluster on which the article's distributed experiments ran: 14 HP mini desktops wired to one switch, and a tower.<br>What is in the photo and how a training run uses it: <b>The 14-node testbed</b>, below.</sub></p>
 
 **Contents:** [Pipeline](#pipeline) · [The statistical model](#the-statistical-model) ·
-[The 14-node testbed](#the-14-node-testbed) · [Install](#install) ·
+[The 14-node testbed](#the-14-node-testbed) · [The network](#the-network) · [Install](#install) ·
 [Quick start](#quick-start) · [Smoke check and demo](#smoke-check-and-demo) · [Reproducing the article](#reproducing-the-article) ·
 [Results and artifacts](#results-and-artifacts) · [Tests](#tests) · [Citation](#citation)
 
@@ -336,9 +336,9 @@ numbers of this repository's launcher:
 `scripts/launch_cluster.sh` runs on the master. For each world size p (1, 2, 4, 8 and 14 by default) it starts one
 `torchrun` over ssh on each of the first p hosts of the hosts file; the first host is rank 0 and the rendezvous
 point, on port 29500, and gloo then opens TCP connections between every pair of ranks. Each world size is a run of
-its own, so the scaling study is five runs, one after another. An example addressing plan for a cluster of this
-shape (example values, not the original addresses), the node preparation and the checks to run before the long
-runs are in [docs/CLUSTER.md](docs/CLUSTER.md#5-a-reference-addressing-plan-example-values).
+its own, so the scaling study is five runs, one after another. The addressing plan (the 14 workers `nhdp-w01` to
+`nhdp-w14` at `192.168.100.11` to `.24`, the master at `.10`), the node preparation and the checks to run before the
+long runs are in [docs/CLUSTER.md](docs/CLUSTER.md#5-the-addressing-plan).
 
 ### What a run sends through the switch
 
@@ -350,8 +350,9 @@ After that the ranks exchange statistics and gradients, never node features or e
 ![What the p ranks send each other through the switch, and how often](docs/diagrams/traffic.svg)
 
 - **Stage B**, the nested-HDP inference, runs on every rank over its own nodes. Once per iteration the ranks
-  all-reduce the global sufficient statistics, the stick counts and the Normal-Gamma moments of the atoms: a few
-  kilobytes, whatever the number of nodes. Every rank therefore sees the same global atoms while it updates the
+  all-reduce the global sufficient statistics, the stick counts and the Normal-Gamma moments of the atoms: 33,792
+  bytes at the default truncation (K = 64 atoms, d = 32), plus the 8-byte ELBO, in five all-reduces, whatever the
+  number of nodes. Every rank therefore sees the same global atoms while it updates the
   responsibilities π of its own nodes only.
 - **Stage C** is data-parallel training. Each rank runs the forward and the backward pass on its own part, and
   DistributedDataParallel all-reduces the gradients in buckets. The payload is one float32 per model parameter, so it
@@ -419,6 +420,9 @@ configurations set `threads = 6`); the Intel UHD Graphics 630 is not used by tha
   the share of the step spent in communication (Comms%), bytes per step (measured payload and ring estimate), ρ and
   the super-graph edge reduction r_E. `python -m nhdp_gnn.report runs/hpc --scaling` turns them into speed-up S(p)
   and efficiency E(p).
+- The network itself has been counted, emulated and modelled, not measured on these machines
+  ([The network](#the-network), below); steps 02-05 of `scripts/cluster_campaign.sh` measure it there, and every
+  distributed run records what each rank's interface counted.
 - Before timed runs: record the inventory of the machines (below), run the cluster check of
   [docs/CLUSTER.md](docs/CLUSTER.md#7-checking-the-cluster-before-the-long-runs), and keep the switch to yourself, as
   the article does, so that every timing can be tied to the machines and the network that produced it.
@@ -438,15 +442,59 @@ torchrun --nnodes 14 --nproc-per-node 1 --rdzv-backend c10d --rdzv-endpoint MAST
 HOSTFILE=hosts.txt scripts/launch_cluster.sh configs/hpc_products.toml
 python -m nhdp_gnn.report runs/hpc --scaling      # S(p), E(p), Comms%, bytes/step
 
-# or the whole campaign in one resumable file: inventory, cluster check, every scaling run, two zip files
-HOSTFILE=hosts.txt scripts/cluster_campaign.sh    # follow it with: tail -f logs/campaign.out
+# or the whole campaign in one resumable file: inventory, cluster check, the network (docs/NETWORK.md),
+# every scaling run, two zip files
+HOSTFILE=hosts.txt GLOO_SOCKET_IFNAME=eno1 scripts/cluster_campaign.sh    # follow it: tail -f logs/campaign.out
 python scripts/campaign_outputs.py ingest outputs/minimal.zip   # tables in results/cluster_campaign/
 ```
 
 [docs/CLUSTER.md](docs/CLUSTER.md) gives everything the article states about the platform and what it leaves out,
-the example addressing plan, the preparation of the nodes, the checks to run before the long runs and the commands
+the addressing plan, the preparation of the nodes, the checks to run before the long runs and the commands
 for Tables 9-12. `scripts/make_testbed_figures.py` draws the two figures of this section from the photo and from
 the measured partition study.
+
+## The network
+
+The 14 desktops talk through one Gigabit Ethernet switch. [docs/NETWORK.md](docs/NETWORK.md) treats that network as
+a system: what a training step puts on the wire, what the wire adds to every message, what the collectives cost, and
+what the network allows the testbed. Its numbers are of three kinds, and each says which: **counted** from the code
+and the partitions, **emulated** on a copy of the star built on one machine (`scripts/emulate_star.py`: 14 network
+namespaces with the addresses of the plan, on 1 Gbit/s links with Ethernet's framing overhead, one bridge as the
+switch), and **projected** with the latency-bandwidth model. None was measured on the desktops; steps 02-05 of
+`scripts/cluster_campaign.sh` measure them there.
+
+![Bytes per training step between every pair of 14 ranks under three ways of splitting, the busiest port per step on every graph, and the share of the other ranks each rank exchanges halo rows with](docs/images/net_traffic.png)
+
+*Counted: bytes per training step between every pair of 14 ranks for GCN on Computers under three ways of splitting
+the graph (a-c); the busiest port per step on every graph, with the cut edges dropped or the halo exchanged (d);
+the share of the other ranks with which each rank exchanges halo rows (e).*
+
+- **What a step sends** (counted, and checked against all 1,617 runs of the communication study, with no
+  mismatch). With the cut edges dropped, as n-HDP-GNN does, a step makes one gradient all-reduce: 129,036 to
+  1,053,208 bytes per model, whatever the size of the graph. With a halo the busiest port carries up to 13.7 times
+  as much (GCN on Computers, random split), and the exchange becomes nearly an all-to-all: under a random split
+  every rank sends rows to all 13 others.
+- **What gloo does** (emulated, read from the bytes on every rank's wire and from its sockets): its all-reduce is a
+  ring that sends 2(p−1)/p of the buffer from every rank; its broadcast is a binomial tree whose root sends
+  ⌈log₂ p⌉ copies. At 14 ranks rank 0 holds 41 TCP connections and every other rank 27.
+- **What the wire adds** (counted): a full frame carries 1448 data bytes in 1538 byte times, 941.5 Mbit/s of data at
+  most. Small messages pay more: stage B's five all-reduces cost 2.46 wire byte times per data byte on the emulated
+  star.
+- **What the network allows** (projected, below): with the cut edges dropped, the network leaves room for 14 ranks
+  on PubMed, Photo and Computers, not on Cora and CiteSeer; with a halo under a random split, on no graph.
+- **Stage B** makes five all-reduces per n-HDP iteration where one packed buffer would carry the same 33,800 bytes:
+  12.2 ms against 2.87 ms per iteration at 14 ranks (projected, 90 µs per message), and 7.60 ms against 0.49 ms
+  between two emulated nodes.
+
+![The speed-up that the network allows at 2 to 14 ranks, for n-HDP-GNN with the cut edges dropped and for GCN with a halo under METIS and under a random split](docs/images/net_ceiling.png)
+
+*Projected: the one-process step time of the communication study's reference runs over the network time of one
+step at 1 Gbit/s, for 2 to 14 ranks; solid with the bytes alone, dashed with a start-up of 90 µs per message, the
+emulated pair's. Where a curve falls below the dotted line, the network alone keeps the run from a linear speed-up.*
+
+The emulated star stands for the testbed in what it counts (bytes, packets, connections, retransmissions) and in
+the times of one link between two nodes; with 14 ranks on its two processors its times are the processors', so
+[docs/NETWORK.md](docs/NETWORK.md#6-the-emulated-star) quotes none beyond two ranks.
 
 ## Install
 

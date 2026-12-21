@@ -4,9 +4,9 @@ flowchart TB
   classDef node fill:#e2f3e9,stroke:#1f8a55,color:#0b0b0b
   classDef note fill:#fcfcfb,stroke:#8a8985,color:#0b0b0b,stroke-dasharray: 4 3
 
-  EX("`**Example addressing plan, not the addresses of the original cluster**
-the article gives none; replace this with the values that
-scripts/cluster_inventory.py records on the real machines`"):::note
+  EX("`**The addressing plan of this repository**
+internal addresses, one flat private subnet; the emulated star
+of scripts/emulate_star.py gives its nodes the same ones`"):::note
 
   MA("`**nhdp-master**  ·  192.168.100.10
 launcher: runs scripts/launch_cluster.sh and ssh to every host

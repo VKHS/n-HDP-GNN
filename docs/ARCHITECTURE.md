@@ -63,9 +63,8 @@ multi-node tables, from the cluster.
 The article's platform is 14 worker nodes behind a 24-port Gigabit Ethernet switch and a master and launcher host.
 The first diagram carries only what the article states; the second is one run of `nhdp_gnn.distributed`: rank 0 loads
 the data and broadcasts the edge cut, every rank runs the stages on its own part, the global statistics and the
-gradients are all-reduced, and rank 0 writes the result. [CLUSTER.md](CLUSTER.md) has the details, an example
-addressing plan (marked as an example, because the article gives no addresses) and the tool that records the real
-inventory of the machines.
+gradients are all-reduced, and rank 0 writes the result. [CLUSTER.md](CLUSTER.md) has the details, the addressing
+plan and the tool that records the inventory of the machines; [NETWORK.md](NETWORK.md) the network study.
 
 ## 6. How the repository is checked
 

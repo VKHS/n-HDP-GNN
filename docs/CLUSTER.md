@@ -2,14 +2,15 @@
 
 The distributed experiments of the article (Tables 9-12) ran on a small CPU cluster: 14 HP ProDesk desktop
 machines as workers, one tower host as master and launcher, and a 24-port Gigabit Ethernet switch. This page
-collects what the article says about that platform, what it leaves out, a reference setup for building a cluster
-of the same shape, and the tool that records the real inventory from the real machines.
+collects what the article says about that platform, what it leaves out, the setup this repository uses for a cluster
+of that shape (addresses, names, configuration files), and the tool that records the inventory from the machines.
+[NETWORK.md](NETWORK.md) treats the network itself: what a run sends, what it costs and how to measure it.
 
 > **What is and is not known.** The article gives no HP model numbers, CPU model, memory size, host names or IP
 > addresses, and nothing in this repository was measured on the original machines. Section 1 is what the article
-> states. The addresses, names and configuration files of section 5 are an **example** for building a cluster of
-> this shape, so that the launcher, the scripts and this page agree with one another; they are not the original
-> addresses. Section 8 is the tool that replaces the example by what the machines themselves report.
+> states. Section 5 assigns the cluster's internal addresses and names, one flat private subnet, so that the
+> launcher, the scripts, the emulated star of [NETWORK.md](NETWORK.md) and this page agree with one another.
+> Section 8 is the tool that records what the machines themselves report.
 
 ## 1. What the article states
 
@@ -39,7 +40,7 @@ collector of section 8 records what a machine can report about itself; the rest 
 | CPU model and clock, memory, storage, network adapter of a worker | not stated, not recorded |
 | Make, model, CPU and memory of the tower host; whether its GPU was used (the environment the article lists is the CPU build of PyTorch) | not stated, not recorded |
 | Make and model of the switch; whether it is managed; the VLAN id; the MTU | not stated, not recorded |
-| Subnet, IP addresses, gateway, host names | not stated, not recorded |
+| Subnet, IP addresses, gateway, host names | not stated; section 5 assigns internal ones |
 | Ubuntu release, kernel, and versions of OpenSSH, PyTorch, PyTorch Geometric, mpi4py, NumPy, SciPy (only Python 3.12 is stated) | not stated, not recorded |
 | Which launcher started the processes (this repository uses `torchrun`), and what mpi4py is used for next to gloo | not stated |
 | Whether the master host also ran a training rank | not stated |
@@ -61,7 +62,7 @@ photo, the traffic of a run and the partition study at 14 machines in more detai
 ![The cluster: master and launcher, switch, 14 worker nodes](diagrams/cluster.svg)
 
 The labels are the article's facts of section 1, plus the rank numbers of this repository's launcher: rank *i* is
-the *i*-th line of the hosts file. No address appears, because the article gives none.
+the *i*-th line of the hosts file. Section 5 gives every host its address and name.
 
 ## 4. How a run uses the machines
 
@@ -83,13 +84,14 @@ hosts of the hosts file, and each runs `torchrun --nnodes p --nproc-per-node 1 -
   between one and four runs in a hundred ended with one process killed by SIGABRT during interpreter shutdown, after
   the result had been written (changelog, `nhdp_gnn.distributed.leave_process`).
 
-## 5. A reference addressing plan (example values)
+## 5. The addressing plan
 
-![Example addressing plan: one flat /24, the master, and 14 workers](diagrams/addressing.svg)
+![The addressing plan: one flat /24, the master, and 14 workers](diagrams/addressing.svg)
 
-**These are example values, not the addresses of the original cluster.** One flat subnet of the private range
+The repository assigns the master and the 14 workers internal addresses in one flat subnet of the private range
 `192.168.0.0/16` (RFC 1918), `192.168.100.0/24`, on the switch alone. The rule is simple enough to check by eye: a
-worker's address ends in `11 + rank`, and its name is `nhdp-w` followed by `rank + 1` in two digits.
+worker's address ends in `11 + rank`, and its name is `nhdp-w` followed by `rank + 1` in two digits. The emulated star
+of [NETWORK.md](NETWORK.md) (`scripts/emulate_star.py`) gives its nodes the same addresses.
 
 | Host | Rank | Name | Address |
 |---|---|---|---|
@@ -118,7 +120,7 @@ Ubuntu Server configures the network with netplan. For worker 01 (rank 0); chang
 shows it) and the address on each node:
 
 ```yaml
-# /etc/netplan/01-nhdp.yaml  (example; sudo chmod 600 it, then sudo netplan apply)
+# /etc/netplan/01-nhdp.yaml  (worker 01; sudo chmod 600 it, then sudo netplan apply)
 network:
   version: 2
   renderer: networkd
@@ -156,8 +158,8 @@ cluster address: `getent hosts "$(hostname)"` must print `192.168.100.1x`, not a
 set-hostname nhdp-w01` sets the name.
 
 `configs/hosts.example.txt` is the matching hosts file for the launcher: one worker per line in rank order, the first
-line being rank 0 and the rendezvous point. Copy it to `hosts.txt` (ignored by git) and replace the names with the
-real ones.
+line being rank 0 and the rendezvous point. Copy it to `hosts.txt` (ignored by git); with the names above in
+`/etc/hosts` it needs no change.
 
 ### The interface gloo uses
 
@@ -230,7 +232,12 @@ The same on every worker, as the article describes it (section 1):
    `configs/cluster_check.toml` is a small planted graph that every rank generates itself (800 nodes, 10 epochs). It
    shows that ssh, the environment, the rendezvous, gloo and the all-reduces work between the machines at the
    world sizes you ask for. It says nothing about accuracy or speed.
-5. Optional, once per PyTorch or Python version: `python scripts/check_distributed_exit.py --world 4 --rounds 25` runs
+5. The network as a whole: `python scripts/net_matrix.py --hosts hosts.txt --tests ping pairs ring incast --out
+   runs/net/matrix.json` measures the round-trip time of every pair, the TCP throughput of every link alone and of
+   all links at once (a ring), and 13 nodes sending to one (incast), with `iperf3` and `ping` over ssh.
+   [docs/NETWORK.md](NETWORK.md) says what each test shows, what the emulated copy of this star gave for it, and
+   which numbers the campaign (`scripts/cluster_campaign.sh`, steps 02-05) records on the testbed.
+6. Optional, once per PyTorch or Python version: `python scripts/check_distributed_exit.py --world 4 --rounds 25` runs
    four local processes again and again and counts the runs in which a process was killed while it exited, for the
    previous exit sequence and for the one the code uses now. On GitHub runners (torch 2.15.0, Python 3.12.16) it was
    32 of 800 runs for the previous sequence and 0 of 400 for the current one; the counts depend on the machine and
@@ -326,6 +333,6 @@ before starting again. Extra arguments are joined with spaces and parsed again b
 
 The diagrams are Mermaid sources in `docs/diagrams/` rendered to SVG; `python scripts/make_diagrams.py` renders
 what changed and `--check` fails if a source and its SVG disagree (a test does the same). `cluster.mmd` carries only
-the facts of section 1. `addressing.mmd` carries the example values of section 5 and says so in its first box.
+the facts of section 1. `addressing.mmd` draws the plan of section 5.
 `traffic.mmd` (what the ranks send each other, and how often) and `worker-node.mmd` (the layers of one worker) are
 drawn from `nhdp_gnn/distributed.py` and the facts of section 1, and are shown in the README.

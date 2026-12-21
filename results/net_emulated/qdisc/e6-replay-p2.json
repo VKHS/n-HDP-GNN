@@ -1,0 +1,235 @@
+{
+ "world": 2,
+ "command": "python -m nhdp_gnn.netreplay --plan-from results/net_traffic/traffic.json --out results/net_emulated/replay-p2.json --steps 30 --counter-steps 3 --label 'emulated 1 Gbit/s star'",
+ "exit_codes": [
+  0,
+  0
+ ],
+ "seconds": 35.409372091293335,
+ "delta": {
+  "0": {
+   "node_to_switch": {
+    "bytes": 2684257374,
+    "packets": 1869432,
+    "dropped": 0,
+    "overlimits": 709554,
+    "requeues": 0
+   },
+   "switch_to_node": {
+    "bytes": 2739858657,
+    "packets": 1865780,
+    "dropped": 0,
+    "overlimits": 814659,
+    "requeues": 0
+   }
+  },
+  "1": {
+   "node_to_switch": {
+    "bytes": 2683905693,
+    "packets": 1865780,
+    "dropped": 0,
+    "overlimits": 683145,
+    "requeues": 0
+   },
+   "switch_to_node": {
+    "bytes": 2740184304,
+    "packets": 1869432,
+    "dropped": 0,
+    "overlimits": 864186,
+    "requeues": 0
+   }
+  },
+  "2": {
+   "node_to_switch": {
+    "bytes": 0,
+    "packets": 0,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   },
+   "switch_to_node": {
+    "bytes": 66,
+    "packets": 1,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   }
+  },
+  "3": {
+   "node_to_switch": {
+    "bytes": 0,
+    "packets": 0,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   },
+   "switch_to_node": {
+    "bytes": 66,
+    "packets": 1,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   }
+  },
+  "4": {
+   "node_to_switch": {
+    "bytes": 0,
+    "packets": 0,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   },
+   "switch_to_node": {
+    "bytes": 66,
+    "packets": 1,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   }
+  },
+  "5": {
+   "node_to_switch": {
+    "bytes": 0,
+    "packets": 0,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   },
+   "switch_to_node": {
+    "bytes": 66,
+    "packets": 1,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   }
+  },
+  "6": {
+   "node_to_switch": {
+    "bytes": 0,
+    "packets": 0,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   },
+   "switch_to_node": {
+    "bytes": 66,
+    "packets": 1,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   }
+  },
+  "7": {
+   "node_to_switch": {
+    "bytes": 0,
+    "packets": 0,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   },
+   "switch_to_node": {
+    "bytes": 66,
+    "packets": 1,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   }
+  },
+  "8": {
+   "node_to_switch": {
+    "bytes": 0,
+    "packets": 0,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   },
+   "switch_to_node": {
+    "bytes": 66,
+    "packets": 1,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   }
+  },
+  "9": {
+   "node_to_switch": {
+    "bytes": 0,
+    "packets": 0,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   },
+   "switch_to_node": {
+    "bytes": 66,
+    "packets": 1,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   }
+  },
+  "10": {
+   "node_to_switch": {
+    "bytes": 0,
+    "packets": 0,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   },
+   "switch_to_node": {
+    "bytes": 66,
+    "packets": 1,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   }
+  },
+  "11": {
+   "node_to_switch": {
+    "bytes": 0,
+    "packets": 0,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   },
+   "switch_to_node": {
+    "bytes": 66,
+    "packets": 1,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   }
+  },
+  "12": {
+   "node_to_switch": {
+    "bytes": 0,
+    "packets": 0,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   },
+   "switch_to_node": {
+    "bytes": 66,
+    "packets": 1,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   }
+  },
+  "13": {
+   "node_to_switch": {
+    "bytes": 0,
+    "packets": 0,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   },
+   "switch_to_node": {
+    "bytes": 66,
+    "packets": 1,
+    "dropped": 0,
+    "overlimits": 0,
+    "requeues": 0
+   }
+  }
+ }
+}

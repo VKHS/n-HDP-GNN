@@ -1,0 +1,55 @@
+{
+ "tool": "scripts/net_matrix.py",
+ "label": "emulated 1 Gbit/s, bucket 16 frames",
+ "nodes": 2,
+ "mode": "emulated",
+ "started": "2026-12-21T11:30:37Z",
+ "launcher": {
+  "python": "3.13.18",
+  "system": "Linux"
+ },
+ "node0": {
+  "iperf3_and_kernel": [
+   "iperf 3.16 (cJSON 1.7.15)",
+   "6.18.44-fc-v3140"
+  ]
+ },
+ "pairs": {
+  "seconds": 5.0,
+  "order": "all",
+  "flows": [
+   {
+    "from": 0,
+    "to": 1,
+    "received_bps": 925358918.7137247,
+    "sent_bps": 931659261.637714,
+    "received_bytes": 578945024,
+    "seconds": 5.00515,
+    "retransmits": 0,
+    "mss": 1448,
+    "congestion": "cubic",
+    "error": null
+   },
+   {
+    "from": 1,
+    "to": 0,
+    "received_bps": 924268109.4347345,
+    "sent_bps": 929560421.714863,
+    "received_bytes": 579207168,
+    "seconds": 5.013326,
+    "retransmits": 0,
+    "mss": 1448,
+    "congestion": "cubic",
+    "error": null
+   }
+  ],
+  "summary": {
+   "n": 2,
+   "min_mbps": 924.2681094347345,
+   "median_mbps": 925.3589187137247,
+   "max_mbps": 925.3589187137247,
+   "sum_mbps": 1849.6270281484592
+  }
+ },
+ "seconds": 11.063592195510864
+}

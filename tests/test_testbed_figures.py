@@ -89,9 +89,14 @@ def test_the_readme_says_which_split_the_cluster_configurations_use():
     assert '(`partition = "metis"`)' in FLAT and "as `auto` would" in FLAT
 
 
-def test_nothing_in_the_section_looks_like_an_address_or_a_model_number():
+def test_no_address_but_the_plans_and_no_model_number_in_the_section():
+    """The article states no addresses; the only ones the section may give are the repository's own plan
+    (docs/CLUSTER.md, section 5), named as such."""
     section = README.split("## The 14-node testbed")[1].split("\n## Install")[0]
-    assert not re.search(r"\b\d{1,3}(?:\.\d{1,3}){3}\b", section), "an IP address in the testbed section"
+    found = re.findall(r"\b\d{1,3}(?:\.\d{1,3}){3}\b", section)
+    assert all(a.startswith("192.168.100.") for a in found), f"an address outside the plan: {found}"
+    if found:
+        assert "The addressing plan (" in section and "docs/CLUSTER.md#5-the-addressing-plan" in section
     assert not re.search(r"ProDesk \d{3}|EliteDesk|\bG\d\b", section), "a model number that nobody recorded"
 
 

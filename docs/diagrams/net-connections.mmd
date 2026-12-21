@@ -1,0 +1,26 @@
+sequenceDiagram
+  participant L as Launcher<br/>nhdp-master · 192.168.100.10
+  participant R0 as Rank 0<br/>nhdp-w01 · 192.168.100.11
+  participant RK as Rank k, 1 ≤ k ≤ p−1<br/>nhdp-w(k+1) · 192.168.100.(11+k)
+
+  rect rgb(241, 240, 236)
+    Note over L,RK: SET-UP, once per run
+    L->>R0: ssh, torchrun --node-rank 0 --master-addr nhdp-w01 --master-port 29500
+    L->>RK: ssh, torchrun --node-rank k, same address and port
+    Note over R0: rank 0 serves the key-value store on port 29500
+    RK->>R0: one TCP connection to the store per rank
+    Note over R0,RK: every rank writes its gloo address into the store and reads the others'
+    R0-->>RK: gloo: one TCP connection per pair of ranks, p(p−1)/2 in all (91 at p = 14),<br/>TCP_NODELAY on each
+    Note over R0,RK: the halo's process group (cut_edges = "halo") opens its own full mesh: 91 more
+  end
+
+  rect rgb(231, 240, 251)
+    Note over L,RK: MEASURED on the emulated star, 14 ranks, during a replay with the halo group:<br/>27 established TCP connections on every rank but rank 0 (13 + 13 + its store connection),<br/>41 on rank 0 (which also holds the 14 store connections' server ends)
+  end
+
+  rect rgb(226, 243, 233)
+    loop every training step
+      RK->>R0: halo: rows to every rank that holds them, then their gradients back
+      R0->>RK: gradient all-reduce: a ring, rank r sends to rank r−1, 2(p−1) steps
+    end
+  end

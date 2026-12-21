@@ -1,0 +1,28 @@
+flowchart TB
+  classDef node fill:#e7f0fb,stroke:#2a78d6,color:#0b0b0b
+  classDef sw fill:#fdf1d6,stroke:#c98a00,color:#0b0b0b
+  classDef out fill:#fcfcfb,stroke:#8a8985,color:#0b0b0b,stroke-dasharray: 4 3
+
+  subgraph HOST["One Linux machine, scripts/emulate_star.py: up to 14 nodes on one switch"]
+    direction TB
+    A0("`**namespace nhdpn0 · rank 0**
+its own network stack: nhdpe0,
+192.168.100.11 (nhdp-w01)
+sends through tbf: 1 Gbit/s, +24 B per frame`"):::node
+    AK("`**namespace nhdpn‹i› · rank i**
+its own network stack: nhdpe‹i›,
+192.168.100.‹11 + i› (nhdp-w‹i + 1›)
+sends through tbf: 1 Gbit/s, +24 B per frame`"):::node
+    BR("`**bridge nhdpbr · the switch**
+on every port towards a node a tbf of
+1 Gbit/s, +24 B per frame, and a queue
+of 1000 frames, where incast waits`"):::sw
+    A0 <-->|veth pair| BR
+    AK <-->|veth pair| BR
+  end
+
+  NOT("`**Not emulated**
+the latency of network cards and of the switch's lookup;
+the switch's real buffer; the nodes' processors:
+all ranks share the machine's processors`"):::out
+  HOST ~~~ NOT

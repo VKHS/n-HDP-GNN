@@ -2,6 +2,25 @@
 
 ## Unreleased
 
+- The testbed's network, studied (`docs/NETWORK.md`, a README section): the stack and the TCP connections of a run;
+  what a training step sends, counted from the partitions and the models and checked against all 1,617 runs of the
+  communication study (`scripts/net_traffic.py`, `results/net_traffic/`); what the wire adds to every message; what
+  gloo's collectives cost and which algorithms it uses, read from the bytes on every rank's wire; the speed-up the
+  network allows at 2 to 14 ranks; stage B's five all-reduces against one packed buffer; incast into one port. New:
+  `nhdp_gnn.netmodel` (the wire and the latency-bandwidth costs of the collectives), `nhdp_gnn.netbench` (collectives
+  from 8 B to 16 MiB with the median's confidence interval and every rank's interface counters),
+  `nhdp_gnn.netreplay` (the network traffic of every arm of the study without its computation),
+  `nhdp_gnn.netcounters`, `scripts/net_matrix.py` (ping, every link, all links at once, incast; concurrent flows start
+  at one moment and every receiver counts them over one window), `scripts/emulate_star.py` (the 14-node star in
+  network namespaces with the plan's addresses, 1 Gbit/s shapers with Ethernet's framing overhead),
+  `scripts/emulated_campaign.sh` (every emulated measurement in one file, two zip files; `results/net_emulated/`),
+  `scripts/make_net_figures.py` (seven figures), `scripts/net_numbers.py` (every quoted number from the records;
+  `tests/test_network_results.py` checks the documents against it) and three diagrams. The cluster campaign gains
+  steps 02-05 (the matrix, the collectives and the replay on the testbed, and a slowed link with `netem`), and every
+  distributed run records what each rank's interface and TCP stack counted during training (`systems.wire`).
+- The addressing plan of the testbed: the repository assigns the master and the 14 workers internal addresses,
+  `192.168.100.10` and `192.168.100.11` to `.24` (`docs/CLUSTER.md`, section 5), which the emulated star uses too.
+
 - The statistical model, studied: a README section on the DP mixture, the HDP and the three-level HDP of stage B
   (plate diagrams, the franchise of slots behind the updates, two block diagrams, the priors and what they share),
   with demonstrations where the truth is known (`examples/bnp_demo.py`, outputs and figure notes in `examples/bnp/`):

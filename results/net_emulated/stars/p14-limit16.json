@@ -1,0 +1,50 @@
+{
+ "nodes": 14,
+ "rate": "1gbit",
+ "overhead_bytes": 24,
+ "delay_us": 0.0,
+ "limit_frames": 16,
+ "burst_frames": 32,
+ "mtu": 1500,
+ "shaper": "tbf with a size table",
+ "receive_packet_steering": "all processors",
+ "bridge": "nhdpbr",
+ "subnet": "192.168.100.0/24",
+ "addresses": {
+  "0": "192.168.100.11",
+  "1": "192.168.100.12",
+  "2": "192.168.100.13",
+  "3": "192.168.100.14",
+  "4": "192.168.100.15",
+  "5": "192.168.100.16",
+  "6": "192.168.100.17",
+  "7": "192.168.100.18",
+  "8": "192.168.100.19",
+  "9": "192.168.100.20",
+  "10": "192.168.100.21",
+  "11": "192.168.100.22",
+  "12": "192.168.100.23",
+  "13": "192.168.100.24"
+ },
+ "tcp": {
+  "tcp_congestion_control": "cubic",
+  "tcp_timestamps": "1",
+  "tcp_sack": "1",
+  "tcp_rmem": "4096\t131072\t33554432",
+  "tcp_wmem": "4096\t16384\t4194304"
+ },
+ "offloads": {
+  "node_side": {
+   "tso": "off",
+   "gso": "off",
+   "gro": "off"
+  },
+  "switch_side": {
+   "tso": "off",
+   "gso": "off",
+   "gro": "off"
+  }
+ },
+ "kernel": "6.18.44-fc-v3140",
+ "cpus": 2
+}

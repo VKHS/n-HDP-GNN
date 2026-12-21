@@ -1,0 +1,3490 @@
+{
+ "tool": "nhdp_gnn.netreplay",
+ "label": "emulated 1 Gbit/s star",
+ "world_size": 2,
+ "interface": "nhdpe0",
+ "ranks_per_counter_group": 1,
+ "plan": "results/net_traffic/traffic.json",
+ "settings": {
+  "steps": 30,
+  "warmup": 3,
+  "counter_steps": 3
+ },
+ "torch": "2.15.0+cu132",
+ "code_commit": "7e4f62a558be23d90a0e44d4d9d2466c698d6eb3",
+ "code_dirty": false,
+ "seconds": 33.37771153450012,
+ "arms": [
+  {
+   "name": "cora/gcn-drop",
+   "dataset": "cora",
+   "model": "gcn",
+   "cut_edges": "drop",
+   "buckets": [
+    368924
+   ],
+   "step_s": {
+    "median": 0.005113943000196741,
+    "q1": 0.0044604687498122075,
+    "q3": 0.006661489249950137,
+    "min": 0.0035165979998055263
+   },
+   "phase_median_s": {
+    "gradient": 0.005113943000196741
+   },
+   "wire": {
+    "gradient": {
+     "tx_bytes_per_rank": [
+      387808.0,
+      387434.0
+     ],
+     "tx_packets_per_rank": [
+      276.6666666666667,
+      271.0
+     ],
+     "payload_per_rank": [
+      368924.0,
+      368924.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 1.0
+    }
+   }
+  },
+  {
+   "name": "cora/gat-drop",
+   "dataset": "cora",
+   "model": "gat",
+   "cut_edges": "drop",
+   "buckets": [
+    369492
+   ],
+   "step_s": {
+    "median": 0.004106348500044987,
+    "q1": 0.003721455750110181,
+    "q3": 0.005553715999781161,
+    "min": 0.003184910000072705
+   },
+   "phase_median_s": {
+    "gradient": 0.004106348500044987
+   },
+   "wire": {
+    "gradient": {
+     "tx_bytes_per_rank": [
+      388024.0,
+      387848.0
+     ],
+     "tx_packets_per_rank": [
+      271.3333333333333,
+      268.6666666666667
+     ],
+     "payload_per_rank": [
+      369492.0,
+      369492.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.5
+    }
+   }
+  },
+  {
+   "name": "cora/gcnii-drop",
+   "dataset": "cora",
+   "model": "gcnii",
+   "cut_edges": "drop",
+   "buckets": [
+    401692
+   ],
+   "step_s": {
+    "median": 0.004198755500055995,
+    "q1": 0.003931679750053263,
+    "q3": 0.006129945999987285,
+    "min": 0.0034571460000734078
+   },
+   "phase_median_s": {
+    "gradient": 0.004198755500055995
+   },
+   "wire": {
+    "gradient": {
+     "tx_bytes_per_rank": [
+      421720.0,
+      421764.0
+     ],
+     "tx_packets_per_rank": [
+      294.0,
+      294.6666666666667
+     ],
+     "payload_per_rank": [
+      401692.0,
+      401692.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.75
+    }
+   }
+  },
+  {
+   "name": "cora/nhdp-drop",
+   "dataset": "cora",
+   "model": "nhdp",
+   "cut_edges": "drop",
+   "buckets": [
+    472348
+   ],
+   "step_s": {
+    "median": 0.006483203500010859,
+    "q1": 0.005565817749697999,
+    "q3": 0.007594117249936971,
+    "min": 0.004154034999828582
+   },
+   "phase_median_s": {
+    "gradient": 0.006483203500010859
+   },
+   "wire": {
+    "gradient": {
+     "tx_bytes_per_rank": [
+      495588.0,
+      495610.0
+     ],
+     "tx_packets_per_rank": [
+      342.6666666666667,
+      343.0
+     ],
+     "payload_per_rank": [
+      472348.0,
+      472348.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 1.0
+    }
+   }
+  },
+  {
+   "name": "cora/gcn-halo/random",
+   "dataset": "cora",
+   "model": "gcn",
+   "cut_edges": "halo",
+   "partition": "random",
+   "seed": 0,
+   "buckets": [
+    368924
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.012019298500263176,
+    "q1": 0.010221412749956471,
+    "q3": 0.013666155499777233,
+    "min": 0.008610283000052732
+   },
+   "phase_median_s": {
+    "halo": 0.006921419500031334,
+    "gradient": 0.004554141999960848
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      599008.0,
+      599448.0
+     ],
+     "tx_packets_per_rank": [
+      413.3333333333333,
+      420.0
+     ],
+     "payload_per_rank": [
+      571392,
+      571392
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.8571428571428571
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      387544.0,
+      387522.0
+     ],
+     "tx_packets_per_rank": [
+      272.6666666666667,
+      272.3333333333333
+     ],
+     "payload_per_rank": [
+      368924.0,
+      368924.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.6666666666666666
+    }
+   }
+  },
+  {
+   "name": "cora/gat-halo/random",
+   "dataset": "cora",
+   "model": "gat",
+   "cut_edges": "halo",
+   "partition": "random",
+   "seed": 0,
+   "buckets": [
+    369492
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.012456728999950428,
+    "q1": 0.010759737250168655,
+    "q3": 0.01406688075007878,
+    "min": 0.008819562000098813
+   },
+   "phase_median_s": {
+    "halo": 0.007256163999954879,
+    "gradient": 0.0044963760001337505
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      599492.0,
+      598634.0
+     ],
+     "tx_packets_per_rank": [
+      420.6666666666667,
+      407.6666666666667
+     ],
+     "payload_per_rank": [
+      571392,
+      571392
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.75
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      387936.0,
+      388112.0
+     ],
+     "tx_packets_per_rank": [
+      270.0,
+      272.6666666666667
+     ],
+     "payload_per_rank": [
+      369492.0,
+      369492.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.6666666666666666
+    }
+   }
+  },
+  {
+   "name": "cora/gcnii-halo/random",
+   "dataset": "cora",
+   "model": "gcnii",
+   "cut_edges": "halo",
+   "partition": "random",
+   "seed": 0,
+   "buckets": [
+    401692
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.01160971550029899,
+    "q1": 0.010353275749935165,
+    "q3": 0.013204505499857078,
+    "min": 0.009086285000194039
+   },
+   "phase_median_s": {
+    "halo": 0.006603064000046288,
+    "gradient": 0.0043491034998623945
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      598920.0,
+      598502.0
+     ],
+     "tx_packets_per_rank": [
+      412.0,
+      405.6666666666667
+     ],
+     "payload_per_rank": [
+      571392,
+      571392
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.8571428571428571
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      421764.0,
+      421874.0
+     ],
+     "tx_packets_per_rank": [
+      295.0,
+      296.3333333333333
+     ],
+     "payload_per_rank": [
+      401692.0,
+      401692.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.5
+    }
+   }
+  },
+  {
+   "name": "cora/gcn-halo/metis",
+   "dataset": "cora",
+   "model": "gcn",
+   "cut_edges": "halo",
+   "partition": "metis",
+   "seed": 0,
+   "buckets": [
+    368924
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.007079586999907406,
+    "q1": 0.00487206374964444,
+    "q3": 0.008290925250094006,
+    "min": 0.00381861799996841
+   },
+   "phase_median_s": {
+    "halo": 0.0012400814996453846,
+    "gradient": 0.00467078549991129
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      73964.0,
+      74096.0
+     ],
+     "tx_packets_per_rank": [
+      56.666666666666664,
+      58.666666666666664
+     ],
+     "payload_per_rank": [
+      69888,
+      69888
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.5
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      387676.0,
+      387874.0
+     ],
+     "tx_packets_per_rank": [
+      274.6666666666667,
+      277.6666666666667
+     ],
+     "payload_per_rank": [
+      368924.0,
+      368924.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 1.0
+    }
+   }
+  },
+  {
+   "name": "cora/gat-halo/metis",
+   "dataset": "cora",
+   "model": "gat",
+   "cut_edges": "halo",
+   "partition": "metis",
+   "seed": 0,
+   "buckets": [
+    369492
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.007382723000091573,
+    "q1": 0.004301133000240043,
+    "q3": 0.009001085000022613,
+    "min": 0.0038944829998399655
+   },
+   "phase_median_s": {
+    "halo": 0.0006982504999086814,
+    "gradient": 0.005481667000140078
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      73964.0,
+      73964.0
+     ],
+     "tx_packets_per_rank": [
+      56.666666666666664,
+      56.666666666666664
+     ],
+     "payload_per_rank": [
+      69888,
+      69888
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 1.0
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      388002.0,
+      387914.0
+     ],
+     "tx_packets_per_rank": [
+      271.0,
+      269.6666666666667
+     ],
+     "payload_per_rank": [
+      369492.0,
+      369492.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.5
+    }
+   }
+  },
+  {
+   "name": "cora/gcnii-halo/metis",
+   "dataset": "cora",
+   "model": "gcnii",
+   "cut_edges": "halo",
+   "partition": "metis",
+   "seed": 0,
+   "buckets": [
+    401692
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.005772864999926242,
+    "q1": 0.004528921749624715,
+    "q3": 0.007626639000022806,
+    "min": 0.004014644999642769
+   },
+   "phase_median_s": {
+    "halo": 0.0006790904999434133,
+    "gradient": 0.004395581499920809
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      74030.0,
+      74052.0
+     ],
+     "tx_packets_per_rank": [
+      57.666666666666664,
+      58.0
+     ],
+     "payload_per_rank": [
+      69888,
+      69888
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.5
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      422072.0,
+      421610.0
+     ],
+     "tx_packets_per_rank": [
+      299.3333333333333,
+      292.3333333333333
+     ],
+     "payload_per_rank": [
+      401692.0,
+      401692.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.75
+    }
+   }
+  },
+  {
+   "name": "cora/gcn-halo/community",
+   "dataset": "cora",
+   "model": "gcn",
+   "cut_edges": "halo",
+   "partition": "community",
+   "seed": 0,
+   "buckets": [
+    368924
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.006159588500167956,
+    "q1": 0.005088377250103804,
+    "q3": 0.006926397000029283,
+    "min": 0.0044379160003700235
+   },
+   "phase_median_s": {
+    "halo": 0.0012316269999246288,
+    "gradient": 0.004167993999999453
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      120452.0,
+      120430.0
+     ],
+     "tx_packets_per_rank": [
+      90.0,
+      89.66666666666667
+     ],
+     "payload_per_rank": [
+      114176,
+      114176
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": null
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      387324.0,
+      387500.0
+     ],
+     "tx_packets_per_rank": [
+      269.3333333333333,
+      272.0
+     ],
+     "payload_per_rank": [
+      368924.0,
+      368924.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.6666666666666666
+    }
+   }
+  },
+  {
+   "name": "cora/gat-halo/community",
+   "dataset": "cora",
+   "model": "gat",
+   "cut_edges": "halo",
+   "partition": "community",
+   "seed": 0,
+   "buckets": [
+    369492
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.006636637000156043,
+    "q1": 0.005045115500365682,
+    "q3": 0.00806795849973696,
+    "min": 0.004572766000364936
+   },
+   "phase_median_s": {
+    "halo": 0.0012084345003131602,
+    "gradient": 0.004965881999851263
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      120232.0,
+      120364.0
+     ],
+     "tx_packets_per_rank": [
+      86.66666666666667,
+      88.66666666666667
+     ],
+     "payload_per_rank": [
+      114176,
+      114176
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.5
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      387914.0,
+      388376.0
+     ],
+     "tx_packets_per_rank": [
+      269.6666666666667,
+      276.6666666666667
+     ],
+     "payload_per_rank": [
+      369492.0,
+      369492.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 1.0
+    }
+   }
+  },
+  {
+   "name": "cora/gcnii-halo/community",
+   "dataset": "cora",
+   "model": "gcnii",
+   "cut_edges": "halo",
+   "partition": "community",
+   "seed": 0,
+   "buckets": [
+    401692
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.00818095550016551,
+    "q1": 0.005638047750267106,
+    "q3": 0.010558608250221369,
+    "min": 0.004648314999485592
+   },
+   "phase_median_s": {
+    "halo": 0.0022430620001614443,
+    "gradient": 0.005211652000070899
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      120452.0,
+      120606.0
+     ],
+     "tx_packets_per_rank": [
+      90.0,
+      92.33333333333333
+     ],
+     "payload_per_rank": [
+      114176,
+      114176
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.75
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      421896.0,
+      421786.0
+     ],
+     "tx_packets_per_rank": [
+      296.6666666666667,
+      295.0
+     ],
+     "payload_per_rank": [
+      401692.0,
+      401692.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.8
+    }
+   }
+  },
+  {
+   "name": "citeseer/gcn-drop",
+   "dataset": "citeseer",
+   "model": "gcn",
+   "cut_edges": "drop",
+   "buckets": [
+    949784
+   ],
+   "step_s": {
+    "median": 0.011063631999832069,
+    "q1": 0.010145396249981786,
+    "q3": 0.011988051000002997,
+    "min": 0.008757738999975118
+   },
+   "phase_median_s": {
+    "gradient": 0.011063631999832069
+   },
+   "wire": {
+    "gradient": {
+     "tx_bytes_per_rank": [
+      994760.0,
+      995420.0
+     ],
+     "tx_packets_per_rank": [
+      672.0,
+      682.0
+     ],
+     "payload_per_rank": [
+      949784.0,
+      949784.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.7777777777777778
+    }
+   }
+  },
+  {
+   "name": "citeseer/gat-drop",
+   "dataset": "citeseer",
+   "model": "gat",
+   "cut_edges": "drop",
+   "buckets": [
+    950344
+   ],
+   "step_s": {
+    "median": 0.011489681000057317,
+    "q1": 0.010355702999845562,
+    "q3": 0.012687066750004306,
+    "min": 0.00809838299983312
+   },
+   "phase_median_s": {
+    "gradient": 0.011489681000057317
+   },
+   "wire": {
+    "gradient": {
+     "tx_bytes_per_rank": [
+      995672.0,
+      996002.0
+     ],
+     "tx_packets_per_rank": [
+      677.3333333333334,
+      682.3333333333334
+     ],
+     "payload_per_rank": [
+      950344.0,
+      950344.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.7777777777777778
+    }
+   }
+  },
+  {
+   "name": "citeseer/gcnii-drop",
+   "dataset": "citeseer",
+   "model": "gcnii",
+   "cut_edges": "drop",
+   "buckets": [
+    982552
+   ],
+   "step_s": {
+    "median": 0.012170844500133171,
+    "q1": 0.010855905000084931,
+    "q3": 0.013854600000058781,
+    "min": 0.008386107000205811
+   },
+   "phase_median_s": {
+    "gradient": 0.012170844500133171
+   },
+   "wire": {
+    "gradient": {
+     "tx_bytes_per_rank": [
+      1029596.0,
+      1029464.0
+     ],
+     "tx_packets_per_rank": [
+      703.3333333333334,
+      701.3333333333334
+     ],
+     "payload_per_rank": [
+      982552.0,
+      982552.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.7777777777777778
+    }
+   }
+  },
+  {
+   "name": "citeseer/nhdp-drop",
+   "dataset": "citeseer",
+   "model": "nhdp",
+   "cut_edges": "drop",
+   "buckets": [
+    1053208
+   ],
+   "step_s": {
+    "median": 0.01354946050014405,
+    "q1": 0.012305419750191504,
+    "q3": 0.014415405500130873,
+    "min": 0.010692612000184454
+   },
+   "phase_median_s": {
+    "gradient": 0.01354946050014405
+   },
+   "wire": {
+    "gradient": {
+     "tx_bytes_per_rank": [
+      1103222.0,
+      1103068.0
+     ],
+     "tx_packets_per_rank": [
+      748.3333333333334,
+      746.0
+     ],
+     "payload_per_rank": [
+      1053208.0,
+      1053208.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.875
+    }
+   }
+  },
+  {
+   "name": "citeseer/gcn-halo/random",
+   "dataset": "citeseer",
+   "model": "gcn",
+   "cut_edges": "halo",
+   "partition": "random",
+   "seed": 0,
+   "buckets": [
+    949784
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.018046706000177437,
+    "q1": 0.017092825750410157,
+    "q3": 0.020156957750032234,
+    "min": 0.01391214300019783
+   },
+   "phase_median_s": {
+    "halo": 0.007155448500043349,
+    "gradient": 0.010729628000262892
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      629330.0,
+      628384.0
+     ],
+     "tx_packets_per_rank": [
+      438.3333333333333,
+      424.0
+     ],
+     "payload_per_rank": [
+      600064,
+      600064
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.8
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      995376.0,
+      995354.0
+     ],
+     "tx_packets_per_rank": [
+      681.3333333333334,
+      681.0
+     ],
+     "payload_per_rank": [
+      949784.0,
+      949784.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.75
+    }
+   }
+  },
+  {
+   "name": "citeseer/gat-halo/random",
+   "dataset": "citeseer",
+   "model": "gat",
+   "cut_edges": "halo",
+   "partition": "random",
+   "seed": 0,
+   "buckets": [
+    950344
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.017666659999804324,
+    "q1": 0.016086213999983556,
+    "q3": 0.0198054115001014,
+    "min": 0.014799827999922854
+   },
+   "phase_median_s": {
+    "halo": 0.007105562999868198,
+    "gradient": 0.010410032499976296
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      628670.0,
+      628912.0
+     ],
+     "tx_packets_per_rank": [
+      428.3333333333333,
+      432.0
+     ],
+     "payload_per_rank": [
+      600064,
+      600064
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.75
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      996112.0,
+      995342.0
+     ],
+     "tx_packets_per_rank": [
+      684.0,
+      672.3333333333334
+     ],
+     "payload_per_rank": [
+      950344.0,
+      950344.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.75
+    }
+   }
+  },
+  {
+   "name": "citeseer/gcnii-halo/random",
+   "dataset": "citeseer",
+   "model": "gcnii",
+   "cut_edges": "halo",
+   "partition": "random",
+   "seed": 0,
+   "buckets": [
+    982552
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.018421837000005326,
+    "q1": 0.017381183999987115,
+    "q3": 0.021297411499745067,
+    "min": 0.015403814999899623
+   },
+   "phase_median_s": {
+    "halo": 0.007136802500099293,
+    "gradient": 0.01150275949976276
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      630056.0,
+      628604.0
+     ],
+     "tx_packets_per_rank": [
+      449.3333333333333,
+      427.3333333333333
+     ],
+     "payload_per_rank": [
+      600064,
+      600064
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.5
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      1029569.3333333334,
+      1029890.0
+     ],
+     "tx_packets_per_rank": [
+      698.0,
+      705.6666666666666
+     ],
+     "payload_per_rank": [
+      982552.0,
+      982552.0
+     ],
+     "retrans_segs": 1,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.8
+    }
+   }
+  },
+  {
+   "name": "citeseer/gcn-halo/metis",
+   "dataset": "citeseer",
+   "model": "gcn",
+   "cut_edges": "halo",
+   "partition": "metis",
+   "seed": 0,
+   "buckets": [
+    949784
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.012199538499999107,
+    "q1": 0.011454291249719972,
+    "q3": 0.014283028749787263,
+    "min": 0.008799264999652223
+   },
+   "phase_median_s": {
+    "halo": 0.0009092289999443892,
+    "gradient": 0.010719445999939126
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      14558.0,
+      14536.0
+     ],
+     "tx_packets_per_rank": [
+      17.666666666666668,
+      17.333333333333332
+     ],
+     "payload_per_rank": [
+      13056,
+      13056
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.6666666666666666
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      994958.0,
+      995222.0
+     ],
+     "tx_packets_per_rank": [
+      675.0,
+      679.0
+     ],
+     "payload_per_rank": [
+      949784.0,
+      949784.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.8333333333333334
+    }
+   }
+  },
+  {
+   "name": "citeseer/gat-halo/metis",
+   "dataset": "citeseer",
+   "model": "gat",
+   "cut_edges": "halo",
+   "partition": "metis",
+   "seed": 0,
+   "buckets": [
+    950344
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.012290913500009992,
+    "q1": 0.010674359500058017,
+    "q3": 0.014717306499619554,
+    "min": 0.008996585999739182
+   },
+   "phase_median_s": {
+    "halo": 0.0011179944999639702,
+    "gradient": 0.010524234999820692
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      14536.0,
+      14602.0
+     ],
+     "tx_packets_per_rank": [
+      17.333333333333332,
+      18.333333333333332
+     ],
+     "payload_per_rank": [
+      13056,
+      13056
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 1.0
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      996134.0,
+      996728.0
+     ],
+     "tx_packets_per_rank": [
+      684.3333333333334,
+      693.3333333333334
+     ],
+     "payload_per_rank": [
+      950344.0,
+      950344.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.7142857142857143
+    }
+   }
+  },
+  {
+   "name": "citeseer/gcnii-halo/metis",
+   "dataset": "citeseer",
+   "model": "gcnii",
+   "cut_edges": "halo",
+   "partition": "metis",
+   "seed": 0,
+   "buckets": [
+    982552
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.014596744999607836,
+    "q1": 0.012713135249896368,
+    "q3": 0.01750332049982717,
+    "min": 0.008734953999919526
+   },
+   "phase_median_s": {
+    "halo": 0.0006365140000070824,
+    "gradient": 0.012836208999942755
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      14820.666666666666,
+      14672.0
+     ],
+     "tx_packets_per_rank": [
+      18.333333333333332,
+      19.333333333333332
+     ],
+     "payload_per_rank": [
+      13056,
+      13056
+     ],
+     "retrans_segs": 1,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.5
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      1029926.0,
+      1028892.0
+     ],
+     "tx_packets_per_rank": [
+      708.3333333333334,
+      692.6666666666666
+     ],
+     "payload_per_rank": [
+      982552.0,
+      982552.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.875
+    }
+   }
+  },
+  {
+   "name": "citeseer/gcn-halo/community",
+   "dataset": "citeseer",
+   "model": "gcn",
+   "cut_edges": "halo",
+   "partition": "community",
+   "seed": 0,
+   "buckets": [
+    949784
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.014146501500363229,
+    "q1": 0.011853960250164164,
+    "q3": 0.016852960250275828,
+    "min": 0.008737642000141932
+   },
+   "phase_median_s": {
+    "halo": 0.0033928365000974736,
+    "gradient": 0.011314733000062915
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      67900.0,
+      67900.0
+     ],
+     "tx_packets_per_rank": [
+      54.0,
+      54.0
+     ],
+     "payload_per_rank": [
+      64000,
+      64000
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.6
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      995398.0,
+      995398.0
+     ],
+     "tx_packets_per_rank": [
+      681.6666666666666,
+      681.6666666666666
+     ],
+     "payload_per_rank": [
+      949784.0,
+      949784.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.8571428571428571
+    }
+   }
+  },
+  {
+   "name": "citeseer/gat-halo/community",
+   "dataset": "citeseer",
+   "model": "gat",
+   "cut_edges": "halo",
+   "partition": "community",
+   "seed": 0,
+   "buckets": [
+    950344
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.014023858999962613,
+    "q1": 0.011251583750208738,
+    "q3": 0.016777396000293265,
+    "min": 0.008910518999982742
+   },
+   "phase_median_s": {
+    "halo": 0.0007979189999787195,
+    "gradient": 0.011555996499737375
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      67856.0,
+      67944.0
+     ],
+     "tx_packets_per_rank": [
+      53.333333333333336,
+      54.666666666666664
+     ],
+     "payload_per_rank": [
+      64000,
+      64000
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": null
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      995584.0,
+      995672.0
+     ],
+     "tx_packets_per_rank": [
+      676.0,
+      677.3333333333334
+     ],
+     "payload_per_rank": [
+      950344.0,
+      950344.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.8
+    }
+   }
+  },
+  {
+   "name": "citeseer/gcnii-halo/community",
+   "dataset": "citeseer",
+   "model": "gcnii",
+   "cut_edges": "halo",
+   "partition": "community",
+   "seed": 0,
+   "buckets": [
+    982552
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.01401791999978741,
+    "q1": 0.01278567275005571,
+    "q3": 0.016220208749814446,
+    "min": 0.009996792000038113
+   },
+   "phase_median_s": {
+    "halo": 0.0007439104999775736,
+    "gradient": 0.012437905500064517
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      67878.0,
+      67922.0
+     ],
+     "tx_packets_per_rank": [
+      53.666666666666664,
+      54.333333333333336
+     ],
+     "payload_per_rank": [
+      64000,
+      64000
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": null
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      1029244.0,
+      1029728.0
+     ],
+     "tx_packets_per_rank": [
+      698.0,
+      705.3333333333334
+     ],
+     "payload_per_rank": [
+      982552.0,
+      982552.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.8571428571428571
+    }
+   }
+  },
+  {
+   "name": "pubmed/gcn-drop",
+   "dataset": "pubmed",
+   "model": "gcn",
+   "cut_edges": "drop",
+   "buckets": [
+    129036
+   ],
+   "step_s": {
+    "median": 0.0011468530001366162,
+    "q1": 0.0010645907498201268,
+    "q3": 0.0029169347498054776,
+    "min": 0.000959084999976767
+   },
+   "phase_median_s": {
+    "gradient": 0.0011468530001366162
+   },
+   "wire": {
+    "gradient": {
+     "tx_bytes_per_rank": [
+      136744.0,
+      136700.0
+     ],
+     "tx_packets_per_rank": [
+      107.33333333333333,
+      106.66666666666667
+     ],
+     "payload_per_rank": [
+      129036.0,
+      129036.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 1.0
+    }
+   }
+  },
+  {
+   "name": "pubmed/gat-drop",
+   "dataset": "pubmed",
+   "model": "gat",
+   "cut_edges": "drop",
+   "buckets": [
+    129572
+   ],
+   "step_s": {
+    "median": 0.0011240244998589333,
+    "q1": 0.0010531772499007275,
+    "q3": 0.0019522667499813906,
+    "min": 0.0009599200002412545
+   },
+   "phase_median_s": {
+    "gradient": 0.0011240244998589333
+   },
+   "wire": {
+    "gradient": {
+     "tx_bytes_per_rank": [
+      137258.0,
+      137258.0
+     ],
+     "tx_packets_per_rank": [
+      107.0,
+      107.0
+     ],
+     "payload_per_rank": [
+      129572.0,
+      129572.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 1.0
+    }
+   }
+  },
+  {
+   "name": "pubmed/gcnii-drop",
+   "dataset": "pubmed",
+   "model": "gcnii",
+   "cut_edges": "drop",
+   "buckets": [
+    161804
+   ],
+   "step_s": {
+    "median": 0.0014771139999538718,
+    "q1": 0.001413511999999173,
+    "q3": 0.0026488332497365263,
+    "min": 0.0012498270002652134
+   },
+   "phase_median_s": {
+    "gradient": 0.0014771139999538718
+   },
+   "wire": {
+    "gradient": {
+     "tx_bytes_per_rank": [
+      170678.0,
+      170876.0
+     ],
+     "tx_packets_per_rank": [
+      125.0,
+      128.0
+     ],
+     "payload_per_rank": [
+      161804.0,
+      161804.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.6666666666666666
+    }
+   }
+  },
+  {
+   "name": "pubmed/nhdp-drop",
+   "dataset": "pubmed",
+   "model": "nhdp",
+   "cut_edges": "drop",
+   "buckets": [
+    232460
+   ],
+   "step_s": {
+    "median": 0.003151645999878383,
+    "q1": 0.0022719367500485532,
+    "q3": 0.005470032999937757,
+    "min": 0.0020301290001043526
+   },
+   "phase_median_s": {
+    "gradient": 0.003151645999878383
+   },
+   "wire": {
+    "gradient": {
+     "tx_bytes_per_rank": [
+      245118.0,
+      244744.0
+     ],
+     "tx_packets_per_rank": [
+      182.33333333333334,
+      176.66666666666666
+     ],
+     "payload_per_rank": [
+      232460.0,
+      232460.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.5
+    }
+   }
+  },
+  {
+   "name": "pubmed/gcn-halo/random",
+   "dataset": "pubmed",
+   "model": "gcn",
+   "cut_edges": "halo",
+   "partition": "random",
+   "seed": 0,
+   "buckets": [
+    129036
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.039508838999609,
+    "q1": 0.03590361524970831,
+    "q3": 0.04310063125024044,
+    "min": 0.03295042799982184
+   },
+   "phase_median_s": {
+    "halo": 0.03703183450011238,
+    "gradient": 0.0034270685000592493
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      3757314.0,
+      3763694.0
+     ],
+     "tx_packets_per_rank": [
+      2489.0,
+      2585.6666666666665
+     ],
+     "payload_per_rank": [
+      3592704,
+      3592704
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.8571428571428571
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      136678.0,
+      136678.0
+     ],
+     "tx_packets_per_rank": [
+      106.33333333333333,
+      106.33333333333333
+     ],
+     "payload_per_rank": [
+      129036.0,
+      129036.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 1.0
+    }
+   }
+  },
+  {
+   "name": "pubmed/gat-halo/random",
+   "dataset": "pubmed",
+   "model": "gat",
+   "cut_edges": "halo",
+   "partition": "random",
+   "seed": 0,
+   "buckets": [
+    129572
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.04056016949994046,
+    "q1": 0.03868495875019562,
+    "q3": 0.043090686999789796,
+    "min": 0.03376232700065884
+   },
+   "phase_median_s": {
+    "halo": 0.03942978899999616,
+    "gradient": 0.0016632840001875593
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      3761274.0,
+      3762110.0
+     ],
+     "tx_packets_per_rank": [
+      2549.0,
+      2561.6666666666665
+     ],
+     "payload_per_rank": [
+      3592704,
+      3592704
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.9
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      137060.0,
+      137126.0
+     ],
+     "tx_packets_per_rank": [
+      104.0,
+      105.0
+     ],
+     "payload_per_rank": [
+      129572.0,
+      129572.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.6666666666666666
+    }
+   }
+  },
+  {
+   "name": "pubmed/gcnii-halo/random",
+   "dataset": "pubmed",
+   "model": "gcnii",
+   "cut_edges": "halo",
+   "partition": "random",
+   "seed": 0,
+   "buckets": [
+    161804
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.04137087050003174,
+    "q1": 0.039573848000259204,
+    "q3": 0.043140634249994037,
+    "min": 0.03548957099974359
+   },
+   "phase_median_s": {
+    "halo": 0.0398091614997611,
+    "gradient": 0.001955029999862745
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      3759800.0,
+      3758766.0
+     ],
+     "tx_packets_per_rank": [
+      2526.6666666666665,
+      2511.0
+     ],
+     "payload_per_rank": [
+      3592704,
+      3592704
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.92
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      170634.0,
+      170788.0
+     ],
+     "tx_packets_per_rank": [
+      124.33333333333333,
+      126.66666666666667
+     ],
+     "payload_per_rank": [
+      161804.0,
+      161804.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 1.0
+    }
+   }
+  },
+  {
+   "name": "pubmed/gcn-halo/metis",
+   "dataset": "pubmed",
+   "model": "gcn",
+   "cut_edges": "halo",
+   "partition": "metis",
+   "seed": 0,
+   "buckets": [
+    129036
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.007625245000326686,
+    "q1": 0.007104178999952637,
+    "q3": 0.009429556499981118,
+    "min": 0.004961116999766091
+   },
+   "phase_median_s": {
+    "halo": 0.006408518500165883,
+    "gradient": 0.0013287679998938984
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      472060.0,
+      473006.0
+     ],
+     "tx_packets_per_rank": [
+      320.6666666666667,
+      335.0
+     ],
+     "payload_per_rank": [
+      450560,
+      450560
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.7142857142857143
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      136678.0,
+      136722.0
+     ],
+     "tx_packets_per_rank": [
+      106.33333333333333,
+      107.0
+     ],
+     "payload_per_rank": [
+      129036.0,
+      129036.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.0
+    }
+   }
+  },
+  {
+   "name": "pubmed/gat-halo/metis",
+   "dataset": "pubmed",
+   "model": "gat",
+   "cut_edges": "halo",
+   "partition": "metis",
+   "seed": 0,
+   "buckets": [
+    129572
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.007854677499835816,
+    "q1": 0.00603711850021682,
+    "q3": 0.00959154900010617,
+    "min": 0.005301681999753782
+   },
+   "phase_median_s": {
+    "halo": 0.006530179000037606,
+    "gradient": 0.0013013474999752361
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      471994.0,
+      472918.0
+     ],
+     "tx_packets_per_rank": [
+      319.6666666666667,
+      333.6666666666667
+     ],
+     "payload_per_rank": [
+      450560,
+      450560
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.8
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      137104.0,
+      137126.0
+     ],
+     "tx_packets_per_rank": [
+      104.66666666666667,
+      105.0
+     ],
+     "payload_per_rank": [
+      129572.0,
+      129572.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": null
+    }
+   }
+  },
+  {
+   "name": "pubmed/gcnii-halo/metis",
+   "dataset": "pubmed",
+   "model": "gcnii",
+   "cut_edges": "halo",
+   "partition": "metis",
+   "seed": 0,
+   "buckets": [
+    161804
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.007896287999983542,
+    "q1": 0.007375954250164796,
+    "q3": 0.009839747999762949,
+    "min": 0.005534093000278517
+   },
+   "phase_median_s": {
+    "halo": 0.006451808000292658,
+    "gradient": 0.001784748499858324
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      472670.0,
+      472196.0
+     ],
+     "tx_packets_per_rank": [
+      329.6666666666667,
+      322.6666666666667
+     ],
+     "payload_per_rank": [
+      450560,
+      450560
+     ],
+     "retrans_segs": 1,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.6
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      170700.0,
+      170568.0
+     ],
+     "tx_packets_per_rank": [
+      125.33333333333333,
+      123.33333333333333
+     ],
+     "payload_per_rank": [
+      161804.0,
+      161804.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 1.0
+    }
+   }
+  },
+  {
+   "name": "pubmed/gcn-halo/community",
+   "dataset": "pubmed",
+   "model": "gcn",
+   "cut_edges": "halo",
+   "partition": "community",
+   "seed": 0,
+   "buckets": [
+    129036
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.011526066999977047,
+    "q1": 0.009604523999882986,
+    "q3": 0.012828691999970943,
+    "min": 0.008686482000030082
+   },
+   "phase_median_s": {
+    "halo": 0.009460215499757396,
+    "gradient": 0.0013838190000114992
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      890874.0,
+      891424.0
+     ],
+     "tx_packets_per_rank": [
+      607.6666666666666,
+      616.0
+     ],
+     "payload_per_rank": [
+      850432,
+      850432
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.8
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      136700.0,
+      136458.0
+     ],
+     "tx_packets_per_rank": [
+      106.66666666666667,
+      103.0
+     ],
+     "payload_per_rank": [
+      129036.0,
+      129036.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.5
+    }
+   }
+  },
+  {
+   "name": "pubmed/gat-halo/community",
+   "dataset": "pubmed",
+   "model": "gat",
+   "cut_edges": "halo",
+   "partition": "community",
+   "seed": 0,
+   "buckets": [
+    129572
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.009991902999900049,
+    "q1": 0.009442177749747316,
+    "q3": 0.012259441250193959,
+    "min": 0.008708747000582662
+   },
+   "phase_median_s": {
+    "halo": 0.008905706999939866,
+    "gradient": 0.0012899494997782313
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      891006.0,
+      891050.0
+     ],
+     "tx_packets_per_rank": [
+      609.6666666666666,
+      610.3333333333334
+     ],
+     "payload_per_rank": [
+      850432,
+      850432
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.7142857142857143
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      137104.0,
+      136928.0
+     ],
+     "tx_packets_per_rank": [
+      104.66666666666667,
+      102.0
+     ],
+     "payload_per_rank": [
+      129572.0,
+      129572.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 1.0
+    }
+   }
+  },
+  {
+   "name": "pubmed/gcnii-halo/community",
+   "dataset": "pubmed",
+   "model": "gcnii",
+   "cut_edges": "halo",
+   "partition": "community",
+   "seed": 0,
+   "buckets": [
+    161804
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.012110059000406181,
+    "q1": 0.00990663274990311,
+    "q3": 0.015023725999981252,
+    "min": 0.008689194999533356
+   },
+   "phase_median_s": {
+    "halo": 0.010116637999999512,
+    "gradient": 0.0016147234998697968
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      890148.0,
+      891644.0
+     ],
+     "tx_packets_per_rank": [
+      596.6666666666666,
+      619.3333333333334
+     ],
+     "payload_per_rank": [
+      850432,
+      850432
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.8571428571428571
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      170788.0,
+      170788.0
+     ],
+     "tx_packets_per_rank": [
+      126.66666666666667,
+      126.66666666666667
+     ],
+     "payload_per_rank": [
+      161804.0,
+      161804.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.6666666666666666
+    }
+   }
+  },
+  {
+   "name": "photo/gcn-drop",
+   "dataset": "photo",
+   "model": "gcn",
+   "cut_edges": "drop",
+   "buckets": [
+    193056
+   ],
+   "step_s": {
+    "median": 0.001857318500015026,
+    "q1": 0.0016874319999260479,
+    "q3": 0.0024419274998308538,
+    "min": 0.0015043810003589897
+   },
+   "phase_median_s": {
+    "gradient": 0.001857318500015026
+   },
+   "wire": {
+    "gradient": {
+     "tx_bytes_per_rank": [
+      203536.0,
+      203778.0
+     ],
+     "tx_packets_per_rank": [
+      149.33333333333334,
+      153.0
+     ],
+     "payload_per_rank": [
+      193056.0,
+      193056.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.0
+    }
+   }
+  },
+  {
+   "name": "photo/gat-drop",
+   "dataset": "photo",
+   "model": "gat",
+   "cut_edges": "drop",
+   "buckets": [
+    193632
+   ],
+   "step_s": {
+    "median": 0.0018140404999940074,
+    "q1": 0.0017117904998258382,
+    "q3": 0.002655132999734633,
+    "min": 0.0016423460001533385
+   },
+   "phase_median_s": {
+    "gradient": 0.0018140404999940074
+   },
+   "wire": {
+    "gradient": {
+     "tx_bytes_per_rank": [
+      204266.0,
+      204288.0
+     ],
+     "tx_packets_per_rank": [
+      151.66666666666666,
+      152.0
+     ],
+     "payload_per_rank": [
+      193632.0,
+      193632.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.0
+    }
+   }
+  },
+  {
+   "name": "photo/gcnii-drop",
+   "dataset": "photo",
+   "model": "gcnii",
+   "cut_edges": "drop",
+   "buckets": [
+    225824
+   ],
+   "step_s": {
+    "median": 0.0023173309998583136,
+    "q1": 0.0020280237500855947,
+    "q3": 0.0036240942501990503,
+    "min": 0.0018344629997955053
+   },
+   "phase_median_s": {
+    "gradient": 0.0023173309998583136
+   },
+   "wire": {
+    "gradient": {
+     "tx_bytes_per_rank": [
+      238178.0,
+      237854.66666666666
+     ],
+     "tx_packets_per_rank": [
+      177.66666666666666,
+      172.66666666666666
+     ],
+     "payload_per_rank": [
+      225824.0,
+      225824.0
+     ],
+     "retrans_segs": 1,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.6666666666666666
+    }
+   }
+  },
+  {
+   "name": "photo/nhdp-drop",
+   "dataset": "photo",
+   "model": "nhdp",
+   "cut_edges": "drop",
+   "buckets": [
+    296480
+   ],
+   "step_s": {
+    "median": 0.0047298259999024594,
+    "q1": 0.0038156269999944925,
+    "q3": 0.006274351000342904,
+    "min": 0.002800302999730775
+   },
+   "phase_median_s": {
+    "gradient": 0.0047298259999024594
+   },
+   "wire": {
+    "gradient": {
+     "tx_bytes_per_rank": [
+      311646.0,
+      311866.0
+     ],
+     "tx_packets_per_rank": [
+      220.33333333333334,
+      223.66666666666666
+     ],
+     "payload_per_rank": [
+      296480.0,
+      296480.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.75
+    }
+   }
+  },
+  {
+   "name": "photo/gcn-halo/random",
+   "dataset": "photo",
+   "model": "gcn",
+   "cut_edges": "halo",
+   "partition": "random",
+   "seed": 0,
+   "buckets": [
+    193056
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.021785827500025334,
+    "q1": 0.01936016675040264,
+    "q3": 0.02511076599989792,
+    "min": 0.018272531000093295
+   },
+   "phase_median_s": {
+    "halo": 0.018753817000060735,
+    "gradient": 0.0024530820001018583
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      1967060.0,
+      1968644.0
+     ],
+     "tx_packets_per_rank": [
+      1324.6666666666667,
+      1348.6666666666667
+     ],
+     "payload_per_rank": [
+      1879296,
+      1879296
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.8181818181818182
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      203514.0,
+      203382.0
+     ],
+     "tx_packets_per_rank": [
+      149.0,
+      147.0
+     ],
+     "payload_per_rank": [
+      193056.0,
+      193056.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.5
+    }
+   }
+  },
+  {
+   "name": "photo/gat-halo/random",
+   "dataset": "photo",
+   "model": "gat",
+   "cut_edges": "halo",
+   "partition": "random",
+   "seed": 0,
+   "buckets": [
+    193632
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.023349013499910143,
+    "q1": 0.021019363750156117,
+    "q3": 0.02536149774994101,
+    "min": 0.018362991999765654
+   },
+   "phase_median_s": {
+    "halo": 0.02068664299986267,
+    "gradient": 0.002316426500101443
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      1966774.0,
+      1968204.0
+     ],
+     "tx_packets_per_rank": [
+      1320.3333333333333,
+      1342.0
+     ],
+     "payload_per_rank": [
+      1879296,
+      1879296
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.8571428571428571
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      204222.0,
+      204178.0
+     ],
+     "tx_packets_per_rank": [
+      151.33333333333334,
+      150.33333333333334
+     ],
+     "payload_per_rank": [
+      193632.0,
+      193632.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.5
+    }
+   }
+  },
+  {
+   "name": "photo/gcnii-halo/random",
+   "dataset": "photo",
+   "model": "gcnii",
+   "cut_edges": "halo",
+   "partition": "random",
+   "seed": 0,
+   "buckets": [
+    225824
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.02370485999972516,
+    "q1": 0.02200026599996363,
+    "q3": 0.02665419699985705,
+    "min": 0.019872543000019505
+   },
+   "phase_median_s": {
+    "halo": 0.019589884999959395,
+    "gradient": 0.0032052345000010973
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      1968182.0,
+      1969150.0
+     ],
+     "tx_packets_per_rank": [
+      1341.6666666666667,
+      1356.3333333333333
+     ],
+     "payload_per_rank": [
+      1879296,
+      1879296
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.8571428571428571
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      237976.0,
+      238284.0
+     ],
+     "tx_packets_per_rank": [
+      174.66666666666666,
+      179.33333333333334
+     ],
+     "payload_per_rank": [
+      225824.0,
+      225824.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 1.0
+    }
+   }
+  },
+  {
+   "name": "photo/gcn-halo/metis",
+   "dataset": "photo",
+   "model": "gcn",
+   "cut_edges": "halo",
+   "partition": "metis",
+   "seed": 0,
+   "buckets": [
+    193056
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.00867518850009219,
+    "q1": 0.0077635789999703775,
+    "q3": 0.00999081374970956,
+    "min": 0.005502058000274701
+   },
+   "phase_median_s": {
+    "halo": 0.006567503000042052,
+    "gradient": 0.002131826000095316
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      406708.0,
+      406334.0
+     ],
+     "tx_packets_per_rank": [
+      284.6666666666667,
+      279.0
+     ],
+     "payload_per_rank": [
+      387584,
+      387584
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.6666666666666666
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      203492.0,
+      203514.0
+     ],
+     "tx_packets_per_rank": [
+      148.66666666666666,
+      149.0
+     ],
+     "payload_per_rank": [
+      193056.0,
+      193056.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.3333333333333333
+    }
+   }
+  },
+  {
+   "name": "photo/gat-halo/metis",
+   "dataset": "photo",
+   "model": "gat",
+   "cut_edges": "halo",
+   "partition": "metis",
+   "seed": 0,
+   "buckets": [
+    193632
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.00863225899979625,
+    "q1": 0.007019015249966287,
+    "q3": 0.010721132249841503,
+    "min": 0.0055597830000806425
+   },
+   "phase_median_s": {
+    "halo": 0.00520158199992693,
+    "gradient": 0.003366998000046806
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      406686.0,
+      406246.0
+     ],
+     "tx_packets_per_rank": [
+      284.3333333333333,
+      277.6666666666667
+     ],
+     "payload_per_rank": [
+      387584,
+      387584
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.6666666666666666
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      203958.0,
+      203936.0
+     ],
+     "tx_packets_per_rank": [
+      147.0,
+      146.66666666666666
+     ],
+     "payload_per_rank": [
+      193632.0,
+      193632.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.5
+    }
+   }
+  },
+  {
+   "name": "photo/gcnii-halo/metis",
+   "dataset": "photo",
+   "model": "gcnii",
+   "cut_edges": "halo",
+   "partition": "metis",
+   "seed": 0,
+   "buckets": [
+    225824
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.008478919000026508,
+    "q1": 0.007206414749703072,
+    "q3": 0.010088515749430371,
+    "min": 0.005688849999842205
+   },
+   "phase_median_s": {
+    "halo": 0.004918839499850947,
+    "gradient": 0.003823505999662302
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      407235.3333333333,
+      406228.0
+     ],
+     "tx_packets_per_rank": [
+      289.6666666666667,
+      277.3333333333333
+     ],
+     "payload_per_rank": [
+      387584,
+      387584
+     ],
+     "retrans_segs": 1,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.5714285714285714
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      237778.0,
+      237668.0
+     ],
+     "tx_packets_per_rank": [
+      171.66666666666666,
+      170.0
+     ],
+     "payload_per_rank": [
+      225824.0,
+      225824.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 1.0
+    }
+   }
+  },
+  {
+   "name": "photo/gcn-halo/community",
+   "dataset": "photo",
+   "model": "gcn",
+   "cut_edges": "halo",
+   "partition": "community",
+   "seed": 0,
+   "buckets": [
+    193056
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.011990997499879086,
+    "q1": 0.010644785249837696,
+    "q3": 0.013510090499949001,
+    "min": 0.008818963999601692
+   },
+   "phase_median_s": {
+    "halo": 0.009437503500066668,
+    "gradient": 0.0021292965000156983
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      728714.0,
+      727614.0
+     ],
+     "tx_packets_per_rank": [
+      509.0,
+      492.3333333333333
+     ],
+     "payload_per_rank": [
+      694784,
+      694784
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.8333333333333334
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      203382.0,
+      203492.0
+     ],
+     "tx_packets_per_rank": [
+      147.0,
+      148.66666666666666
+     ],
+     "payload_per_rank": [
+      193056.0,
+      193056.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.0
+    }
+   }
+  },
+  {
+   "name": "photo/gat-halo/community",
+   "dataset": "photo",
+   "model": "gat",
+   "cut_edges": "halo",
+   "partition": "community",
+   "seed": 0,
+   "buckets": [
+    193632
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.010600392999776886,
+    "q1": 0.009410442749867798,
+    "q3": 0.01254826200010939,
+    "min": 0.008825139999771636
+   },
+   "phase_median_s": {
+    "halo": 0.008722095500161231,
+    "gradient": 0.0018938409998554562
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      727702.0,
+      727438.0
+     ],
+     "tx_packets_per_rank": [
+      493.6666666666667,
+      489.6666666666667
+     ],
+     "payload_per_rank": [
+      694784,
+      694784
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.8
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      203958.0,
+      204178.0
+     ],
+     "tx_packets_per_rank": [
+      147.0,
+      150.33333333333334
+     ],
+     "payload_per_rank": [
+      193632.0,
+      193632.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.5
+    }
+   }
+  },
+  {
+   "name": "photo/gcnii-halo/community",
+   "dataset": "photo",
+   "model": "gcnii",
+   "cut_edges": "halo",
+   "partition": "community",
+   "seed": 0,
+   "buckets": [
+    225824
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.010540562999949543,
+    "q1": 0.00983492325019597,
+    "q3": 0.012564375499891867,
+    "min": 0.00915029699990555
+   },
+   "phase_median_s": {
+    "halo": 0.007321339000100124,
+    "gradient": 0.0029910329999438545
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      727394.0,
+      729198.0
+     ],
+     "tx_packets_per_rank": [
+      489.0,
+      516.3333333333334
+     ],
+     "payload_per_rank": [
+      694784,
+      694784
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.8333333333333334
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      237800.0,
+      237910.0
+     ],
+     "tx_packets_per_rank": [
+      172.0,
+      173.66666666666666
+     ],
+     "payload_per_rank": [
+      225824.0,
+      225824.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.6666666666666666
+    }
+   }
+  },
+  {
+   "name": "computers/gcn-drop",
+   "dataset": "computers",
+   "model": "gcn",
+   "cut_edges": "drop",
+   "buckets": [
+    199208
+   ],
+   "step_s": {
+    "median": 0.00215830799993455,
+    "q1": 0.0018244952501618172,
+    "q3": 0.002995152500147924,
+    "min": 0.0015908800000943302
+   },
+   "phase_median_s": {
+    "gradient": 0.00215830799993455
+   },
+   "wire": {
+    "gradient": {
+     "tx_bytes_per_rank": [
+      209908.0,
+      209864.0
+     ],
+     "tx_packets_per_rank": [
+      152.66666666666666,
+      152.0
+     ],
+     "payload_per_rank": [
+      199208.0,
+      199208.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": null
+    }
+   }
+  },
+  {
+   "name": "computers/gat-drop",
+   "dataset": "computers",
+   "model": "gat",
+   "cut_edges": "drop",
+   "buckets": [
+    199800
+   ],
+   "step_s": {
+    "median": 0.0024677674998656585,
+    "q1": 0.0017692192499225712,
+    "q3": 0.004581459999940307,
+    "min": 0.0017025189999912982
+   },
+   "phase_median_s": {
+    "gradient": 0.0024677674998656585
+   },
+   "wire": {
+    "gradient": {
+     "tx_bytes_per_rank": [
+      210456.0,
+      210654.0
+     ],
+     "tx_packets_per_rank": [
+      152.0,
+      155.0
+     ],
+     "payload_per_rank": [
+      199800.0,
+      199800.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.5
+    }
+   }
+  },
+  {
+   "name": "computers/gcnii-drop",
+   "dataset": "computers",
+   "model": "gcnii",
+   "cut_edges": "drop",
+   "buckets": [
+    231976
+   ],
+   "step_s": {
+    "median": 0.003339529000186303,
+    "q1": 0.0022850192500527555,
+    "q3": 0.004874817249856278,
+    "min": 0.001830085000165127
+   },
+   "phase_median_s": {
+    "gradient": 0.003339529000186303
+   },
+   "wire": {
+    "gradient": {
+     "tx_bytes_per_rank": [
+      244260.0,
+      244348.0
+     ],
+     "tx_packets_per_rank": [
+      176.66666666666666,
+      178.0
+     ],
+     "payload_per_rank": [
+      231976.0,
+      231976.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.5
+    }
+   }
+  },
+  {
+   "name": "computers/nhdp-drop",
+   "dataset": "computers",
+   "model": "nhdp",
+   "cut_edges": "drop",
+   "buckets": [
+    302632
+   ],
+   "step_s": {
+    "median": 0.004104804999997214,
+    "q1": 0.003539270249916626,
+    "q3": 0.005606917000136491,
+    "min": 0.0027614159998847754
+   },
+   "phase_median_s": {
+    "gradient": 0.004104804999997214
+   },
+   "wire": {
+    "gradient": {
+     "tx_bytes_per_rank": [
+      318304.0,
+      318062.0
+     ],
+     "tx_packets_per_rank": [
+      228.0,
+      224.33333333333334
+     ],
+     "payload_per_rank": [
+      302632.0,
+      302632.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.6666666666666666
+    }
+   }
+  },
+  {
+   "name": "computers/gcn-halo/random",
+   "dataset": "computers",
+   "model": "gcn",
+   "cut_edges": "halo",
+   "partition": "random",
+   "seed": 0,
+   "buckets": [
+    199208
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.04107015149998006,
+    "q1": 0.03883067574997767,
+    "q3": 0.04403751824986557,
+    "min": 0.033705135000218434
+   },
+   "phase_median_s": {
+    "halo": 0.037589918499861597,
+    "gradient": 0.003346062999753485
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      3517534.0,
+      3513662.0
+     ],
+     "tx_packets_per_rank": [
+      2428.3333333333335,
+      2369.6666666666665
+     ],
+     "payload_per_rank": [
+      3356928,
+      3356928
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.84
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      209688.0,
+      209930.0
+     ],
+     "tx_packets_per_rank": [
+      149.33333333333334,
+      153.0
+     ],
+     "payload_per_rank": [
+      199208.0,
+      199208.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.6666666666666666
+    }
+   }
+  },
+  {
+   "name": "computers/gat-halo/random",
+   "dataset": "computers",
+   "model": "gat",
+   "cut_edges": "halo",
+   "partition": "random",
+   "seed": 0,
+   "buckets": [
+    199800
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.03919870599975184,
+    "q1": 0.03786881949974941,
+    "q3": 0.041478367499735214,
+    "min": 0.03435823900008472
+   },
+   "phase_median_s": {
+    "halo": 0.03624667649978619,
+    "gradient": 0.002694110999982513
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      3518172.0,
+      3512672.0
+     ],
+     "tx_packets_per_rank": [
+      2438.0,
+      2354.6666666666665
+     ],
+     "payload_per_rank": [
+      3356928,
+      3356928
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.8461538461538461
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      210500.0,
+      210324.0
+     ],
+     "tx_packets_per_rank": [
+      152.66666666666666,
+      150.0
+     ],
+     "payload_per_rank": [
+      199800.0,
+      199800.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 1.0
+    }
+   }
+  },
+  {
+   "name": "computers/gcnii-halo/random",
+   "dataset": "computers",
+   "model": "gcnii",
+   "cut_edges": "halo",
+   "partition": "random",
+   "seed": 0,
+   "buckets": [
+    231976
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.04026650150012756,
+    "q1": 0.03858264250038701,
+    "q3": 0.04190506974998698,
+    "min": 0.034496111999942514
+   },
+   "phase_median_s": {
+    "halo": 0.03542936550002196,
+    "gradient": 0.004456430499885755
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      3513068.0,
+      3514762.0
+     ],
+     "tx_packets_per_rank": [
+      2360.6666666666665,
+      2386.3333333333335
+     ],
+     "payload_per_rank": [
+      3356928,
+      3356928
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.8947368421052632
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      244506.0,
+      244147.33333333334
+     ],
+     "tx_packets_per_rank": [
+      180.33333333333334,
+      174.33333333333334
+     ],
+     "payload_per_rank": [
+      231976.0,
+      231976.0
+     ],
+     "retrans_segs": 1,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.5
+    }
+   }
+  },
+  {
+   "name": "computers/gcn-halo/metis",
+   "dataset": "computers",
+   "model": "gcn",
+   "cut_edges": "halo",
+   "partition": "metis",
+   "seed": 0,
+   "buckets": [
+    199208
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.01549590749982599,
+    "q1": 0.01449691324955893,
+    "q3": 0.01749048575015877,
+    "min": 0.012710482999864325
+   },
+   "phase_median_s": {
+    "halo": 0.012604690499756543,
+    "gradient": 0.002825760499945318
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      1294506.0,
+      1295518.0
+     ],
+     "tx_packets_per_rank": [
+      866.3333333333334,
+      882.0
+     ],
+     "payload_per_rank": [
+      1236992,
+      1236992
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.8888888888888888
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      210018.0,
+      209776.0
+     ],
+     "tx_packets_per_rank": [
+      154.33333333333334,
+      150.66666666666666
+     ],
+     "payload_per_rank": [
+      199208.0,
+      199208.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.5
+    }
+   }
+  },
+  {
+   "name": "computers/gat-halo/metis",
+   "dataset": "computers",
+   "model": "gat",
+   "cut_edges": "halo",
+   "partition": "metis",
+   "seed": 0,
+   "buckets": [
+    199800
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.01594806699995388,
+    "q1": 0.015449907249831085,
+    "q3": 0.017388770500133433,
+    "min": 0.012869136000063008
+   },
+   "phase_median_s": {
+    "halo": 0.012400062500319109,
+    "gradient": 0.003915835500038156
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      1295936.0,
+      1295188.0
+     ],
+     "tx_packets_per_rank": [
+      888.0,
+      876.6666666666666
+     ],
+     "payload_per_rank": [
+      1236992,
+      1236992
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.875
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      210302.0,
+      210632.0
+     ],
+     "tx_packets_per_rank": [
+      150.0,
+      154.66666666666666
+     ],
+     "payload_per_rank": [
+      199800.0,
+      199800.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.5
+    }
+   }
+  },
+  {
+   "name": "computers/gcnii-halo/metis",
+   "dataset": "computers",
+   "model": "gcnii",
+   "cut_edges": "halo",
+   "partition": "metis",
+   "seed": 0,
+   "buckets": [
+    231976
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.016322478500342186,
+    "q1": 0.015880559749689382,
+    "q3": 0.018626223250066687,
+    "min": 0.013354648000586167
+   },
+   "phase_median_s": {
+    "halo": 0.013631276999831243,
+    "gradient": 0.0028815709999889805
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      1294924.0,
+      1295672.0
+     ],
+     "tx_packets_per_rank": [
+      872.6666666666666,
+      884.0
+     ],
+     "payload_per_rank": [
+      1236992,
+      1236992
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 1.0
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      244414.0,
+      244106.0
+     ],
+     "tx_packets_per_rank": [
+      179.0,
+      174.33333333333334
+     ],
+     "payload_per_rank": [
+      231976.0,
+      231976.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.6666666666666666
+    }
+   }
+  },
+  {
+   "name": "computers/gcn-halo/community",
+   "dataset": "computers",
+   "model": "gcn",
+   "cut_edges": "halo",
+   "partition": "community",
+   "seed": 0,
+   "buckets": [
+    199208
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.01781098750007004,
+    "q1": 0.016749494500004403,
+    "q3": 0.01946986600000855,
+    "min": 0.015961915999923804
+   },
+   "phase_median_s": {
+    "halo": 0.014832454000043072,
+    "gradient": 0.00294395549985893
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      1591306.0,
+      1590536.0
+     ],
+     "tx_packets_per_rank": [
+      1085.0,
+      1073.3333333333333
+     ],
+     "payload_per_rank": [
+      1519360,
+      1519360
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.875
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      209820.0,
+      209996.0
+     ],
+     "tx_packets_per_rank": [
+      151.33333333333334,
+      154.0
+     ],
+     "payload_per_rank": [
+      199208.0,
+      199208.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.75
+    }
+   }
+  },
+  {
+   "name": "computers/gat-halo/community",
+   "dataset": "computers",
+   "model": "gat",
+   "cut_edges": "halo",
+   "partition": "community",
+   "seed": 0,
+   "buckets": [
+    199800
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.018217912499949307,
+    "q1": 0.016412961000355608,
+    "q3": 0.022158312499982458,
+    "min": 0.015685743000176444
+   },
+   "phase_median_s": {
+    "halo": 0.015150829500043983,
+    "gradient": 0.002393655500100067
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      1592450.0,
+      1591526.0
+     ],
+     "tx_packets_per_rank": [
+      1102.3333333333333,
+      1088.3333333333333
+     ],
+     "payload_per_rank": [
+      1519360,
+      1519360
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.8333333333333334
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      210500.0,
+      210676.0
+     ],
+     "tx_packets_per_rank": [
+      152.66666666666666,
+      155.33333333333334
+     ],
+     "payload_per_rank": [
+      199800.0,
+      199800.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 1.0
+    }
+   }
+  },
+  {
+   "name": "computers/gcnii-halo/community",
+   "dataset": "computers",
+   "model": "gcnii",
+   "cut_edges": "halo",
+   "partition": "community",
+   "seed": 0,
+   "buckets": [
+    231976
+   ],
+   "width": 64,
+   "exchanges": 1,
+   "step_s": {
+    "median": 0.01897761400005038,
+    "q1": 0.017379769750164087,
+    "q3": 0.020451294749932458,
+    "min": 0.01595479100024022
+   },
+   "phase_median_s": {
+    "halo": 0.014867657999957373,
+    "gradient": 0.0037487885001610266
+   },
+   "wire": {
+    "halo": {
+     "tx_bytes_per_rank": [
+      1589766.0,
+      1591834.0
+     ],
+     "tx_packets_per_rank": [
+      1061.6666666666667,
+      1093.0
+     ],
+     "payload_per_rank": [
+      1519360,
+      1519360
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.8888888888888888
+    },
+    "gradient": {
+     "tx_bytes_per_rank": [
+      244326.0,
+      244216.0
+     ],
+     "tx_packets_per_rank": [
+      177.66666666666666,
+      176.0
+     ],
+     "payload_per_rank": [
+      231976.0,
+      231976.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 1.0
+    }
+   }
+  },
+  {
+   "name": "stage-b/separate",
+   "allreduces_f64": [
+    8,
+    512,
+    16384,
+    16384,
+    512
+   ],
+   "K": 64,
+   "d": 32,
+   "step_s": {
+    "median": 0.007599605999985215,
+    "q1": 0.004500766249861954,
+    "q3": 0.010146925249841843,
+    "min": 0.0015766230003464443
+   },
+   "phase_median_s": {
+    "stage_b": 0.007599605999985215
+   },
+   "wire": {
+    "stage_b": {
+     "tx_bytes_per_rank": [
+      41202.0,
+      41048.0
+     ],
+     "tx_packets_per_rank": [
+      74.33333333333333,
+      72.0
+     ],
+     "payload_per_rank": [
+      33800.0,
+      33800.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": 0.5
+    }
+   }
+  },
+  {
+   "name": "stage-b/packed",
+   "allreduces_f64": [
+    33800
+   ],
+   "K": 64,
+   "d": 32,
+   "step_s": {
+    "median": 0.0004901419999896461,
+    "q1": 0.00043141100002230814,
+    "q3": 0.0005519042499599891,
+    "min": 0.00035034099983022315
+   },
+   "phase_median_s": {
+    "stage_b": 0.0004901419999896461
+   },
+   "wire": {
+    "stage_b": {
+     "tx_bytes_per_rank": [
+      36844.0,
+      36844.0
+     ],
+     "tx_packets_per_rank": [
+      36.666666666666664,
+      36.666666666666664
+     ],
+     "payload_per_rank": [
+      33800.0,
+      33800.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "cpu_busy_rank0": null
+    }
+   }
+  }
+ ]
+}

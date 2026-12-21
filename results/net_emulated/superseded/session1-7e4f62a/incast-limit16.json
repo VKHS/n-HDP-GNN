@@ -1,0 +1,202 @@
+{
+ "tool": "scripts/net_matrix.py",
+ "label": "emulated 1 Gbit/s star, 14 nodes, ports of 16 frames",
+ "nodes": 14,
+ "mode": "emulated",
+ "started": "2026-12-21T11:46:47Z",
+ "launcher": {
+  "python": "3.13.18",
+  "system": "Linux"
+ },
+ "node0": {
+  "iperf3_and_kernel": [
+   "iperf 3.16 (cJSON 1.7.15)",
+   "6.18.44-fc-v3140"
+  ]
+ },
+ "incast": {
+  "seconds": 5.0,
+  "receiver": 0,
+  "senders": 13,
+  "flows": [
+   {
+    "from": 1,
+    "to": 0,
+    "port": 5301,
+    "received_bps": 88820973.27516836,
+    "sent_bps": 89048317.84336106,
+    "received_bytes": 55574528,
+    "seconds": 5.005532,
+    "retransmits": 3089,
+    "mss": 1448,
+    "congestion": "cubic",
+    "error": null
+   },
+   {
+    "from": 2,
+    "to": 0,
+    "port": 5302,
+    "received_bps": 56792133.31569264,
+    "sent_bps": 57013354.964928955,
+    "received_bytes": 35520512,
+    "seconds": 5.003582,
+    "retransmits": 1924,
+    "mss": 1448,
+    "congestion": "cubic",
+    "error": null
+   },
+   {
+    "from": 3,
+    "to": 0,
+    "port": 5303,
+    "received_bps": 76661974.9398586,
+    "sent_bps": 76679421.16828485,
+    "received_bytes": 47972352,
+    "seconds": 5.006117,
+    "retransmits": 2422,
+    "mss": 1448,
+    "congestion": "cubic",
+    "error": null
+   },
+   {
+    "from": 4,
+    "to": 0,
+    "port": 5304,
+    "received_bps": 73438837.8359127,
+    "sent_bps": 73716524.2114177,
+    "received_bytes": 46137344,
+    "seconds": 5.025934,
+    "retransmits": 2258,
+    "mss": 1448,
+    "congestion": "cubic",
+    "error": null
+   },
+   {
+    "from": 5,
+    "to": 0,
+    "port": 5305,
+    "received_bps": 72372682.2955004,
+    "sent_bps": 72594204.24888207,
+    "received_bytes": 45350912,
+    "seconds": 5.013042,
+    "retransmits": 2212,
+    "mss": 1448,
+    "congestion": "cubic",
+    "error": null
+   },
+   {
+    "from": 6,
+    "to": 0,
+    "port": 5306,
+    "received_bps": 147737231.1787665,
+    "sent_bps": 148206577.48534915,
+    "received_bytes": 92405760,
+    "seconds": 5.00379,
+    "retransmits": 2975,
+    "mss": 1448,
+    "congestion": "cubic",
+    "error": null
+   },
+   {
+    "from": 7,
+    "to": 0,
+    "port": 5307,
+    "received_bps": 57729508.8621836,
+    "sent_bps": 57954893.2189781,
+    "received_bytes": 36175872,
+    "seconds": 5.013155,
+    "retransmits": 1708,
+    "mss": 1448,
+    "congestion": "cubic",
+    "error": null
+   },
+   {
+    "from": 8,
+    "to": 0,
+    "port": 5308,
+    "received_bps": 72338661.54263657,
+    "sent_bps": 72578442.1383429,
+    "received_bytes": 45481984,
+    "seconds": 5.029895,
+    "retransmits": 2318,
+    "mss": 1448,
+    "congestion": "cubic",
+    "error": null
+   },
+   {
+    "from": 9,
+    "to": 0,
+    "port": 5309,
+    "received_bps": 89633443.40690966,
+    "sent_bps": 90130343.75201145,
+    "received_bytes": 56098816,
+    "seconds": 5.006954,
+    "retransmits": 2979,
+    "mss": 1448,
+    "congestion": "cubic",
+    "error": null
+   },
+   {
+    "from": 10,
+    "to": 0,
+    "port": 5310,
+    "received_bps": 64439894.13834165,
+    "sent_bps": 64675995.0264894,
+    "received_bytes": 40370176,
+    "seconds": 5.011824,
+    "retransmits": 2001,
+    "mss": 1448,
+    "congestion": "cubic",
+    "error": null
+   },
+   {
+    "from": 11,
+    "to": 0,
+    "port": 5311,
+    "received_bps": 93926163.4920752,
+    "sent_bps": 93970781.49472044,
+    "received_bytes": 58851328,
+    "seconds": 5.012561,
+    "retransmits": 3203,
+    "mss": 1448,
+    "congestion": "cubic",
+    "error": null
+   },
+   {
+    "from": 12,
+    "to": 0,
+    "port": 5312,
+    "received_bps": 132609659.27787071,
+    "sent_bps": 132920863.16550936,
+    "received_bytes": 82968576,
+    "seconds": 5.005281,
+    "retransmits": 2742,
+    "mss": 1448,
+    "congestion": "cubic",
+    "error": null
+   },
+   {
+    "from": 13,
+    "to": 0,
+    "port": 5313,
+    "received_bps": 78407281.08666083,
+    "sent_bps": 78421580.40409465,
+    "received_bytes": 49020928,
+    "seconds": 5.001671,
+    "retransmits": 2096,
+    "mss": 1448,
+    "congestion": "cubic",
+    "error": null
+   }
+  ],
+  "summary": {
+   "n": 13,
+   "min_mbps": 56.79213331569264,
+   "median_mbps": 76.6619749398586,
+   "max_mbps": 147.73723117876648,
+   "sum_mbps": 1104.9084446475774,
+   "retransmits": 31927
+  }
+ },
+ "seconds": 6.728610038757324
+}
