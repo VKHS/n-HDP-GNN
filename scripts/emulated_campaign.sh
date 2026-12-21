@@ -109,7 +109,7 @@ step e5-traffic "$TRAFFIC_OUT/traffic.json" "$PYTHON" scripts/net_traffic.py --o
 for p in 2 4 8 14; do
   step "e6-replay-p$p" "$OUT/replay-p$p.json" \
     ranks "e6-replay-p$p" "$p" nhdp_gnn.netreplay --plan-from "$TRAFFIC_OUT/traffic.json" \
-      --out "$OUT/replay-p$p.json" --steps 10 --counter-steps 3 --label "emulated 1 Gbit/s star"
+      --out "$OUT/replay-p$p.json" --steps 30 --counter-steps 3 --label "emulated 1 Gbit/s star"
 done
 
 connections() {   # the established TCP connections of every node, sampled every half second during a replay

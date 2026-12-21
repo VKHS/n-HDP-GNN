@@ -11,7 +11,10 @@ What it builds (every name starts with ``nhdp``, and nothing else on the machine
 
 - one Linux bridge, ``nhdpbr``, in the machine's own network namespace: the switch;
 - for node i (0 <= i < N) a network namespace ``nhdpn<i>`` with a veth pair: ``nhdpe<i>`` inside the namespace, with
-  address 10.77.0.<11+i>/24, and ``nhdpv<i>`` on the bridge. Node i runs rank i; rank 0's node holds the rendezvous;
+  the address of worker nhdp-w<i+1> in the repository's addressing plan (docs/CLUSTER.md), 192.168.100.<11+i>/24,
+  and ``nhdpv<i>`` on the bridge. Node i runs rank i; rank 0's node holds the rendezvous. The namespaces are
+  isolated from the machine's own network and the bridge has no address, so the plan's addresses cannot clash with
+  the machine's LAN, whatever it uses;
 - on both ends of every veth pair a token-bucket shaper (tbf) at ``rate``, the link's bit rate, with a size table
   that adds 24 bytes to every packet (preamble 7, start-of-frame delimiter 1, frame check sequence 4, inter-frame
   gap 12) on top of the 14-byte Ethernet header that the kernel already counts, so that a full 1500-byte packet
@@ -64,8 +67,8 @@ os.environ["PATH"] = os.pathsep.join(_path + [d for d in ("/usr/sbin", "/sbin") 
 
 PREFIX = "nhdp"
 BRIDGE = f"{PREFIX}br"
-SUBNET = "10.77.0"
-FIRST_HOST = 11                  # node i has 10.77.0.<11+i>, as the example plan numbers its workers from .11
+SUBNET = "192.168.100"           # the addressing plan of docs/CLUSTER.md: node i is nhdp-w<i+1>, 192.168.100.<11+i>
+FIRST_HOST = 11
 WIRE_OVERHEAD = 24               # preamble 7 + SFD 1 + FCS 4 + inter-frame gap 12, beyond the 14-byte header
 
 

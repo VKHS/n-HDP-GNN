@@ -121,6 +121,28 @@ def test_median_ci():
     assert s["median_s"] == pytest.approx(50.5) and s["n"] == 100
 
 
+def test_asymptotic_fit_reads_the_two_ends():
+    from nhdp_gnn.netbench import asymptotic_fit
+
+    n = np.array(default_sizes(1 << 24), dtype=float)
+    t = 100e-6 + 8.5e-9 * n
+    t[(n > 1024) & (n < (1 << 20))] *= 0.5            # whatever the middle sizes do
+    f = asymptotic_fit(n, t)
+    assert f["a_s"] == pytest.approx(np.median(100e-6 + 8.5e-9 * n[n <= 1024]))
+    assert f["b_s_per_byte"] == pytest.approx(8.5e-9, rel=1e-9)
+    assert asymptotic_fit([8, 16], [1.0, 1.0]) == {}
+
+
+def test_emulated_addresses_follow_the_plan():
+    from emulate_star import address, inner, ns
+    from net_matrix import Nodes
+
+    assert [address(0), address(13)] == ["192.168.100.11", "192.168.100.24"]
+    nodes = Nodes(emulated=14)
+    assert nodes.address(5) == address(5) and nodes.argv(5, "true")[:4] == ["ip", "netns", "exec", ns(5)]
+    assert inner(3) == "nhdpe3"
+
+
 def test_hockney_fit_recovers_alpha_and_beta():
     n = np.array(default_sizes(1 << 22), dtype=float)
     t = 40e-6 + 8.5e-9 * n
@@ -131,9 +153,9 @@ def test_hockney_fit_recovers_alpha_and_beta():
 
 
 # --- parsers ---------------------------------------------------------------------------------------------------------
-PING = """PING 10.77.0.12 (10.77.0.12) 56(84) bytes of data.
+PING = """PING 192.168.100.12 (192.168.100.12) 56(84) bytes of data.
 
---- 10.77.0.12 ping statistics ---
+--- 192.168.100.12 ping statistics ---
 20 packets transmitted, 20 received, 0% packet loss, time 3806ms
 rtt min/avg/max/mdev = 0.048/0.071/0.133/0.020 ms
 """

@@ -43,6 +43,7 @@ from pathlib import Path
 _path = os.environ.get("PATH", "").split(os.pathsep)
 os.environ["PATH"] = os.pathsep.join(_path + [d for d in ("/usr/sbin", "/sbin") if d not in _path])
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))      # emulate_star, for the emulated addresses
 PORT0 = 5301
 
 
@@ -94,7 +95,9 @@ class Nodes:
 
     def address(self, i: int) -> str:
         if self.emulated:
-            return f"10.77.0.{11 + i}"
+            from emulate_star import address        # the same plan as the emulator
+
+            return address(i)
         return self.hosts[i]
 
     def argv(self, i: int, cmd: str) -> list[str]:

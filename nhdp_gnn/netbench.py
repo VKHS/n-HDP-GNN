@@ -25,11 +25,14 @@ confidence interval of the median from order statistics (Le Boudec, Performance 
 Communication Systems, 2010, Thm. 2.1) and the minimum. Then a few more calls run back to back without barriers,
 between two readings of every rank's interface and TCP counters (``nhdp_gnn.netcounters``): the bytes each rank put
 on the wire per call, the segments retransmitted, and the share of the machine's processor time that was busy
-(rank 0's machine), which tells whether the processor rather than the network set the pace.
+(rank 0's machine), which tells whether the processor rather than the network set the pace. A call can return as
+soon as its bytes are in the kernel's buffers, so the window closes after a barrier, when every rank has received
+all; it therefore also holds that barrier's few hundred bytes.
 
 Fit. For each operation, weighted least squares of ``t = a + b n`` over the medians, with weights 1/t^2, so that
-each size counts by its relative error. ``a`` is the start-up time of the operation and ``1/b`` its asymptotic rate
-in bytes per second; for all_reduce the record also gives the bus bandwidth 2(p-1)/p n / t of every size, the rate
+each size counts by its relative error; and, under ``asymptotic``, a from the smallest sizes (up to 1 KiB) and b from
+the largest (1 MiB and more) alone, which the middle sizes cannot bend. ``a`` is the start-up time of the operation
+and ``1/b`` its asymptotic rate in bytes per second; for all_reduce the record also gives the bus bandwidth 2(p-1)/p n / t of every size, the rate
 per link that a ring all-reduce needs (the convention of NVIDIA's nccl-tests), to compare with the link's goodput.
 
 Rank 0 writes the record (``--out``); nothing is printed per call.
@@ -91,6 +94,22 @@ def hockney_fit(sizes, times) -> dict:
     rel = (a + b * n - t) / t
     return {"a_s": float(a), "b_s_per_byte": float(b), "rate_bytes_per_s": float(1.0 / b) if b > 0 else None,
             "rms_relative_residual": float(np.sqrt(np.mean(rel ** 2))), "sizes": [int(v) for v in n]}
+
+
+def asymptotic_fit(sizes, times, small_max: int = 1024, large_min: int = 1 << 20) -> dict:
+    """Hockney's two parameters from the two ends of the curve: the start-up a as the median time of the sizes up to
+    ``small_max`` bytes, and the time per byte b as the least-squares slope over the sizes from ``large_min`` on.
+    Unlike one fit over all sizes, neither end then depends on how the middle sizes behave (segmentation, a shaper's
+    bucket)."""
+    n = np.asarray(sizes, dtype=float)
+    t = np.asarray(times, dtype=float)
+    small, large = n <= small_max, n >= large_min
+    if not small.any() or large.sum() < 2:
+        return {}
+    a = float(np.median(t[small]))
+    b = float(np.polyfit(n[large], t[large], 1)[0])
+    return {"a_s": a, "b_s_per_byte": b, "rate_bytes_per_s": 1.0 / b if b > 0 else None,
+            "small_sizes": [int(v) for v in n[small]], "large_sizes": [int(v) for v in n[large]]}
 
 
 def _ring_factor(p: int) -> float:
@@ -187,8 +206,8 @@ def main(argv=None) -> None:
             c0, cpu0 = snapshot(iface), cpu_times()
             for _ in range(a.counter_calls):
                 fn()
+            dist.barrier()             # a call can return before its bytes have left: wait until every rank has all
             c1, cpu1 = snapshot(iface), cpu_times()
-            dist.barrier()
             d = delta(c0, c1)
             per = {k: v / a.counter_calls for k, v in d.items() if isinstance(v, (int, float)) and k != "seconds"}
             gathered = [None] * world
@@ -211,7 +230,8 @@ def main(argv=None) -> None:
             rows.append(row)
         results[op] = rows
         if op != "barrier" and rank == 0:
-            fits[op] = hockney_fit([r["bytes"] for r in rows], [r["median_s"] for r in rows])
+            sz, tm = [r["bytes"] for r in rows], [r["median_s"] for r in rows]
+            fits[op] = {**hockney_fit(sz, tm), "asymptotic": asymptotic_fit(sz, tm)}
 
     groups = [None] * world
     dist.all_gather_object(groups, counter_group())

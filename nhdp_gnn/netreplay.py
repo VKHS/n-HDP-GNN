@@ -17,7 +17,8 @@ of the float64 all-reduces of one n-HDP iteration (``netmodel.stage_b_messages``
 Measurement: as ``nhdp_gnn.netbench``: warm-up steps, then steps each after a barrier, timed on every rank and phase
 by phase; a step's time is the longest of any rank. Then a few steps back to back, between readings of every rank's
 interface and TCP counters, phase by phase: the bytes and packets each rank put on the wire per step for the halo and
-for the gradients, and the retransmitted segments. Every rank also records the payload its code handed to the
+for the gradients, and the retransmitted segments; the window closes after a barrier, once every rank has received
+all, and so holds that barrier's few hundred bytes too. Every rank also records the payload its code handed to the
 network, so that the record holds both.
 """
 from __future__ import annotations
@@ -182,8 +183,8 @@ def replay(a) -> None:
             c0, cpu0 = snapshot(iface), cpu_times()
             for _ in range(a.counter_steps):
                 fn()
+            dist.barrier()             # a send can return before its bytes have left: wait until every rank has all
             c1, cpu1 = snapshot(iface), cpu_times()
-            dist.barrier()
             d = delta(c0, c1)
             wire[name] = {"tx_bytes": d.get("tx_bytes", 0) / a.counter_steps,
                           "tx_packets": d.get("tx_packets", 0) / a.counter_steps,
