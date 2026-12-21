@@ -26,7 +26,7 @@ received on each test port at two moments, the start and the end of the measured
 these counts (``window_bps``): every flow is then measured over the same window, on the receiver, and the rates of
 the flows into one port add up to at most what the port carried. iperf3's own figures stay in every row
 (``received_bps``). Over ssh the moments are read from each node's clock, so the nodes' clocks should be
-synchronized (NTP or chrony, as Ubuntu sets up by default).
+synchronized by an NTP client, which Ubuntu runs by default.
 
 The record (``--out``) names nodes by their index in the host list only: no host names and no addresses, unless
 ``--record-addresses``. It holds the raw values and, per test, a summary. Throughput is the receiver's count of data
