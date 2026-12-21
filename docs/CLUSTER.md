@@ -197,8 +197,9 @@ and `for h in $(grep -v '^#' hosts.txt); do ssh-copy-id "$h"; done` once (the us
 The same on every worker, as the article describes it (section 1):
 
 1. Ubuntu Server, one user for the runs, a static address and a name as in section 5.
-2. One Python 3.12 environment at `/opt/cluster-env`: the CPU build of PyTorch (2.3 or later, from
-   `pip install torch --index-url https://download.pytorch.org/whl/cpu`), then `pip install -e '.[gnn,ogb,fast]'` for
+2. One Python 3.12 environment at `/opt/cluster-env`: the CPU build of PyTorch (2.3 to 2.15, from
+   `pip install "torch<2.16" --index-url https://download.pytorch.org/whl/cpu`; 2.16 removed `torch.jit.script`,
+   which PyTorch Geometric 2.8.1 calls on import), then `pip install -e '.[gnn,ogb,fast]'` for
    PyTorch Geometric (2.6 or later), OGB, and `pymetis` and `igraph` for METIS partitions and fast Louvain (see
    `docs/REPRODUCING.md`, "Hardware notes"). This repository does not use mpi4py, which the article lists in its
    environment. Build the environment once and copy it to every node at the same path, for example

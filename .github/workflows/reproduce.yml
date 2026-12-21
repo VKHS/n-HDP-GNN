@@ -162,7 +162,7 @@ jobs:
           EXTRA_PIP: ${{ needs.plan.outputs.pip }}
         run: |
           python -m pip install --upgrade pip
-          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install "torch<2.16" --index-url https://download.pytorch.org/whl/cpu   # 2.16 removed torch.jit.script, which torch_geometric 2.8 calls on import
           pip install torch_geometric ogb pymetis
           [ -n "$EXTRA_PIP" ] && pip install $EXTRA_PIP      # the sweep's own extra packages ([actions] pip)
           pip install -e .

@@ -502,10 +502,13 @@ Python ≥ 3.11.
 
 ```bash
 pip install -e ".[test,figures]"   # stages A and B, artifacts, CPU-only tests: numpy, scipy, scikit-learn, networkx
-pip install torch --index-url https://download.pytorch.org/whl/cpu   # training: PyTorch (or a CUDA build)
+pip install "torch<2.16" --index-url https://download.pytorch.org/whl/cpu   # training: PyTorch (or a CUDA build)
 pip install torch_geometric
 pip install ogb pymetis igraph     # optional: OGB datasets, METIS partitions, fast Louvain
 ```
+
+PyTorch 2.16 removed `torch.jit.script` and the rest of TorchScript's front end, which PyTorch Geometric 2.8.1
+still calls when it is imported; until a release of PyTorch Geometric runs on it, use PyTorch 2.15 or earlier.
 
 Cora, CiteSeer, PubMed and Amazon Photo/Computers are read from the original raw
 files (downloaded on first use into `data/`, in PyTorch Geometric's layout), so

@@ -18,6 +18,9 @@
   `tests/test_network_results.py` checks the documents against it) and three diagrams. The cluster campaign gains
   steps 02-05 (the matrix, the collectives and the replay on the testbed, and a slowed link with `netem`), and every
   distributed run records what each rank's interface and TCP stack counted during training (`systems.wire`).
+- PyTorch below 2.16 in every workflow, the install instructions and the `gnn` extra: PyTorch 2.16 removed
+  `torch.jit.script`, which PyTorch Geometric 2.8.1 calls when it is imported, so every workflow that installed the
+  newest PyTorch failed at its first import of PyTorch Geometric.
 - The addressing plan of the testbed: the repository assigns the master and the 14 workers internal addresses,
   `192.168.100.10` and `192.168.100.11` to `.24` (`docs/CLUSTER.md`, section 5), which the emulated star uses too.
 
