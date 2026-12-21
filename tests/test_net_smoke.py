@@ -129,3 +129,29 @@ def test_the_emulators_link_command_takes_down_or_up_not_both():
     with pytest.raises(SystemExit) as e:
         emulate_star.main(["link", "--node", "1", "--down", "--up"])
     assert e.value.code == 2
+
+
+def test_the_committed_smoke_run_and_what_the_documents_say_of_it():
+    rep = json.loads((ROOT / "results" / "net_smoke" / "report.json").read_text())
+    assert rep["meta"]["code_dirty"] is False and rep["meta"]["nodes"] == 4
+    assert rep["counts"] == {"PASS": 45, "FAIL": 0, "SKIP": 1}
+    skipped = [c for c in rep["checks"] if c["result"] == "SKIP"]
+    assert [c["step"] for c in skipped] == ["delay"] and "netem" in skipped[0]["value"]
+    by = {(c["step"], c["check"]): c["value"] for c in rep["checks"]}
+    links = by[("links", "every link alone carries traffic")]
+    slow = by[("slow-link", "one link at 100 Mbit/s sets the pace of the ring all-reduce")]
+    fast = by[("slow-link", "slower than with every link at 1 Gbit/s")]
+    killed = by[("killed-rank", "they stop soon after the fault")]
+    down = by[("link-down", "they stop soon after the fault")]
+    halo = by[("train-halo", "the wire carries at least what the code counts")]
+    nhdp = by[("train-nhdp", "the wire carries at least what the code counts")]
+    text = " ".join((ROOT / "results" / "net_smoke" / "README.md").read_text().split())
+    for quote in (f"each link alone {min(links):.0f} to {max(links):.0f} Mbit/s",
+                  f"took {slow['one_100mbit_ms']:.0f} ms, against the {slow['its_bytes_at_100mbit_ms']:.0f} ms",
+                  f"and {fast['1gbit_ms']:.0f} ms with every link at 1 Gbit/s",
+                  f"stops the others within {killed:.1f} s", f"{down:.0f} s after the fault",
+                  f"{halo['ratio']:.3f} times the bytes the code counted", f"{nhdp['ratio']:.3f} times for n-HDP-GNN",
+                  "45 checks passed, none failed, one was skipped"):
+        assert quote in text, quote
+    page = " ".join((ROOT / "docs" / "NETWORK.md").read_text().split())
+    assert "45 checks passed and one was skipped" in page and f"{down:.0f} s after the fault" in page

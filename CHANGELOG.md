@@ -18,6 +18,13 @@
   `tests/test_network_results.py` checks the documents against it) and three diagrams. The cluster campaign gains
   steps 02-05 (the matrix, the collectives and the replay on the testbed, and a slowed link with `netem`), and every
   distributed run records what each rank's interface and TCP stack counted during training (`systems.wire`).
+- A network smoke test (`scripts/net_smoke.sh`, `scripts/net_smoke_check.py`, the `net-smoke` workflow): every
+  networking part end to end on the emulated star, from the shapers to distributed training with a halo and with
+  n-HDP-GNN, a slow link, a killed rank and a pulled cable (`scripts/net_fault.py`); 45 of its 46 checks passed on
+  the machine of the network study (no netem there for the 46th) and all 46 on a GitHub runner (`results/net_smoke/`).
+  `scripts/emulate_star.py link` slows one node's link or pulls its cable; `run --timeout` now limits the whole run.
+  `tests/conftest.py` names the installed versions in the test report and stops the session with the reason when
+  the installed PyTorch cannot import PyTorch Geometric.
 - PyTorch below 2.16 in every workflow, the install instructions and the `gnn` extra: PyTorch 2.16 removed
   `torch.jit.script`, which PyTorch Geometric 2.8.1 calls when it is imported, so every workflow that installed the
   newest PyTorch failed at its first import of PyTorch Geometric.

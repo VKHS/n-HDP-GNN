@@ -1,0 +1,270 @@
+{
+  "key": "4c27b1094afb-ddp4",
+  "config": {
+    "dataset": "cora",
+    "root": "data",
+    "regime": "semi",
+    "seed": 0,
+    "split_seed": -1,
+    "semi_per_class": 20,
+    "semi_ratio": 0.2,
+    "scarce_ratio": 0.05,
+    "synthetic": {},
+    "model": "gcn",
+    "depth": 2,
+    "hidden": 64,
+    "heads": 4,
+    "dropout": 0.5,
+    "attn_dropout": 0.2,
+    "node_op": "gat",
+    "community": true,
+    "global_attn": true,
+    "residual": "res",
+    "alpha": 0.1,
+    "theta": 0.5,
+    "norm": "batch",
+    "lr": 0.005,
+    "weight_decay": 0.0005,
+    "epochs": 6,
+    "patience": 100,
+    "eval_every": 3,
+    "max_train_minutes": 0.0,
+    "loss": "ce",
+    "focal_gamma": 2.0,
+    "class_weights": false,
+    "aux_weight": 0.0,
+    "num_parts": 4,
+    "partition": "random",
+    "louvain_resolution": 1.0,
+    "louvain_backend": "auto",
+    "cut_edges": "halo",
+    "assign": "nhdp",
+    "gate": true,
+    "topk": 4,
+    "feature_dim": 32,
+    "feature_hops": 0,
+    "nhdp_K": 64,
+    "nhdp_T1": 16,
+    "nhdp_T2": 8,
+    "nhdp_levels": 3,
+    "nhdp_gamma": 1.0,
+    "nhdp_alpha1": 1.0,
+    "nhdp_alpha0": 1.0,
+    "nhdp_max_iter": 100,
+    "out_dir": "runs/net/smoke/train-halo",
+    "cache_dir": "cache",
+    "save_embeddings": false,
+    "save_predictions": false,
+    "checkpoint_seeds": 0,
+    "save_curves": false,
+    "diagnostics": false,
+    "layer_profile": false,
+    "madgap_sources": 1000,
+    "threads": 1,
+    "device": "cpu",
+    "tag": ""
+  },
+  "metric": "acc",
+  "world_size": 4,
+  "code_commit": "6c6d9f4e0ade033455b751f06226d4a46006495b",
+  "code_dirty": false,
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+    "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpu_simd": [
+      "amx_bf16",
+      "amx_tile",
+      "avx",
+      "avx2",
+      "avx512_bf16",
+      "avx512_vnni",
+      "avx512bw",
+      "avx512dq",
+      "avx512f",
+      "avx512vl",
+      "fma",
+      "sse4_2"
+    ],
+    "cpu_count": 2,
+    "packages": {
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "networkx": "3.7",
+      "torch": "2.15.0",
+      "torch_geometric": "2.8.1"
+    },
+    "numpy_simd": [
+      "AVX512_ICL",
+      "AVX512_SPR",
+      "X86_V3",
+      "X86_V4"
+    ],
+    "blas": [
+      {
+        "internal_api": "openmp",
+        "num_threads": 1
+      },
+      {
+        "internal_api": "openblas",
+        "version": "0.3.34.106.0",
+        "architecture": "Haswell",
+        "threading_layer": "pthreads",
+        "num_threads": 1
+      },
+      {
+        "internal_api": "openblas",
+        "version": "0.3.31.dev",
+        "architecture": "Haswell",
+        "threading_layer": "pthreads",
+        "num_threads": 1
+      },
+      {
+        "internal_api": "openmp",
+        "num_threads": 1
+      }
+    ],
+    "variables": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "OPENBLAS_CORETYPE": "Haswell"
+    }
+  },
+  "val": 0.582,
+  "test": 0.606,
+  "best_epoch": 6,
+  "epochs_run": 6,
+  "propagation_depth": 2,
+  "n_params": 92231,
+  "n_train": 140,
+  "systems": {
+    "stages_s": 0.063402435999933,
+    "time_per_epoch_s": 0.1337201546500182,
+    "edges_per_s": 198384.454979363,
+    "allreduce_s_per_step": 0.008634274199960146,
+    "comms_share": 0.06456972939164164,
+    "bytes_per_step_payload": 368924.0,
+    "bytes_per_step_wire": 553386.0,
+    "rho": 0.7434634331186055,
+    "edge_reduction": null,
+    "cut_edges": "halo",
+    "halo": {
+      "boundary_rows": 4642,
+      "halo_nodes": 4642,
+      "bytes_per_step_sent_total": 2376704.0,
+      "bytes_per_step_sent_mean": 594176.0,
+      "s_per_step": 0.02097846229995639,
+      "exchanges_per_step": 1
+    },
+    "bytes_per_step_sent_per_rank": 1147562.0,
+    "peak_rss_mb": {
+      "per_rank": [
+        862.4296875,
+        860.90234375,
+        862.2578125,
+        863.1953125
+      ],
+      "max": 863.1953125,
+      "sum": 3448.78515625
+    },
+    "wire": {
+      "interface": "nhdpe0",
+      "steps": 6,
+      "ranks_per_counter_group": 1,
+      "per_rank": [
+        {
+          "interface": "nhdpe0",
+          "seconds": 0.8561201909999454,
+          "tx_bytes": 7868152,
+          "rx_bytes": 7842840,
+          "tx_packets": 6600,
+          "rx_packets": 6318,
+          "tx_dropped": 0,
+          "rx_dropped": 0,
+          "tx_errors": 0,
+          "rx_errors": 0,
+          "tcp_out_segs": 6600,
+          "tcp_in_segs": 6319,
+          "tcp_retrans_segs": 1,
+          "tcp_timeouts": 0,
+          "tcp_spurious_rtos": 0,
+          "tcp_dsack_recv": 1
+        },
+        {
+          "interface": "nhdpe1",
+          "seconds": 0.8626692329999059,
+          "tx_bytes": 7943830,
+          "rx_bytes": 7943072,
+          "tx_packets": 6385,
+          "rx_packets": 6580,
+          "tx_dropped": 0,
+          "rx_dropped": 0,
+          "tx_errors": 0,
+          "rx_errors": 0,
+          "tcp_out_segs": 6385,
+          "tcp_in_segs": 6580,
+          "tcp_retrans_segs": 0,
+          "tcp_timeouts": 0,
+          "tcp_spurious_rtos": 0,
+          "tcp_dsack_recv": 0
+        },
+        {
+          "interface": "nhdpe2",
+          "seconds": 0.856445673999815,
+          "tx_bytes": 7768062,
+          "rx_bytes": 7773608,
+          "tx_packets": 6279,
+          "rx_packets": 6516,
+          "tx_dropped": 0,
+          "rx_dropped": 0,
+          "tx_errors": 0,
+          "rx_errors": 0,
+          "tcp_out_segs": 6279,
+          "tcp_in_segs": 6516,
+          "tcp_retrans_segs": 0,
+          "tcp_timeouts": 0,
+          "tcp_spurious_rtos": 0,
+          "tcp_dsack_recv": 0
+        },
+        {
+          "interface": "nhdpe3",
+          "seconds": 0.858193042000039,
+          "tx_bytes": 8114004,
+          "rx_bytes": 8134786,
+          "tx_packets": 6566,
+          "rx_packets": 6417,
+          "tx_dropped": 0,
+          "rx_dropped": 0,
+          "tx_errors": 0,
+          "rx_errors": 0,
+          "tcp_out_segs": 6566,
+          "tcp_in_segs": 6417,
+          "tcp_retrans_segs": 0,
+          "tcp_timeouts": 0,
+          "tcp_spurious_rtos": 0,
+          "tcp_dsack_recv": 0
+        }
+      ]
+    }
+  },
+  "stages": {
+    "num_parts": 4,
+    "louvain_levels": 0,
+    "num_communities": 4,
+    "num_super_communities": 4,
+    "time_stage_a_s": 7.355000002462475e-05,
+    "time_stage_b_s": 1.463999979023356e-06,
+    "rho": 0.7434634331186055
+  },
+  "curves": [
+    {
+      "epoch": 3,
+      "val": 0.496
+    },
+    {
+      "epoch": 6,
+      "val": 0.582
+    }
+  ]
+}

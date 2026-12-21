@@ -33,6 +33,20 @@ measured value of every check`"):::out
     SM --> SW --> E2
   end
 
+  subgraph RN["Network smoke test  ·  does every networking part work, on an emulated copy of the star"]
+    direction LR
+    NS("`**scripts/net_smoke.sh**  ·  as root
+the emulated star, ping, every link, incast, the collectives,
+the study's traffic replayed, training with a halo and with
+n-HDP-GNN, a slow link, a killed rank, a pulled cable`"):::chk
+    NW("`**net-smoke.yml**
+main when the networking code
+changes, by hand`"):::gh
+    EN2("`run summary and artifact net-smoke:
+the report, minimal.zip, full.zip`"):::out
+    NS --> NW --> EN2
+  end
+
   subgraph R3["Demo  ·  what each stage computes, against a known truth"]
     direction LR
     DM("`**examples/demo.py**  ·  make demo, make demo-quick
@@ -85,4 +99,4 @@ then verify.yml on its bundles`"):::out
     RL --> RA
   end
 
-  R1 ~~~ R2 ~~~ R3 ~~~ R4 ~~~ R5
+  R1 ~~~ R2 ~~~ RN ~~~ R3 ~~~ R4 ~~~ R5

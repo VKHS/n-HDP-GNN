@@ -1,0 +1,20 @@
+[W1221 16:48:30.498528250 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 16:48:30.498580863 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [fdff:ffff:ff7f:0:5047:2247::]:18117 (errno: 97 - Address family not supported by protocol).
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "<frozen runpy>", line 203, in _run_module_as_main
+[rank1]:   File "<frozen runpy>", line 88, in _run_code
+[rank1]:   File "nhdp_gnn/netbench.py", line 260, in <module>
+[rank1]:     main(sys.argv[1:])
+[rank1]:     ~~~~^^^^^^^^^^^^^^
+[rank1]:   File "nhdp_gnn/netbench.py", line 202, in main
+[rank1]:     samples = per_call(op, timed(fn, iters))
+[rank1]:                            ~~~~~^^^^^^^^^^^
+[rank1]:   File "nhdp_gnn/netbench.py", line 182, in timed
+[rank1]:     dist.barrier()
+[rank1]:     ~~~~~~~~~~~~^^
+[rank1]:   File "<python environment>/lib/python3.13/site-packages/torch/distributed/c10d_logger.py", line 83, in wrapper
+[rank1]:     return func(*args, **kwargs)
+[rank1]:   File "<python environment>/lib/python3.13/site-packages/torch/distributed/distributed_c10d.py", line 6614, in barrier
+[rank1]:     work.wait()
+[rank1]:     ~~~~~~~~~^^
+[rank1]: RuntimeError: [/__w/pytorch/pytorch/third_party/gloo/gloo/transport/tcp/pair.cc:545] Read error [192.168.100.14]:58001: Connection reset by peer. This is typically caused by a remote worker hanging or bugs in the application. Check the logs of the remote worker before reporting an error. GLHF! 🏖️

@@ -1,0 +1,2 @@
+[W1221 16:48:30.352850697 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 16:48:30.352918607 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [fdff:ffff:fd7f:0:2d:5c45::]:17665 (errno: 97 - Address family not supported by protocol).

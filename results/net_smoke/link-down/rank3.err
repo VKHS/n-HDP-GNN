@@ -1,0 +1,23 @@
+[W1221 16:48:39.686935331 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1221 16:48:39.686974651 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [fdff:ffff:fc7f:0:f095:3f3b::]:15075 (errno: 97 - Address family not supported by protocol).
+[rank3]: Traceback (most recent call last):
+[rank3]:   File "<frozen runpy>", line 203, in _run_module_as_main
+[rank3]:   File "<frozen runpy>", line 88, in _run_code
+[rank3]:   File "nhdp_gnn/netbench.py", line 260, in <module>
+[rank3]:     main(sys.argv[1:])
+[rank3]:     ~~~~^^^^^^^^^^^^^^
+[rank3]:   File "nhdp_gnn/netbench.py", line 202, in main
+[rank3]:     samples = per_call(op, timed(fn, iters))
+[rank3]:                            ~~~~~^^^^^^^^^^^
+[rank3]:   File "nhdp_gnn/netbench.py", line 184, in timed
+[rank3]:     fn()
+[rank3]:     ~~^^
+[rank3]:   File "nhdp_gnn/netbench.py", line 165, in <lambda>
+[rank3]:     return (lambda: dist.all_reduce(buf)), n
+[rank3]:                     ~~~~~~~~~~~~~~~^^^^^
+[rank3]:   File "<python environment>/lib/python3.13/site-packages/torch/distributed/c10d_logger.py", line 83, in wrapper
+[rank3]:     return func(*args, **kwargs)
+[rank3]:   File "<python environment>/lib/python3.13/site-packages/torch/distributed/distributed_c10d.py", line 4181, in all_reduce
+[rank3]:     work.wait()
+[rank3]:     ~~~~~~~~~^^
+[rank3]: RuntimeError: [/__w/pytorch/pytorch/third_party/gloo/gloo/transport/tcp/unbound_buffer.cc:78] Timed out waiting 30000ms for recv operation to complete

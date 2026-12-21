@@ -309,6 +309,46 @@ The records are in `results/net_traffic/` and `results/net_emulated/` ([results/
 their code commit is in each. `tests/test_network_results.py` recomputes every number of this page and of the
 README's network section from them.
 
+## 9. The smoke test
+
+`scripts/net_smoke.sh` answers, in about three minutes, whether every networking part of the repository works end to
+end. It builds the emulated star (4 nodes; `NODES` sets another number), runs each step below on it, and
+`scripts/net_smoke_check.py` checks the step's records against what a working stack must give:
+
+| Step | Checked |
+|---|---|
+| star | one network namespace per node, the plan's addresses, a 1 Gbit/s token bucket with 24 bytes per frame on both ends of every link, offloads off |
+| ping, links | every pair answers within 1 ms; every link alone carries 80% to 101% of 941.5 Mbit/s |
+| incast | counted by the receiver over one window: never more than the line, the port kept busy, Jain's fairness index at least 0.8 |
+| netbench-p2, netbench-pN | gloo's algorithms from the bytes per call: a ring all-reduce, a binomial-tree broadcast, a pairwise all-to-all |
+| replay | every arm of the communication study on Cora: 1.00 to 1.35 wire bytes per byte of payload |
+| train-halo, train-nhdp | `nhdp_gnn.distributed` across the emulated nodes, GCN with a halo and n-HDP-GNN: the run finishes, and every rank's interface carried at least the bytes the code counted |
+| slow-link | one link at 100 Mbit/s: the ring all-reduce takes at least 90% of the time that link needs for its share of the bytes |
+| killed-rank, link-down | a rank killed, a cable pulled during an all-reduce (`scripts/net_fault.py`): every other rank stops with an error within 60 s |
+| delay | a fixed delay per hop adds four hops to a round trip (needs the kernel's netem qdisc; skipped without it) |
+| teardown | nothing of the star is left |
+
+The criteria catch what does not work, not differences in speed between machines. On the machine of this page 45
+checks passed and one was skipped, the delay, for want of netem ([results/net_smoke](../results/net_smoke/README.md));
+on a GitHub runner all 46 passed. The `net-smoke` workflow runs it there whenever the networking code changes.
+
+The two faults end differently. A killed rank's kernel closes its connections, and the other ranks stop within about
+a second with "Connection reset by peer" or "Connection closed by peer". A pulled cable closes nothing: the packets
+are lost, and the other ranks stop only when gloo's time limit runs out, 31 s after the fault with the 30 s that the
+smoke test sets. `nhdp_gnn.distributed` sets no limit of its own, so PyTorch's default applies, 30 minutes, and
+`scripts/cluster_campaign.sh` sets none by default either (`STEP_TIMEOUT`, minutes): on the testbed, a cable pulled
+during a run holds every rank for 30 minutes before the run fails.
+
+```bash
+sudo ./scripts/net_smoke.sh                       # tail -f logs/net_smoke/net_smoke.out; zips in outputs/net_smoke/
+sudo NODES=6 ONLY=incast ./scripts/net_smoke.sh   # one step, on 6 nodes
+```
+
+It needs root, `iproute2`, `ethtool`, `iperf3` and `ping` (Ubuntu: `apt install iproute2 ethtool iperf3
+iputils-ping`). Where Docker runs, frames between the emulated nodes can pass the machine's firewall, whose forward
+policy Docker sets to drop: `scripts/emulate_star.py up` says so when it applies, and one rule that accepts the
+emulated switch's own frames, `iptables -I FORWARD -i nhdpbr -o nhdpbr -j ACCEPT`, lets them through.
+
 <details>
 <summary>References of this page</summary>
 
@@ -322,12 +362,12 @@ README's network section from them.
 - Hoefler, T. and Belli, R. (2015). Scientific benchmarking of parallel computing systems: twelve ways to tell the
   masses when reporting performance results. *Proceedings of SC15*, 73:1-73:12.
   [doi:10.1145/2807591.2807644](https://doi.org/10.1145/2807591.2807644)
-- Lantz, B., Heller, B. and McKeown, N. (2010). A network in a laptop: rapid prototyping for software-defined
-  networks. *Proceedings of the 9th ACM SIGCOMM Workshop on Hot Topics in Networks*.
-  [doi:10.1145/1868447.1868466](https://doi.org/10.1145/1868447.1868466)
 - Jain, R., Chiu, D.-M. and Hawe, W. (1984). A quantitative measure of fairness and discrimination for resource
   allocation in shared computer systems. DEC Research Report TR-301.
   [arXiv:cs/9809099](https://arxiv.org/abs/cs/9809099)
+- Lantz, B., Heller, B. and McKeown, N. (2010). A network in a laptop: rapid prototyping for software-defined
+  networks. *Proceedings of the 9th ACM SIGCOMM Workshop on Hot Topics in Networks*.
+  [doi:10.1145/1868447.1868466](https://doi.org/10.1145/1868447.1868466)
 - Le Boudec, J.-Y. (2010). *Performance Evaluation of Computer and Communication Systems*. EPFL Press (Theorem 2.1:
   confidence interval of the median).
 - Li, S., Zhao, Y., Varma, R., Salpekar, O., Noordhuis, P., Li, T., Paszke, A., Smith, J., Vaughan, B., Damania,

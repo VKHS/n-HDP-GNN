@@ -54,8 +54,8 @@
       "svg_sha256": "9d6e9a697edc788a2ef5012f73e6a064001cf218a8b02a009bfef01787ff9871"
     },
     "verification": {
-      "source_sha256": "2a2ce9ef71b2baa2ffbe9f40d9324271ba69bbd2bea9b85c900e076c40f2c89f",
-      "svg_sha256": "98883085485fcdfd3dfca0b60ab95dfa3162c2f3b8f91288a6019ea01b81322b"
+      "source_sha256": "c438b460548d024a8e942a6473fdc8373823636660561b4833f504119cf1a307",
+      "svg_sha256": "a5e80013f68730ce50a88fc839c7460c72fc0c0b859340e83e1476805fd21140"
     },
     "worker-node": {
       "source_sha256": "90dc36ab063b3bed4e3e9342069196f6463c7f4a29935df67fa3d35d13d4df4f",
