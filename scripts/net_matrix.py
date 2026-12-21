@@ -19,11 +19,14 @@ Tests (``--tests``, all by default):
           (Phanishayee et al., FAST 2008, measured throughput collapse in this pattern)
 
 In ``ring`` and ``incast`` every client waits on its node until one common moment and then starts iperf3, which
-leaves out its first ``--omit`` second(s) (connection set-up and slow start): all flows are measured over the same
-seconds, to within the spread of their start times, which the record keeps (``start_offset_ms`` of every flow,
-``start_spread_ms``). Without that, the clients start one after another, the flows that start first or end last run
-partly alone, and the sum of the rates can exceed what the receiving port carries. Over ssh the moment is read from
-each node's clock, so the nodes' clocks should be synchronized (NTP or chrony, as Ubuntu sets up by default).
+leaves out its first ``--omit`` second(s) (connection set-up and slow start); the record keeps when each one started
+(``start_offset_ms``, ``start_spread_ms``). A flow can still start late, when its handshake waits for a lost SYN
+(one second or more). So every receiving node also reads, with ``ss``, how many data bytes its TCP stack has
+received on each test port at two moments, the start and the end of the measured seconds, and the summaries use
+these counts (``window_bps``): every flow is then measured over the same window, on the receiver, and the rates of
+the flows into one port add up to at most what the port carried. iperf3's own figures stay in every row
+(``received_bps``). Over ssh the moments are read from each node's clock, so the nodes' clocks should be
+synchronized (NTP or chrony, as Ubuntu sets up by default).
 
 The record (``--out``) names nodes by their index in the host list only: no host names and no addresses, unless
 ``--record-addresses``. It holds the raw values and, per test, a summary. Throughput is the receiver's count of data
@@ -150,6 +153,43 @@ def client_cmd(addr: str, port: int, seconds: float, omit: int = 0, start_at: fl
     return f"python3 -c {shlex.quote(_START_AT)} {start_at:.6f} {cmd}"
 
 
+# Runs on a receiving node: at the moments argv[1] and argv[2] it adds up ``bytes_received`` of the established TCP
+# connections whose local port is in argv[3] (comma-separated), per port, and prints the differences as JSON.
+_WINDOW = r"""
+import json, re, subprocess, sys, time
+t1, t2 = float(sys.argv[1]), float(sys.argv[2])
+ports = {int(p) for p in sys.argv[3].split(",")}
+def snap():
+    out = subprocess.run(["ss", "-Htin", "state", "established"], capture_output=True, text=True).stdout
+    got, port = {}, None
+    for line in out.splitlines():
+        if line[:1] not in (" ", "\t"):
+            f = line.split()
+            port = None
+            if len(f) >= 4 and ":" in f[2]:
+                lp = f[2].rsplit(":", 1)[1]
+                port = int(lp) if lp.isdigit() and int(lp) in ports else None
+        elif port is not None:
+            m = re.search(r"bytes_received:(\d+)", line)
+            if m:
+                got[port] = got.get(port, 0) + int(m.group(1))
+    return got
+time.sleep(max(0.0, t1 - time.time())); a = snap(); s1 = time.time()
+time.sleep(max(0.0, t2 - time.time())); b = snap(); s2 = time.time()
+print(json.dumps({"t1": s1, "t2": s2, "bytes": {str(p): b.get(p, 0) - a.get(p, 0) for p in sorted(ports)}}))
+"""
+
+
+def window_cmd(t1: float, t2: float, ports: list[int]) -> str:
+    return f"python3 -c {shlex.quote(_WINDOW)} {t1:.6f} {t2:.6f} {','.join(map(str, ports))}"
+
+
+def jain_index(values) -> float | None:
+    """Jain's fairness index (sum x)^2 / (n sum x^2): 1 when all flows get the same, 1/n when one gets everything."""
+    v = [float(x) for x in values if isinstance(x, (int, float))]
+    return sum(v) ** 2 / (len(v) * sum(x * x for x in v)) if v and any(v) else None
+
+
 def code_state() -> dict:
     """Git commit of this checkout and whether this tool or the emulator differ from it."""
     here = Path(__file__).resolve().parent
@@ -206,10 +246,16 @@ def start_spread(rows: list[dict]) -> float | None:
 def run_concurrent(nodes: Nodes, flows: list[tuple[int, int, int]], seconds: float, omit: int = 1,
                    lead: float | None = None) -> list[dict]:
     """Start every (sender, receiver, port) client at one common moment, ``lead`` seconds from now (time to start
-    every process, or every ssh connection, before it); servers must be up."""
+    every process, or every ssh connection, before it), and count on every receiver the bytes of each flow between
+    the end of the omitted second(s) and 0.1 s before the end of the test; servers must be up."""
     if lead is None:
         lead = (1.0 if nodes.emulated else 4.0) + 0.1 * len(flows)
     t0 = time.time() + lead
+    t1, t2 = t0 + omit, t0 + omit + seconds - 0.1
+    by_receiver: dict[int, list[int]] = {}
+    for _, j, port in flows:
+        by_receiver.setdefault(j, []).append(port)
+    windows = {j: nodes.start(j, window_cmd(t1, t2, ports)) for j, ports in by_receiver.items()}
     procs = [(i, j, port, nodes.start(i, client_cmd(nodes.address(j), port, seconds, omit, t0)))
              for i, j, port in flows]
     rows = []
@@ -218,7 +264,29 @@ def run_concurrent(nodes: Nodes, flows: list[tuple[int, int, int]], seconds: flo
         m = re.search(r"started ([\d.]+)", err or "")
         rows.append({"from": i, "to": j, "port": port,
                      "start_offset_ms": (float(m.group(1)) - t0) * 1e3 if m else None, **parse_iperf3(out)})
+    counted = {}
+    for j, p in windows.items():
+        out, _ = p.communicate(timeout=lead + omit + seconds + 60)
+        try:
+            counted[j] = json.loads(out.strip().splitlines()[-1])
+        except (ValueError, IndexError):
+            counted[j] = None
+    for r in rows:
+        w = counted.get(r["to"])
+        if w and str(r["port"]) in w["bytes"] and w["t2"] > w["t1"]:
+            r["window_bytes"] = w["bytes"][str(r["port"])]
+            r["window_s"] = w["t2"] - w["t1"]
+            r["window_bps"] = 8.0 * r["window_bytes"] / r["window_s"]
     return rows
+
+
+def concurrent_summary(rows: list[dict]) -> dict:
+    """Throughput per flow over the receivers' common window (``window_bps``) when every flow has it, with the
+    retransmissions and Jain's fairness index; else iperf3's own figures (``received_bps``)."""
+    key = "window_bps" if rows and all(r.get("window_bps") is not None for r in rows) else "received_bps"
+    vals = [r.get(key) for r in rows]
+    return {"basis": "receiver window" if key == "window_bps" else "iperf3", **summarize_bps(vals),
+            "jain_index": jain_index(vals), "retransmits": sum(r.get("retransmits") or 0 for r in rows)}
 
 
 def test_ring(nodes: Nodes, seconds: float, omit: int = 1) -> dict:
@@ -231,7 +299,7 @@ def test_ring(nodes: Nodes, seconds: float, omit: int = 1) -> dict:
         for _, j, port in flows:
             stop_servers(nodes, j, [port])
     return {"seconds": seconds, "omit_s": omit, "start_spread_ms": start_spread(rows), "flows": rows,
-            "summary": summarize_bps(r.get("received_bps") for r in rows)}
+            "summary": concurrent_summary(rows)}
 
 
 def test_incast(nodes: Nodes, seconds: float, receiver: int, senders: int, omit: int = 1) -> dict:
@@ -243,9 +311,7 @@ def test_incast(nodes: Nodes, seconds: float, receiver: int, senders: int, omit:
     finally:
         stop_servers(nodes, receiver, ports)
     return {"seconds": seconds, "omit_s": omit, "receiver": receiver, "senders": len(others),
-            "start_spread_ms": start_spread(rows), "flows": rows,
-            "summary": {**summarize_bps(r.get("received_bps") for r in rows),
-                        "retransmits": sum(r.get("retransmits") or 0 for r in rows)}}
+            "start_spread_ms": start_spread(rows), "flows": rows, "summary": concurrent_summary(rows)}
 
 
 def main(argv=None) -> int:

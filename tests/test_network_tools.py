@@ -196,6 +196,86 @@ def test_concurrent_clients_start_at_one_moment_and_their_spread_is_kept():
     assert nmx.start_spread(rows + [{"start_offset_ms": None}]) is None
 
 
+def test_the_receiver_counts_each_flow_over_one_window():
+    """The sampler that every receiving node runs: bytes_received of the connections on the test ports, at two
+    moments, against what the receiving program itself read in between."""
+    import shutil
+    import socket
+    import subprocess
+    import sys
+    import threading
+    import time
+
+    if shutil.which("ss") is None:
+        pytest.skip("needs ss (iproute2)")
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import net_matrix as nmx
+
+    srv = socket.socket()
+    srv.bind(("127.0.0.1", 0))
+    srv.listen(1)
+    port = srv.getsockname()[1]
+    log, stop = [], threading.Event()
+
+    def receive():
+        conn, _ = srv.accept()
+        total = 0
+        while not stop.is_set():
+            chunk = conn.recv(1 << 16)
+            if not chunk:
+                break
+            total += len(chunk)
+            log.append((time.time(), total))
+        conn.close()
+
+    def send():
+        c = socket.create_connection(("127.0.0.1", port))
+        block = b"x" * (64 << 10)
+        end = time.time() + 2.6
+        while time.time() < end:
+            c.sendall(block)
+            time.sleep(0.002)
+        c.close()
+
+    threads = [threading.Thread(target=receive), threading.Thread(target=send)]
+    for t in threads:
+        t.start()
+    t1 = time.time() + 0.8
+    out = subprocess.run(["sh", "-c", nmx.window_cmd(t1, t1 + 1.0, [port])], capture_output=True, text=True,
+                         timeout=30).stdout
+    for t in threads[::-1]:
+        t.join(timeout=10)
+    stop.set()
+    srv.close()
+    w = __import__("json").loads(out.strip().splitlines()[-1])
+    counted = w["bytes"][str(port)]
+
+    def read_by(t):
+        return max([b for (s, b) in log if s <= t], default=0)
+
+    read = read_by(w["t2"]) - read_by(w["t1"])
+    assert w["t2"] - w["t1"] == pytest.approx(1.0, abs=0.2)
+    assert counted > 1 << 20                                  # data flowed through the window
+    assert abs(counted - read) <= 4 << 20                     # what TCP received ~ what the program read
+
+
+def test_concurrent_summaries_use_the_common_window_and_say_so():
+    import sys
+
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import net_matrix as nmx
+
+    assert nmx.jain_index([5, 5, 5, 5]) == pytest.approx(1.0)
+    assert nmx.jain_index([4, 0, 0, 0]) == pytest.approx(0.25)
+    rows = [{"window_bps": 60e6, "received_bps": 80e6, "retransmits": 3},
+            {"window_bps": 70e6, "received_bps": 70e6, "retransmits": 4}]
+    s = nmx.concurrent_summary(rows)
+    assert s["basis"] == "receiver window" and s["sum_mbps"] == pytest.approx(130) and s["retransmits"] == 7
+    assert s["jain_index"] == pytest.approx(130 ** 2 / (2 * (60 ** 2 + 70 ** 2)))
+    s = nmx.concurrent_summary([{"received_bps": 80e6}, {"window_bps": 1e6, "received_bps": 70e6}])
+    assert s["basis"] == "iperf3" and s["sum_mbps"] == pytest.approx(150)
+
+
 def test_parse_iperf3():
     from net_matrix import parse_iperf3, summarize_bps
 
