@@ -170,6 +170,32 @@ def test_parse_ping():
     assert parse_ping("garbage") == {}
 
 
+def test_concurrent_clients_start_at_one_moment_and_their_spread_is_kept():
+    import shlex
+    import subprocess
+    import sys
+    import time
+
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import net_matrix as nmx
+
+    plain = nmx.client_cmd("192.168.100.11", 5301, 5)
+    assert plain == "iperf3 -c 192.168.100.11 -p 5301 -t 5 -J"
+    assert nmx.client_cmd("192.168.100.11", 5301, 5, omit=1).endswith(" -J -O 1")
+    t0 = time.time() + 0.3
+    cmd = nmx.client_cmd("192.168.100.11", 5301, 5, 1, t0)
+    argv = shlex.split(cmd)
+    assert argv[0] == "python3" and float(argv[3]) == pytest.approx(t0, abs=1e-6) and argv[4:6] == ["iperf3", "-c"]
+    # the waiting part, with a harmless command in place of iperf3: it starts at the moment, not before
+    waited = cmd.split(" iperf3 ")[0] + " echo ok"
+    res = subprocess.run(["sh", "-c", waited], capture_output=True, text=True, timeout=30)
+    started = float(res.stderr.split()[1])
+    assert res.stdout.strip() == "ok" and started >= t0 - 1e-3
+    rows = [{"start_offset_ms": 0.4}, {"start_offset_ms": 12.9}, {"start_offset_ms": 3.0}]
+    assert nmx.start_spread(rows) == pytest.approx(12.5)
+    assert nmx.start_spread(rows + [{"start_offset_ms": None}]) is None
+
+
 def test_parse_iperf3():
     from net_matrix import parse_iperf3, summarize_bps
 

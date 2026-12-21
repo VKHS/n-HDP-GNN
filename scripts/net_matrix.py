@@ -18,6 +18,13 @@ Tests (``--tests``, all by default):
           of it, and when the switch's buffer for that port overflows, TCP retransmits
           (Phanishayee et al., FAST 2008, measured throughput collapse in this pattern)
 
+In ``ring`` and ``incast`` every client waits on its node until one common moment and then starts iperf3, which
+leaves out its first ``--omit`` second(s) (connection set-up and slow start): all flows are measured over the same
+seconds, to within the spread of their start times, which the record keeps (``start_offset_ms`` of every flow,
+``start_spread_ms``). Without that, the clients start one after another, the flows that start first or end last run
+partly alone, and the sum of the rates can exceed what the receiving port carries. Over ssh the moment is read from
+each node's clock, so the nodes' clocks should be synchronized (NTP or chrony, as Ubuntu sets up by default).
+
 The record (``--out``) names nodes by their index in the host list only: no host names and no addresses, unless
 ``--record-addresses``. It holds the raw values and, per test, a summary. Throughput is the receiver's count of data
 bytes per second (iperf3's ``sum_received``), the TCP goodput, which on a 1 Gbit/s link with 1500-byte packets and
@@ -130,8 +137,32 @@ def stop_servers(nodes: Nodes, node: int, ports: list[int]) -> None:
         nodes.run(node, f"test -f {f} && kill $(cat {f}); rm -f {f}", timeout=30)
 
 
-def client_cmd(addr: str, port: int, seconds: float) -> str:
-    return f"iperf3 -c {shlex.quote(addr)} -p {port} -t {seconds} -J"
+# Waits until the moment in argv[1] (seconds since the epoch, the node's clock), writes when it starts to stderr and
+# replaces itself with the command in argv[2:].
+_START_AT = ("import os,sys,time;t=float(sys.argv[1]);time.sleep(max(0.0,t-time.time()));"
+             "sys.stderr.write('started %.6f\\n'%time.time());sys.stderr.flush();os.execvp(sys.argv[2],sys.argv[2:])")
+
+
+def client_cmd(addr: str, port: int, seconds: float, omit: int = 0, start_at: float | None = None) -> str:
+    cmd = f"iperf3 -c {shlex.quote(addr)} -p {port} -t {seconds} -J" + (f" -O {omit}" if omit else "")
+    if start_at is None:
+        return cmd
+    return f"python3 -c {shlex.quote(_START_AT)} {start_at:.6f} {cmd}"
+
+
+def code_state() -> dict:
+    """Git commit of this checkout and whether this tool or the emulator differ from it."""
+    here = Path(__file__).resolve().parent
+
+    def git(*args):
+        try:
+            return subprocess.run(["git", *args], cwd=here, capture_output=True, text=True, check=True,
+                                  timeout=20).stdout.strip()
+        except (OSError, subprocess.SubprocessError):
+            return None
+
+    status = git("status", "--porcelain", "--untracked-files=no", "--", "net_matrix.py", "emulate_star.py")
+    return {"code_commit": git("rev-parse", "HEAD"), "code_dirty": None if status is None else bool(status)}
 
 
 # --- the tests ---------------------------------------------------------------------------------------------------
@@ -166,37 +197,53 @@ def test_pairs(nodes: Nodes, seconds: float, which: str) -> dict:
             "summary": summarize_bps(r.get("received_bps") for r in rows)}
 
 
-def run_concurrent(nodes: Nodes, flows: list[tuple[int, int, int]], seconds: float) -> list[dict]:
-    """Start every (sender, receiver, port) client at once; servers must be up."""
-    procs = [(i, j, port, nodes.start(i, client_cmd(nodes.address(j), port, seconds))) for i, j, port in flows]
+def start_spread(rows: list[dict]) -> float | None:
+    """Milliseconds between the first and the last flow to start, from the times the nodes wrote."""
+    offsets = [r["start_offset_ms"] for r in rows if r.get("start_offset_ms") is not None]
+    return max(offsets) - min(offsets) if len(offsets) == len(rows) and rows else None
+
+
+def run_concurrent(nodes: Nodes, flows: list[tuple[int, int, int]], seconds: float, omit: int = 1,
+                   lead: float | None = None) -> list[dict]:
+    """Start every (sender, receiver, port) client at one common moment, ``lead`` seconds from now (time to start
+    every process, or every ssh connection, before it); servers must be up."""
+    if lead is None:
+        lead = (1.0 if nodes.emulated else 4.0) + 0.1 * len(flows)
+    t0 = time.time() + lead
+    procs = [(i, j, port, nodes.start(i, client_cmd(nodes.address(j), port, seconds, omit, t0)))
+             for i, j, port in flows]
     rows = []
     for i, j, port, p in procs:
-        out, _ = p.communicate(timeout=seconds + 120)
-        rows.append({"from": i, "to": j, "port": port, **parse_iperf3(out)})
+        out, err = p.communicate(timeout=lead + omit + seconds + 120)
+        m = re.search(r"started ([\d.]+)", err or "")
+        rows.append({"from": i, "to": j, "port": port,
+                     "start_offset_ms": (float(m.group(1)) - t0) * 1e3 if m else None, **parse_iperf3(out)})
     return rows
 
 
-def test_ring(nodes: Nodes, seconds: float) -> dict:
+def test_ring(nodes: Nodes, seconds: float, omit: int = 1) -> dict:
     flows = [(i, (i + 1) % nodes.n, PORT0) for i in range(nodes.n)]
     for _, j, port in flows:
         start_servers(nodes, j, [port])
     try:
-        rows = run_concurrent(nodes, flows, seconds)
+        rows = run_concurrent(nodes, flows, seconds, omit)
     finally:
         for _, j, port in flows:
             stop_servers(nodes, j, [port])
-    return {"seconds": seconds, "flows": rows, "summary": summarize_bps(r.get("received_bps") for r in rows)}
+    return {"seconds": seconds, "omit_s": omit, "start_spread_ms": start_spread(rows), "flows": rows,
+            "summary": summarize_bps(r.get("received_bps") for r in rows)}
 
 
-def test_incast(nodes: Nodes, seconds: float, receiver: int, senders: int) -> dict:
+def test_incast(nodes: Nodes, seconds: float, receiver: int, senders: int, omit: int = 1) -> dict:
     others = [i for i in range(nodes.n) if i != receiver][:senders]
     ports = [PORT0 + k for k in range(len(others))]
     start_servers(nodes, receiver, ports)
     try:
-        rows = run_concurrent(nodes, [(i, receiver, port) for i, port in zip(others, ports)], seconds)
+        rows = run_concurrent(nodes, [(i, receiver, port) for i, port in zip(others, ports)], seconds, omit)
     finally:
         stop_servers(nodes, receiver, ports)
-    return {"seconds": seconds, "receiver": receiver, "senders": len(others), "flows": rows,
+    return {"seconds": seconds, "omit_s": omit, "receiver": receiver, "senders": len(others),
+            "start_spread_ms": start_spread(rows), "flows": rows,
             "summary": {**summarize_bps(r.get("received_bps") for r in rows),
                         "retransmits": sum(r.get("retransmits") or 0 for r in rows)}}
 
@@ -211,6 +258,8 @@ def main(argv=None) -> int:
                     choices=["ping", "pairs", "ring", "incast"])
     ap.add_argument("--pairs", choices=["ring", "all"], default="ring")
     ap.add_argument("--seconds", type=float, default=3.0, help="iperf3 duration per test [3]")
+    ap.add_argument("--omit", type=int, default=1,
+                    help="seconds that ring and incast leave out at their start (iperf3 -O) [1]")
     ap.add_argument("--ping-count", type=int, default=20)
     ap.add_argument("--ping-interval", type=float, default=0.2, help="seconds; below 0.2 ping needs root [0.2]")
     ap.add_argument("--incast-to", type=int, default=0)
@@ -229,7 +278,7 @@ def main(argv=None) -> int:
         sys.exit("need at least two nodes")
     record = {"tool": "scripts/net_matrix.py", "label": a.label, "nodes": nodes.n,
               "mode": "emulated" if a.emulated else "ssh", "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-              "launcher": {"python": platform.python_version(), "system": platform.system()}}
+              "launcher": {"python": platform.python_version(), "system": platform.system()}, **code_state()}
     ver = nodes.run(0, "iperf3 --version | head -1; uname -r")
     record["node0"] = {"iperf3_and_kernel": ver.stdout.strip().splitlines()}
     if a.record_addresses:
@@ -240,9 +289,9 @@ def main(argv=None) -> int:
     if "pairs" in a.tests:
         record["pairs"] = test_pairs(nodes, a.seconds, a.pairs)
     if "ring" in a.tests:
-        record["ring"] = test_ring(nodes, a.seconds)
+        record["ring"] = test_ring(nodes, a.seconds, a.omit)
     if "incast" in a.tests:
-        record["incast"] = test_incast(nodes, a.seconds, a.incast_to, a.incast_senders or nodes.n - 1)
+        record["incast"] = test_incast(nodes, a.seconds, a.incast_to, a.incast_senders or nodes.n - 1, a.omit)
     record["seconds"] = time.time() - t0
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(record, indent=1) + "\n")

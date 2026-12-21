@@ -10,8 +10,9 @@
 #
 # Steps (each id names its logs: logs/emulated/<id>.out and .err; its record goes to OUT):
 #   e0-calibration-b<B>   two nodes, token bucket of B frames: TCP goodput of one connection, both directions
-#   e1-matrix-p14         14 nodes: ping between every pair, every link alone, all links at once, 13 nodes into one
-#   e2-incast-limit<L>    14 nodes whose switch ports queue L frames: 13 nodes into one
+#   e1-matrix-p14         14 nodes: ping between every pair, every link alone, all links at once
+#   e2-incast-limit<L>    14 nodes whose switch ports queue L frames (16, 64, 256, 1000): 13 nodes into one, starting
+#                         together
 #   e3-netbench-p2        the collectives between two nodes, 8 B to 16 MiB: the times are those of an emulated link
 #   e4-netbench-p<p>      the collectives at 4, 8 and 14 nodes, at five sizes: the bytes on the wire per call (with
 #                         more ranks than processors the times are the processors', see docs/NETWORK.md)
@@ -19,6 +20,7 @@
 #   e6-replay-p<p>        nhdp_gnn.netreplay at 2, 4, 8 and 14 nodes: every arm of the study, and stage B
 #   e7-connections        the TCP connections every node holds during a 14-node replay
 #   e9-outputs            OUTPUTS/minimal.zip (records) and OUTPUTS/full.zip (records and logs)
+# Every build of the star keeps its state (settings, TCP settings, kernel, processors) in OUT/stars/<build>.json.
 #
 # Environment (default in brackets):
 #   PYTHON       the Python with torch [python3];  REPO [the directory above this script]
@@ -67,11 +69,13 @@ step() {
   fi
 }
 
-star() {   # star NODES [more emulate_star.py up options]: (re)build the emulated star; nothing runs without it
+star() {   # star BUILD NODES [more emulate_star.py up options]: (re)build the emulated star; nothing runs without it
+  local build=$1; shift
   if ! "${STAR[@]}" up --replace --congestion "$CONGESTION" --nodes "$@" >> "$LOGS/star.out" 2>> "$LOGS/star.err"; then
-    say "FAILED to build the emulated star ($*); see $LOGS/star.err"; record "star $*" failed 0 -; exit 1
+    say "FAILED to build the emulated star ($*); see $LOGS/star.err"; record "star $build" failed 0 -; exit 1
   fi
-  say "emulated star: $(tail -1 "$LOGS/star.out")"
+  mkdir -p "$OUT/stars" && cp "$OUT/star.json" "$OUT/stars/$build.json"
+  say "emulated star $build: $(tail -1 "$LOGS/star.out")"
 }
 
 ranks() {  # ranks ID WORLD MODULE ARGS...: one process per node under emulate_star.py run
@@ -85,7 +89,7 @@ say "emulated campaign: code $(git rev-parse --short HEAD 2>/dev/null || echo un
 # --- e0: the emulated link alone, for four token buckets -------------------------------------------------------
 for b in 8 16 32 64; do
   if [[ -z "$ONLY" || "e0-calibration-b$b" == *"$ONLY"* ]] && [[ ! -f "$OUT/calibration-b$b.json" ]]; then
-    star 2 --burst "$b"
+    star "p2-bucket$b" 2 --burst "$b"
     step "e0-calibration-b$b" "$OUT/calibration-b$b.json" \
       python3 scripts/net_matrix.py --emulated 2 --tests pairs --pairs all --seconds 5 \
         --out "$OUT/calibration-b$b.json" --label "emulated 1 Gbit/s, bucket $b frames"
@@ -93,9 +97,9 @@ for b in 8 16 32 64; do
 done
 
 # --- e1, e3-e7: the 14-node star ------------------------------------------------------------------------------
-star 14
+star p14 14
 step e1-matrix-p14 "$OUT/matrix-p14.json" \
-  python3 scripts/net_matrix.py --emulated 14 --ping-interval 0.05 --out "$OUT/matrix-p14.json" \
+  python3 scripts/net_matrix.py --emulated 14 --tests ping pairs ring --ping-interval 0.05 --out "$OUT/matrix-p14.json" \
     --label "emulated 1 Gbit/s star, 14 nodes, ports of 1000 frames"
 step e3-netbench-p2 "$OUT/netbench-p2.json" \
   ranks e3-netbench-p2 2 nhdp_gnn.netbench --out "$OUT/netbench-p2.json" --label "emulated 1 Gbit/s star"
@@ -139,9 +143,9 @@ PY
 step e7-connections "$OUT/connections-p14.json" connections "$OUT/connections-p14.json"
 
 # --- e2: incast with shallower switch buffers -----------------------------------------------------------------------
-for limit in 16 64 256; do
+for limit in 16 64 256 1000; do
   if [[ -z "$ONLY" || "e2-incast-limit$limit" == *"$ONLY"* ]] && [[ ! -f "$OUT/incast-limit$limit.json" ]]; then
-    star 14 --limit "$limit"
+    star "p14-limit$limit" 14 --limit "$limit"
     step "e2-incast-limit$limit" "$OUT/incast-limit$limit.json" \
       python3 scripts/net_matrix.py --emulated 14 --tests incast --seconds 5 --out "$OUT/incast-limit$limit.json" \
         --label "emulated 1 Gbit/s star, 14 nodes, ports of $limit frames"
@@ -155,11 +159,11 @@ python3 - "$OUT" "$LOGS" "$OUTPUTS" "$TRAFFIC_OUT" <<'PY'
 import hashlib, json, sys, zipfile
 from pathlib import Path
 out, logs, outputs, traffic = map(Path, sys.argv[1:])
-records = sorted(p for p in out.glob("*.json")) + sorted(traffic.glob("*"))
+records = sorted(out.glob("*.json")) + sorted(out.glob("stars/*.json")) + sorted(traffic.glob("*"))
 qdisc = sorted(out.glob("ranks/*/qdisc.json"))
 for name, extra in (("minimal", []), ("full", sorted(p for p in logs.rglob("*") if p.is_file())
                                        + sorted(p for p in out.glob("ranks/*/*") if p.is_file()))):
-    files = records + qdisc + extra
+    files = list(dict.fromkeys(records + qdisc + extra))      # each file once
     manifest = [{"path": str(p), "bytes": p.stat().st_size, "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
                 for p in files]
     with zipfile.ZipFile(outputs / f"{name}.zip", "w", zipfile.ZIP_DEFLATED) as z:
