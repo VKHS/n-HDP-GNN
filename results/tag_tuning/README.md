@@ -1,6 +1,6 @@
 # tag_tuning
 
-Sweep `configs/tag_tuning.toml`: 624 runs expected, 320 completed, 0 failed, 304 missing.
+Sweep `configs/tag_tuning.toml`: 624 runs expected, 336 completed, 0 failed, 288 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
@@ -29,6 +29,7 @@ Code commit(s) of the runs: c7a4e0a78fc653ae705f0b8ec15ecd647fa6e1ae
 | appnp trial 15 | 86.28 ± 12.05 (n=2) |
 | appnp trial 16 | 83.84 ± 4.26 (n=2) |
 | appnp trial 17 | 77.68 ± 1.87 (n=2) |
+| appnp trial 18 | 80.20 ± 2.83 (n=2) |
 | appnp+gate trial 16 | 84.53 ± 2.52 (n=2) |
 | appnp+gate trial 17 | 76.52 ± 0.51 (n=2) |
 | appnp+gate trial 18 | 76.23 ± 0.60 (n=2) |
@@ -79,8 +80,10 @@ Code commit(s) of the runs: c7a4e0a78fc653ae705f0b8ec15ecd647fa6e1ae
 | gcn trial 21 | 82.98 ± 18.39 (n=2) |
 | gcn trial 22 | 75.89 ± 38.23 (n=2) |
 | gcn trial 23 | 61.01 ± 19.95 (n=2) |
+| gcn trial 24 | 18.65 ± 19.66 (n=2) |
 | gcn+gate trial 01 | 80.37 ± 5.53 (n=2) |
 | gcn+gate trial 02 | 79.77 ± 29.66 (n=2) |
+| gcn+gate trial 03 | 69.29 ± 26.79 (n=2) |
 | gcn+gate trial 22 | 83.14 ± 9.98 (n=2) |
 | gcn+gate trial 23 | 68.49 ± 36.95 (n=2) |
 | gcn+gate trial 24 | 17.81 ± 2.67 (n=2) |
@@ -107,6 +110,7 @@ Code commit(s) of the runs: c7a4e0a78fc653ae705f0b8ec15ecd647fa6e1ae
 | gcnii+gate trial 09 | 72.59 ± 7.42 (n=2) |
 | gcnii+gate trial 10 | 80.58 ± 9.50 (n=2) |
 | gcnii+gate trial 11 | 83.41 ± 5.85 (n=2) |
+| gcnii+gate trial 12 | 77.39 ± 9.97 (n=2) |
 | mlp trial 01 | 52.39 ± 14.21 (n=2) |
 | mlp trial 02 | 53.81 ± 14.05 (n=2) |
 | mlp trial 03 | 52.98 ± 13.41 (n=2) |
@@ -121,6 +125,7 @@ Code commit(s) of the runs: c7a4e0a78fc653ae705f0b8ec15ecd647fa6e1ae
 | mlp trial 12 | 53.49 ± 9.76 (n=2) |
 | mlp trial 13 | 54.18 ± 15.95 (n=2) |
 | mlp trial 14 | 52.16 ± 15.32 (n=2) |
+| mlp trial 15 | 53.03 ± 15.00 (n=2) |
 | nhdp trial 01 | 71.20 ± 28.54 (n=2) |
 | nhdp trial 02 | 79.88 ± 41.58 (n=2) |
 | nhdp trial 03 | 46.22 ± 379.31 (n=2) |
@@ -141,11 +146,13 @@ Code commit(s) of the runs: c7a4e0a78fc653ae705f0b8ec15ecd647fa6e1ae
 | nhdp trial 18 | 72.18 ± 28.54 (n=2) |
 | nhdp trial 19 | 16.35 ± 0.29 (n=2) |
 | nhdp trial 20 | 16.35 ± 0.29 (n=2) |
+| nhdp trial 21 | 68.88 ± 13.39 (n=2) |
 | pairnorm trial 01 | 80.52 ± 14.42 (n=2) |
 | pairnorm trial 02 | 76.79 ± 17.27 (n=2) |
 | pairnorm trial 03 | 62.02 ± 61.72 (n=2) |
 | pairnorm trial 04 | 47.37 ± 20.89 (n=2) |
 | pairnorm trial 05 | 81.00 ± 17.76 (n=2) |
+| pairnorm trial 06 | 73.04 ± 43.31 (n=2) |
 | sgc trial 01 | 78.80 ± 20.29 (n=2) |
 | sgc trial 02 | 78.05 ± 24.74 (n=2) |
 | sgc trial 03 | 65.80 ± 4.18 (n=2) |
@@ -154,6 +161,7 @@ Code commit(s) of the runs: c7a4e0a78fc653ae705f0b8ec15ecd647fa6e1ae
 | sgc trial 06 | 75.28 ± 20.92 (n=2) |
 | sgc trial 07 | 73.32 ± 9.33 (n=2) |
 | sgc trial 08 | 55.12 ± 0.55 (n=2) |
+| sgc trial 09 | 78.30 ± 18.39 (n=2) |
 | sgc+gate trial 07 | 81.22 ± 21.09 (n=2) |
 | sgc+gate trial 08 | 80.69 ± 20.14 (n=2) |
 | sgc+gate trial 09 | 75.50 ± 11.71 (n=2) |
@@ -179,7 +187,6 @@ Not attempted, or stopped by the job's deadline.
 
 | key | dataset | model | tag | depth | seed |
 |---|---|---|---|---|---|
-| ef980e136cb4 | tag | nhdp | nhdp trial 21 | 2 | 900 |
 | f51f5f5a09f6 | tag | nhdp | nhdp trial 22 | 4 | 900 |
 | da3820310d82 | tag | nhdp | nhdp trial 23 | 8 | 900 |
 | 8a5990dfa527 | tag | nhdp | nhdp trial 24 | 16 | 900 |
@@ -198,7 +205,6 @@ Not attempted, or stopped by the job's deadline.
 | 5d2c6ce67f4f | tag | appnp | appnp+gate trial 13 | 2 | 900 |
 | b2c668ee954a | tag | appnp | appnp+gate trial 14 | 4 | 900 |
 | 136919ca835d | tag | appnp | appnp+gate trial 15 | 8 | 900 |
-| 6ca3d5353cfc | tag | gcnii | gcnii+gate trial 12 | 16 | 900 |
 | 84218bae9b84 | tag | gcnii | gcnii+gate trial 13 | 2 | 900 |
 | e65f52effe98 | tag | gcnii | gcnii+gate trial 14 | 4 | 900 |
 | f0803a79eef3 | tag | gcnii | gcnii+gate trial 15 | 8 | 900 |
@@ -217,7 +223,6 @@ Not attempted, or stopped by the job's deadline.
 | acd23de01019 | tag | sgc | sgc+gate trial 04 | 16 | 900 |
 | 665f137d564d | tag | sgc | sgc+gate trial 05 | 2 | 900 |
 | d2db3e630648 | tag | sgc | sgc+gate trial 06 | 4 | 900 |
-| 3d30f8769636 | tag | gcn | gcn+gate trial 03 | 8 | 900 |
 | 87b2a2af6b6a | tag | gcn | gcn+gate trial 04 | 16 | 900 |
 | a5188c68c426 | tag | gcn | gcn+gate trial 05 | 2 | 900 |
 | 7a53104f03f1 | tag | gcn | gcn+gate trial 06 | 4 | 900 |
@@ -236,7 +241,6 @@ Not attempted, or stopped by the job's deadline.
 | 15ffd51fb90a | tag | gcn | gcn+gate trial 19 | 8 | 900 |
 | eea36d777c52 | tag | gcn | gcn+gate trial 20 | 16 | 900 |
 | c02595ea3852 | tag | gcn | gcn+gate trial 21 | 2 | 900 |
-| 30b2a7d78217 | tag | appnp | appnp trial 18 | 4 | 900 |
 | ee0ffae57ff3 | tag | appnp | appnp trial 19 | 8 | 900 |
 | 0cdf369e535c | tag | appnp | appnp trial 20 | 16 | 900 |
 | a1beb778146e | tag | appnp | appnp trial 21 | 2 | 900 |
@@ -255,7 +259,6 @@ Not attempted, or stopped by the job's deadline.
 | 74c4da35f485 | tag | gcnii | gcnii trial 10 | 4 | 900 |
 | 52b35b4d1e74 | tag | gcnii | gcnii trial 11 | 8 | 900 |
 | e3677c7fb75d | tag | gcnii | gcnii trial 12 | 16 | 900 |
-| 847e3076eb44 | tag | sgc | sgc trial 09 | 2 | 900 |
 | b53b138bef17 | tag | sgc | sgc trial 10 | 4 | 900 |
 | 972702627093 | tag | sgc | sgc trial 11 | 8 | 900 |
 | 46ecc56e7b59 | tag | sgc | sgc trial 12 | 16 | 900 |
@@ -274,7 +277,6 @@ Not attempted, or stopped by the job's deadline.
 | 7808ea1bbad7 | tag | gcn | gcn trial 01 | 2 | 900 |
 | 649b5efc6eb7 | tag | gcn | gcn trial 02 | 4 | 900 |
 | 6ad6f61b0e87 | tag | gcn | gcn trial 03 | 8 | 900 |
-| b51d7f3bd690 | tag | gcn | gcn trial 24 | 16 | 900 |
 | 1e4e024282c8 | tag | gat | gat trial 01 | 2 | 900 |
 | dd31c0ca0799 | tag | gat | gat trial 02 | 4 | 900 |
 | ff611f1f0ab8 | tag | gat | gat trial 03 | 8 | 900 |
@@ -293,7 +295,6 @@ Not attempted, or stopped by the job's deadline.
 | e4b342ee09ff | tag | gat | gat trial 16 | 16 | 900 |
 | 6b4ba5d9d70d | tag | gat | gat trial 17 | 2 | 900 |
 | 2927b4452d99 | tag | gat | gat trial 18 | 4 | 900 |
-| 0c90be040668 | tag | mlp | mlp trial 15 | 2 | 900 |
 | 6e0e1d20c74a | tag | mlp | mlp trial 16 | 2 | 900 |
 | 264dfad18812 | tag | mlp | mlp trial 17 | 2 | 900 |
 | 8e3253e2d948 | tag | mlp | mlp trial 18 | 2 | 900 |
@@ -312,7 +313,6 @@ Not attempted, or stopped by the job's deadline.
 | 732aa2181d0d | tag | dropedge | dropedge trial 07 | 8 | 900 |
 | 0d7f894e5c01 | tag | dropedge | dropedge trial 08 | 16 | 900 |
 | aeb7d78a7754 | tag | dropedge | dropedge trial 09 | 2 | 900 |
-| baea34970285 | tag | pairnorm | pairnorm trial 06 | 4 | 900 |
 | b72fdb6ae17a | tag | pairnorm | pairnorm trial 07 | 8 | 900 |
 | 2289bdf0040c | tag | pairnorm | pairnorm trial 08 | 16 | 900 |
 | 6a6339710b23 | tag | pairnorm | pairnorm trial 09 | 2 | 900 |
@@ -331,7 +331,6 @@ Not attempted, or stopped by the job's deadline.
 | f9a62249d23a | tag | pairnorm | pairnorm trial 22 | 4 | 900 |
 | 072cab145e3c | tag | pairnorm | pairnorm trial 23 | 8 | 900 |
 | 236b3dc6621f | tag | pairnorm | pairnorm trial 24 | 16 | 900 |
-| 8ffdb6ed6708 | tag | nhdp | nhdp trial 21 | 2 | 901 |
 | 1c31b4520b71 | tag | nhdp | nhdp trial 22 | 4 | 901 |
 | e57f96e89711 | tag | nhdp | nhdp trial 23 | 8 | 901 |
 | 63eb01b54501 | tag | nhdp | nhdp trial 24 | 16 | 901 |
@@ -350,7 +349,6 @@ Not attempted, or stopped by the job's deadline.
 | f0876f23db9b | tag | appnp | appnp+gate trial 13 | 2 | 901 |
 | 671de3f8dd39 | tag | appnp | appnp+gate trial 14 | 4 | 901 |
 | 786372eb58eb | tag | appnp | appnp+gate trial 15 | 8 | 901 |
-| 9f33d9d80b2e | tag | gcnii | gcnii+gate trial 12 | 16 | 901 |
 | a761cd66c13c | tag | gcnii | gcnii+gate trial 13 | 2 | 901 |
 | f9b0155b4e18 | tag | gcnii | gcnii+gate trial 14 | 4 | 901 |
 | f18b859a8651 | tag | gcnii | gcnii+gate trial 15 | 8 | 901 |
@@ -369,7 +367,6 @@ Not attempted, or stopped by the job's deadline.
 | 08bb355414e9 | tag | sgc | sgc+gate trial 04 | 16 | 901 |
 | 03409f322580 | tag | sgc | sgc+gate trial 05 | 2 | 901 |
 | 44b5db5cd5fa | tag | sgc | sgc+gate trial 06 | 4 | 901 |
-| a8e4de392694 | tag | gcn | gcn+gate trial 03 | 8 | 901 |
 | 25d38580c51d | tag | gcn | gcn+gate trial 04 | 16 | 901 |
 | 580e8d00740a | tag | gcn | gcn+gate trial 05 | 2 | 901 |
 | 3720cc25c426 | tag | gcn | gcn+gate trial 06 | 4 | 901 |
@@ -388,7 +385,6 @@ Not attempted, or stopped by the job's deadline.
 | c1d90b8b7e73 | tag | gcn | gcn+gate trial 19 | 8 | 901 |
 | ef82384db02b | tag | gcn | gcn+gate trial 20 | 16 | 901 |
 | 80c33fcbf9a6 | tag | gcn | gcn+gate trial 21 | 2 | 901 |
-| 109ccfb76e7f | tag | appnp | appnp trial 18 | 4 | 901 |
 | 99e41c355989 | tag | appnp | appnp trial 19 | 8 | 901 |
 | 007166bc9dab | tag | appnp | appnp trial 20 | 16 | 901 |
 | 680919c01ea5 | tag | appnp | appnp trial 21 | 2 | 901 |
@@ -407,7 +403,6 @@ Not attempted, or stopped by the job's deadline.
 | b2de32644b22 | tag | gcnii | gcnii trial 10 | 4 | 901 |
 | ba235317da61 | tag | gcnii | gcnii trial 11 | 8 | 901 |
 | caae2a37d639 | tag | gcnii | gcnii trial 12 | 16 | 901 |
-| 24a85d6a99b9 | tag | sgc | sgc trial 09 | 2 | 901 |
 | d8e795898bcc | tag | sgc | sgc trial 10 | 4 | 901 |
 | ef04db65329c | tag | sgc | sgc trial 11 | 8 | 901 |
 | 9541ac2ce029 | tag | sgc | sgc trial 12 | 16 | 901 |
@@ -426,7 +421,6 @@ Not attempted, or stopped by the job's deadline.
 | 494b92991515 | tag | gcn | gcn trial 01 | 2 | 901 |
 | d5ef0c346cf8 | tag | gcn | gcn trial 02 | 4 | 901 |
 | 0c3ae2d44f35 | tag | gcn | gcn trial 03 | 8 | 901 |
-| 770b787915dd | tag | gcn | gcn trial 24 | 16 | 901 |
 | 5c9a133755ae | tag | gat | gat trial 01 | 2 | 901 |
 | 42d3deb6f70c | tag | gat | gat trial 02 | 4 | 901 |
 | f2af657d6282 | tag | gat | gat trial 03 | 8 | 901 |
@@ -445,7 +439,6 @@ Not attempted, or stopped by the job's deadline.
 | 31c9345fd048 | tag | gat | gat trial 16 | 16 | 901 |
 | 21e7c43f5ee9 | tag | gat | gat trial 17 | 2 | 901 |
 | b535202f5e7b | tag | gat | gat trial 18 | 4 | 901 |
-| ed822c237280 | tag | mlp | mlp trial 15 | 2 | 901 |
 | ba98faec1a41 | tag | mlp | mlp trial 16 | 2 | 901 |
 | f137f05e2236 | tag | mlp | mlp trial 17 | 2 | 901 |
 | e4fddd4a57b8 | tag | mlp | mlp trial 18 | 2 | 901 |
@@ -464,7 +457,6 @@ Not attempted, or stopped by the job's deadline.
 | 85887597d1e8 | tag | dropedge | dropedge trial 07 | 8 | 901 |
 | 87e3e935a496 | tag | dropedge | dropedge trial 08 | 16 | 901 |
 | ead5434515b1 | tag | dropedge | dropedge trial 09 | 2 | 901 |
-| 20e2d530dd5b | tag | pairnorm | pairnorm trial 06 | 4 | 901 |
 | 5275dd4b846d | tag | pairnorm | pairnorm trial 07 | 8 | 901 |
 | 912367ec5e55 | tag | pairnorm | pairnorm trial 08 | 16 | 901 |
 | 8d84283a1223 | tag | pairnorm | pairnorm trial 09 | 2 | 901 |
