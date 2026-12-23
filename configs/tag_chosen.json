@@ -1,6 +1,6 @@
 {
  "from": "the records of configs/tag_tuning.toml, by validation accuracy",
- "records": 624,
+ "records": 816,
  "arms": {
   "nhdp": {
    "trial": 13,
@@ -64,6 +64,56 @@
   "gcn+gate": {
    "trial": 21,
    "val": 0.860643,
+   "completed_trials": 24,
+   "settings": {
+    "depth": 2,
+    "lr": 0.001617,
+    "weight_decay": 2.383e-05,
+    "dropout": 0.7474,
+    "gate_strength": 0.8
+   }
+  },
+  "appnp+cosine": {
+   "trial": 3,
+   "val": 0.868892,
+   "completed_trials": 24,
+   "settings": {
+    "depth": 8,
+    "lr": 0.002206,
+    "weight_decay": 1.471e-06,
+    "dropout": 0.2772,
+    "alpha": 0.08511,
+    "gate_strength": 0.8
+   }
+  },
+  "gcnii+cosine": {
+   "trial": 4,
+   "val": 0.833146,
+   "completed_trials": 24,
+   "settings": {
+    "depth": 16,
+    "lr": 0.003906,
+    "weight_decay": 9.948e-06,
+    "dropout": 0.1939,
+    "alpha": 0.2875,
+    "theta": 0.3304,
+    "gate_strength": 0.5
+   }
+  },
+  "sgc+cosine": {
+   "trial": 10,
+   "val": 0.811276,
+   "completed_trials": 24,
+   "settings": {
+    "depth": 4,
+    "lr": 0.004281,
+    "weight_decay": 0.0006883,
+    "gate_strength": 0.9
+   }
+  },
+  "gcn+cosine": {
+   "trial": 21,
+   "val": 0.847145,
    "completed_trials": 24,
    "settings": {
     "depth": 2,

@@ -83,6 +83,52 @@ dropout = 0.7474
 gate_strength = 0.8
 
 [[variant]]
+name = "appnp+cosine"
+model = "appnp"
+edge_gate = true
+assign = "cosine"
+depth = 8
+lr = 0.002206
+weight_decay = 1.471e-06
+dropout = 0.2772
+alpha = 0.08511
+gate_strength = 0.8
+
+[[variant]]
+name = "gcnii+cosine"
+model = "gcnii"
+edge_gate = true
+assign = "cosine"
+depth = 16
+lr = 0.003906
+weight_decay = 9.948e-06
+dropout = 0.1939
+alpha = 0.2875
+theta = 0.3304
+gate_strength = 0.5
+
+[[variant]]
+name = "sgc+cosine"
+model = "sgc"
+edge_gate = true
+assign = "cosine"
+depth = 4
+lr = 0.004281
+weight_decay = 0.0006883
+gate_strength = 0.9
+
+[[variant]]
+name = "gcn+cosine"
+model = "gcn"
+edge_gate = true
+assign = "cosine"
+depth = 2
+lr = 0.001617
+weight_decay = 2.383e-05
+dropout = 0.7474
+gate_strength = 0.8
+
+[[variant]]
 name = "appnp"
 model = "appnp"
 depth = 8
