@@ -1,6 +1,6 @@
 # tag_tuning
 
-Sweep `configs/tag_tuning.toml`: 816 runs expected, 702 completed, 0 failed, 114 missing.
+Sweep `configs/tag_tuning.toml`: 816 runs expected, 709 completed, 0 failed, 107 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
@@ -37,6 +37,7 @@ Code commit(s) of the runs: ae9b3a03cb12851fbb4bb3c6c22ca743aa467e55, c7a4e0a78f
 | appnp trial 23 | 84.73 ± 14.59 (n=2) |
 | appnp trial 24 | 71.78 ± 1.23 (n=2) |
 | appnp+cosine trial 01 | 76.20 (n=1) |
+| appnp+cosine trial 03 | 86.38 (n=1) |
 | appnp+cosine trial 05 | 69.16 (n=1) |
 | appnp+cosine trial 06 | 71.93 (n=1) |
 | appnp+cosine trial 07 | 75.78 (n=1) |
@@ -50,7 +51,7 @@ Code commit(s) of the runs: ae9b3a03cb12851fbb4bb3c6c22ca743aa467e55, c7a4e0a78f
 | appnp+cosine trial 18 | 73.17 (n=1) |
 | appnp+cosine trial 19 | 84.93 (n=1) |
 | appnp+cosine trial 20 | 71.13 (n=1) |
-| appnp+cosine trial 21 | 80.15 (n=1) |
+| appnp+cosine trial 21 | 80.41 ± 3.30 (n=2) |
 | appnp+cosine trial 23 | 85.65 ± 14.27 (n=2) |
 | appnp+cosine trial 24 | 71.12 (n=1) |
 | appnp+gate trial 01 | 78.79 ± 11.24 (n=2) |
@@ -149,12 +150,13 @@ Code commit(s) of the runs: ae9b3a03cb12851fbb4bb3c6c22ca743aa467e55, c7a4e0a78f
 | gcn trial 22 | 75.89 ± 38.23 (n=2) |
 | gcn trial 23 | 61.01 ± 19.95 (n=2) |
 | gcn trial 24 | 18.65 ± 19.66 (n=2) |
-| gcn+cosine trial 01 | 77.36 (n=1) |
+| gcn+cosine trial 01 | 77.93 ± 7.27 (n=2) |
 | gcn+cosine trial 03 | 66.29 ± 5.50 (n=2) |
 | gcn+cosine trial 04 | 17.95 (n=1) |
 | gcn+cosine trial 05 | 83.03 ± 6.64 (n=2) |
 | gcn+cosine trial 06 | 77.99 ± 28.71 (n=2) |
 | gcn+cosine trial 07 | 65.10 (n=1) |
+| gcn+cosine trial 09 | 78.11 (n=1) |
 | gcn+cosine trial 11 | 67.96 (n=1) |
 | gcn+cosine trial 12 | 18.85 (n=1) |
 | gcn+cosine trial 13 | 83.40 (n=1) |
@@ -217,6 +219,7 @@ Code commit(s) of the runs: ae9b3a03cb12851fbb4bb3c6c22ca743aa467e55, c7a4e0a78f
 | gcnii+cosine trial 01 | 69.92 ± 4.56 (n=2) |
 | gcnii+cosine trial 02 | 80.00 ± 17.75 (n=2) |
 | gcnii+cosine trial 03 | 79.80 (n=1) |
+| gcnii+cosine trial 05 | 64.88 (n=1) |
 | gcnii+cosine trial 07 | 81.95 (n=1) |
 | gcnii+cosine trial 08 | 66.36 (n=1) |
 | gcnii+cosine trial 09 | 66.46 (n=1) |
@@ -230,7 +233,7 @@ Code commit(s) of the runs: ae9b3a03cb12851fbb4bb3c6c22ca743aa467e55, c7a4e0a78f
 | gcnii+cosine trial 20 | 74.25 (n=1) |
 | gcnii+cosine trial 21 | 76.21 (n=1) |
 | gcnii+cosine trial 22 | 68.21 (n=1) |
-| gcnii+cosine trial 23 | 69.98 (n=1) |
+| gcnii+cosine trial 23 | 73.63 ± 46.33 (n=2) |
 | gcnii+gate trial 01 | 73.43 ± 4.40 (n=2) |
 | gcnii+gate trial 02 | 81.81 ± 17.92 (n=2) |
 | gcnii+gate trial 03 | 80.47 ± 25.22 (n=2) |
@@ -356,6 +359,7 @@ Code commit(s) of the runs: ae9b3a03cb12851fbb4bb3c6c22ca743aa467e55, c7a4e0a78f
 | sgc+cosine trial 03 | 77.90 ± 25.06 (n=2) |
 | sgc+cosine trial 04 | 53.94 ± 1.18 (n=2) |
 | sgc+cosine trial 05 | 77.30 (n=1) |
+| sgc+cosine trial 07 | 77.36 (n=1) |
 | sgc+cosine trial 09 | 69.71 (n=1) |
 | sgc+cosine trial 10 | 79.41 (n=1) |
 | sgc+cosine trial 11 | 78.96 (n=1) |
@@ -413,7 +417,6 @@ Not attempted, or stopped by the job's deadline.
 | 306f7327e931 | tag | appnp | appnp+cosine trial 16 | 16 | 900 |
 | 7990dbac5b32 | tag | appnp | appnp+cosine trial 19 | 8 | 900 |
 | 52f34f7a42e2 | tag | appnp | appnp+cosine trial 20 | 16 | 900 |
-| c80fed1cecd0 | tag | appnp | appnp+cosine trial 21 | 2 | 900 |
 | 790eb9bf3652 | tag | appnp | appnp+cosine trial 22 | 4 | 900 |
 | b4ddc44780e7 | tag | gcnii | gcnii+cosine trial 04 | 16 | 900 |
 | 646ba9a033e3 | tag | gcnii | gcnii+cosine trial 05 | 2 | 900 |
@@ -428,7 +431,6 @@ Not attempted, or stopped by the job's deadline.
 | 5c2531eeec53 | tag | gcnii | gcnii+cosine trial 18 | 4 | 900 |
 | 20d9340501de | tag | gcnii | gcnii+cosine trial 21 | 2 | 900 |
 | 7e0ce6ffedce | tag | gcnii | gcnii+cosine trial 22 | 4 | 900 |
-| da243d2c7549 | tag | gcnii | gcnii+cosine trial 23 | 8 | 900 |
 | 00b43a26dc1a | tag | gcnii | gcnii+cosine trial 24 | 16 | 900 |
 | 0aeda5aaeceb | tag | sgc | sgc+cosine trial 06 | 4 | 900 |
 | 86f50ab715dd | tag | sgc | sgc+cosine trial 07 | 8 | 900 |
@@ -443,7 +445,6 @@ Not attempted, or stopped by the job's deadline.
 | e898e1458ea4 | tag | sgc | sgc+cosine trial 20 | 16 | 900 |
 | cd25f8015f70 | tag | sgc | sgc+cosine trial 23 | 8 | 900 |
 | 1cfdade2eb84 | tag | sgc | sgc+cosine trial 24 | 16 | 900 |
-| 22ea26ca7e36 | tag | gcn | gcn+cosine trial 01 | 2 | 900 |
 | 2bbc73fc2292 | tag | gcn | gcn+cosine trial 02 | 4 | 900 |
 | 9fdca89779a1 | tag | gcn | gcn+cosine trial 08 | 16 | 900 |
 | 27f430a2d55b | tag | gcn | gcn+cosine trial 09 | 2 | 900 |
@@ -458,7 +459,6 @@ Not attempted, or stopped by the job's deadline.
 | f79fedc96ae4 | tag | gcn | gcn+cosine trial 22 | 4 | 900 |
 | 2f5e44af6483 | tag | appnp | appnp+cosine trial 01 | 2 | 901 |
 | 17afb639f760 | tag | appnp | appnp+cosine trial 02 | 4 | 901 |
-| 34ed27652cff | tag | appnp | appnp+cosine trial 03 | 8 | 901 |
 | c4e40d8a603b | tag | appnp | appnp+cosine trial 04 | 16 | 901 |
 | 1c9702222232 | tag | appnp | appnp+cosine trial 10 | 4 | 901 |
 | 1a2504f09d1b | tag | appnp | appnp+cosine trial 11 | 8 | 901 |
@@ -473,7 +473,6 @@ Not attempted, or stopped by the job's deadline.
 | dd5f1646fed4 | tag | appnp | appnp+cosine trial 24 | 16 | 901 |
 | 0e6233b83bc8 | tag | gcnii | gcnii+cosine trial 03 | 8 | 901 |
 | 23feb41a61c9 | tag | gcnii | gcnii+cosine trial 04 | 16 | 901 |
-| 8aca674983b6 | tag | gcnii | gcnii+cosine trial 05 | 2 | 901 |
 | ae3879fdc312 | tag | gcnii | gcnii+cosine trial 06 | 4 | 901 |
 | 3483edfb9868 | tag | gcnii | gcnii+cosine trial 12 | 16 | 901 |
 | 03b88df6412d | tag | gcnii | gcnii+cosine trial 13 | 2 | 901 |
@@ -488,7 +487,6 @@ Not attempted, or stopped by the job's deadline.
 | f113170798b4 | tag | sgc | sgc+cosine trial 02 | 4 | 901 |
 | 7e737fc5dd21 | tag | sgc | sgc+cosine trial 05 | 2 | 901 |
 | f136333f31bb | tag | sgc | sgc+cosine trial 06 | 4 | 901 |
-| 046176ea0970 | tag | sgc | sgc+cosine trial 07 | 8 | 901 |
 | 58b6ac275b01 | tag | sgc | sgc+cosine trial 08 | 16 | 901 |
 | 0238adfabc34 | tag | sgc | sgc+cosine trial 14 | 4 | 901 |
 | 95d421e0e025 | tag | sgc | sgc+cosine trial 15 | 8 | 901 |
@@ -503,7 +501,6 @@ Not attempted, or stopped by the job's deadline.
 | 660d18b2b464 | tag | gcn | gcn+cosine trial 04 | 16 | 901 |
 | c8210ddbfa89 | tag | gcn | gcn+cosine trial 07 | 8 | 901 |
 | e289c8083080 | tag | gcn | gcn+cosine trial 08 | 16 | 901 |
-| 8ad67c7aa6d3 | tag | gcn | gcn+cosine trial 09 | 2 | 901 |
 | 91a95c09b6d5 | tag | gcn | gcn+cosine trial 10 | 4 | 901 |
 | cd7311f95277 | tag | gcn | gcn+cosine trial 16 | 16 | 901 |
 | 5cb32b71eca9 | tag | gcn | gcn+cosine trial 17 | 2 | 901 |
