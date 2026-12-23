@@ -478,6 +478,28 @@ def test_every_committed_run_passed_every_check_at_one_clean_commit(runs):
     assert "no netem qdisc" in (STORED / "run1" / "delay.skip").read_text()
 
 
+def of_github(pattern: str) -> list[float]:
+    """Every number in the group of ``pattern`` over the lines of the six runs on GitHub."""
+    found = []
+    for system in json.loads((STORED / "github.json").read_text())["systems"]:
+        for c in system["checks"]:
+            if m := re.search(pattern, c["line"]):
+                found += [float(x) for x in re.findall(r"[\d.]+", m.group(1))]
+    return found
+
+
+def test_the_runs_on_github():
+    rec = json.loads((STORED / "github.json").read_text())
+    assert [s["image"] for s in rec["systems"]] == ["ubuntu-26.04", "ubuntu-24.04"]
+    for s in rec["systems"]:
+        assert s["counts"] == {"PASS": 168, "FAIL": 0, "SKIP": 0, "INFO": 21} and s["code"] == "6243373"
+        assert s["firewall"] == {"forward_policy": "DROP", "bridged_frames_pass_iptables": "1"}
+        for run in (1, 2, 3):                                 # the same checks in every run, and every step of the test
+            assert {c["step"] for c in s["checks"] if c["run"] == run} == set(nsc.STEPS)
+    readme = squeezed(STORED / "README.md")
+    assert rec["run"] in readme and f"**{sum(s['counts']['PASS'] for s in rec['systems'])} of 336 checks passed**" in readme
+
+
 def test_the_documents_quote_the_committed_runs(runs):
     rep, v = runs
     n, page, readme = rep["runs"], squeezed(ROOT / "docs" / "NETWORK.md"), squeezed(STORED / "README.md")
@@ -488,36 +510,50 @@ def test_the_documents_quote_the_committed_runs(runs):
     def flat(xs):
         return [y for x in xs for y in x]
 
+    def span(xs, digits=1, scale=1.0):
+        return f"{scale * min(xs):.{digits}f} to {scale * max(xs):.{digits}f}"
+
     links, port = flat(of("links", "every link alone")), of("incast", "the receiving port stays full")
-    least, ping = of("incast", "no sender starves"), of("ping", "round trip")
-    pair = [x["ping_pong_mbps"] for x in of("netbench-p2", "large messages")]
-    slow = [x["measured_ms"] for x in of("slow-link", "one link at 100")]
-    floor = of("slow-link", "one link at 100")[0]["least_possible_ms"]
+    slow = of("slow-link", "one link at 100")
+    floor = slow[0]["least_possible_ms"]
     exact = [x for (_, c), xs in v.items() if c.endswith(": to the byte") for x in xs]
     other = [x for (_, c), xs in v.items() if c.endswith(": nothing else on the links") for x in xs]
     windows, gb = sum(x["windows"] for x in exact), sum(x["megabytes"] for x in exact) / 1e3
     resent = sum(x["resent_segments"] for x in other)
-    assert all(x["bytes_off"] == 0 and "not_counted" not in x for x in exact)
+    assert all(x["bytes_off"] == 0 and "not_counted" not in x for x in exact) and set(of_github(r"bytes off (\d+)")) == {0}
     killed = flat(of("killed-rank", "they stop at once"))
     pulled = flat(of("link-down", "they stop when the time limit runs out"))
-    for quote in (f"{min(links):.0f} to {max(links):.0f} Mbit/s ({len(links)} flows) | {0.95 * LINE:.0f} to {1.002 * LINE:.0f} Mbit/s",
-                  f"{min(port):.0f} to {max(port):.0f} Mbit/s | {0.95 * LINE:.0f} to {1.005 * LINE:.0f} Mbit/s",
-                  f"{min(least):.0f} to {max(least):.0f} Mbit/s | at least {0.1 * LINE / 3:.0f} Mbit/s",
-                  f"{1e3 * min(ping):.0f} to {1e3 * max(ping):.0f} µs | below 1000 µs",
-                  f"{min(pair):.0f} to {max(pair):.0f} Mbit/s | at least 90% of one flow",
-                  f"{min(slow):.0f} to {max(slow):.0f} ms | {0.98 * floor:.0f} to {1.3 * floor:.0f} ms",
-                  f"bytes off the count, {windows} windows, {gb:.1f} GB | **0**", f"**0 of {2 * n}**",
-                  f"TCP sent {resent:,} segments again", f"a check that fails in more than {100 * (1 - 0.05 ** (1 / n)):.0f}% of runs",
-                  f"after {min(killed):.2f} to {max(killed):.2f} s", f"after {min(pulled):.1f} to {max(pulled):.1f} s",
-                  f"{WORDS[n]} runs in a row passed all {rep['counts'][0]['PASS']} checks"):
+    g_windows = int(sum(of_github(r"to the byte: windows (\d+)")))
+    g_gb = sum(of_github(r"to the byte: windows \d+, megabytes ([\d.]+)")) / 1e3
+    g_links, g_delay = of_github(r"goodput: \[([^\]]*)\]"), of_github(r"added ms ([\d.]+)")
+    same = [s for s in json.loads((STORED / "github.json").read_text())["systems"] for c in s["checks"]
+            if c["line"].startswith("the network changes nothing in the result") and c["result"] == "PASS"]
+    for quote in (f"Mbit/s | {span(links)} | {span(g_links)} | {0.95 * LINE:.1f} to {1.002 * LINE:.1f} |",
+                  f"Mbit/s | {span(port)} | {span(of_github('the receiving port stays full: ([0-9.]+)'))} | "
+                  f"{0.95 * LINE:.1f} to {1.005 * LINE:.1f} |",
+                  f"Mbit/s | {span(of('incast', 'no sender starves'))} | {span(of_github('no sender starves: ([0-9.]+)'))} | "
+                  f"at least {0.1 * LINE / 3:.1f} |",
+                  f"µs | {span(of('ping', 'round trip'), 0, 1e3)} | {span(of_github('^round trip: ([0-9.]+)'), 0, 1e3)} | below 1000 |",
+                  f"Mbit/s | {span([x['ping_pong_mbps'] for x in of('netbench-p2', 'large messages')])} | "
+                  f"{span(of_github('ping pong mbps ([0-9.]+)'))} | at least 90% of one flow |",
+                  f"ms | {span([x['measured_ms'] for x in slow])} | {span(of_github('measured ms ([0-9.]+)'))} | "
+                  f"{0.98 * floor:.1f} to {1.3 * floor:.1f} |",
+                  f"ms | skipped | {span(g_delay, 2)} | 0.99 to 1.35 |",
+                  f"| **0** in {windows} windows, {gb:.1f} GB | **0** in {g_windows} windows, {g_gb:.1f} GB | 0 |",
+                  f"| **0** of {2 * n} | **0** of {len(same)} | 0 |",
+                  f"TCP sent {resent + int(sum(of_github(r'resent segments ([0-9]+)'))):,} segments again",
+                  f"a check that fails in more than {100 * (1 - 0.05 ** (1 / (n + 6))):.0f}% of runs",
+                  f"In all, {550 + 336} of {550 + 336}.",
+                  f"after {span(killed, 2)} s", f"after {span(pulled)} s"):
         assert quote in page, quote
     total = sum(c["PASS"] for c in rep["counts"])
     for quote in (f"at code `{rep['meta'][0]['code']}`", f"**{total} of {total} checks passed",
                   f"In {windows} windows ({windows // n} per run, {gb:.1f} GB in all)",
                   f"at most {max(x['largest_difference_packets'] for x in other)} packets more or fewer",
-                  f"TCP sent {resent:,} segments again", f"on a link: {min(links):.0f} to {max(links):.0f} Mbit/s",
-                  f"into one port: {min(port):.0f} to {max(port):.0f} Mbit/s", f"after {min(killed):.2f} to {max(killed):.2f} s",
-                  f"after {min(pulled):.1f} to {max(pulled):.1f} s", f"in all {2 * n} trainings"):
+                  f"TCP sent {resent:,} segments again", f"on a link: {span(links, 0)} Mbit/s",
+                  f"into one port: {span(port, 0)} Mbit/s", f"after {span(killed, 2)} s", f"after {span(pulled)} s",
+                  f"in all {2 * n} trainings", f"added {span(g_delay, 2)} ms to a round trip",
+                  f"The links carried {span(g_links)} Mbit/s, and in {g_windows} windows ({g_gb:.1f} GB) not one byte was off"):
         assert quote in readme, quote
 
 

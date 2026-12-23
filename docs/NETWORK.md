@@ -383,24 +383,27 @@ the incast receiver's port, and of large messages between two ranks (the ping-po
 checks allow. (b) Every point is one rank; dashed: the limit the test sets, the time after which TCP gives up, and
 PyTorch's default limit.*
 
-**How stable the checks are.** On the machine of this page (two processors, Linux 6.18) ten runs in a row passed all
-55 checks every time; one step was skipped, the delay, because this kernel has no netem. Found and allowed:
+**How stable the checks are.** Ten runs in a row on the machine of this page (two processors, Linux 6.18) passed all 55
+checks every time; one step was skipped, the delay, because this kernel has no netem. The `net-smoke` workflow ran the
+command above from a fresh clone, three times on Ubuntu 26.04 and three times on 24.04 (four processors each), behind a
+firewall that drops every forwarded frame: 336 of 336 checks passed and nothing was skipped. In all, 886 of 886.
 
-| Value | Found in 10 runs | Allowed |
-|---|---|---|
-| one flow alone on a link | 917 to 940 Mbit/s (40 flows) | 894 to 943 Mbit/s |
-| the port of the incast receiver | 938 to 941 Mbit/s | 894 to 946 Mbit/s |
-| the slowest of the 3 incast senders | 298 to 313 Mbit/s | at least 31 Mbit/s |
-| round trip, median of the 6 pairs | 77 to 117 µs | below 1000 µs |
-| large messages between two ranks | 917 to 935 Mbit/s | at least 90% of one flow |
-| 4 MiB all-reduce with one link at 100 Mbit/s | 548 to 551 ms | 524 to 695 ms |
-| bytes off the count, 590 windows, 8.6 GB | **0** | 0 |
-| trained weights that differ from the run without the network | **0 of 20** | 0 |
+| Value | Here, 10 runs | On GitHub, 6 runs | Allowed |
+|---|---|---|---|
+| one flow alone on a link, Mbit/s | 917.2 to 939.6 | 941.0 to 941.5 | 894.4 to 943.4 |
+| the port of the incast receiver, Mbit/s | 938.4 to 940.8 | 936.6 to 941.5 | 894.4 to 946.2 |
+| the slowest of the 3 incast senders, Mbit/s | 298.1 to 312.6 | 312.1 to 313.8 | at least 31.4 |
+| round trip, median of the 6 pairs, µs | 77 to 117 | 73 to 88 | below 1000 |
+| large messages between two ranks, Mbit/s | 916.9 to 935.3 | 939.1 to 940.5 | at least 90% of one flow |
+| 4 MiB all-reduce, one link at 100 Mbit/s, ms | 548.0 to 551.1 | 549.4 to 549.8 | 523.9 to 695.0 |
+| 250 µs of delay per hop add to a round trip, ms | skipped | 1.07 to 1.15 | 0.99 to 1.35 |
+| bytes off the count | **0** in 590 windows, 8.6 GB | **0** in 354 windows, 5.1 GB | 0 |
+| trainings whose weights differ from the run without the network | **0** of 20 | **0** of 12 | 0 |
 
-TCP sent 222 segments again in these windows, which changes no count. Ten passes in a row exclude, with 95%
-confidence, a check that fails in more than 26% of runs, not a rarer one. An earlier series had found such a case,
-in the repository's own code: a rank whose peer was killed sometimes aborted instead of ending with status 1. It is
-mended ([results/net_smoke](../results/net_smoke/README.md)).
+TCP sent 233 segments again in these windows, which changes no count. Sixteen runs without a failure exclude, with 95%
+confidence, a check that fails in more than 17% of runs, not a rarer one. An earlier series had found such a case, in the
+repository's own code: a rank whose peer was killed sometimes aborted instead of ending with status 1. It is mended
+([results/net_smoke](../results/net_smoke/README.md)).
 
 ```bash
 RUNS=5 ./scripts/net_smoke.sh                # five times: how often did every check pass, and in what range

@@ -1,0 +1,2320 @@
+{
+ "what": "The network smoke test on two GitHub runners, three runs each: every line that scripts/net_smoke_check.py printed, read from the job logs. The complete records are in the run's artifacts net-smoke-<system> (kept for 30 days).",
+ "run": "https://github.com/VKHS/n-HDP-GNN/actions/runs/51331179464",
+ "systems": [
+  {
+   "system": "ubuntu-latest",
+   "image": "ubuntu-26.04",
+   "processor": "AMD EPYC 9V74 80-Core Processor",
+   "processors": 4,
+   "firewall": {
+    "forward_policy": "DROP",
+    "bridged_frames_pass_iptables": "1"
+   },
+   "command": "RUNS=3 ./scripts/net_smoke.sh",
+   "code": "6243373",
+   "kernel": "7.0.0-1024-azure",
+   "versions": "Python 3.12.16, torch 2.15.0+cpu, PyTorch Geometric 2.8.1",
+   "headline": "**168 checks: 168 passed, 0 failed.** 0 skipped; 21 values reported without a verdict.",
+   "checks": [
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "star",
+     "line": "one network namespace per node and one for the switch: nodes [0, 1, 2, 3], switch True (nodes 0 to 3, the switch)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "star",
+     "line": "nothing of the star in the machine's own network: no interface (every interface of the star is inside its own namespaces)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "star",
+     "line": "addresses of the plan: [192.168.100.11/24, 192.168.100.12/24, 192.168.100.13/24, 192.168.100.14/24] (node i at 192.168.100.(11+i)/24)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "star",
+     "line": "both directions of every link shaped to 1 Gbit/s Ethernet: 8 of 8 (token bucket at 1 Gbit/s, 24 bytes of framing added to every frame)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "star",
+     "line": "segmentation and receive offloads off on every link: 24 of 24 settings (one packet in the counters is one packet on the wire)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "star",
+     "line": "every link connected to the switch: 4 (4 ports up)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "ping",
+     "line": "every pair answers every ping: pairs 6, of 6, pings each 20 (all pairs, no loss)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "ping",
+     "line": "round trip: 0.078 (median over the pairs below 1 ms)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "links",
+     "line": "every link alone carries 1 Gbit/s Ethernet's goodput: [941.5, 941.2, 941.3, 941] (4 links, each at least 95% of 941.5 Mbit/s)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "links",
+     "line": "no link exceeds it: 941.5 (at most 941.5 Mbit/s (+0.2% for the clock): the shaper holds the rate)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "links",
+     "line": "TCP with CUBIC and 1448 data bytes per packet: congestion control [cubic], data per packet [1448] (Ubuntu's defaults on Ethernet)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "incast",
+     "line": "every sender sends during the whole count: senders 3, counted by receiver window, started within ms 0.019073 (3 senders, counted by the receiver, all started within the 1 s that are left out)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "incast",
+     "line": "the receiving port carries no more than its line: 938.14 (at most 941.5 Mbit/s (+0.5% for the moments of the two readings))"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "incast",
+     "line": "the receiving port stays full: 938.14 (at least 95% of 941.5 Mbit/s)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "incast",
+     "line": "no sender starves: 312.6 (every sender gets at least a tenth of its fair share of 313.8 Mbit/s)"
+    },
+    {
+     "run": 1,
+     "result": "INFO",
+     "step": "incast",
+     "line": "how evenly the senders share the port (Jain's index): 1 (reported, not judged: within a few seconds TCP flows need not share evenly)"
+    },
+    {
+     "run": 1,
+     "result": "INFO",
+     "step": "incast",
+     "line": "segments the senders resent: 0 (reported, not judged)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "netbench-p2",
+     "line": "each rank alone on its node: 1 (one rank per set of counters)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "netbench-p2",
+     "line": "pingpong, all-reduce, broadcast: to the byte: windows 15, megabytes 132.78, bytes off 0 (every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "netbench-p2",
+     "line": "pingpong, all-reduce, broadcast: nothing else on the links: largest difference packets 0, resent segments 0 (packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings))"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "netbench-p2",
+     "line": "a small message takes at least half a ping, and less than 2 ms: message us 68.785, half the shortest ping us 28.5 (start-up of the ping-pong, one way)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "netbench-p2",
+     "line": "large messages move at the link's rate: ping pong mbps 940.35, slowest link mbps 940.98 (at least 90% of what one connection reached alone, at most 941.5 Mbit/s (+1% for the fit))"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "netbench-pN",
+     "line": "each rank alone on its node: 1 (one rank per set of counters)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "netbench-pN",
+     "line": "all-reduce, broadcast, all-to-all: to the byte: windows 15, megabytes 318.79, bytes off 0 (every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "netbench-pN",
+     "line": "all-reduce, broadcast, all-to-all: nothing else on the links: largest difference packets 2, resent segments 0 (packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings))"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "replay",
+     "line": "every arm of the communication study replayed: arms 15, missing [] (the 15 arms that results/net_traffic holds for Cora on 4 ranks and for stage B)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "replay",
+     "line": "gradients, halos and stage B: to the byte: windows 24, megabytes 119.32, bytes off 0 (every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "replay",
+     "line": "gradients, halos and stage B: nothing else on the links: largest difference packets 2, resent segments 0 (packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings))"
+    },
+    {
+     "run": 1,
+     "result": "INFO",
+     "step": "replay",
+     "line": "stage B: wire bytes per byte of data, five all-reduces or one packed: separate 1.427, packed 1.134 (reported, not judged)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "train-halo",
+     "line": "the run trains to its last epoch on every node: epochs 20, ranks 4, interface nhdpse0 (20 epochs, 4 ranks, each on its own emulated node)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "train-halo",
+     "line": "all traffic of the run (stages A and B, training, evaluations): to the byte: windows 2, megabytes 96.849, bytes off 0 (every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "train-halo",
+     "line": "all traffic of the run (stages A and B, training, evaluations): nothing else on the links: largest difference packets 1, resent segments 0 (packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings))"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "train-halo",
+     "line": "every rank ends with the same model: True (SHA-256 of the parameters equal on every rank)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "train-halo",
+     "line": "the network changes nothing in the result: parameters sha256 b71b97bcdaa4, over loopback b71b97bcdaa4, equal parameters True, curves True, val True, test True, best epoch True (weights, validation curve and scores equal, bit for bit, to the run over loopback)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "train-halo",
+     "line": "bytes per step as counted for the study: run gradient 368924, halo 2376704, study gradient 368924, halo 2376704 (equal to results/net_traffic)"
+    },
+    {
+     "run": 1,
+     "result": "INFO",
+     "step": "train-halo",
+     "line": "test score after these few epochs: 0.733 (reported, not judged)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "train-nhdp",
+     "line": "the run trains to its last epoch on every node: epochs 20, ranks 4, interface nhdpse0 (20 epochs, 4 ranks, each on its own emulated node)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "train-nhdp",
+     "line": "all traffic of the run (stages A and B, training, evaluations): to the byte: windows 2, megabytes 61.762, bytes off 0 (every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "train-nhdp",
+     "line": "all traffic of the run (stages A and B, training, evaluations): nothing else on the links: largest difference packets 0, resent segments 0 (packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings))"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "train-nhdp",
+     "line": "every rank ends with the same model: True (SHA-256 of the parameters equal on every rank)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "train-nhdp",
+     "line": "the network changes nothing in the result: parameters sha256 37dd3a37eef5, over loopback 37dd3a37eef5, equal parameters True, curves True, val True, test True, best epoch True (weights, validation curve and scores equal, bit for bit, to the run over loopback)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "train-nhdp",
+     "line": "bytes per step as counted for the study: run gradient 472348, study gradient 472348 (equal to results/net_traffic)"
+    },
+    {
+     "run": 1,
+     "result": "INFO",
+     "step": "train-nhdp",
+     "line": "test score after these few epochs: 0.289 (reported, not judged)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "slow-link",
+     "line": "one link at 100 Mbit/s sets the pace of the ring all-reduce: measured ms 549.44, least possible ms 534.6 (between 98% and 130% of the time that link needs for its share of the 4 MiB)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "slow-link",
+     "line": "all-reduce over the slow link: to the byte: windows 1, megabytes 125.86, bytes off 0 (every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "slow-link",
+     "line": "all-reduce over the slow link: nothing else on the links: largest difference packets 1, resent segments 0 (packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings))"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "slow-link",
+     "line": "the link is back at 1 Gbit/s: [True, True] (both directions)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "killed-rank",
+     "line": "struck while the training was at work: action killed 1 process(es) of node 3, link carried mb 45.6, mb per s at the fault 33.666 (the struck node's link carried traffic during the second before the fault)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "killed-rank",
+     "line": "every other rank notices and stops with an error: exit codes [1, 1, 1, -9], errors [connection closed, connection closed, connection closed, none] (exit code 1 with a closed connection; the killed rank -9)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "killed-rank",
+     "line": "they stop at once: [0.08, 0.1, 0.06] (within 10 s of the fault)"
+    },
+    {
+     "run": 1,
+     "result": "INFO",
+     "step": "killed-rank",
+     "line": "the words each rank stopped with, as it should: rank 0 Read error [192.168.100.14]:8932: Connection reset by peer, rank 1 Connection closed by peer [192.168.100.13]:59539, rank 2 Read error [192.168.100.14]:34507: Connection reset by peer, rank 3 none, it was killed (reported, not judged)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "link-down",
+     "line": "struck while the training was at work: action link of node 3 down, link carried mb 42.78, mb per s at the fault 30.526 (the struck node's link carried traffic during the second before the fault)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "link-down",
+     "line": "every rank notices and stops with an error: exit codes [1, 1, 1, 1], errors [time limit, time limit, time limit, time limit] (exit code 1; the cut-off rank and at least one other by the time limit, the rest when that one stops)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "link-down",
+     "line": "they stop when the time limit runs out: [30.14, 30.14, 30.14, 30.14] (28 to 45 s after the fault, limit 30 s)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "link-down",
+     "line": "the node is back when its cable is: 1.11 (answers a ping within 15 s)"
+    },
+    {
+     "run": 1,
+     "result": "INFO",
+     "step": "link-down",
+     "line": "the words each rank stopped with, as it should: rank 0 Timed out waiting 30000ms for recv operation to complete, rank 1 Timed out waiting 30000ms for recv operation to complete, rank 2 Timed out waiting 30000ms for recv operation to complete, rank 3 Timed out waiting 30000ms for recv operation to complete (reported, not judged)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "control-half-rate",
+     "line": "one link at 500 Mbit/s: noticed: noticed True, found [470.2, 478.6, 940.8, 940.9] (the check “every link alone carries 1 Gbit/s Ethernet's goodput” of links must not pass on this network)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "control-pulled-cable",
+     "line": "one cable pulled: noticed: noticed True, found pairs 3, of 6, pings each 2 (the check “every pair answers every ping” of ping must not pass on this network)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "control-stray-traffic",
+     "line": "another program sends on node 0: noticed: noticed True, found other traffic [[all_reduce 1048576 B, [22, 22]]] (the check “all-reduce: nothing else on the links” of netbench-p2 must not pass on this network)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "control-dead-job",
+     "line": "a job that dies before it starts: noticed: noticed True, found action not struck: the job was not at work, link carried mb 0, mb per s at the fault 0 (the check “struck while the training was at work” of killed-rank must not pass on this network)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "delay",
+     "line": "a delay of 250 µs per hop adds four hops to a round trip: round trip ms 1.167, without ms 0.078, added ms 1.089 (1.00 ms more, not less, and at most 35% above it (the kernel's timers))"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "teardown",
+     "line": "nothing of the star is left: namespaces [], interfaces [] (no namespace and no interface)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "teardown",
+     "line": "no measuring program is left: none (every iperf3 server stopped)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "star",
+     "line": "one network namespace per node and one for the switch: nodes [0, 1, 2, 3], switch True (nodes 0 to 3, the switch)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "star",
+     "line": "nothing of the star in the machine's own network: no interface (every interface of the star is inside its own namespaces)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "star",
+     "line": "addresses of the plan: [192.168.100.11/24, 192.168.100.12/24, 192.168.100.13/24, 192.168.100.14/24] (node i at 192.168.100.(11+i)/24)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "star",
+     "line": "both directions of every link shaped to 1 Gbit/s Ethernet: 8 of 8 (token bucket at 1 Gbit/s, 24 bytes of framing added to every frame)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "star",
+     "line": "segmentation and receive offloads off on every link: 24 of 24 settings (one packet in the counters is one packet on the wire)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "star",
+     "line": "every link connected to the switch: 4 (4 ports up)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "ping",
+     "line": "every pair answers every ping: pairs 6, of 6, pings each 20 (all pairs, no loss)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "ping",
+     "line": "round trip: 0.08 (median over the pairs below 1 ms)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "links",
+     "line": "every link alone carries 1 Gbit/s Ethernet's goodput: [941.3, 941.2, 941.3, 941.4] (4 links, each at least 95% of 941.5 Mbit/s)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "links",
+     "line": "no link exceeds it: 941.4 (at most 941.5 Mbit/s (+0.2% for the clock): the shaper holds the rate)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "links",
+     "line": "TCP with CUBIC and 1448 data bytes per packet: congestion control [cubic], data per packet [1448] (Ubuntu's defaults on Ethernet)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "incast",
+     "line": "every sender sends during the whole count: senders 3, counted by receiver window, started within ms 0 (3 senders, counted by the receiver, all started within the 1 s that are left out)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "incast",
+     "line": "the receiving port carries no more than its line: 940.99 (at most 941.5 Mbit/s (+0.5% for the moments of the two readings))"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "incast",
+     "line": "the receiving port stays full: 940.99 (at least 95% of 941.5 Mbit/s)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "incast",
+     "line": "no sender starves: 313.59 (every sender gets at least a tenth of its fair share of 313.8 Mbit/s)"
+    },
+    {
+     "run": 2,
+     "result": "INFO",
+     "step": "incast",
+     "line": "how evenly the senders share the port (Jain's index): 1 (reported, not judged: within a few seconds TCP flows need not share evenly)"
+    },
+    {
+     "run": 2,
+     "result": "INFO",
+     "step": "incast",
+     "line": "segments the senders resent: 0 (reported, not judged)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "netbench-p2",
+     "line": "each rank alone on its node: 1 (one rank per set of counters)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "netbench-p2",
+     "line": "pingpong, all-reduce, broadcast: to the byte: windows 15, megabytes 132.78, bytes off 0 (every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "netbench-p2",
+     "line": "pingpong, all-reduce, broadcast: nothing else on the links: largest difference packets 1, resent segments 0 (packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings))"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "netbench-p2",
+     "line": "a small message takes at least half a ping, and less than 2 ms: message us 65.304, half the shortest ping us 27 (start-up of the ping-pong, one way)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "netbench-p2",
+     "line": "large messages move at the link's rate: ping pong mbps 940.42, slowest link mbps 941.22 (at least 90% of what one connection reached alone, at most 941.5 Mbit/s (+1% for the fit))"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "netbench-pN",
+     "line": "each rank alone on its node: 1 (one rank per set of counters)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "netbench-pN",
+     "line": "all-reduce, broadcast, all-to-all: to the byte: windows 15, megabytes 318.79, bytes off 0 (every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "netbench-pN",
+     "line": "all-reduce, broadcast, all-to-all: nothing else on the links: largest difference packets 2, resent segments 1 (packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings))"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "replay",
+     "line": "every arm of the communication study replayed: arms 15, missing [] (the 15 arms that results/net_traffic holds for Cora on 4 ranks and for stage B)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "replay",
+     "line": "gradients, halos and stage B: to the byte: windows 24, megabytes 119.32, bytes off 0 (every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "replay",
+     "line": "gradients, halos and stage B: nothing else on the links: largest difference packets 2, resent segments 1 (packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings))"
+    },
+    {
+     "run": 2,
+     "result": "INFO",
+     "step": "replay",
+     "line": "stage B: wire bytes per byte of data, five all-reduces or one packed: separate 1.429, packed 1.135 (reported, not judged)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "train-halo",
+     "line": "the run trains to its last epoch on every node: epochs 20, ranks 4, interface nhdpse0 (20 epochs, 4 ranks, each on its own emulated node)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "train-halo",
+     "line": "all traffic of the run (stages A and B, training, evaluations): to the byte: windows 2, megabytes 96.849, bytes off 0 (every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "train-halo",
+     "line": "all traffic of the run (stages A and B, training, evaluations): nothing else on the links: largest difference packets 1, resent segments 2 (packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings))"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "train-halo",
+     "line": "every rank ends with the same model: True (SHA-256 of the parameters equal on every rank)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "train-halo",
+     "line": "the network changes nothing in the result: parameters sha256 b71b97bcdaa4, over loopback b71b97bcdaa4, equal parameters True, curves True, val True, test True, best epoch True (weights, validation curve and scores equal, bit for bit, to the run over loopback)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "train-halo",
+     "line": "bytes per step as counted for the study: run gradient 368924, halo 2376704, study gradient 368924, halo 2376704 (equal to results/net_traffic)"
+    },
+    {
+     "run": 2,
+     "result": "INFO",
+     "step": "train-halo",
+     "line": "test score after these few epochs: 0.733 (reported, not judged)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "train-nhdp",
+     "line": "the run trains to its last epoch on every node: epochs 20, ranks 4, interface nhdpse0 (20 epochs, 4 ranks, each on its own emulated node)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "train-nhdp",
+     "line": "all traffic of the run (stages A and B, training, evaluations): to the byte: windows 2, megabytes 61.762, bytes off 0 (every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "train-nhdp",
+     "line": "all traffic of the run (stages A and B, training, evaluations): nothing else on the links: largest difference packets 0, resent segments 1 (packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings))"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "train-nhdp",
+     "line": "every rank ends with the same model: True (SHA-256 of the parameters equal on every rank)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "train-nhdp",
+     "line": "the network changes nothing in the result: parameters sha256 37dd3a37eef5, over loopback 37dd3a37eef5, equal parameters True, curves True, val True, test True, best epoch True (weights, validation curve and scores equal, bit for bit, to the run over loopback)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "train-nhdp",
+     "line": "bytes per step as counted for the study: run gradient 472348, study gradient 472348 (equal to results/net_traffic)"
+    },
+    {
+     "run": 2,
+     "result": "INFO",
+     "step": "train-nhdp",
+     "line": "test score after these few epochs: 0.289 (reported, not judged)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "slow-link",
+     "line": "one link at 100 Mbit/s sets the pace of the ring all-reduce: measured ms 549.78, least possible ms 534.6 (between 98% and 130% of the time that link needs for its share of the 4 MiB)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "slow-link",
+     "line": "all-reduce over the slow link: to the byte: windows 1, megabytes 125.86, bytes off 0 (every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "slow-link",
+     "line": "all-reduce over the slow link: nothing else on the links: largest difference packets 0, resent segments 0 (packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings))"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "slow-link",
+     "line": "the link is back at 1 Gbit/s: [True, True] (both directions)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "killed-rank",
+     "line": "struck while the training was at work: action killed 1 process(es) of node 3, link carried mb 47.53, mb per s at the fault 34.395 (the struck node's link carried traffic during the second before the fault)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "killed-rank",
+     "line": "every other rank notices and stops with an error: exit codes [1, 1, 1, -9], errors [connection closed, connection closed, connection closed, none] (exit code 1 with a closed connection; the killed rank -9)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "killed-rank",
+     "line": "they stop at once: [0.07, 0.09, 0.07] (within 10 s of the fault)"
+    },
+    {
+     "run": 2,
+     "result": "INFO",
+     "step": "killed-rank",
+     "line": "the words each rank stopped with, as it should: rank 0 Read error [192.168.100.14]:39612: Connection reset by peer, rank 1 Connection closed by peer [192.168.100.13]:16091, rank 2 Read error [192.168.100.14]:9380: Connection reset by peer, rank 3 none, it was killed (reported, not judged)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "link-down",
+     "line": "struck while the training was at work: action link of node 3 down, link carried mb 42.75, mb per s at the fault 31.44 (the struck node's link carried traffic during the second before the fault)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "link-down",
+     "line": "every rank notices and stops with an error: exit codes [1, 1, 1, 1], errors [time limit, time limit, time limit, time limit] (exit code 1; the cut-off rank and at least one other by the time limit, the rest when that one stops)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "link-down",
+     "line": "they stop when the time limit runs out: [30.14, 30.14, 30.14, 30.14] (28 to 45 s after the fault, limit 30 s)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "link-down",
+     "line": "the node is back when its cable is: 1.11 (answers a ping within 15 s)"
+    },
+    {
+     "run": 2,
+     "result": "INFO",
+     "step": "link-down",
+     "line": "the words each rank stopped with, as it should: rank 0 Timed out waiting 30000ms for recv operation to complete, rank 1 Timed out waiting 30000ms for recv operation to complete, rank 2 Timed out waiting 30000ms for recv operation to complete, rank 3 Timed out waiting 30000ms for recv operation to complete (reported, not judged)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "control-half-rate",
+     "line": "one link at 500 Mbit/s: noticed: noticed True, found [470.1, 478.7, 941.2, 940.8] (the check “every link alone carries 1 Gbit/s Ethernet's goodput” of links must not pass on this network)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "control-pulled-cable",
+     "line": "one cable pulled: noticed: noticed True, found pairs 3, of 6, pings each 2 (the check “every pair answers every ping” of ping must not pass on this network)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "control-stray-traffic",
+     "line": "another program sends on node 0: noticed: noticed True, found other traffic [[all_reduce 1048576 B, [22, 22]]] (the check “all-reduce: nothing else on the links” of netbench-p2 must not pass on this network)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "control-dead-job",
+     "line": "a job that dies before it starts: noticed: noticed True, found action not struck: the job was not at work, link carried mb 0, mb per s at the fault 0 (the check “struck while the training was at work” of killed-rank must not pass on this network)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "delay",
+     "line": "a delay of 250 µs per hop adds four hops to a round trip: round trip ms 1.189, without ms 0.08, added ms 1.109 (1.00 ms more, not less, and at most 35% above it (the kernel's timers))"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "teardown",
+     "line": "nothing of the star is left: namespaces [], interfaces [] (no namespace and no interface)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "teardown",
+     "line": "no measuring program is left: none (every iperf3 server stopped)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "star",
+     "line": "one network namespace per node and one for the switch: nodes [0, 1, 2, 3], switch True (nodes 0 to 3, the switch)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "star",
+     "line": "nothing of the star in the machine's own network: no interface (every interface of the star is inside its own namespaces)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "star",
+     "line": "addresses of the plan: [192.168.100.11/24, 192.168.100.12/24, 192.168.100.13/24, 192.168.100.14/24] (node i at 192.168.100.(11+i)/24)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "star",
+     "line": "both directions of every link shaped to 1 Gbit/s Ethernet: 8 of 8 (token bucket at 1 Gbit/s, 24 bytes of framing added to every frame)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "star",
+     "line": "segmentation and receive offloads off on every link: 24 of 24 settings (one packet in the counters is one packet on the wire)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "star",
+     "line": "every link connected to the switch: 4 (4 ports up)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "ping",
+     "line": "every pair answers every ping: pairs 6, of 6, pings each 20 (all pairs, no loss)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "ping",
+     "line": "round trip: 0.088 (median over the pairs below 1 ms)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "links",
+     "line": "every link alone carries 1 Gbit/s Ethernet's goodput: [941.3, 941.4, 941.3, 941.4] (4 links, each at least 95% of 941.5 Mbit/s)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "links",
+     "line": "no link exceeds it: 941.4 (at most 941.5 Mbit/s (+0.2% for the clock): the shaper holds the rate)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "links",
+     "line": "TCP with CUBIC and 1448 data bytes per packet: congestion control [cubic], data per packet [1448] (Ubuntu's defaults on Ethernet)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "incast",
+     "line": "every sender sends during the whole count: senders 3, counted by receiver window, started within ms 0.00095367 (3 senders, counted by the receiver, all started within the 1 s that are left out)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "incast",
+     "line": "the receiving port carries no more than its line: 941.47 (at most 941.5 Mbit/s (+0.5% for the moments of the two readings))"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "incast",
+     "line": "the receiving port stays full: 941.47 (at least 95% of 941.5 Mbit/s)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "incast",
+     "line": "no sender starves: 313.8 (every sender gets at least a tenth of its fair share of 313.8 Mbit/s)"
+    },
+    {
+     "run": 3,
+     "result": "INFO",
+     "step": "incast",
+     "line": "how evenly the senders share the port (Jain's index): 1 (reported, not judged: within a few seconds TCP flows need not share evenly)"
+    },
+    {
+     "run": 3,
+     "result": "INFO",
+     "step": "incast",
+     "line": "segments the senders resent: 0 (reported, not judged)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "netbench-p2",
+     "line": "each rank alone on its node: 1 (one rank per set of counters)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "netbench-p2",
+     "line": "pingpong, all-reduce, broadcast: to the byte: windows 15, megabytes 132.78, bytes off 0 (every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "netbench-p2",
+     "line": "pingpong, all-reduce, broadcast: nothing else on the links: largest difference packets 0, resent segments 0 (packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings))"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "netbench-p2",
+     "line": "a small message takes at least half a ping, and less than 2 ms: message us 65.093, half the shortest ping us 20 (start-up of the ping-pong, one way)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "netbench-p2",
+     "line": "large messages move at the link's rate: ping pong mbps 940.46, slowest link mbps 941.3 (at least 90% of what one connection reached alone, at most 941.5 Mbit/s (+1% for the fit))"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "netbench-pN",
+     "line": "each rank alone on its node: 1 (one rank per set of counters)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "netbench-pN",
+     "line": "all-reduce, broadcast, all-to-all: to the byte: windows 15, megabytes 318.79, bytes off 0 (every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "netbench-pN",
+     "line": "all-reduce, broadcast, all-to-all: nothing else on the links: largest difference packets 3, resent segments 0 (packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings))"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "replay",
+     "line": "every arm of the communication study replayed: arms 15, missing [] (the 15 arms that results/net_traffic holds for Cora on 4 ranks and for stage B)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "replay",
+     "line": "gradients, halos and stage B: to the byte: windows 24, megabytes 119.32, bytes off 0 (every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "replay",
+     "line": "gradients, halos and stage B: nothing else on the links: largest difference packets 2, resent segments 0 (packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings))"
+    },
+    {
+     "run": 3,
+     "result": "INFO",
+     "step": "replay",
+     "line": "stage B: wire bytes per byte of data, five all-reduces or one packed: separate 1.427, packed 1.135 (reported, not judged)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "train-halo",
+     "line": "the run trains to its last epoch on every node: epochs 20, ranks 4, interface nhdpse0 (20 epochs, 4 ranks, each on its own emulated node)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "train-halo",
+     "line": "all traffic of the run (stages A and B, training, evaluations): to the byte: windows 2, megabytes 96.849, bytes off 0 (every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "train-halo",
+     "line": "all traffic of the run (stages A and B, training, evaluations): nothing else on the links: largest difference packets 1, resent segments 0 (packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings))"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "train-halo",
+     "line": "every rank ends with the same model: True (SHA-256 of the parameters equal on every rank)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "train-halo",
+     "line": "the network changes nothing in the result: parameters sha256 b71b97bcdaa4, over loopback b71b97bcdaa4, equal parameters True, curves True, val True, test True, best epoch True (weights, validation curve and scores equal, bit for bit, to the run over loopback)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "train-halo",
+     "line": "bytes per step as counted for the study: run gradient 368924, halo 2376704, study gradient 368924, halo 2376704 (equal to results/net_traffic)"
+    },
+    {
+     "run": 3,
+     "result": "INFO",
+     "step": "train-halo",
+     "line": "test score after these few epochs: 0.733 (reported, not judged)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "train-nhdp",
+     "line": "the run trains to its last epoch on every node: epochs 20, ranks 4, interface nhdpse0 (20 epochs, 4 ranks, each on its own emulated node)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "train-nhdp",
+     "line": "all traffic of the run (stages A and B, training, evaluations): to the byte: windows 2, megabytes 61.762, bytes off 0 (every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "train-nhdp",
+     "line": "all traffic of the run (stages A and B, training, evaluations): nothing else on the links: largest difference packets 0, resent segments 0 (packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings))"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "train-nhdp",
+     "line": "every rank ends with the same model: True (SHA-256 of the parameters equal on every rank)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "train-nhdp",
+     "line": "the network changes nothing in the result: parameters sha256 37dd3a37eef5, over loopback 37dd3a37eef5, equal parameters True, curves True, val True, test True, best epoch True (weights, validation curve and scores equal, bit for bit, to the run over loopback)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "train-nhdp",
+     "line": "bytes per step as counted for the study: run gradient 472348, study gradient 472348 (equal to results/net_traffic)"
+    },
+    {
+     "run": 3,
+     "result": "INFO",
+     "step": "train-nhdp",
+     "line": "test score after these few epochs: 0.289 (reported, not judged)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "slow-link",
+     "line": "one link at 100 Mbit/s sets the pace of the ring all-reduce: measured ms 549.6, least possible ms 534.6 (between 98% and 130% of the time that link needs for its share of the 4 MiB)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "slow-link",
+     "line": "all-reduce over the slow link: to the byte: windows 1, megabytes 125.86, bytes off 0 (every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "slow-link",
+     "line": "all-reduce over the slow link: nothing else on the links: largest difference packets 0, resent segments 0 (packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings))"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "slow-link",
+     "line": "the link is back at 1 Gbit/s: [True, True] (both directions)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "killed-rank",
+     "line": "struck while the training was at work: action killed 1 process(es) of node 3, link carried mb 48.69, mb per s at the fault 33.901 (the struck node's link carried traffic during the second before the fault)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "killed-rank",
+     "line": "every other rank notices and stops with an error: exit codes [1, 1, 1, -9], errors [connection closed, connection closed, connection closed, none] (exit code 1 with a closed connection; the killed rank -9)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "killed-rank",
+     "line": "they stop at once: [0.08, 0.1, 0.08] (within 10 s of the fault)"
+    },
+    {
+     "run": 3,
+     "result": "INFO",
+     "step": "killed-rank",
+     "line": "the words each rank stopped with, as it should: rank 0 Read error [192.168.100.14]:39567: Connection reset by peer, rank 1 Connection closed by peer [192.168.100.13]:45747, rank 2 Read error [192.168.100.14]:28886: Connection reset by peer, rank 3 none, it was killed (reported, not judged)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "link-down",
+     "line": "struck while the training was at work: action link of node 3 down, link carried mb 43.95, mb per s at the fault 30.813 (the struck node's link carried traffic during the second before the fault)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "link-down",
+     "line": "every rank notices and stops with an error: exit codes [1, 1, 1, 1], errors [time limit, time limit, time limit, time limit] (exit code 1; the cut-off rank and at least one other by the time limit, the rest when that one stops)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "link-down",
+     "line": "they stop when the time limit runs out: [30.12, 30.12, 30.12, 30.1] (28 to 45 s after the fault, limit 30 s)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "link-down",
+     "line": "the node is back when its cable is: 1.11 (answers a ping within 15 s)"
+    },
+    {
+     "run": 3,
+     "result": "INFO",
+     "step": "link-down",
+     "line": "the words each rank stopped with, as it should: rank 0 Timed out waiting 30000ms for recv operation to complete, rank 1 Timed out waiting 30000ms for recv operation to complete, rank 2 Timed out waiting 30000ms for recv operation to complete, rank 3 Timed out waiting 30000ms for recv operation to complete (reported, not judged)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "control-half-rate",
+     "line": "one link at 500 Mbit/s: noticed: noticed True, found [470.2, 478.8, 941.6, 941.5] (the check “every link alone carries 1 Gbit/s Ethernet's goodput” of links must not pass on this network)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "control-pulled-cable",
+     "line": "one cable pulled: noticed: noticed True, found pairs 3, of 6, pings each 2 (the check “every pair answers every ping” of ping must not pass on this network)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "control-stray-traffic",
+     "line": "another program sends on node 0: noticed: noticed True, found other traffic [[all_reduce 1048576 B, [22, 22]]] (the check “all-reduce: nothing else on the links” of netbench-p2 must not pass on this network)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "control-dead-job",
+     "line": "a job that dies before it starts: noticed: noticed True, found action not struck: the job was not at work, link carried mb 0, mb per s at the fault 0 (the check “struck while the training was at work” of killed-rank must not pass on this network)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "delay",
+     "line": "a delay of 250 µs per hop adds four hops to a round trip: round trip ms 1.156, without ms 0.088, added ms 1.068 (1.00 ms more, not less, and at most 35% above it (the kernel's timers))"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "teardown",
+     "line": "nothing of the star is left: namespaces [], interfaces [] (no namespace and no interface)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "teardown",
+     "line": "no measuring program is left: none (every iperf3 server stopped)"
+    }
+   ],
+   "counts": {
+    "PASS": 168,
+    "FAIL": 0,
+    "SKIP": 0,
+    "INFO": 21
+   }
+  },
+  {
+   "system": "ubuntu-24.04",
+   "image": "ubuntu-24.04",
+   "processor": "AMD EPYC 7763 64-Core Processor",
+   "processors": 4,
+   "firewall": {
+    "forward_policy": "DROP",
+    "bridged_frames_pass_iptables": "1"
+   },
+   "command": "RUNS=3 sudo ./scripts/net_smoke.sh",
+   "code": "6243373",
+   "kernel": "7.0.0-1020-azure",
+   "versions": "Python 3.12.16, torch 2.15.0+cpu, PyTorch Geometric 2.8.1",
+   "headline": "**168 checks: 168 passed, 0 failed.** 0 skipped; 21 values reported without a verdict.",
+   "checks": [
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "star",
+     "line": "one network namespace per node and one for the switch: nodes [0, 1, 2, 3], switch True (nodes 0 to 3, the switch)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "star",
+     "line": "nothing of the star in the machine's own network: no interface (every interface of the star is inside its own namespaces)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "star",
+     "line": "addresses of the plan: [192.168.100.11/24, 192.168.100.12/24, 192.168.100.13/24, 192.168.100.14/24] (node i at 192.168.100.(11+i)/24)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "star",
+     "line": "both directions of every link shaped to 1 Gbit/s Ethernet: 8 of 8 (token bucket at 1 Gbit/s, 24 bytes of framing added to every frame)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "star",
+     "line": "segmentation and receive offloads off on every link: 24 of 24 settings (one packet in the counters is one packet on the wire)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "star",
+     "line": "every link connected to the switch: 4 (4 ports up)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "ping",
+     "line": "every pair answers every ping: pairs 6, of 6, pings each 20 (all pairs, no loss)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "ping",
+     "line": "round trip: 0.078 (median over the pairs below 1 ms)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "links",
+     "line": "every link alone carries 1 Gbit/s Ethernet's goodput: [941.5, 941.5, 941.4, 941.4] (4 links, each at least 95% of 941.5 Mbit/s)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "links",
+     "line": "no link exceeds it: 941.5 (at most 941.5 Mbit/s (+0.2% for the clock): the shaper holds the rate)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "links",
+     "line": "TCP with CUBIC and 1448 data bytes per packet: congestion control [cubic], data per packet [1448] (Ubuntu's defaults on Ethernet)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "incast",
+     "line": "every sender sends during the whole count: senders 3, counted by receiver window, started within ms 0.0011921 (3 senders, counted by the receiver, all started within the 1 s that are left out)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "incast",
+     "line": "the receiving port carries no more than its line: 936.59 (at most 941.5 Mbit/s (+0.5% for the moments of the two readings))"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "incast",
+     "line": "the receiving port stays full: 936.59 (at least 95% of 941.5 Mbit/s)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "incast",
+     "line": "no sender starves: 312.15 (every sender gets at least a tenth of its fair share of 313.8 Mbit/s)"
+    },
+    {
+     "run": 1,
+     "result": "INFO",
+     "step": "incast",
+     "line": "how evenly the senders share the port (Jain's index): 1 (reported, not judged: within a few seconds TCP flows need not share evenly)"
+    },
+    {
+     "run": 1,
+     "result": "INFO",
+     "step": "incast",
+     "line": "segments the senders resent: 0 (reported, not judged)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "netbench-p2",
+     "line": "each rank alone on its node: 1 (one rank per set of counters)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "netbench-p2",
+     "line": "pingpong, all-reduce, broadcast: to the byte: windows 15, megabytes 132.78, bytes off 0 (every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "netbench-p2",
+     "line": "pingpong, all-reduce, broadcast: nothing else on the links: largest difference packets 0, resent segments 1 (packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings))"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "netbench-p2",
+     "line": "a small message takes at least half a ping, and less than 2 ms: message us 110.06, half the shortest ping us 18 (start-up of the ping-pong, one way)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "netbench-p2",
+     "line": "large messages move at the link's rate: ping pong mbps 939.06, slowest link mbps 941.37 (at least 90% of what one connection reached alone, at most 941.5 Mbit/s (+1% for the fit))"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "netbench-pN",
+     "line": "each rank alone on its node: 1 (one rank per set of counters)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "netbench-pN",
+     "line": "all-reduce, broadcast, all-to-all: to the byte: windows 15, megabytes 318.79, bytes off 0 (every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "netbench-pN",
+     "line": "all-reduce, broadcast, all-to-all: nothing else on the links: largest difference packets 2, resent segments 2 (packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings))"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "replay",
+     "line": "every arm of the communication study replayed: arms 15, missing [] (the 15 arms that results/net_traffic holds for Cora on 4 ranks and for stage B)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "replay",
+     "line": "gradients, halos and stage B: to the byte: windows 24, megabytes 119.32, bytes off 0 (every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "replay",
+     "line": "gradients, halos and stage B: nothing else on the links: largest difference packets 2, resent segments 0 (packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings))"
+    },
+    {
+     "run": 1,
+     "result": "INFO",
+     "step": "replay",
+     "line": "stage B: wire bytes per byte of data, five all-reduces or one packed: separate 1.428, packed 1.136 (reported, not judged)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "train-halo",
+     "line": "the run trains to its last epoch on every node: epochs 20, ranks 4, interface nhdpse0 (20 epochs, 4 ranks, each on its own emulated node)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "train-halo",
+     "line": "all traffic of the run (stages A and B, training, evaluations): to the byte: windows 2, megabytes 96.849, bytes off 0 (every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "train-halo",
+     "line": "all traffic of the run (stages A and B, training, evaluations): nothing else on the links: largest difference packets 1, resent segments 1 (packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings))"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "train-halo",
+     "line": "every rank ends with the same model: True (SHA-256 of the parameters equal on every rank)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "train-halo",
+     "line": "the network changes nothing in the result: parameters sha256 b71b97bcdaa4, over loopback b71b97bcdaa4, equal parameters True, curves True, val True, test True, best epoch True (weights, validation curve and scores equal, bit for bit, to the run over loopback)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "train-halo",
+     "line": "bytes per step as counted for the study: run gradient 368924, halo 2376704, study gradient 368924, halo 2376704 (equal to results/net_traffic)"
+    },
+    {
+     "run": 1,
+     "result": "INFO",
+     "step": "train-halo",
+     "line": "test score after these few epochs: 0.733 (reported, not judged)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "train-nhdp",
+     "line": "the run trains to its last epoch on every node: epochs 20, ranks 4, interface nhdpse0 (20 epochs, 4 ranks, each on its own emulated node)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "train-nhdp",
+     "line": "all traffic of the run (stages A and B, training, evaluations): to the byte: windows 2, megabytes 61.762, bytes off 0 (every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "train-nhdp",
+     "line": "all traffic of the run (stages A and B, training, evaluations): nothing else on the links: largest difference packets 0, resent segments 0 (packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings))"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "train-nhdp",
+     "line": "every rank ends with the same model: True (SHA-256 of the parameters equal on every rank)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "train-nhdp",
+     "line": "the network changes nothing in the result: parameters sha256 c5bc455eb3cf, over loopback c5bc455eb3cf, equal parameters True, curves True, val True, test True, best epoch True (weights, validation curve and scores equal, bit for bit, to the run over loopback)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "train-nhdp",
+     "line": "bytes per step as counted for the study: run gradient 472348, study gradient 472348 (equal to results/net_traffic)"
+    },
+    {
+     "run": 1,
+     "result": "INFO",
+     "step": "train-nhdp",
+     "line": "test score after these few epochs: 0.289 (reported, not judged)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "slow-link",
+     "line": "one link at 100 Mbit/s sets the pace of the ring all-reduce: measured ms 549.58, least possible ms 534.6 (between 98% and 130% of the time that link needs for its share of the 4 MiB)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "slow-link",
+     "line": "all-reduce over the slow link: to the byte: windows 1, megabytes 125.86, bytes off 0 (every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "slow-link",
+     "line": "all-reduce over the slow link: nothing else on the links: largest difference packets 0, resent segments 0 (packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings))"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "slow-link",
+     "line": "the link is back at 1 Gbit/s: [True, True] (both directions)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "killed-rank",
+     "line": "struck while the training was at work: action killed 1 process(es) of node 3, link carried mb 39.67, mb per s at the fault 28.372 (the struck node's link carried traffic during the second before the fault)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "killed-rank",
+     "line": "every other rank notices and stops with an error: exit codes [1, 1, 1, -9], errors [connection closed, connection closed, connection closed, none] (exit code 1 with a closed connection; the killed rank -9)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "killed-rank",
+     "line": "they stop at once: [0.09, 0.13, 0.09] (within 10 s of the fault)"
+    },
+    {
+     "run": 1,
+     "result": "INFO",
+     "step": "killed-rank",
+     "line": "the words each rank stopped with, as it should: rank 0 Read error [192.168.100.14]:43214: Connection reset by peer, rank 1 Connection closed by peer [192.168.100.13]:51877, rank 2 Read error [192.168.100.14]:31927: Connection reset by peer, rank 3 none, it was killed (reported, not judged)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "link-down",
+     "line": "struck while the training was at work: action link of node 3 down, link carried mb 40.18, mb per s at the fault 27.085 (the struck node's link carried traffic during the second before the fault)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "link-down",
+     "line": "every rank notices and stops with an error: exit codes [1, 1, 1, 1], errors [time limit, time limit, time limit, time limit] (exit code 1; the cut-off rank and at least one other by the time limit, the rest when that one stops)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "link-down",
+     "line": "they stop when the time limit runs out: [30.13, 30.15, 30.15, 30.11] (28 to 45 s after the fault, limit 30 s)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "link-down",
+     "line": "the node is back when its cable is: 1.11 (answers a ping within 15 s)"
+    },
+    {
+     "run": 1,
+     "result": "INFO",
+     "step": "link-down",
+     "line": "the words each rank stopped with, as it should: rank 0 Timed out waiting 30000ms for recv operation to complete, rank 1 Timed out waiting 30000ms for recv operation to complete, rank 2 Timed out waiting 30000ms for recv operation to complete, rank 3 Timed out waiting 30000ms for recv operation to complete (reported, not judged)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "control-half-rate",
+     "line": "one link at 500 Mbit/s: noticed: noticed True, found [470.5, 478.6, 941.6, 941.2] (the check “every link alone carries 1 Gbit/s Ethernet's goodput” of links must not pass on this network)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "control-pulled-cable",
+     "line": "one cable pulled: noticed: noticed True, found pairs 3, of 6, pings each 2 (the check “every pair answers every ping” of ping must not pass on this network)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "control-stray-traffic",
+     "line": "another program sends on node 0: noticed: noticed True, found other traffic [[all_reduce 1048576 B, [25, 24]]] (the check “all-reduce: nothing else on the links” of netbench-p2 must not pass on this network)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "control-dead-job",
+     "line": "a job that dies before it starts: noticed: noticed True, found action not struck: the job was not at work, link carried mb 0, mb per s at the fault 0 (the check “struck while the training was at work” of killed-rank must not pass on this network)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "delay",
+     "line": "a delay of 250 µs per hop adds four hops to a round trip: round trip ms 1.171, without ms 0.078, added ms 1.093 (1.00 ms more, not less, and at most 35% above it (the kernel's timers))"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "teardown",
+     "line": "nothing of the star is left: namespaces [], interfaces [] (no namespace and no interface)"
+    },
+    {
+     "run": 1,
+     "result": "PASS",
+     "step": "teardown",
+     "line": "no measuring program is left: none (every iperf3 server stopped)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "star",
+     "line": "one network namespace per node and one for the switch: nodes [0, 1, 2, 3], switch True (nodes 0 to 3, the switch)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "star",
+     "line": "nothing of the star in the machine's own network: no interface (every interface of the star is inside its own namespaces)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "star",
+     "line": "addresses of the plan: [192.168.100.11/24, 192.168.100.12/24, 192.168.100.13/24, 192.168.100.14/24] (node i at 192.168.100.(11+i)/24)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "star",
+     "line": "both directions of every link shaped to 1 Gbit/s Ethernet: 8 of 8 (token bucket at 1 Gbit/s, 24 bytes of framing added to every frame)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "star",
+     "line": "segmentation and receive offloads off on every link: 24 of 24 settings (one packet in the counters is one packet on the wire)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "star",
+     "line": "every link connected to the switch: 4 (4 ports up)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "ping",
+     "line": "every pair answers every ping: pairs 6, of 6, pings each 20 (all pairs, no loss)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "ping",
+     "line": "round trip: 0.073 (median over the pairs below 1 ms)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "links",
+     "line": "every link alone carries 1 Gbit/s Ethernet's goodput: [941.3, 941.4, 941.3, 941.4] (4 links, each at least 95% of 941.5 Mbit/s)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "links",
+     "line": "no link exceeds it: 941.4 (at most 941.5 Mbit/s (+0.2% for the clock): the shaper holds the rate)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "links",
+     "line": "TCP with CUBIC and 1448 data bytes per packet: congestion control [cubic], data per packet [1448] (Ubuntu's defaults on Ethernet)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "incast",
+     "line": "every sender sends during the whole count: senders 3, counted by receiver window, started within ms 0.002861 (3 senders, counted by the receiver, all started within the 1 s that are left out)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "incast",
+     "line": "the receiving port carries no more than its line: 941.13 (at most 941.5 Mbit/s (+0.5% for the moments of the two readings))"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "incast",
+     "line": "the receiving port stays full: 941.13 (at least 95% of 941.5 Mbit/s)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "incast",
+     "line": "no sender starves: 313.67 (every sender gets at least a tenth of its fair share of 313.8 Mbit/s)"
+    },
+    {
+     "run": 2,
+     "result": "INFO",
+     "step": "incast",
+     "line": "how evenly the senders share the port (Jain's index): 1 (reported, not judged: within a few seconds TCP flows need not share evenly)"
+    },
+    {
+     "run": 2,
+     "result": "INFO",
+     "step": "incast",
+     "line": "segments the senders resent: 0 (reported, not judged)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "netbench-p2",
+     "line": "each rank alone on its node: 1 (one rank per set of counters)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "netbench-p2",
+     "line": "pingpong, all-reduce, broadcast: to the byte: windows 15, megabytes 132.78, bytes off 0 (every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "netbench-p2",
+     "line": "pingpong, all-reduce, broadcast: nothing else on the links: largest difference packets 0, resent segments 0 (packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings))"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "netbench-p2",
+     "line": "a small message takes at least half a ping, and less than 2 ms: message us 112.67, half the shortest ping us 20 (start-up of the ping-pong, one way)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "netbench-p2",
+     "line": "large messages move at the link's rate: ping pong mbps 939.5, slowest link mbps 941.32 (at least 90% of what one connection reached alone, at most 941.5 Mbit/s (+1% for the fit))"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "netbench-pN",
+     "line": "each rank alone on its node: 1 (one rank per set of counters)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "netbench-pN",
+     "line": "all-reduce, broadcast, all-to-all: to the byte: windows 15, megabytes 318.79, bytes off 0 (every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "netbench-pN",
+     "line": "all-reduce, broadcast, all-to-all: nothing else on the links: largest difference packets 2, resent segments 0 (packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings))"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "replay",
+     "line": "every arm of the communication study replayed: arms 15, missing [] (the 15 arms that results/net_traffic holds for Cora on 4 ranks and for stage B)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "replay",
+     "line": "gradients, halos and stage B: to the byte: windows 24, megabytes 119.32, bytes off 0 (every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "replay",
+     "line": "gradients, halos and stage B: nothing else on the links: largest difference packets 3, resent segments 0 (packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings))"
+    },
+    {
+     "run": 2,
+     "result": "INFO",
+     "step": "replay",
+     "line": "stage B: wire bytes per byte of data, five all-reduces or one packed: separate 1.428, packed 1.136 (reported, not judged)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "train-halo",
+     "line": "the run trains to its last epoch on every node: epochs 20, ranks 4, interface nhdpse0 (20 epochs, 4 ranks, each on its own emulated node)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "train-halo",
+     "line": "all traffic of the run (stages A and B, training, evaluations): to the byte: windows 2, megabytes 96.849, bytes off 0 (every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "train-halo",
+     "line": "all traffic of the run (stages A and B, training, evaluations): nothing else on the links: largest difference packets 1, resent segments 0 (packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings))"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "train-halo",
+     "line": "every rank ends with the same model: True (SHA-256 of the parameters equal on every rank)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "train-halo",
+     "line": "the network changes nothing in the result: parameters sha256 b71b97bcdaa4, over loopback b71b97bcdaa4, equal parameters True, curves True, val True, test True, best epoch True (weights, validation curve and scores equal, bit for bit, to the run over loopback)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "train-halo",
+     "line": "bytes per step as counted for the study: run gradient 368924, halo 2376704, study gradient 368924, halo 2376704 (equal to results/net_traffic)"
+    },
+    {
+     "run": 2,
+     "result": "INFO",
+     "step": "train-halo",
+     "line": "test score after these few epochs: 0.733 (reported, not judged)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "train-nhdp",
+     "line": "the run trains to its last epoch on every node: epochs 20, ranks 4, interface nhdpse0 (20 epochs, 4 ranks, each on its own emulated node)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "train-nhdp",
+     "line": "all traffic of the run (stages A and B, training, evaluations): to the byte: windows 2, megabytes 61.762, bytes off 0 (every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "train-nhdp",
+     "line": "all traffic of the run (stages A and B, training, evaluations): nothing else on the links: largest difference packets 0, resent segments 0 (packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings))"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "train-nhdp",
+     "line": "every rank ends with the same model: True (SHA-256 of the parameters equal on every rank)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "train-nhdp",
+     "line": "the network changes nothing in the result: parameters sha256 c5bc455eb3cf, over loopback c5bc455eb3cf, equal parameters True, curves True, val True, test True, best epoch True (weights, validation curve and scores equal, bit for bit, to the run over loopback)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "train-nhdp",
+     "line": "bytes per step as counted for the study: run gradient 472348, study gradient 472348 (equal to results/net_traffic)"
+    },
+    {
+     "run": 2,
+     "result": "INFO",
+     "step": "train-nhdp",
+     "line": "test score after these few epochs: 0.289 (reported, not judged)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "slow-link",
+     "line": "one link at 100 Mbit/s sets the pace of the ring all-reduce: measured ms 549.64, least possible ms 534.6 (between 98% and 130% of the time that link needs for its share of the 4 MiB)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "slow-link",
+     "line": "all-reduce over the slow link: to the byte: windows 1, megabytes 125.86, bytes off 0 (every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "slow-link",
+     "line": "all-reduce over the slow link: nothing else on the links: largest difference packets 0, resent segments 0 (packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings))"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "slow-link",
+     "line": "the link is back at 1 Gbit/s: [True, True] (both directions)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "killed-rank",
+     "line": "struck while the training was at work: action killed 1 process(es) of node 3, link carried mb 39.72, mb per s at the fault 28.264 (the struck node's link carried traffic during the second before the fault)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "killed-rank",
+     "line": "every other rank notices and stops with an error: exit codes [1, 1, 1, -9], errors [connection closed, connection closed, connection closed, none] (exit code 1 with a closed connection; the killed rank -9)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "killed-rank",
+     "line": "they stop at once: [0.07, 0.11, 0.07] (within 10 s of the fault)"
+    },
+    {
+     "run": 2,
+     "result": "INFO",
+     "step": "killed-rank",
+     "line": "the words each rank stopped with, as it should: rank 0 Read error [192.168.100.14]:21694: Connection reset by peer, rank 1 Connection closed by peer [192.168.100.13]:40614, rank 2 Connection closed by peer [192.168.100.14]:60646, rank 3 none, it was killed (reported, not judged)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "link-down",
+     "line": "struck while the training was at work: action link of node 3 down, link carried mb 37.69, mb per s at the fault 27.025 (the struck node's link carried traffic during the second before the fault)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "link-down",
+     "line": "every rank notices and stops with an error: exit codes [1, 1, 1, 1], errors [time limit, time limit, time limit, time limit] (exit code 1; the cut-off rank and at least one other by the time limit, the rest when that one stops)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "link-down",
+     "line": "they stop when the time limit runs out: [30.09, 30.11, 30.11, 30.11] (28 to 45 s after the fault, limit 30 s)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "link-down",
+     "line": "the node is back when its cable is: 1.11 (answers a ping within 15 s)"
+    },
+    {
+     "run": 2,
+     "result": "INFO",
+     "step": "link-down",
+     "line": "the words each rank stopped with, as it should: rank 0 Timed out waiting 30000ms for recv operation to complete, rank 1 Timed out waiting 30000ms for recv operation to complete, rank 2 Timed out waiting 30000ms for recv operation to complete, rank 3 Timed out waiting 30000ms for recv operation to complete (reported, not judged)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "control-half-rate",
+     "line": "one link at 500 Mbit/s: noticed: noticed True, found [471, 477.8, 940.6, 941.1] (the check “every link alone carries 1 Gbit/s Ethernet's goodput” of links must not pass on this network)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "control-pulled-cable",
+     "line": "one cable pulled: noticed: noticed True, found pairs 3, of 6, pings each 2 (the check “every pair answers every ping” of ping must not pass on this network)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "control-stray-traffic",
+     "line": "another program sends on node 0: noticed: noticed True, found other traffic [[all_reduce 1048576 B, [25, 26]]] (the check “all-reduce: nothing else on the links” of netbench-p2 must not pass on this network)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "control-dead-job",
+     "line": "a job that dies before it starts: noticed: noticed True, found action not struck: the job was not at work, link carried mb 0, mb per s at the fault 0 (the check “struck while the training was at work” of killed-rank must not pass on this network)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "delay",
+     "line": "a delay of 250 µs per hop adds four hops to a round trip: round trip ms 1.193, without ms 0.073, added ms 1.12 (1.00 ms more, not less, and at most 35% above it (the kernel's timers))"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "teardown",
+     "line": "nothing of the star is left: namespaces [], interfaces [] (no namespace and no interface)"
+    },
+    {
+     "run": 2,
+     "result": "PASS",
+     "step": "teardown",
+     "line": "no measuring program is left: none (every iperf3 server stopped)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "star",
+     "line": "one network namespace per node and one for the switch: nodes [0, 1, 2, 3], switch True (nodes 0 to 3, the switch)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "star",
+     "line": "nothing of the star in the machine's own network: no interface (every interface of the star is inside its own namespaces)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "star",
+     "line": "addresses of the plan: [192.168.100.11/24, 192.168.100.12/24, 192.168.100.13/24, 192.168.100.14/24] (node i at 192.168.100.(11+i)/24)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "star",
+     "line": "both directions of every link shaped to 1 Gbit/s Ethernet: 8 of 8 (token bucket at 1 Gbit/s, 24 bytes of framing added to every frame)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "star",
+     "line": "segmentation and receive offloads off on every link: 24 of 24 settings (one packet in the counters is one packet on the wire)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "star",
+     "line": "every link connected to the switch: 4 (4 ports up)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "ping",
+     "line": "every pair answers every ping: pairs 6, of 6, pings each 20 (all pairs, no loss)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "ping",
+     "line": "round trip: 0.074 (median over the pairs below 1 ms)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "links",
+     "line": "every link alone carries 1 Gbit/s Ethernet's goodput: [941.4, 941.4, 941.3, 941.2] (4 links, each at least 95% of 941.5 Mbit/s)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "links",
+     "line": "no link exceeds it: 941.4 (at most 941.5 Mbit/s (+0.2% for the clock): the shaper holds the rate)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "links",
+     "line": "TCP with CUBIC and 1448 data bytes per packet: congestion control [cubic], data per packet [1448] (Ubuntu's defaults on Ethernet)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "incast",
+     "line": "every sender sends during the whole count: senders 3, counted by receiver window, started within ms 0 (3 senders, counted by the receiver, all started within the 1 s that are left out)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "incast",
+     "line": "the receiving port carries no more than its line: 940.97 (at most 941.5 Mbit/s (+0.5% for the moments of the two readings))"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "incast",
+     "line": "the receiving port stays full: 940.97 (at least 95% of 941.5 Mbit/s)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "incast",
+     "line": "no sender starves: 313.6 (every sender gets at least a tenth of its fair share of 313.8 Mbit/s)"
+    },
+    {
+     "run": 3,
+     "result": "INFO",
+     "step": "incast",
+     "line": "how evenly the senders share the port (Jain's index): 1 (reported, not judged: within a few seconds TCP flows need not share evenly)"
+    },
+    {
+     "run": 3,
+     "result": "INFO",
+     "step": "incast",
+     "line": "segments the senders resent: 0 (reported, not judged)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "netbench-p2",
+     "line": "each rank alone on its node: 1 (one rank per set of counters)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "netbench-p2",
+     "line": "pingpong, all-reduce, broadcast: to the byte: windows 15, megabytes 132.78, bytes off 0 (every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "netbench-p2",
+     "line": "pingpong, all-reduce, broadcast: nothing else on the links: largest difference packets 0, resent segments 0 (packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings))"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "netbench-p2",
+     "line": "a small message takes at least half a ping, and less than 2 ms: message us 104.91, half the shortest ping us 11.5 (start-up of the ping-pong, one way)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "netbench-p2",
+     "line": "large messages move at the link's rate: ping pong mbps 939.97, slowest link mbps 941.22 (at least 90% of what one connection reached alone, at most 941.5 Mbit/s (+1% for the fit))"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "netbench-pN",
+     "line": "each rank alone on its node: 1 (one rank per set of counters)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "netbench-pN",
+     "line": "all-reduce, broadcast, all-to-all: to the byte: windows 15, megabytes 318.79, bytes off 0 (every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "netbench-pN",
+     "line": "all-reduce, broadcast, all-to-all: nothing else on the links: largest difference packets 2, resent segments 2 (packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings))"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "replay",
+     "line": "every arm of the communication study replayed: arms 15, missing [] (the 15 arms that results/net_traffic holds for Cora on 4 ranks and for stage B)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "replay",
+     "line": "gradients, halos and stage B: to the byte: windows 24, megabytes 119.32, bytes off 0 (every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "replay",
+     "line": "gradients, halos and stage B: nothing else on the links: largest difference packets 1, resent segments 0 (packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings))"
+    },
+    {
+     "run": 3,
+     "result": "INFO",
+     "step": "replay",
+     "line": "stage B: wire bytes per byte of data, five all-reduces or one packed: separate 1.429, packed 1.138 (reported, not judged)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "train-halo",
+     "line": "the run trains to its last epoch on every node: epochs 20, ranks 4, interface nhdpse0 (20 epochs, 4 ranks, each on its own emulated node)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "train-halo",
+     "line": "all traffic of the run (stages A and B, training, evaluations): to the byte: windows 2, megabytes 96.849, bytes off 0 (every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "train-halo",
+     "line": "all traffic of the run (stages A and B, training, evaluations): nothing else on the links: largest difference packets 1, resent segments 0 (packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings))"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "train-halo",
+     "line": "every rank ends with the same model: True (SHA-256 of the parameters equal on every rank)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "train-halo",
+     "line": "the network changes nothing in the result: parameters sha256 b71b97bcdaa4, over loopback b71b97bcdaa4, equal parameters True, curves True, val True, test True, best epoch True (weights, validation curve and scores equal, bit for bit, to the run over loopback)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "train-halo",
+     "line": "bytes per step as counted for the study: run gradient 368924, halo 2376704, study gradient 368924, halo 2376704 (equal to results/net_traffic)"
+    },
+    {
+     "run": 3,
+     "result": "INFO",
+     "step": "train-halo",
+     "line": "test score after these few epochs: 0.733 (reported, not judged)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "train-nhdp",
+     "line": "the run trains to its last epoch on every node: epochs 20, ranks 4, interface nhdpse0 (20 epochs, 4 ranks, each on its own emulated node)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "train-nhdp",
+     "line": "all traffic of the run (stages A and B, training, evaluations): to the byte: windows 2, megabytes 61.762, bytes off 0 (every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "train-nhdp",
+     "line": "all traffic of the run (stages A and B, training, evaluations): nothing else on the links: largest difference packets 0, resent segments 0 (packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings))"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "train-nhdp",
+     "line": "every rank ends with the same model: True (SHA-256 of the parameters equal on every rank)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "train-nhdp",
+     "line": "the network changes nothing in the result: parameters sha256 c5bc455eb3cf, over loopback c5bc455eb3cf, equal parameters True, curves True, val True, test True, best epoch True (weights, validation curve and scores equal, bit for bit, to the run over loopback)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "train-nhdp",
+     "line": "bytes per step as counted for the study: run gradient 472348, study gradient 472348 (equal to results/net_traffic)"
+    },
+    {
+     "run": 3,
+     "result": "INFO",
+     "step": "train-nhdp",
+     "line": "test score after these few epochs: 0.289 (reported, not judged)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "slow-link",
+     "line": "one link at 100 Mbit/s sets the pace of the ring all-reduce: measured ms 549.59, least possible ms 534.6 (between 98% and 130% of the time that link needs for its share of the 4 MiB)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "slow-link",
+     "line": "all-reduce over the slow link: to the byte: windows 1, megabytes 125.86, bytes off 0 (every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "slow-link",
+     "line": "all-reduce over the slow link: nothing else on the links: largest difference packets 0, resent segments 0 (packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings))"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "slow-link",
+     "line": "the link is back at 1 Gbit/s: [True, True] (both directions)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "killed-rank",
+     "line": "struck while the training was at work: action killed 1 process(es) of node 3, link carried mb 42.72, mb per s at the fault 29.411 (the struck node's link carried traffic during the second before the fault)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "killed-rank",
+     "line": "every other rank notices and stops with an error: exit codes [1, 1, 1, -9], errors [connection closed, connection closed, connection closed, none] (exit code 1 with a closed connection; the killed rank -9)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "killed-rank",
+     "line": "they stop at once: [0.1, 0.12, 0.1] (within 10 s of the fault)"
+    },
+    {
+     "run": 3,
+     "result": "INFO",
+     "step": "killed-rank",
+     "line": "the words each rank stopped with, as it should: rank 0 Read error [192.168.100.14]:15001: Connection reset by peer, rank 1 Connection closed by peer [192.168.100.13]:63629, rank 2 Read error [192.168.100.14]:31468: Connection reset by peer, rank 3 none, it was killed (reported, not judged)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "link-down",
+     "line": "struck while the training was at work: action link of node 3 down, link carried mb 39.89, mb per s at the fault 27.987 (the struck node's link carried traffic during the second before the fault)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "link-down",
+     "line": "every rank notices and stops with an error: exit codes [1, 1, 1, 1], errors [time limit, time limit, time limit, time limit] (exit code 1; the cut-off rank and at least one other by the time limit, the rest when that one stops)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "link-down",
+     "line": "they stop when the time limit runs out: [30.1, 30.1, 30.12, 30.06] (28 to 45 s after the fault, limit 30 s)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "link-down",
+     "line": "the node is back when its cable is: 0.76 (answers a ping within 15 s)"
+    },
+    {
+     "run": 3,
+     "result": "INFO",
+     "step": "link-down",
+     "line": "the words each rank stopped with, as it should: rank 0 Timed out waiting 30000ms for recv operation to complete, rank 1 Timed out waiting 30000ms for recv operation to complete, rank 2 Timed out waiting 30000ms for recv operation to complete, rank 3 Timed out waiting 30000ms for recv operation to complete (reported, not judged)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "control-half-rate",
+     "line": "one link at 500 Mbit/s: noticed: noticed True, found [470, 478.7, 941, 940.8] (the check “every link alone carries 1 Gbit/s Ethernet's goodput” of links must not pass on this network)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "control-pulled-cable",
+     "line": "one cable pulled: noticed: noticed True, found pairs 3, of 6, pings each 2 (the check “every pair answers every ping” of ping must not pass on this network)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "control-stray-traffic",
+     "line": "another program sends on node 0: noticed: noticed True, found other traffic [[all_reduce 1048576 B, [21, 21]]] (the check “all-reduce: nothing else on the links” of netbench-p2 must not pass on this network)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "control-dead-job",
+     "line": "a job that dies before it starts: noticed: noticed True, found action not struck: the job was not at work, link carried mb 0, mb per s at the fault 0 (the check “struck while the training was at work” of killed-rank must not pass on this network)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "delay",
+     "line": "a delay of 250 µs per hop adds four hops to a round trip: round trip ms 1.222, without ms 0.074, added ms 1.148 (1.00 ms more, not less, and at most 35% above it (the kernel's timers))"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "teardown",
+     "line": "nothing of the star is left: namespaces [], interfaces [] (no namespace and no interface)"
+    },
+    {
+     "run": 3,
+     "result": "PASS",
+     "step": "teardown",
+     "line": "no measuring program is left: none (every iperf3 server stopped)"
+    }
+   ],
+   "counts": {
+    "PASS": 168,
+    "FAIL": 0,
+    "SKIP": 0,
+    "INFO": 21
+   }
+  }
+ ]
+}
