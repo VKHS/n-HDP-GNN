@@ -2,6 +2,7 @@
 # Cells without a completed trial: 7 (citeseer graphunet depth 30; cora graphunet depth 30; photo graphunet depth 2; photo graphunet depth 10; photo graphunet depth 30; pubmed graphunet depth 10; pubmed graphunet depth 30).
 # Do not edit.
 name = "tuned_final"
+env = {NHDP_LOUVAIN = "networkx"}
 
 [base]
 regime = "full"

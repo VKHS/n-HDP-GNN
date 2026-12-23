@@ -74,10 +74,14 @@ def _table(name: str, d: dict) -> list[str]:
     return [f"[{name}]"] + [f"{k} = {_toml_value(v)}" for k, v in d.items()] + [""]
 
 
+def _env(protocol: dict) -> list[str]:
+    return [f"env = {_toml_value(protocol['env'])}"] if "env" in protocol else []
+
+
 def plan(protocol: dict, header: str) -> str:
     """The trial sweep file."""
     trials = int(protocol["trials"])
-    lines = [header, f'name = "{protocol["name"]}_search"', ""]
+    lines = [header, f'name = "{protocol["name"]}_search"', *_env(protocol), ""]
     lines += _table("base", protocol.get("base", {}))
     lines += _table("grid", {**protocol["grid"], "seed": [0]})
     for k in range(trials):
@@ -121,7 +125,7 @@ def select(protocol: dict, records: list[dict], failures: list[dict]):
 def final(protocol: dict, chosen: dict, header: str) -> str:
     """The final sweep file: one variant per cell with its chosen setting, every final seed; ``[final]`` adds to
     the shared settings (what the runs save, which changes no result and no key)."""
-    lines = [header, f'name = "{protocol["name"]}_final"', ""]
+    lines = [header, f'name = "{protocol["name"]}_final"', *_env(protocol), ""]
     lines += _table("base", {**protocol.get("base", {}), **protocol.get("final", {})})
     lines += _table("grid", {"seed": list(protocol["final_seeds"])})
     for (dataset, model, depth), (tag, values, val) in sorted(chosen.items()):

@@ -3,6 +3,8 @@
 # the remaining ones isolate the gate (see docs/METHOD.md, "Ablations").
 # Set [base] to the hyper-parameters and regime used for the article.
 name = "table1_ablation"
+# "auto" meant networkx in the published runs; igraph finds other communities (nhdp_gnn/communities.py)
+env = { NHDP_LOUVAIN = "networkx" }
 
 [base]
 regime = "full"

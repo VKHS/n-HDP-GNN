@@ -53,6 +53,7 @@ def variant_env(variant: str, base: dict | None = None) -> dict:
     for name in MANAGED:                                    # a variable set by the caller must not leak in
         env.pop(name, None)
     env.update(VARIANTS[variant])
+    env.setdefault("NHDP_LOUVAIN", "networkx")              # as in every published run whose backend is "auto"
     env["PYTHONFAULTHANDLER"] = "1"                         # a crash prints the Python stack
     return env
 

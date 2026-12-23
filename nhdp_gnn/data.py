@@ -15,6 +15,7 @@ read with an unpickler that only admits the numpy/scipy classes they contain.
 """
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import os
 import pickle
@@ -34,6 +35,36 @@ AMAZON = {"photo": "Photo", "computers": "Computers"}
 OGB = ("ogbn-arxiv", "ogbn-products", "ogbn-proteins")
 PLANETOID_URL = "https://github.com/kimiyoung/planetoid/raw/master/data"      # as in PyG
 AMAZON_URL = "https://github.com/shchur/gnn-benchmark/raw/master/data/npz"   # as in PyG
+# SHA-256 of the raw files behind the published runs.  A file with another content is refused, so that a changed or
+# damaged download cannot pass for the same dataset; NHDP_ANY_DATA=1 reads it anyway.
+RAW_SHA256 = {
+    "amazon_electronics_computers.npz": "736ba1d9fd85eac2da83a5ad25c463f04b0031a6ca01563f90a7099d9e8ffb2c",
+    "amazon_electronics_photo.npz": "bdb1feb8e6ff42ee44024b04479145029c563fd42fc31bff80af20887ba0439a",
+    "ind.citeseer.allx": "2ac30345d95c9ec933a817ee0bdd6a5f077f8c184a20e696910192d534414668",
+    "ind.citeseer.ally": "f704b2d986dde6c2669934de1f3ae5696a6cf9455c0f6b2646a2d135ea0a1c95",
+    "ind.citeseer.graph": "d79a4ef9d3e7169aee8946145f6b7306e35bc79bffad26346cfb94e10e9912a7",
+    "ind.citeseer.test.index": "2af990671580b6b2df5d158d1038f8292e30c9cd821b5453f399659b25b723d4",
+    "ind.citeseer.tx": "539a8906a2da97628d212f2fdd668c109a8b3f0d36574b59e5d3fd5b5303da21",
+    "ind.citeseer.ty": "55e5bd1ba1e733a04598753ad1a8d57957f4b8f89e74519f41f4f4938767e4ce",
+    "ind.citeseer.x": "d20de19150741e555de0ed037195630fc194114ebc7fd72ced62810148aa22f6",
+    "ind.citeseer.y": "8ba87e515d8e3ee3cf52f6d2c5b86aa73f11ecad825a808455209ec26cd54924",
+    "ind.cora.allx": "9419ba2f26f5c35243db64aba110e0f35a04851609e0dc5433450676ca6b8543",
+    "ind.cora.ally": "2b998f5cc7fedc86e7f97ca2498f47a1ffc1462c29e2d578b23bf3f62b6e7d71",
+    "ind.cora.graph": "58f13302f39dde8852dad6fe6d15b89b077b6d7f837626bce671ef80344b383d",
+    "ind.cora.test.index": "297ce89af2b51a6a194181c7dbe1796c6a1cf9cd9349a88383b1b1e227867875",
+    "ind.cora.tx": "b9afbaa4a400df991f6f02ef677e1e44da55ffc04801fd02f9e673987829226a",
+    "ind.cora.ty": "41f5ac76596a1699cc33f53084a2419e92961c42bb75f36fc38e616d348532ad",
+    "ind.cora.x": "23cfa55d91c6f624233f5eb7b6e3f141f1bd2b2ae39608a63cf5d084bb27baab",
+    "ind.cora.y": "94465c14eb53e04ca262198dcbb2521ee8af60fb3f3d546cd6ca24a511b0e7d1",
+    "ind.pubmed.allx": "508e538e2abdccdd54c4d3e9f49d638b4af7107d85845f66ddea5a5152658b7e",
+    "ind.pubmed.ally": "0c37bbe3b5014ec365e9d393cf4791925e5ed94fb194305d74f064a8d7b50f0e",
+    "ind.pubmed.graph": "5b89f0036ca22909471f1e6558eb42fa06e0c730a577bde5b058b40638f81dc9",
+    "ind.pubmed.test.index": "b101d421688bbaecbd82e8a18f1e282378d6830f3a37666f28ebc47f844341b5",
+    "ind.pubmed.tx": "4eb5f5d0f30f26497eb0ac6ac9719d09c67e284f1ed0385c93f3ef27a671da3d",
+    "ind.pubmed.ty": "ee2e0d4819d9fbcc403689c3bf2e49face401b605932f093bc58ab6461130fdd",
+    "ind.pubmed.x": "fbe9cb5c47200d1b7769a26e579be3b7130b556831f9d850e77c4c74f2599b33",
+    "ind.pubmed.y": "e6c807633307a07ed659249006536a147c7999c797f11a2560752990181b41b3",
+}
 
 
 @dataclass
@@ -84,14 +115,25 @@ def _masks(n: int, idx_dict) -> tuple:
 
 
 def _fetch(url: str, path: Path) -> Path:
-    """Download ``url`` to ``path`` unless it exists (atomic rename, so no partial files remain)."""
-    if path.exists():
+    """Download ``url`` to ``path`` unless it exists (atomic rename, so no partial files remain), and check it."""
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_name(path.name + f".{os.getpid()}.part")
+        with urllib.request.urlopen(url, timeout=300) as response, open(tmp, "wb") as fh:
+            shutil.copyfileobj(response, fh)
+        os.replace(tmp, path)
+    return _checked(path)
+
+
+def _checked(path: Path) -> Path:
+    """``path`` if its content is that of the published runs (``RAW_SHA256``)."""
+    want = RAW_SHA256.get(path.name)
+    if want is None or os.environ.get("NHDP_ANY_DATA", "") not in ("", "0"):
         return path
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(path.name + f".{os.getpid()}.part")
-    with urllib.request.urlopen(url, timeout=300) as response, open(tmp, "wb") as fh:
-        shutil.copyfileobj(response, fh)
-    os.replace(tmp, path)
+    have = hashlib.sha256(path.read_bytes()).hexdigest()
+    if have != want:
+        raise ValueError(f"{path} is not the file of the published runs: SHA-256 {have[:16]}..., expected {want[:16]}... "
+                         "Delete it to download it again, or set NHDP_ANY_DATA=1 to use it as it is.")
     return path
 
 

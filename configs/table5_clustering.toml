@@ -3,6 +3,8 @@
 # ogbn-proteins, micro-averaged and dominant-label variants).  Every method is
 # run under the same protocol and seeds.
 name = "table5_clustering"
+# "auto" meant networkx in the published runs; igraph finds other communities (nhdp_gnn/communities.py)
+env = { NHDP_LOUVAIN = "networkx" }
 
 [base]
 regime = "full"

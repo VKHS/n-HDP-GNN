@@ -1,0 +1,126 @@
+"""nhdp_gnn.repeat: repeating published runs and judging the comparison."""
+import gzip
+import json
+from collections import Counter
+from pathlib import Path
+
+import pytest
+
+from nhdp_gnn import repeat as R
+
+ROOT = Path(__file__).resolve().parents[1]
+CONFIG = {"dataset": "tag+nodes=400+community_size=40", "model": "sgc", "regime": "semi", "semi_per_class": 5, "depth": 2, "epochs": 5,
+          "patience": 5, "out_dir": "runs/tiny", "seed": 0}
+
+
+def _write(folder, records):
+    folder.mkdir(parents=True, exist_ok=True)
+    with gzip.open(folder / "runs.jsonl.gz", "wt") as fh:
+        fh.writelines(json.dumps(r) + "\n" for r in records)
+    return folder
+
+
+def _record(key, seconds=60.0, test=0.8, cpu="A", **config):
+    return {"key": key, "config": {**CONFIG, **config}, "val": 0.7, "test": test, "best_epoch": 3, "timings": {"train_s": seconds, "stages_s": 0.0},
+            "environment": {"cpu_model": cpu, "python": "3.12", "packages": {"numpy": "2.5"}}, "source": "x", "sweep": "tiny"}
+
+
+# ----------------------------------------------------------------------------- the draw
+def test_a_sample_is_drawn_by_its_seed_and_takes_the_folders_in_turn(tmp_path):
+    a = _write(tmp_path / "a", [_record(f"a{i:03d}") for i in range(200)])
+    b = _write(tmp_path / "b", [_record(f"b{i:03d}") for i in range(5)])
+    files = R.record_files([a, b])
+    draw = lambda seed, n=8: [r["key"] for r in R.pick(files, sample=n, seed=seed)[0]]  # noqa: E731
+    assert draw(1) == draw(1) != draw(2) and len(set(draw(1))) == 8
+    assert Counter(k[0] for k in draw(1)) == {"a": 4, "b": 4}           # 200 runs do not crowd out 5
+    assert Counter(k[0] for k in draw(1, 20)) == {"a": 15, "b": 5}      # a small folder is used up, nothing twice
+
+
+def test_what_does_not_fit_is_left_out_of_a_draw_with_its_reason_but_not_when_asked_for(tmp_path):
+    long, big = _record("long", seconds=3600), {**_record("big"), "peak_rss_mb": 40_000}
+    wide, plain, bare = {**_record("wide"), "world_size": 64}, _record("plain"), {k: v for k, v in _record("bare").items() if k != "timings"}
+    f = R.record_files([_write(tmp_path / "a", [long, big, wide, plain, bare])])
+    got, left = R.pick(f, sample=10, max_minutes=10, memory_gb=16, cores=4)
+    assert [r["key"] for r in got] == ["plain"] and sum(left.values()) == 4
+    assert set(left) == {"longer than 10 minutes", "for more memory than this machine has",
+                         "for more processes than this machine has cores", "without a recorded time"}
+    assert [r["key"] for r in R.pick(f, keys=["long"])[0]] == ["long"]  # asked for by name: no filter
+
+
+def test_filters_read_the_configuration(tmp_path):
+    f = R.record_files([_write(tmp_path / "a", [_record("k1", model="sgc", seed=1), _record("k2", model="gcn", seed=2), _record("k3", model="gcn", seed=3)])])
+    assert [r["key"] for r in R.pick(f, only={"model": "gcn", "seed": "1|2"})[0]] == ["k2"]
+    with pytest.raises(SystemExit, match="does not exist"):
+        R.record_files([tmp_path / "nowhere"])
+
+
+# ----------------------------------------------------------------------------- the judgement
+def test_the_same_machine_must_give_the_same_digits():
+    old = _record("k")
+    same = R.compare(old, _record("k"))
+    assert same["identical"] and same["same_score"] and same["verdict"] == "identical in every digit"
+    other = R.compare(old, _record("k", test=0.8000001))
+    assert not other["identical"] and other["same_machine"] and "although CPU model and versions are the same" in other["verdict"]
+    assert not R.judge([other], [])["reproduced"] and "1 runs differ" in R.judge([other], [])["problems"][0]
+
+
+def test_another_machine_may_round_differently_but_not_shift_the_mean():
+    pair = lambda i, d: R.compare(_record(f"k{i}", cpu="A"), _record(f"k{i}", test=0.8 + d / 100, cpu="B"))  # noqa: E731
+    noisy = [pair(i, d) for i, d in enumerate((1.0, -1.2, 0.4, -0.3, 0.0, 0.1))]
+    assert noisy[4]["same_score"] and noisy[0]["verdict"] == "other score; another CPU model"
+    assert R.judge(noisy, [])["reproduced"]
+    shifted = R.judge([pair(i, 2.0 + 0.1 * i) for i in range(6)], [])
+    assert not shifted["reproduced"] and "clearly away from zero" in shifted["problems"][0]
+    small = R.judge([pair(i, 0.2 + 0.001 * i) for i in range(6)], [])
+    assert small["reproduced"] and small["mean"] == pytest.approx(0.2, abs=0.01)       # below half a point
+
+
+def test_a_missing_result_is_never_a_success():
+    ok = R.compare(_record("k"), _record("k"))
+    s = R.judge([ok], [{"source": "x", "key": "z", "run": "r", "reason": "ValueError: no"}])
+    assert not s["reproduced"] and "1 of 2 runs gave no result" in s["problems"]
+    assert not R.judge([], [])["reproduced"]
+    text = R.report([ok], [{"source": "x", "key": "z", "run": "r", "reason": "ValueError: no"}], s, Counter({"without a recorded time": 3}))
+    assert "Not reproduced: 1 of 2 runs gave no result" in text and "ValueError: no" in text and "Not in the draw: 3 runs without a recorded time." in text
+
+
+def test_reports_of_several_machines_are_judged_together(tmp_path, capsys):
+    pair = lambda i, d: R.compare(_record(f"k{i}", cpu="A"), _record(f"k{i}", test=0.8 + d / 100, cpu="B"))  # noqa: E731
+    for part in (0, 1):
+        R.conclude([pair(4 * part + i, 1.5 + 0.1 * i) for i in range(4)], [], Counter(), tmp_path / str(part))
+    capsys.readouterr()
+    code = R.main(["--combine", str(tmp_path / "0/report.json"), str(tmp_path / "1/report.json"), "--out", str(tmp_path / "all")])
+    done = json.loads((tmp_path / "all" / "report.json").read_text())
+    assert code == 1 and done["runs"] == 8 and len(done["comparisons"]) == 8 and "clearly away from zero" in capsys.readouterr().out
+
+
+# ----------------------------------------------------------------------------- the whole way, with a real run
+def test_a_recorded_run_comes_back_to_the_last_digit(tmp_path, capsys):
+    pytest.importorskip("torch_geometric")
+    from nhdp_gnn.config import config_from_dict
+    from nhdp_gnn.train import run
+
+    cfg = config_from_dict({**CONFIG, "out_dir": str(tmp_path / "runs"), "cache_dir": str(tmp_path / "cache"), "threads": 1})
+    record = json.loads(json.dumps(run(cfg)))
+    record["config"]["out_dir"] = "runs/tiny"
+    folder = _write(tmp_path / "published", [record])
+    out = tmp_path / "again"
+    assert R.main([str(folder), "--out", str(out), "--workers", "1"]) == 0
+    done = json.loads((out / "report.json").read_text())
+    assert done["reproduced"] and done["identical"] == done["same_machine"] == 1
+    assert "identical in every digit" in (out / "report.md").read_text()
+    # a record that does not belong to its configuration's results is caught
+    wrong = _write(tmp_path / "wrong", [{**record, "test": record["test"] + 0.01}])
+    assert R.main([str(wrong), "--workers", "1"]) == 1
+    assert "1 runs differ although CPU model and versions are the same" in capsys.readouterr().out
+    # and so is one whose key is not that of its configuration
+    foreign = _write(tmp_path / "foreign", [{**record, "key": "0" * 12}])
+    assert R.main([str(foreign), "--workers", "1"]) == 1
+    assert "in this version its configuration is another run" in capsys.readouterr().out
+
+
+def test_published_records_can_be_drawn_and_know_their_runner(capsys):
+    assert R.main([str(ROOT / "results"), "--sample", "12", "--seed", "3", "--dry-run"]) == 0
+    assert "12 runs" in capsys.readouterr().out
+    assert R.runner_of("table3_semi") == "nhdp_gnn.train:run" and R.runner_of("comm_study").startswith("nhdp_gnn.distributed")
+    assert R.runner_of("tag_probe") == "nhdp_gnn.tagprobe:run"

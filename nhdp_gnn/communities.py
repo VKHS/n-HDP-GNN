@@ -8,6 +8,8 @@ boundary (pipeline stage A of Sect. 10).
 """
 from __future__ import annotations
 
+import importlib.util
+import os
 from dataclasses import dataclass
 
 import numpy as np
@@ -41,34 +43,43 @@ def _canonical(labels: np.ndarray) -> np.ndarray:
     return rank[inv]
 
 
+def resolve_backend(backend: str = "auto") -> str:
+    """The implementation of Louvain that ``backend`` stands for on this machine: "networkx" or "igraph".
+
+    The two find different communities, so what "auto" means must not depend on what happens to be installed when a
+    published run is repeated.  It is what $NHDP_LOUVAIN says (the published sweep files in configs/ set it in their
+    ``env`` table), else igraph if it is installed, else networkx.  Every run records the answer (``stages``)."""
+    if backend == "auto":
+        backend = os.environ.get("NHDP_LOUVAIN") or ("igraph" if importlib.util.find_spec("igraph") else "networkx")
+    if backend not in ("networkx", "igraph"):
+        raise ValueError(f"unknown Louvain implementation {backend!r}: networkx, igraph or auto")
+    return backend
+
+
 def louvain_levels(edge_index: np.ndarray, num_nodes: int, seed: int = 0,
                    resolution: float = 1.0, backend: str = "auto") -> list[np.ndarray]:
     """Louvain dendrogram as label arrays, finest level first.
 
     ``backend``: "networkx", "igraph" (C implementation, much faster on large
-    graphs, used when installed and backend="auto"), or "auto".
+    graphs), or "auto" (see ``resolve_backend``).
     Isolated nodes form singleton communities at every level.
     """
     src, dst = np.asarray(edge_index)
     keep = src != dst
     src, dst = src[keep], dst[keep]
 
-    if backend in ("auto", "igraph"):
-        try:
-            import igraph as ig
-            import random
+    if resolve_backend(backend) == "igraph":
+        import igraph as ig
+        import random
 
-            random.seed(seed)
-            ig.set_random_number_generator(random)
-            g = ig.Graph(n=num_nodes, edges=np.stack([src, dst], 1).tolist(), directed=False)
-            g.simplify()
-            if g.ecount() == 0:
-                return [np.arange(num_nodes)]
-            levels = g.community_multilevel(return_levels=True, resolution=resolution)
-            return [_canonical(np.asarray(lv.membership)) for lv in levels]
-        except ImportError:
-            if backend == "igraph":
-                raise
+        random.seed(seed)
+        ig.set_random_number_generator(random)
+        g = ig.Graph(n=num_nodes, edges=np.stack([src, dst], 1).tolist(), directed=False)
+        g.simplify()
+        if g.ecount() == 0:
+            return [np.arange(num_nodes)]
+        levels = g.community_multilevel(return_levels=True, resolution=resolution)
+        return [_canonical(np.asarray(lv.membership)) for lv in levels]
 
     G = nx.Graph()
     G.add_nodes_from(range(num_nodes))

@@ -16,6 +16,16 @@
   tensors, and `NHDPGate.separation` tells from the training labels whether the gate suits a graph.
 - A control for it: `assign = "cosine"` weights the edges by the cosine similarity of the features that stage B clusters.
   Real graphs with planted noise: `cora+noise=0.4` is Cora with random edges added until they make up 40% of all edges.
+- Reproducibility, from the outside ([docs/REPRODUCING.md](docs/REPRODUCING.md)): `scripts/reproduce.py tables` builds every
+  published table and quoted number again from the run records and compares the files; `runs` (`nhdp_gnn/repeat.py`) trains
+  a random sample of published runs again and puts the scores next to their records; `studies` measures again what needs no
+  training and compares value by value. The `reproducibility` workflow repeats another sample every Monday. The sweeps
+  install the pinned environment, the raw dataset files are checked against their SHA-256, and earlier locks are kept with
+  the results they belong to.
+- The implementation of Louvain no longer depends on what is installed when a published run is repeated: networkx and igraph
+  find different communities, and `louvain_backend = "auto"` took igraph whenever it was there. The published runs with
+  `"auto"` used networkx; their sweep files say so (`env`), `$NHDP_LOUVAIN` decides elsewhere, and every run records its choice.
+  `nhdp_gnn.artifacts` uses networkx by default, as its committed files did.
 - First steps for visitors: a new first screen of the README, `examples/quickstart.ipynb` (the gate in five minutes, on a
   CPU or on Colab; written and run by `scripts/make_notebook.py`), an animation of 64 steps of message passing
   (`scripts/make_hero.py`), a contributing guide and issue forms.

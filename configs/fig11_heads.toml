@@ -1,5 +1,7 @@
 # Fig. 11 -- number of attention heads at depth 10 (8 channels per head).
 name = "fig11_heads"
+# "auto" meant networkx in the published runs; igraph finds other communities (nhdp_gnn/communities.py)
+env = { NHDP_LOUVAIN = "networkx" }
 
 [base]
 regime = "full"

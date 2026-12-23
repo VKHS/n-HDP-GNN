@@ -4,6 +4,7 @@
 Add it to your PyTorch Geometric model in three lines, or use the full network and its distributed training.
 
 [![tests](https://github.com/VKHS/n-HDP-GNN/actions/workflows/tests.yml/badge.svg)](https://github.com/VKHS/n-HDP-GNN/actions/workflows/tests.yml)
+[![reproducibility](https://github.com/VKHS/n-HDP-GNN/actions/workflows/reproducibility.yml/badge.svg)](docs/REPRODUCING.md)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VKHS/n-HDP-GNN/blob/main/examples/quickstart.ipynb)
 [![article](https://img.shields.io/badge/article-J._Supercomputing_81%2C_1560-0072B2)](https://doi.org/10.1007/s11227-025-08017-9)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-0072B2)](#install)
@@ -49,7 +50,7 @@ weights of edges inside a class and between classes, with the training labels on
 | test a graph method on large text graphs whose truth is known: noise, few labels, short texts, up to 500,000 nodes | [docs/TAG.md](docs/TAG.md) |
 | understand Dirichlet processes, HDP and nested HDP, with figures | [The statistical model](#the-statistical-model) |
 | train a GNN on a shelf of ordinary computers, and see what the network has to carry | [The 14-node testbed](#the-14-node-testbed), [The network](#the-network) |
-| repeat the experiments of the article, with every run record | [Reproducing the article](#reproducing-the-article), [Results and artifacts](#results-and-artifacts) |
+| check or repeat the published results: from one minute (all tables from the run records) to a whole sweep | [Reproducing the results](#reproducing-the-results), [Results and artifacts](#results-and-artifacts) |
 | build something on it, or report a result of your own | [CONTRIBUTING.md](CONTRIBUTING.md) |
 
 ## The article
@@ -73,7 +74,7 @@ CPU clusters.
 
 **Contents:** [Pipeline](#pipeline) · [The statistical model](#the-statistical-model) ·
 [The 14-node testbed](#the-14-node-testbed) · [The network](#the-network) · [Install](#install) ·
-[Quick start](#quick-start) · [Smoke check and demo](#smoke-check-and-demo) · [Reproducing the article](#reproducing-the-article) ·
+[Quick start](#quick-start) · [Smoke check and demo](#smoke-check-and-demo) · [Reproducing the results](#reproducing-the-results) ·
 [Results and artifacts](#results-and-artifacts) · [Tests](#tests) · [Related code](#related-code) · [Contributing](#contributing) ·
 [Citation](#citation)
 
@@ -636,9 +637,20 @@ of the `demo` workflow; its training results depend on the CPU model of the runn
 compared in [examples/README.md](examples/README.md)). Neither the smoke check nor the demo says anything about
 accuracy on real graphs; [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) shows how the repository is checked.
 
-## Reproducing the article
+## Reproducing the results
 
-`configs/` holds one sweep per table and figure, and [docs/REPRODUCING.md](docs/REPRODUCING.md) gives the commands:
+```bash
+python scripts/reproduce.py tables      # under a minute: every published table and quoted number again, from the run records
+python scripts/reproduce.py runs        # about 10 minutes: random published runs trained again, next to their records
+python scripts/reproduce.py studies     # about 15 minutes: what needs no training, measured again, value by value
+```
+
+Every run record holds its whole configuration, its seeds and its scores, and since December 2026 the machine and the library
+versions. The [environment](requirements/README.md) is pinned, the datasets are checked against their SHA-256, and a
+[workflow](.github/workflows/reproducibility.yml) repeats a new random sample of the published runs on GitHub every Monday.
+[docs/REPRODUCING.md](docs/REPRODUCING.md) says what every result cost and what may differ on another machine, and why.
+
+`configs/` holds one sweep per table and figure of the article; a whole table from nothing:
 
 ```bash
 python -m nhdp_gnn.sweep configs/table2_full.toml            # resumable; --shard i/n for job arrays

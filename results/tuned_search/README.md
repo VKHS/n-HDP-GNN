@@ -8,7 +8,7 @@ Failed runs are counted per cell by reason: *diverged*: the selected model gave 
 
 Code commit(s) of the runs: 19cbc3dbfd489724f16a7dbce5e369f1ad5d36b4
 
-## val
+## val (validation accuracy in %)
 
 **citeseer** -- val
 

@@ -10,6 +10,8 @@ name = "tuned"
 trials = 20
 seed = 2026
 final_seeds = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+# "auto" meant networkx in the published runs; igraph finds other communities (nhdp_gnn/communities.py)
+env = { NHDP_LOUVAIN = "networkx" }
 
 [base]
 regime = "full"

@@ -1,4 +1,93 @@
-# Reproducing the article's tables and figures
+# Reproducing the results
+
+How to get every published number again, what it costs, and what may differ on another machine. The first three sections are
+all that most readers need; the others are the reference for running, extending and checking the experiments.
+
+## Four ways, from one minute to the whole study
+
+| | command | time | download | what it shows |
+|---|---|---|---|---|
+| 1 | `python scripts/reproduce.py tables` | under a minute | none | every published table, and every number quoted in the documents, follows from the published run records |
+| 2 | `python scripts/reproduce.py runs` | about 10 minutes | at most 57 MB | the records follow from the code: eight published runs, drawn at random, are trained again and put next to their records |
+| 3 | `python scripts/reproduce.py studies` | about 15 minutes | at most 57 MB | what needs no training comes back value by value: the statistical study (56,000 values and its figures), stages A and B on two graphs, the traffic of a training step |
+| 4 | `python -m nhdp_gnn.sweep configs/table3_semi.toml --workers 4` | hours, see [below](#what-every-result-cost) | at most 57 MB, and OGB for two sweeps | a whole table from nothing; then `scripts/make_tables.py` writes it |
+
+`make reproduce` does the first two. Way 1 needs no PyTorch. On GitHub the `reproducibility` workflow does ways 1 and 2
+every Monday with a new random sample, and anyone can start it in a fork (Actions tab, "reproducibility", "Run workflow").
+
+One run, or all runs of a kind, by name:
+
+```bash
+python -m nhdp_gnn.repeat results/table3_semi --only "model=gcnii,dataset=cora,seed=0|1" --out runs/again
+python -m nhdp_gnn.repeat results/table3_semi --key 4e7f5c62e88d
+python -m nhdp_gnn.repeat results artifacts --sample 40 --seed 7 --max-minutes 5 --dry-run        # only list them
+```
+
+**The environment of the runs**, every package pinned ([requirements/](../requirements/README.md)):
+
+```bash
+git clone --depth 1 https://github.com/VKHS/n-HDP-GNN && cd n-HDP-GNN
+python3.12 -m venv .venv && . .venv/bin/activate
+pip install --no-deps --extra-index-url https://download.pytorch.org/whl/cpu -r requirements/lock-cpu.txt
+pip install --no-deps -e .
+python scripts/reproduce.py tables
+```
+
+or in a container: `docker build -f Dockerfile.cpu -t n-hdp-gnn:cpu . && docker run --rm n-hdp-gnn:cpu python scripts/reproduce.py tables`.
+
+What is **not** reproduced here: the article's own numbers. The article does not state all of its hyper-parameters, so the
+tables in [results/](../results/README.md) are this repository's runs of the article's experiments with the settings in
+`configs/`. Tables 9 to 12 need the 14-machine cluster and are not included yet ([CLUSTER.md](CLUSTER.md)).
+
+## What may differ on another machine, and why
+
+| what | what happens | how it is handled |
+|---|---|---|
+| the CPU model | Its kernels round differently. The last digits change, and the clustering of stage B amplifies them, so single runs of n-HDP-GNN move by up to a few points; GCN, SGC and APPNP mostly give the same score. Means over seeds stay where they are | every record since December 2026 names its CPU model; `nhdp_gnn.repeat` demands equal digits on the same model and an unchanged mean on others |
+| library versions | the same effect | the sweeps install [requirements/lock-cpu.txt](../requirements/README.md); every record names its versions |
+| the implementation of Louvain | networkx and igraph find different communities, so stage B starts from others | a sweep file names the one its published runs used (`louvain_backend`, or `env = { NHDP_LOUVAIN = ... }` for `"auto"`), and later records name it too |
+| the number of threads | sums are added in another order | one thread per run, everywhere |
+| the datasets | a changed file would change everything | the 26 raw files of Cora, CiteSeer, PubMed, Photo and Computers are checked against their SHA-256 when they are read; the synthetic graphs carry the SHA-256 of the drawn graph in every record |
+| MADGap | It counts pairs of nodes at a distance above zero, and for equal rows rounding decides that | may move by 0.02; nothing is concluded from smaller differences |
+| time and memory | depend on the machine | recorded, never compared |
+
+## What every result cost
+
+Computing time of the published runs, one core per run, on the machines that made them. `python -m nhdp_gnn.sweep
+configs/<name>.toml --workers 4` runs a whole sweep again and continues where it stopped; `--only` and `--shard` take a part.
+
+<!-- costs, written by scripts/reproduce.py list --write -->
+| result | runs | hours | longest run | largest run | download | sweep file |
+|---|---|---|---|---|---|---|
+| [results/comm_reference](../results/comm_reference/README.md) | 90 | 3.9 | 9 min | 0.4 GB | 57 MB | `comm_reference` |
+| [results/comm_study](../results/comm_study/README.md) | 1,617 and 3 failed | 34 | 9 min | 0.4 GB | 57 MB | `comm_study` |
+| [results/fig11_heads](../results/fig11_heads/README.md) | 210 and 40 failed | 46 | 123 min | 5.7 GB | OGB | `fig11_heads` |
+| [results/part_memory](../results/part_memory/README.md) | 13 and 47 failed | not recorded | not recorded | 13.0 GB | OGB | `part_memory` |
+| [results/table1_ablation](../results/table1_ablation/README.md) | 400 | 14 | 7 min | not recorded | 57 MB | `table1_ablation` |
+| [results/table2_full](../results/table2_full/README.md) | 2,248 and 152 failed | 391 | 148 min | 10.0 GB | 57 MB | `table2_full` |
+| [results/table3_semi](../results/table3_semi/README.md) | 2,241 and 159 failed | 287 | 146 min | 7.1 GB | 57 MB | `table3_semi` |
+| [results/table4_scarce](../results/table4_scarce/README.md) | 2,248 and 152 failed | 364 | 149 min | 10.0 GB | 57 MB | `table4_scarce` |
+| [results/table5_clustering](../results/table5_clustering/README.md) | 190 and 10 failed | 45 | 113 min | 10.0 GB | OGB | `table5_clustering` |
+| [results/tuned_final](../results/tuned_final/README.md) | 1,121 and 9 failed | 249 | 146 min | 10.6 GB | 57 MB | `tuned_final` |
+| [results/tuned_search](../results/tuned_search/README.md) | 2,240 and 160 failed | 402 | 150 min | 10.2 GB | 57 MB | `tuned_search` |
+| [results/variance](../results/variance/README.md) | 400 | 8.2 | 5 min | 0.9 GB | 57 MB | `variance` |
+| **together** | **13,018** | **1,845** | | | | |
+<!-- end of costs -->
+
+Results that are not sweeps:
+
+<!-- studies, written by scripts/reproduce.py list --write -->
+| result | content | command | time | needs |
+|---|---|---|---|---|
+| [examples/bnp](../examples/bnp/README.md) | the statistical study: DP, HDP and nested HDP | `python examples/bnp_demo.py --out runs/bnp` | 9 min | 2 MB download |
+| [artifacts](../artifacts/README.md) | stages A and B, the partitions and propagation without training on five real graphs | `python -m nhdp_gnn.artifacts --out runs/artifacts` | 15 min | 57 MB download |
+| [results/net_traffic](../results/net_traffic/README.md) | what a training step sends, counted from the partitions | `python scripts/net_traffic.py --out runs/net_traffic` | 2 min | 57 MB download, pymetis |
+| [examples/output](../examples/output/demo.md) | the demonstration on a planted graph | `python examples/demo.py --train yes --out runs/demo` | 10 min | PyTorch |
+| [results/net_emulated](../results/net_emulated/README.md) | the 14-machine network, emulated on one computer | `./scripts/emulated_campaign.sh` | 20 min | Linux, sudo |
+| [results/net_smoke](../results/net_smoke/README.md) | the smoke test of the network code | `./scripts/net_smoke.sh` | 4 min | Linux, sudo |
+<!-- end of studies -->
+
+## How the runs are organised
 
 Every experiment is one `RunConfig` (see `nhdp_gnn/config.py`). A sweep file
 expands into many runs. Each run writes `runs/<sweep>/<key>.json`, and runs whose
@@ -22,6 +111,7 @@ used for the article before regenerating its numbers.
 | Figs. 13-15, released embeddings | any sweep with `--set save_embeddings=true` | per-layer `.npy` files next to each run's JSON |
 | Tuned comparison (not in the article) | `python scripts/tune.py plan configs/tuned.toml`, the trial sweep, then `scripts/tune.py select` and the final sweep | `scripts/make_tables.py configs/tuned_final.toml` (see [The tuned comparison](#the-tuned-comparison)) |
 | Memory of one rank before the cluster runs (not in the article) | `python -m nhdp_gnn.sweep configs/part_memory.toml --workers 1` | `scripts/make_tables.py configs/part_memory.toml` (see [CLUSTER.md](CLUSTER.md#9-reproducing-tables-9-12)) |
+| Synthetic text-attributed graphs (not in the article) | `python scripts/tag_study.py plan`, the sweeps `configs/tag_*.toml` | `python scripts/tag_artifacts.py build` (see [below](#the-study-on-synthetic-text-attributed-graphs)) |
 | Accuracy against communication (not in the article) | `python -m nhdp_gnn.sweep configs/comm_study.toml --workers 1` and `configs/comm_reference.toml` | `scripts/make_tables.py configs/comm_study.toml` (see [below](#accuracy-against-communication-dropping-the-cut-edges-or-exchanging-the-halo)) |
 
 Useful options:
@@ -112,6 +202,27 @@ need a cluster.
 The aggregate job also writes the artifact `outputs-<name>`: `minimal.zip` (the records and the tables) and, when the
 runs saved predictions or weights, `full.zip` (those files too), each with a manifest of SHA-256 hashes, checked with
 `python -m nhdp_gnn.verify` before the upload (see [Saved predictions and weights](#saved-predictions-and-weights-and-their-verification)).
+
+## The study on synthetic text-attributed graphs
+
+[TAG.md](TAG.md) describes the graphs, the protocol and the questions; `artifacts/tag/` will hold
+the results when its last sweep is done. One file, `configs/tag_study.toml`, is the protocol, and the scripts do the rest:
+
+```bash
+python scripts/tag_study.py plan                       # the sweeps that need no tuning: tag_tuning, tag_probe, tag_design, ...
+gh workflow run reproduce.yml -f config=configs/tag_tuning.toml
+python scripts/tag_study.py select --runs DIR          # the chosen settings (validation accuracy) and the scenario sweeps
+gh workflow run reproduce.yml -f config=configs/tag_noise.toml        # and the other scenarios
+python scripts/tag_artifacts.py collect --from DIR     # the records of all sweeps into artifacts/tag
+python scripts/tag_artifacts.py graphs                 # one stored graph per scenario
+python scripts/tag_artifacts.py build                  # tables, comparisons and READMEs, from the records alone
+python scripts/make_tag_figures.py                     # the figures
+python scripts/tag_artifacts.py check                  # the committed files are what the records give
+```
+
+The sweeps need `igraph` (`pip install igraph`): with 500,000 nodes, Louvain in pure Python would take longer than the
+training. `louvain_backend = "igraph"` is set in every sweep file, so a machine without it stops instead of silently using
+the other implementation, whose communities differ in detail.
 
 ## Checking that a run repeats
 
@@ -364,8 +475,9 @@ come from `nhdp_gnn.splits.regime_split`.
 ## Environment
 
 `requirements/lock-cpu.txt` pins every package of the environment in which this repository's GitHub Actions runs
-train and test (Python 3.12, the CPU build of PyTorch). The `environment` workflow installs what the reproduce workflow
-installs, writes `pip freeze` (artifact `environment-lock`; the committed file is a copy of one, and the run summary
+train (Python 3.12, the CPU build of PyTorch); earlier locks stay next to it, with the results that were made with them
+([requirements/README.md](../requirements/README.md)). The `environment` workflow installs the newest compatible versions,
+writes `pip freeze` (artifact `environment-lock`; the committed file is a copy of one, and the run summary
 says whether it is still current), builds `Dockerfile.cpu` and `apptainer.def` with it, and runs the full smoke check
 inside each image. Every run records its own environment in its result (CPU model, instruction sets, library
 versions), so a result made elsewhere can still be traced. The article's environment is not recorded beyond Python

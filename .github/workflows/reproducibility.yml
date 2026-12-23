@@ -1,0 +1,125 @@
+name: reproducibility
+
+# Can the published results be repeated?  Every Monday, and by hand (Actions tab, "Run workflow"):
+#
+#   tables   builds every published table and every quoted number again from the run records and compares them with the
+#            committed files (scripts/reproduce.py tables)
+#   runs     trains a random sample of the published runs again, on six runners, with the pinned environment; the number
+#            of the workflow run draws the sample, so every week repeats other runs (python -m nhdp_gnn.repeat)
+#   verdict  puts all repeated runs next to their records.  It fails if a run on the same CPU model with the same
+#            versions is not identical, if the mean difference is clearly away from zero, or if a run gave no result
+#
+# The run summary shows every repeated run; the log of the verdict job holds the comparison as JSON.
+
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+    inputs:
+      sample:
+        description: "how many runs to repeat"
+        default: "24"
+      seed:
+        description: "draws the sample (empty: the number of this workflow run)"
+        default: ""
+      records:
+        description: "folders with run records (runs.jsonl.gz)"
+        default: "results artifacts examples/output"
+      only:
+        description: "optional filter on the configurations, e.g. model=nhdp,dataset=cora"
+        default: ""
+      max_minutes:
+        description: "draw only runs that took at most this many minutes"
+        default: "15"
+
+permissions:
+  contents: read
+
+env:
+  SAMPLE: ${{ inputs.sample || '24' }}
+  SEED: ${{ inputs.seed || github.run_number }}
+  RECORDS: ${{ inputs.records || 'results artifacts examples/output' }}
+  ONLY: ${{ inputs.only }}
+  MAX_MINUTES: ${{ inputs.max_minutes || '15' }}
+
+jobs:
+  tables:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0                   # one test looks up a commit
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install --no-deps --extra-index-url https://download.pytorch.org/whl/cpu -r requirements/lock-cpu.txt
+          pip install --no-deps -e .
+      - name: Every table and number from the records
+        run: |
+          set -o pipefail
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          python scripts/reproduce.py tables | tee -a "$GITHUB_STEP_SUMMARY" || { echo '```' >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+  runs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        job: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install --no-deps --extra-index-url https://download.pytorch.org/whl/cpu -r requirements/lock-cpu.txt
+          pip install --no-deps -e .
+      - uses: actions/cache@v4
+        with:
+          path: data
+          key: datasets-repeat-${{ hashFiles('nhdp_gnn/data.py') }}
+          restore-keys: |
+            datasets-repeat-
+      - name: Repeat
+        run: |
+          args=(--sample "$SAMPLE" --seed "$SEED" --shard "${{ matrix.job }}/6" --max-minutes "$MAX_MINUTES" --workers 4 --out repeat)
+          [ -n "$ONLY" ] && args+=(--only "$ONLY")
+          # the verdict is about all six parts together: here only a missing report is a failure
+          python -m nhdp_gnn.repeat $RECORDS "${args[@]}" || test -f repeat/report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: repeat-${{ matrix.job }}
+          path: repeat/report.*
+
+  verdict:
+    needs: runs
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -c requirements/lock-cpu.txt -e .
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: repeat-*
+          path: parts
+      - name: All parts together
+        run: |
+          code=0
+          python -m nhdp_gnn.repeat --combine parts/*/report.json --out together || code=$?
+          cat together/report.md >> "$GITHUB_STEP_SUMMARY"
+          echo "=== comparison ==="; cat together/report.json; echo; echo "=== end ==="
+          exit $code

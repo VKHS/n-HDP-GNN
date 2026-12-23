@@ -5,6 +5,8 @@
 # Table 2's shared settings. `python -m nhdp_gnn.report runs/variance --variance` (and scripts/make_tables.py) gives
 # the ANOVA estimates of the two components and of the residual; see nhdp_gnn.metrics.variance_components.
 name = "variance"
+# "auto" meant networkx in the published runs; igraph finds other communities (nhdp_gnn/communities.py)
+env = { NHDP_LOUVAIN = "networkx" }
 
 [base]
 regime = "full"

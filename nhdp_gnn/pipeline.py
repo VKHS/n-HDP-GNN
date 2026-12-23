@@ -22,7 +22,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .communities import NestedCommunities, nested_communities
+from .communities import NestedCommunities, nested_communities, resolve_backend
 from .gating import (cross_partition_ratio, edge_reduction, gate_weights, normalized_adjacency,
                      num_directed_edges, super_graph)
 from .metrics import partition_purity
@@ -65,7 +65,8 @@ class StageOutput:
 def _cache_key(data, cfg: PipelineConfig) -> dict:
     d = asdict(cfg)
     return {"dataset": data.name, "N": data.num_nodes, "E": int(data.edge_index.shape[1]),
-            "x_sum": float(np.asarray(data.x, dtype=np.float64).sum()), "cfg": d}
+            "x_sum": float(np.asarray(data.x, dtype=np.float64).sum()), "cfg": d,
+            "louvain": resolve_backend(cfg.louvain_backend)}
 
 
 def _smooth(data, hops: int) -> np.ndarray:
@@ -141,6 +142,8 @@ def run_stages(data, cfg: PipelineConfig, cache_dir: str | None = "cache", reduc
     diag = {"num_parts": cfg.num_parts, "louvain_levels": nc.levels,
             "num_communities": nc.num_communities, "num_super_communities": nc.num_super,
             "time_stage_a_s": time.perf_counter() - t_start}
+    if nc.levels or (cfg.num_parts > 1 and cfg.partition == "community"):
+        diag["louvain_backend"] = resolve_backend(cfg.louvain_backend)     # what "auto" meant for this run
 
     R = None
     t_b = time.perf_counter()

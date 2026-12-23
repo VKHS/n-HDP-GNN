@@ -2,6 +2,7 @@
 
     python -m nhdp_gnn.artifacts --out artifacts                       # Cora, CiteSeer, PubMed, Photo, Computers
     python -m nhdp_gnn.artifacts --datasets cora --skip-partition --out /tmp/a
+    python -m nhdp_gnn.artifacts --check artifacts --datasets cora citeseer    # measure again and compare, about 3 minutes
 
 Outputs (every value is measured on the machine that runs the command):
 
@@ -20,6 +21,11 @@ Outputs (every value is measured on the machine that runs the command):
 Stage settings are the defaults every training configuration uses (``RunConfig().pipeline()``).
 The depth study uses the semi-supervised split (Planetoid: the public split; other
 graphs: 20 labels per class drawn per seed), as in configs/table3_semi.toml.
+
+The committed files were made with the networkx implementation of Louvain, which is therefore the default here even if
+igraph is installed; the two find different communities.  ``--check`` compares every value with the committed one: whole
+numbers and texts must be equal, other numbers to nine digits.  Times are left out.  MADGap may move by 0.02, because it
+counts the pairs of nodes at a distance above zero, and for equal rows rounding decides what is above zero.
 """
 from __future__ import annotations
 
@@ -40,6 +46,7 @@ import numpy as np
 from scipy import sparse
 from scipy.sparse import csgraph
 
+from .communities import resolve_backend
 from .config import RunConfig
 from .data import load_dataset
 from .gating import gate_weights, gated_operator, normalized_adjacency
@@ -219,7 +226,7 @@ def operator_depth_study(data, stages, depths=DEPTHS, probe_seeds=(0, 1, 2, 3, 4
 
 
 # ----------------------------------------------------------------------------- provenance
-def manifest(argv, started: float) -> dict:
+def manifest(argv, started: float, backend: str) -> dict:
     def git(*args):
         try:
             return subprocess.run(["git", *args], capture_output=True, text=True, check=True,
@@ -238,13 +245,96 @@ def manifest(argv, started: float) -> dict:
             "code_commit": git("rev-parse", "HEAD"), "uncommitted_changes_in_nhdp_gnn": bool(status),
             "python": platform.python_version(), "platform": platform.platform(),
             "cpu_count": os.cpu_count(), "libraries": versions,
-            "louvain_backend": "igraph" if importlib.util.find_spec("igraph") else "networkx",
+            "louvain_backend": resolve_backend(backend),
             "metis_available": importlib.util.find_spec("pymetis") is not None,
             "total_time_s": time.perf_counter() - started,
             "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
 
 
-def main(argv=None) -> None:
+# ----------------------------------------------------------------------------- comparing two measurements
+def _flat(d, prefix="") -> dict:
+    out = {}
+    for k, v in (d.items() if isinstance(d, dict) else enumerate(d)):
+        out.update(_flat(v, f"{prefix}{k}.") if isinstance(v, (dict, list)) else {f"{prefix}{k}": v})
+    return out
+
+
+def _is_time(key: str) -> bool:
+    last = key.rstrip("0123456789.").rsplit(".", 1)[-1]
+    return "time" in last or last.endswith("_s")
+
+
+MADGAP_TOLERANCE = 0.02
+
+
+def _agree(key: str, a, b) -> bool:
+    if a == b:
+        return True
+    if not (isinstance(a, float) or isinstance(b, float)) or not all(isinstance(v, (int, float)) for v in (a, b)):
+        return False
+    if a != a or b != b:
+        return a != a and b != b                       # both not a number
+    return abs(a - b) <= (MADGAP_TOLERANCE if "madgap" in key else 1e-9 * max(1.0, abs(a)))
+
+
+def compare(old: Path, new: Path, datasets) -> dict:
+    """Per file: the values compared, how many are equal in every digit, which disagree, and by how much MADGap moved.
+    What only ``new`` has (a later setting, METIS rows) is not compared."""
+    out = {}
+
+    def add(name, a, b):
+        a, b = _flat(a), _flat(b)
+        keys = [k for k in a if not _is_time(k) and k != "config.louvain_backend"]      # "auto" there, see the manifest
+        gaps = [abs(a[k] - b[k]) for k in keys if "madgap" in k and isinstance(a[k], float) and isinstance(b.get(k), float)]
+        out[name] = {"values": len(keys), "equal": sum(k in b and (a[k] == b[k] or a[k] != a[k]) for k in keys),
+                     "different": [(k, a[k], b.get(k)) for k in keys if k not in b or not _agree(k, a[k], b[k])],
+                     "madgap_moves_by": max(gaps, default=0.0)}
+
+    for name in datasets:
+        for kind in ("stage_ab", "operator_depth"):
+            f = f"{kind}/{name}.json"
+            if (old / f).exists() and (new / f).exists():
+                add(f, json.loads((old / f).read_text()), json.loads((new / f).read_text()))
+    f = "stage_ab/partition_study.csv"
+    if (old / f).exists() and (new / f).exists():
+        def table(path):
+            with open(path, newline="") as fh:
+                rows = [r for r in csv.DictReader(fh) if r["dataset"] in datasets]
+            number = lambda v: int(v) if v.lstrip("-").isdigit() else float(v) if v.replace(".", "", 1).lstrip("-")[:1].isdigit() or v == "nan" else v  # noqa: E731
+            return {f"{r['dataset']} {r['parts']} {r['method']}": {k: number(v) for k, v in r.items()} for r in rows}
+        add(f, table(old / f), table(new / f))
+    return out
+
+
+def check(args, argv: list[str]) -> int:
+    """Measure again into a temporary folder and compare with the committed folder ``args.check``."""
+    import tempfile
+
+    old = Path(args.check)
+    recorded = json.loads((old / "manifest.json").read_text())
+    print(f"committed: {recorded['louvain_backend']} Louvain, Python {recorded['python']}, {recorded['libraries']}")
+    keep = []
+    for a in argv:                                       # the same command without --check DIR
+        if keep and keep[-1] == "--check":
+            keep.pop()
+        elif not a.startswith("--check="):
+            keep.append(a)
+    with tempfile.TemporaryDirectory(prefix="nhdp-artifacts-") as tmp:
+        main([*keep, "--louvain-backend", recorded["louvain_backend"], "--out", tmp])
+        result = compare(old, Path(tmp), args.datasets)
+    bad = 0
+    for f, r in result.items():
+        n, equal, diff = r["values"], r["equal"], r["different"]
+        bad += len(diff)
+        print(f"{f:32} {n:6} values, {equal:6} equal in every digit, {n - equal - len(diff):4} within the tolerance, {len(diff):3} different"
+              + (f"; MADGap moves by at most {r['madgap_moves_by']:.4f}" if r["madgap_moves_by"] else ""))
+        for k, a, b in diff[:5]:
+            print(f"    {k}: {a} committed, {b} now")
+    print("reproduced" if result and not bad else "nothing to compare" if not result else f"{bad} values differ")
+    return 0 if result and not bad else 1
+
+
+def main(argv=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--datasets", nargs="+", default=list(DATASETS))
@@ -257,10 +347,15 @@ def main(argv=None) -> None:
     ap.add_argument("--probe-seeds", nargs="+", type=int, default=[0, 1, 2, 3, 4])
     ap.add_argument("--skip-partition", action="store_true")
     ap.add_argument("--skip-operator", action="store_true")
+    ap.add_argument("--louvain-backend", choices=("networkx", "igraph", "auto"), default="networkx",
+                    help="networkx as in the committed files (default), igraph (faster, other communities), auto")
+    ap.add_argument("--check", metavar="DIR", default=None, help="measure again and compare with the files in DIR")
     args = ap.parse_args(argv)
+    if args.check:
+        return check(args, argv)
     started = time.perf_counter()
     out = Path(args.out)
-    base = RunConfig(seed=args.seed).pipeline()
+    base = RunConfig(seed=args.seed, louvain_backend=args.louvain_backend).pipeline()
     methods = list(args.methods) + (["metis"] if importlib.util.find_spec("pymetis") and "metis" not in args.methods
                                     else [])
     partition_rows = []
@@ -293,9 +388,10 @@ def main(argv=None) -> None:
             w = csv.DictWriter(fh, fieldnames=list(partition_rows[0]))
             w.writeheader()
             w.writerows(partition_rows)
-    save_json(out / "manifest.json", manifest(argv, started))
+    save_json(out / "manifest.json", manifest(argv, started, args.louvain_backend))
     print(json.dumps({"written": str(out)}))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

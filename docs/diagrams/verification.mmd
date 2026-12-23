@@ -63,6 +63,21 @@ its files are copied to examples/output/`"):::out
     DM --> DW --> E3
   end
 
+  subgraph RP["Reproducibility  ·  do the published numbers come back"]
+    direction LR
+    RS("`**scripts/reproduce.py**
+tables: every table and quoted number again from the run records;
+runs: random published runs trained again (nhdp_gnn.repeat)
+and put next to their records`"):::chk
+    RY("`**reproducibility.yml**
+every Monday, by hand; the sample
+is spread over six runners`"):::gh
+    ER("`run summary: every repeated run,
+the recorded and the new score,
+the mean difference, the verdict`"):::out
+    RS --> RY --> ER
+  end
+
   subgraph R4["Measurement workflows  ·  results of the article's experiments, see REPRODUCING.md"]
     direction LR
     RW("`**reproduce.yml**
@@ -102,4 +117,4 @@ then verify.yml on its bundles`"):::out
     RL --> RA
   end
 
-  R1 ~~~ R2 ~~~ RN ~~~ R3 ~~~ R4 ~~~ R5
+  R1 ~~~ R2 ~~~ RN ~~~ RP ~~~ R3 ~~~ R4 ~~~ R5

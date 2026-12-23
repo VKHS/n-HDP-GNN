@@ -12,7 +12,28 @@ from collections import defaultdict
 import numpy as np
 import pytest
 
+from nhdp_gnn import data as D
 from nhdp_gnn.data import load_dataset, read_amazon, read_planetoid
+
+
+@pytest.fixture(autouse=True)
+def _made_up_files(request, monkeypatch):
+    """These tests write small files under the names of the real ones, which the loader refuses otherwise."""
+    if "checksum" not in request.node.name:
+        monkeypatch.setenv("NHDP_ANY_DATA", "1")
+
+
+def test_a_file_that_is_not_the_published_one_is_refused_by_its_checksum(tmp_path, monkeypatch):
+    assert len(D.RAW_SHA256) == 3 * 8 + 2 and all(len(h) == 64 for h in D.RAW_SHA256.values())
+    raw = tmp_path / "planetoid" / "Cora" / "raw"
+    _write_planetoid(raw, "cora", *(np.zeros((1, 2)),) * 3, *(np.ones((1, 2)),) * 3, defaultdict(list), [0])
+    monkeypatch.delenv("NHDP_ANY_DATA", raising=False)
+    with pytest.raises(ValueError, match="not the file of the published runs.*NHDP_ANY_DATA=1"):
+        read_planetoid(tmp_path, "cora")
+    good = raw / "ind.cora.x"
+    monkeypatch.setitem(D.RAW_SHA256, good.name, __import__("hashlib").sha256(good.read_bytes()).hexdigest())
+    assert D._checked(good) == good                      # the right content passes
+    assert D._checked(tmp_path / "planetoid") == tmp_path / "planetoid"        # a name without a checksum is not looked at
 
 
 def _write_planetoid(raw, name, x, tx, allx, y, ty, ally, graph, test_index):

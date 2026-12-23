@@ -9,7 +9,9 @@ A sweep file has ``name``, a ``[base]`` table of RunConfig values, a ``[grid]``
 table of lists (Cartesian product) and optional ``[[variant]]`` tables (named
 overrides, stored as the run's ``tag``).  ``runner = "module:function"`` replaces
 the default runner, ``nhdp_gnn.train:run`` (distributed runs use
-``nhdp_gnn.distributed:sweep_run``).  Results are written to
+``nhdp_gnn.distributed:sweep_run``).  ``env = { NHDP_LOUVAIN = "networkx" }`` sets environment variables that
+are not set yet: the published sweeps say there which implementation of Louvain
+their ``louvain_backend = "auto"`` meant.  Results are written to
 runs/<name>/<key>.json; runs whose result exists are skipped, so a sweep can be
 resumed, or split across cluster jobs with --shard i/n.  An ``--only`` value may
 list alternatives separated by ``|``.  An optional ``[actions]`` table holds the
@@ -413,6 +415,8 @@ def main(argv=None) -> None:
 
     with open(args.config, "rb") as fh:
         spec = tomllib.load(fh)
+    for k, v in spec.get("env", {}).items():
+        os.environ.setdefault(k, str(v))
     runs = expand(spec)
     if args.runner == DEFAULT_RUNNER:                    # a sweep file may name its runner (distributed runs)
         args.runner = spec.get("runner", DEFAULT_RUNNER)

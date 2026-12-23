@@ -68,7 +68,7 @@ plan and the tool that records the inventory of the machines; [NETWORK.md](NETWO
 
 ## 6. How the repository is checked
 
-![Four checks, each with the workflow that runs it on GitHub and what it leaves behind; the measurement and verification workflows; the environment and release workflows](diagrams/verification.svg)
+![Five checks, each with the workflow that runs it on GitHub and what it leaves behind; the measurement and verification workflows; the environment and release workflows](diagrams/verification.svg)
 
 Read each row from left to right: the check, the GitHub Actions workflow that runs it, and what a run leaves behind.
 
@@ -88,6 +88,10 @@ Read each row from left to right: the check, the GitHub Actions workflow that ru
   trained weights against a run without the network, bit for bit, a slow link, a killed rank and a pulled cable. Then
   it breaks the network on purpose, and the checks must notice. The `net-smoke` workflow runs the same command from a
   fresh clone on two systems, three times each, when the networking code changes.
+- **The reproducibility check** (`scripts/reproduce.py`, [REPRODUCING.md](REPRODUCING.md#four-ways-from-one-minute-to-the-whole-study))
+  asks whether the published numbers come back. `tables` builds every table and quoted number again from the committed run
+  records and compares the files; `runs` trains a random sample of the published runs again and puts the scores side by
+  side. The `reproducibility` workflow does both every Monday, each time with other runs.
 - **The demo** (`examples/demo.py`, [examples/README.md](../examples/README.md)) shows what each stage computes on one
   planted graph, against the known truth. The copy in `examples/output/` comes from a run of the `demo` workflow,
   never from another machine; `tests/test_committed_outputs.py` checks that it records a run of that workflow on a

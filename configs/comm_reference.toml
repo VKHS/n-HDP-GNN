@@ -2,6 +2,8 @@
 # through the same distributed code path (one rank), so that the two sweeps are measured alike.
 name = "comm_reference"
 runner = "nhdp_gnn.distributed:sweep_run"
+# "auto" meant networkx in the published runs; igraph finds other communities (nhdp_gnn/communities.py)
+env = { NHDP_LOUVAIN = "networkx" }
 
 [base]
 regime = "full"

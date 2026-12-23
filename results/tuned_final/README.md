@@ -183,7 +183,7 @@ Row minus nhdp, in points, over the seeds both completed: mean difference [95% t
 | photo | sgc | 30 | 9 | 0 | 1 | 1 time; - | +0.00 | +0.00 |
 | pubmed | sgc | 30 | 6 | 0 | 4 | 4 time; - | +0.00 | +0.18 |
 
-## val
+## val (validation accuracy in %)
 
 **citeseer** -- val
 

@@ -44,6 +44,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
+os.environ.setdefault("NHDP_LOUVAIN", "networkx")   # as in the committed results; igraph, if installed, finds other communities
 if importlib.util.find_spec("nhdp_gnn") is None:            # a checkout that was not pip-installed
     sys.path.insert(0, str(ROOT))
 

@@ -32,6 +32,8 @@ from pathlib import Path
 
 import numpy as np
 
+os.environ.setdefault("NHDP_LOUVAIN", "networkx")   # as in the committed results; igraph, if installed, finds other communities
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
