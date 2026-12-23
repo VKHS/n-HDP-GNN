@@ -16,6 +16,9 @@
   tensors, and `NHDPGate.separation` tells from the training labels whether the gate suits a graph.
 - A control for it: `assign = "cosine"` weights the edges by the cosine similarity of the features that stage B clusters.
   Real graphs with planted noise: `cora+noise=0.4` is Cora with random edges added until they make up 40% of all edges.
+- First steps for visitors: a new first screen of the README, `examples/quickstart.ipynb` (the gate in five minutes, on a
+  CPU or on Colab; written and run by `scripts/make_notebook.py`), an animation of 64 steps of message passing
+  (`scripts/make_hero.py`), a contributing guide and issue forms.
 - SGC keeps its propagated features after the first pass instead of propagating them again in every epoch: the same
   numbers, a much shorter epoch (the times of SGC in earlier results include the repeated propagation).
 - The testbed's network, studied (`docs/NETWORK.md`, a README section): the stack and the TCP connections of a run;

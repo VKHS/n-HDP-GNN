@@ -1,0 +1,30 @@
+name: Result on my graph
+description: You tried the n-HDP gate on your own graph. Tell what happened, whether it helped or not.
+title: "[graph] "
+body:
+  - type: markdown
+    attributes:
+      value: A graph on which the gate does not help is as useful as one on which it does.
+  - type: input
+    id: graph
+    attributes:
+      label: Your graph
+      description: What are the nodes, the edges and the features? How many of each?
+      placeholder: 12,000 papers, 40,000 citations, TF-IDF of the abstracts
+    validations:
+      required: true
+  - type: textarea
+    id: separation
+    attributes:
+      label: Does the gate separate your classes?
+      description: The output of `NHDPGate().fit(x, edge_index).separation(edge_index, y, train_mask)`
+      render: text
+  - type: textarea
+    id: accuracy
+    attributes:
+      label: Accuracy with and without the gate
+      description: Model, number of layers, number of seeds, and the two accuracies
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else

@@ -1,5 +1,59 @@
 # n-HDP-GNN
 
+**A label-free edge gate against over-smoothing in deep graph neural networks.**
+Add it to your PyTorch Geometric model in three lines, or use the full network and its distributed training.
+
+[![tests](https://github.com/VKHS/n-HDP-GNN/actions/workflows/tests.yml/badge.svg)](https://github.com/VKHS/n-HDP-GNN/actions/workflows/tests.yml)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/VKHS/n-HDP-GNN/blob/main/examples/quickstart.ipynb)
+[![article](https://img.shields.io/badge/article-J._Supercomputing_81%2C_1560-0072B2)](https://doi.org/10.1007/s11227-025-08017-9)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-0072B2)](#install)
+[![licence: MIT](https://img.shields.io/badge/licence-MIT-0072B2)](LICENSE)
+
+<p align="center">
+  <img src="docs/images/oversmoothing.gif" width="840" alt="Animation of 64 steps of message passing on 20,000 documents. Without a gate the four coloured classes run into one another and the accuracy falls from 82% to 37%; with the n-HDP gate the classes stay apart and the accuracy stays at 84%.">
+</p>
+<p align="center"><sub>64 steps of message passing on 20,000 synthetic documents. A linear classifier then finds the right class for 37% of the
+test nodes without the gate and for 84% with it (one graph; <a href="scripts/make_hero.py">script</a>).</sub></p>
+
+A graph neural network mixes every node with its neighbours, layer after layer, until all nodes look alike. n-HDP-GNN
+decides **once, before training and without a label,** how much each edge may carry. It finds nested communities in the
+edges, clusters the node features with a nested hierarchical Dirichlet process (n-HDP) that uses these communities as
+its prior, and gives an edge between nodes that share no cluster a small weight.
+
+## Add the gate to your GNN
+
+```bash
+pip install igraph "git+https://github.com/VKHS/n-HDP-GNN"
+```
+
+```python
+from nhdp_gnn import NHDPGate
+
+data = NHDPGate()(data)                                 # a PyTorch Geometric graph; adds data.edge_weight
+h = conv(data.x, data.edge_index, data.edge_weight)     # GCNConv, SGConv, APPNP, GCN2Conv, ARMAConv, ...
+```
+
+20,000 nodes take about 20 seconds on a CPU. The network, its loss and its training stay as they are. Without PyTorch
+Geometric, `nhdp_gnn.edge_weights(x, edge_index)` returns the weights for arrays or tensors.
+
+**Does it suit your graph?** `gate.separation(edge_index, y, train_mask)` says so before you train: it compares the
+weights of edges inside a class and between classes, with the training labels only. The
+[five-minute notebook](examples/quickstart.ipynb) goes through all of this on a CPU or on
+[Colab](https://colab.research.google.com/github/VKHS/n-HDP-GNN/blob/main/examples/quickstart.ipynb).
+
+## Find your way
+
+| You want to ... | Start here |
+|---|---|
+| see what the gate does, in five minutes | [examples/quickstart.ipynb](examples/quickstart.ipynb) |
+| test a graph method on large text graphs whose truth is known: noise, few labels, short texts, up to 500,000 nodes | [docs/TAG.md](docs/TAG.md) |
+| understand Dirichlet processes, HDP and nested HDP, with figures | [The statistical model](#the-statistical-model) |
+| train a GNN on a shelf of ordinary computers, and see what the network has to carry | [The 14-node testbed](#the-14-node-testbed), [The network](#the-network) |
+| repeat the experiments of the article, with every run record | [Reproducing the article](#reproducing-the-article), [Results and artifacts](#results-and-artifacts) |
+| build something on it, or report a result of your own | [CONTRIBUTING.md](CONTRIBUTING.md) |
+
+## The article
+
 Reference implementation, by Abdolvahab Khalili Sadaghiani (author of this repository and its code), of
 
 > A. Khalili Sadaghiani and J. Nunez-Yanez,
@@ -20,7 +74,8 @@ CPU clusters.
 **Contents:** [Pipeline](#pipeline) · [The statistical model](#the-statistical-model) ·
 [The 14-node testbed](#the-14-node-testbed) · [The network](#the-network) · [Install](#install) ·
 [Quick start](#quick-start) · [Smoke check and demo](#smoke-check-and-demo) · [Reproducing the article](#reproducing-the-article) ·
-[Results and artifacts](#results-and-artifacts) · [Tests](#tests) · [Citation](#citation)
+[Results and artifacts](#results-and-artifacts) · [Tests](#tests) · [Related code](#related-code) · [Contributing](#contributing) ·
+[Citation](#citation)
 
 ## Pipeline
 
@@ -298,8 +353,8 @@ planted graphs only):
 
 ## The 14-node testbed
 
-The distributed experiments of the article (Tables 9-12) ran on the small CPU cluster in the photo at the top of
-this page. This section explains what the photo shows, how the machines are wired, what a training run sends
+The distributed experiments of the article (Tables 9-12) ran on the small CPU cluster in the photo under
+[The article](#the-article). This section explains what the photo shows, how the machines are wired, what a training run sends
 between them, why the community-aware split matters on 14 machines, and what one worker runs. Three kinds of
 statement are kept apart throughout: what the photo shows; what the article states in its Section 10 (collected in
 [docs/CLUSTER.md](docs/CLUSTER.md#1-what-the-article-states)); and how this repository's code behaves, which the code
@@ -629,6 +684,26 @@ GitHub Actions runs the full suite, with PyTorch, on pull requests and on every 
 
 - Without PyTorch, the inference, gating, partitioning, metric, split, sweep and report tests still run; the model, trainer and DDP tests are skipped, and a skipped test is reported as skipped, not as passed.
 - The n-HDP tests check that the ELBO is monotone, that planted clusters are recovered, and that sharded and multi-rank inference reproduce the single-process result.
+
+## Related code
+
+The models that this repository compares with, by their own authors:
+[SGC](https://github.com/Tiiiger/SGC) · [APPNP](https://github.com/klicperajo/ppnp) · [GCNII](https://github.com/chennnM/GCNII) ·
+[DropEdge](https://github.com/DropEdge/DropEdge) · [PairNorm](https://github.com/LingxiaoShawn/PairNorm). They are implemented
+again in [`nhdp_gnn/baselines.py`](nhdp_gnn/baselines.py), so that every model runs under one protocol.
+
+Libraries and data that it works with: [PyTorch Geometric](https://github.com/pyg-team/pytorch_geometric) (layers, transforms
+and the format of the graphs) · [Open Graph Benchmark](https://github.com/snap-stanford/ogb) (ogbn-arxiv and
+ogbn-products).
+
+Graphs with real texts, for a comparison with the synthetic ones here:
+[CS-TAG](https://github.com/sktsherlock/TAG-Benchmark) · [TAGLAS](https://github.com/JiaruiFeng/TAGLAS).
+
+## Contributing
+
+Questions, results from your own graphs and pull requests are welcome; [CONTRIBUTING.md](CONTRIBUTING.md) lists places to
+start, and a graph on which the gate does not help is as interesting as one on which it does. If the code or the
+graphs are useful to you, a star helps other people to find them.
 
 ## Repository history
 

@@ -25,7 +25,7 @@ import tag_artifacts  # noqa: E402
 import tag_study  # noqa: E402
 from make_net_figures import GRID, INK, MUTED, letter, style  # noqa: E402
 
-GATE, FULL, PLAIN, WORSE = "#0072B2", "#009E73", "#8a8985", "#D55E00"
+GATE, FULL, PLAIN, WORSE, CONTROL = "#0072B2", "#009E73", "#8a8985", "#D55E00", "#E69F00"
 NETWORKS = {"sgc": "SGC", "appnp": "APPNP", "gcn": "GCN", "gcnii": "GCNII"}
 NETWORK_COLOUR = {"sgc": "#0072B2", "appnp": "#E69F00", "gcn": "#009E73", "gcnii": "#CC79A7"}
 VERDICT = {"better": GATE, "worse": WORSE, "no clear difference": "#b9b8b3"}
@@ -34,7 +34,7 @@ WIDTH = 7.2
 
 def ticks(name: str, v) -> str:
     if name == "noise":
-        return f"{100 * v:.0f}%"
+        return f"{100 * v:.0f}"
     if name == "scale":
         return f"{v / 1000:.0f}k"
     if name == "topics":
@@ -53,7 +53,7 @@ def axis_x(ax, s: dict, levels, show_label=True) -> None:
     ax.set_xticks(levels, [ticks(s["name"], v) for v in levels])
     ax.tick_params(axis="x", labelsize=7 if len(levels) <= 5 else 6.3)
     if show_label:
-        ax.set_xlabel({"noise": "Random edges", "mixing": "Mixing of topics, a0", "labels": "Labels per class",
+        ax.set_xlabel({"noise": "Random edges (%)", "mixing": "Mixing of topics, a0", "labels": "Labels per class",
                        "text": "Words per document", "imbalance": "Largest / smallest class",
                        "communities": "Nodes per community", "topics": "Planted topics", "scale": "Nodes",
                        "depth": "Layers"}[s["name"]], fontsize=8)
@@ -103,9 +103,10 @@ def fig_scenario(p: dict, a: dict, s: dict):
     for i, (n, title) in enumerate(NETWORKS.items()):
         ax = top[i]
         line(ax, arm_rows(a, n), PLAIN, "--", "s", "no gate", 3)
+        line(ax, arm_rows(a, f"{n}+cosine"), CONTROL, ":", "D", "cosine gate (control)", 3, 1.3)
         if s.get("full_strength"):
-            line(ax, arm_rows(a, f"{n}+gate b=1"), FULL, "-", "^", "published gate", 4)
-        line(ax, arm_rows(a, f"{n}+gate"), GATE, "-", "o", "n-HDP gate" if not s.get("full_strength") else "leaky gate", 5)
+            line(ax, arm_rows(a, f"{n}+gate b=1"), FULL, "-", "^", "n-HDP gate, published strength", 4)
+        line(ax, arm_rows(a, f"{n}+gate"), GATE, "-", "o", "n-HDP gate" if not s.get("full_strength") else "n-HDP gate, tuned strength", 5)
         ax.set_title(title)
         ax.grid(axis="y", color=GRID, lw=0.5)
         axis_x(ax, s, lv, show_label=False)
@@ -113,7 +114,7 @@ def fig_scenario(p: dict, a: dict, s: dict):
         if i:
             ax.tick_params(labelleft=False)
     top[0].set_ylabel(unit)
-    fig.legend(*top[0].get_legend_handles_labels(), loc="outside upper center", ncols=3, handlelength=2.2, fontsize=8)
+    fig.legend(*top[0].get_legend_handles_labels(), loc="outside upper center", ncols=4, handlelength=2.2, fontsize=8)
 
     ax = fig.add_subplot(grid[1, 0])
     line(ax, best_baseline_rows(a), PLAIN, "--", "s", "best baseline", 3)
@@ -197,7 +198,7 @@ def fig_reference(p: dict, a: dict):
     fig, axes = plt.subplots(1, 3, figsize=(WIDTH, 3.3), layout="constrained", gridspec_kw={"width_ratios": [2.2, 1.1, 1.1]})
     ax = axes[0]
     for i, r in enumerate(rows):
-        c = GATE if group[r["arm"]] == "design" else PLAIN
+        c = GATE if group[r["arm"]] == "design" else CONTROL if r["arm"].endswith("+cosine") else PLAIN
         ax.plot(list(r["seeds"].values()) and [100 * v for v in r["seeds"].values()], [i] * r["n"], "o", color=c, ms=2.6, alpha=0.35,
                 mec="none", zorder=2)
         ax.errorbar(r["mean"], i, xerr=r["ci95"], fmt="o", color=c, ms=5, lw=1.6, mec="white", mew=0.6, zorder=3)
@@ -206,7 +207,7 @@ def fig_reference(p: dict, a: dict):
         t.set_color(GATE if group[r["arm"]] == "design" else INK)
     ax.set_xlabel("Test accuracy (%)")
     ax.grid(axis="x", color=GRID, lw=0.5)
-    ax.set_title("All models on the reference graph (blue: with the n-HDP gate)")
+    ax.set_title("All models (blue: n-HDP gate, orange: cosine gate)")
     letter(ax, "a")
     ax = axes[1]
     messages(ax, a, next(x for x in p["scenario"] if x["name"] == "reference"))
@@ -284,8 +285,9 @@ def fig_scale(p: dict, a: dict, s: dict):
 
 
 # ----------------------------------------------------------------------------- the gate alone
-GATES = (("n-HDP", GATE, "-", "o", "n-HDP gate"), ("HDP", "#56B4E9", "-", "D", "two-level HDP gate"),
-         ("Louvain", "#E69F00", "-", "^", "hard Louvain gate"), ("random", "#CC79A7", "-", "v", "random gate"))
+GATES = (("n-HDP", GATE, "-", "o", "n-HDP gate"), ("HDP", "#56B4E9", "-", "X", "two-level HDP gate"),
+         ("cosine", CONTROL, "-", "D", "cosine gate"), ("Louvain", "#D55E00", "-", "^", "hard Louvain gate"),
+         ("random", "#CC79A7", "-", "v", "random gate"))
 
 
 def step_curves(ax, a: dict, dataset: str, legend=True, labels=20, gates=GATES) -> None:
@@ -374,8 +376,8 @@ def fig_probe(p: dict, a: dict):
     ax.set_xlabel("Gate − no gate (points)")
     ax.set_title("What the gate adds, every graph", loc="left")
     ax.plot([], [], "o", color=GATE, label="best strength and depth")
-    ax.plot([], [], "^", color=FULL, label="published, 64 steps")
-    ax.legend(loc="lower right", fontsize=6.8, handlelength=1)
+    ax.plot([], [], "^", color=FULL, label="published strength, 64 steps")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.42, -0.115), ncols=2, fontsize=6.8, handlelength=1, columnspacing=1.2)
     letter(ax, "e")
     return fig
 
@@ -488,34 +490,48 @@ def fig_real(p: dict, a: dict):
     import matplotlib.pyplot as plt
     from matplotlib.ticker import NullLocator
 
+    from tag_text import REAL
+
     r = p["real"]
-    title = {"cora": "Cora", "citeseer": "CiteSeer", "pubmed": "PubMed", "photo": "Photo"}
-    fig, axes = plt.subplots(2, 4, figsize=(WIDTH, 4.0), layout="constrained", sharex=True, sharey=True)
-    for i, b in enumerate(r["strengths"]):
-        for j, d in enumerate(r["datasets"]):
-            ax = axes[i, j]
-            zero(ax)
-            for k, n in enumerate(r["models"]):
-                rows = [x for x in a["gain"] if (x["network"], x["strength"], x["dataset"]) == (n, b, d)]
-                rows.sort(key=lambda x: x["depth"])
+    fig, axes = plt.subplots(2, 4, figsize=(WIDTH, 4.2), layout="constrained", sharey="row")
+    for j, d in enumerate(r["datasets"]):
+        ax = axes[0, j]
+        zero(ax)
+        for k, n in enumerate(r["models"]):
+            for b, ls, face in zip(r["strengths"], ("-", ":"), (NETWORK_COLOUR[n], "white")):
+                rows = sorted((x for x in a["gain"] if (x["network"], x["strength"], x["dataset"]) == (n, b, d)), key=lambda x: x["depth"])
                 xs = [x["depth"] * 1.05 ** (k - 1.5) for x in rows]
-                ax.plot(xs, [x["mean"] for x in rows], "-", color=NETWORK_COLOUR[n], lw=1.2)
-                for x, row in zip(xs, rows):
-                    ax.errorbar(x, row["mean"], yerr=row["ci95"], fmt="o", ms=4, lw=1, color=NETWORK_COLOUR[n],
-                                mfc=NETWORK_COLOUR[n] if row["verdict"] != "no clear difference" else "white",
-                                label=NETWORKS[n] if row is rows[0] else None)
-            ax.set_xscale("log")
-            ax.set_xticks(r["depths"], [str(v) for v in r["depths"]])
-            ax.xaxis.set_minor_locator(NullLocator())
-            ax.grid(axis="y", color=GRID, lw=0.5)
-            ax.set_title(title[d] if i == 0 else "")
-            if i:
-                ax.set_xlabel("Layers")
-            if j == 0:
-                ax.set_ylabel(f"Gate {b:g} − no gate\n(points)")
-    axes[0, 0].legend(loc="best", fontsize=6.6, ncols=2, handlelength=1.2, columnspacing=0.8)
-    letter(axes[0, 0], "a")
-    letter(axes[1, 0], "b")
+                ax.plot(xs, [x["mean"] for x in rows], ls, marker="o", ms=3.6, color=NETWORK_COLOUR[n], mfc=face, lw=1.2,
+                        label=f"{NETWORKS[n]}" if b == r["strengths"][0] else None)
+        ax.set_xscale("log")
+        ax.set_xticks(r["depths"], [str(v) for v in r["depths"]])
+        ax.xaxis.set_minor_locator(NullLocator())
+        ax.grid(axis="y", color=GRID, lw=0.5)
+        ax.set_title(f"{REAL[d]}, clean")
+        ax.set_xlabel("Layers", fontsize=8)
+        letter(ax, "abcd"[j])
+        ax = axes[1, j]
+        zero(ax)
+        for pair, c, m, text in (("gate - none", GATE, "o", "n-HDP gate"), ("cosine - none", CONTROL, "D", "cosine gate")):
+            for s, dx in zip(r["noise"]["shares"], (0, 0, 0)):
+                rows = [x for x in a["noise"] if (x["dataset"], x["share"], x["pair"]) == (d, s, pair)]
+                off = -0.022 if m == "o" else 0.022
+                ax.plot([100 * (s + off)] * len(rows), [x["mean"] for x in rows], m, color=c, ms=3.4, alpha=0.45, mec="none")
+                if rows:
+                    ax.plot([100 * (s + off) - 1.6, 100 * (s + off) + 1.6], [np.mean([x["mean"] for x in rows])] * 2, color=c, lw=2.4,
+                            label=text if s == r["noise"]["shares"][0] else None, solid_capstyle="butt")
+        ax.set_xticks([100 * s for s in r["noise"]["shares"]])
+        ax.set_title(f"{REAL[d]}, noisy")
+        ax.set_xlabel("Random edges (%)", fontsize=8)
+        ax.grid(axis="y", color=GRID, lw=0.5)
+        letter(ax, "efgh"[j])
+    axes[0, 0].set_ylabel("Gate − no gate (points)")
+    axes[1, 0].set_ylabel("Gate − no gate (points)")
+    h, t = axes[0, 0].get_legend_handles_labels()
+    h += [plt.Line2D([], [], color=INK, ls="-", marker="o", ms=3.6), plt.Line2D([], [], color=INK, ls=":", marker="o", mfc="white", ms=3.6)]
+    t += [f"strength {r['strengths'][0]:g}", "published strength"]
+    h2, t2 = axes[1, 0].get_legend_handles_labels()
+    fig.legend(h + h2, t + t2, loc="outside lower center", ncols=8, fontsize=7, handlelength=1.6, columnspacing=1.0)
     return fig
 
 
@@ -544,32 +560,45 @@ def strips(ax, rows_of, title: str, xlabel: str) -> None:
     ax.tick_params(axis="y", length=0)
 
 
+def overview_rows(p: dict, done: dict) -> list[tuple]:
+    """(name, the gate against no gate, against the cosine gate, best model with against best without); None leaves a gap."""
+    title = {s["name"]: s["title"] for s in p["scenario"]}
+    rows = []
+    if "probe" in done:
+        a = done["probe"]
+        rows.append(("The gate alone, no training", [r for r in a["gain"] if (r["gate"], r["what"]) == ("n-HDP", "best")],
+                     [r for r in a["against"] if (r["other"], r["what"]) == ("cosine", "best")], []))
+    for n in (s["name"] for s in p["scenario"]):
+        if n in done:
+            rows.append((title[n], done[n]["gain"], done[n]["control"], [r for r in done[n]["versus"] if r["who"] == "best design"]))
+    if "real" in done:                           # the real graphs stand apart, below a line
+        a = done["real"]
+        rows.append(("", None, None, None))
+        rows += [(f"Real graphs, strength {b:g}", [r for r in a["gain"] if r["strength"] == b], [], []) for b in p["real"]["strengths"]]
+        if a["noise"]:
+            rows.append(("Real graphs, noisy edges", [r for r in a["noise"] if r["pair"] == "gate - none"],
+                         [r for r in a["noise"] if r["pair"] == "gate - cosine"], []))
+    return rows
+
+
 def fig_overview(p: dict, done: dict):
     import matplotlib.pyplot as plt
 
-    title = {s["name"]: s["title"] for s in p["scenario"]}
-    fig = plt.figure(figsize=(WIDTH, 4.0), layout="constrained")
-    axes = fig.subplots(1, 3, gridspec_kw={"width_ratios": [1.2, 1.05, 0.95]})
+    fig = plt.figure(figsize=(WIDTH, 4.2), layout="constrained")
+    axes = fig.subplots(1, 4, gridspec_kw={"width_ratios": [1.2, 0.95, 0.88, 0.82]})
     if "probe" in done:
-        step_curves(axes[0], done["probe"], "tag", gates=[g for g in GATES if g[0] in ("n-HDP", "Louvain")])
-        axes[0].set_title("The gate alone, reference graph")
-    names = [s["name"] for s in p["scenario"] if s["name"] in done]
-    gain = [(title[n], done[n]["gain"]) for n in names if done[n]["gain"]]
-    best = [(title[n], [r for r in done[n]["versus"] if r["who"] == "best design"]) for n in names if done[n]["versus"]]
-    if "real" in done:                           # the real graphs stand apart, below a line
-        gain.append(("", None))
-        best.append(("", None))
-        for b in p["real"]["strengths"]:
-            gain.append((f"Real graphs, strength {b:g}", [r for r in done["real"]["gain"] if r["strength"] == b]))
-            best.append(("", []))
-    strips(axes[1], gain, "Adding the gate", "Gate − no gate (points)")
-    strips(axes[2], best, "Best with − best without", "Difference (points)")
-    axes[2].set_yticks([])
+        step_curves(axes[0], done["probe"], "tag", gates=[g for g in GATES if g[0] in ("n-HDP", "cosine", "Louvain")])
+        axes[0].set_title("The gate alone")
+    rows = overview_rows(p, done)
+    for i, (ax, title) in enumerate(zip(axes[1:], ("n-HDP − no gate", "n-HDP − cosine gate", "Best with − without")), 1):
+        strips(ax, [(r[0], r[i]) for r in rows], title, "Points")
+        if i > 1:
+            ax.set_yticks([])
     for c in ("better", "worse", "no clear difference"):
-        axes[2].plot([], [], "o", color=VERDICT[c], ms=4.5, label=c)
-    fig.legend(*axes[2].get_legend_handles_labels(), loc="outside lower right", ncols=3, fontsize=7, handlelength=1)
+        axes[3].plot([], [], "o", color=VERDICT[c], ms=4.5, label=c)
+    fig.legend(*axes[3].get_legend_handles_labels(), loc="outside lower right", ncols=3, fontsize=7, handlelength=1)
     for i, ax in enumerate(axes):
-        letter(ax, "abc"[i])
+        letter(ax, "abcd"[i])
     return fig
 
 

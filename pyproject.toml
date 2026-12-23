@@ -13,6 +13,7 @@ license-files = ["LICENSE"]
 authors = [
   { name = "Abdolvahab Khalili Sadaghiani" },
 ]
+keywords = ["graph neural networks", "over-smoothing", "hierarchical Dirichlet process", "text-attributed graphs", "PyTorch Geometric"]
 dependencies = [
   "numpy>=1.24",
   "scipy>=1.10",
@@ -33,6 +34,8 @@ test = ["pytest>=7", "pyyaml>=6"]
 [project.urls]
 Article = "https://doi.org/10.1007/s11227-025-08017-9"
 Repository = "https://github.com/VKHS/n-HDP-GNN"
+Notebook = "https://colab.research.google.com/github/VKHS/n-HDP-GNN/blob/main/examples/quickstart.ipynb"
+Changelog = "https://github.com/VKHS/n-HDP-GNN/blob/main/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 include = ["nhdp_gnn*"]

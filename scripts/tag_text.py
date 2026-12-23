@@ -97,6 +97,19 @@ def _gain_sentence(name: str, a: dict) -> str | None:
     return text
 
 
+def _control_sentence(name: str, a: dict) -> str | None:
+    rows = a.get("control")
+    if not rows:
+        return None
+    n = Counter(r["verdict"] for r in rows)
+    top, low = max(rows, key=lambda r: r["mean"]), min(rows, key=lambda r: r["mean"])
+    text = (f"**Against the simplest gate.** In the same networks, tuned alike, the n-HDP gate is better than the cosine similarity of "
+            f"the texts in {n['better']} of {len(rows)} comparisons and worse in {n['worse']}")
+    ends = [f"{signed(r['mean'])} points in {NETWORKS[r['network']]} {say(name, r['level'])}" for r in (top, low)
+            if r["verdict"] == ("better" if r is top else "worse")]
+    return text + (f" (extremes: {listing(ends)})." if ends else ".")
+
+
 def _versus_sentence(p, name: str, a: dict, who: str, start: str) -> str | None:
     rows = [r for r in a["versus"] if r["who"] == who]
     if not rows:
@@ -168,7 +181,7 @@ def scenario_readme(p, chosen, name: str, a: dict, label, n_runs: int, failures:
     show = LEVEL[name][0]
     bullets = [_gate_sentence(name, a)]
     bullets += _smoothing_sentences(p, a) if "smoothing" in a else []
-    bullets += [_gain_sentence(name, a), _versus_sentence(p, name, a, "best design", "**The best model with the gate**"),
+    bullets += [_gain_sentence(name, a), _control_sentence(name, a), _versus_sentence(p, name, a, "best design", "**The best model with the gate**"),
                 _versus_sentence(p, name, a, "nhdp", "**n-HDP-GNN, tuned,**"),
                 _versus_sentence(p, name, a, "nhdp-published", "**n-HDP-GNN as published**")]
     if "cost" in a:
@@ -185,6 +198,14 @@ def scenario_readme(p, chosen, name: str, a: dict, label, n_runs: int, failures:
                   *table(["network"] + [show(x) for x in a["levels"]],
                          [[NETWORKS[n]] + [points(cell[n, x]) if (n, x) in cell else "–" for x in a["levels"]]
                           for n in NETWORKS]), ""]
+    if a.get("control"):
+        cell = {(r["network"], r["level"]): r for r in a["control"]}
+        lines += ["## The n-HDP gate against the cosine gate, in points", "",
+                  "The control: the same network, tuned with the same search, whose edges are weighted by the cosine similarity of the "
+                  "features that stage B clusters. Bold: Holm-adjusted p < 0.05 over this table.", "",
+                  *table(["network"] + [show(x) for x in a["levels"]],
+                         [[NETWORKS[n]] + [points(cell[n, x]) if (n, x) in cell else "–" for x in a["levels"]]
+                          for n in NETWORKS]), ""]
     if a["versus"]:
         cell = {(r["who"], r["level"]): r for r in a["versus"]}
         rows = [["best model with the gate"] + [points(cell["best design", x]) for x in a["levels"]],
@@ -194,7 +215,8 @@ def scenario_readme(p, chosen, name: str, a: dict, label, n_runs: int, failures:
                                                for x in a["levels"]],
                 ["*compared with*"] + [label(p, cell["best design", x]["baseline"]) for x in a["levels"]]]
         lines += ["## Against the best baseline, in points", "",
-                  "The best model of a group is picked by its validation accuracy, not by its test accuracy.", "",
+                  "The best model of a group is picked by its validation accuracy, not by its test accuracy. The baselines are all "
+                  "models without the n-HDP gate, the cosine-gated ones included.", "",
                   *table([""] + [show(x) for x in a["levels"]], rows), ""]
     if a["gate"]:
         g = {r["level"]: r for r in a["gate"]}
@@ -214,7 +236,7 @@ def scenario_readme(p, chosen, name: str, a: dict, label, n_runs: int, failures:
         lines += _smoothing_tables(p, a, label)
     if "cost" in a:
         lines += _cost_table(p, a, label)
-    lines += _files(name, n_runs, failures, extra=[f for f, k in (("gain.csv", a["gain"]), ("versus.csv", a["versus"]),
+    lines += _files(name, n_runs, failures, extra=[f for f, k in (("gain.csv", a["gain"]), ("control.csv", a.get("control")), ("versus.csv", a["versus"]),
                                                                   ("gate.csv", a["gate"])) if k])
     return "\n".join(lines) + "\n"
 
@@ -461,39 +483,85 @@ def tag_name(p, name: str) -> str:
                                                                           else ", cut edges dropped")
 
 
+REAL = {"cora": "Cora", "citeseer": "CiteSeer", "pubmed": "PubMed", "photo": "Photo"}
+
+
 def real_readme(p, a: dict, n_runs: int, failures: list) -> str:
     r = p["real"]
     cell = {(x["network"], x["strength"], x["dataset"], x["depth"]): x for x in a["gain"]}
     acc = {(x["arm"], x["dataset"], x["depth"]): x for x in a["accuracy"]}
-    title = {"cora": "Cora", "citeseer": "CiteSeer", "pubmed": "PubMed", "photo": "Photo"}
+    alone = {(x["dataset"], x["gate"], x["what"]): x for x in a["alone"]}
+    noise = {(x["dataset"], x["share"], x["network"], x["pair"]): x for x in a["noise"]}
+    noisy = {(x["dataset"], x["gate"], x["what"]): x for x in a["noise_alone"]}
+    shares = r["noise"]["shares"]
     bullets = []
+    if alone:
+        lo, hi = (f(alone[d, "n-HDP", "best"]["gate_auc"] for d in r["datasets"]) for f in (min, max))
+        bullets.append(f"**The gate hardly separates these classes.** The chance that an edge inside a class has a larger gate than an edge "
+                       f"between two classes is {lo:.2f} to {hi:.2f}, where 0.5 is guessing "
+                       f"([synthetic reference graph](../reference/README.md): 0.85). These graphs are also clean: "
+                       + listing([f"{100 * alone[d, 'n-HDP', 'best']['homophily']:.0f}% of the edges of {REAL[d]}" for d in r["datasets"]])
+                       + " stay inside a class.")
+        rows = [alone[d, "n-HDP", "best"] for d in r["datasets"]]
+        bullets.append("**So the gate alone changes little** at its best strength and depth: "
+                       + listing([f"{signed(x['mean'])} points on {REAL[x['dataset']]}" for x in rows]) + ". After 64 steps at full strength: "
+                       + listing([f"{signed(alone[d, 'n-HDP', '64 steps']['mean'])} on {REAL[d]}" for d in r["datasets"]]) + ".")
     for b in r["strengths"]:
         rows = [x for x in a["gain"] if x["strength"] == b]
         n = Counter(x["verdict"] for x in rows)
-        bullets.append(f"**Strength {b:g}{' (as published)' if b == 1 else ''}:** better than no gate in {n['better']} of {len(rows)} "
-                       f"comparisons, worse in {n['worse']}, no clear difference in {n['no clear difference']}.")
-        for depth in r["depths"]:
-            v = [x["mean"] for x in rows if x["depth"] == depth]
-            if v:
-                bullets.append(f"  At {depth} layers the mean difference is {signed(sum(v) / len(v))} points "
-                               f"(from {signed(min(v))} to {signed(max(v))}).")
-    lines = [f"# {p['real']['title']}", "", f"**{p['real']['question']}**", "",
+        parts = [f"{signed(sum(v) / len(v))} at {k} layers" for k in r["depths"] if (v := [x["mean"] for x in rows if x["depth"] == k])]
+        if rows:
+            bullets.append(f"**In trained networks, strength {b:g}{' (as published)' if b == 1 else ''},** the gate is better than no gate in "
+                           f"{n['better']} of {len(rows)} comparisons, worse in {n['worse']}, not clearly different in "
+                           f"{n['no clear difference']}. Mean difference in points: {listing(parts)}.")
+    if noise:
+        g, c = ([x for x in a["noise"] if x["pair"] == k] for k in ("gate - none", "gate - cosine"))
+        n, m = Counter(x["verdict"] for x in g), Counter(x["verdict"] for x in c)
+        parts = [f"{signed(sum(v) / len(v))} at {100 * s:.0f}%" for s in shares if (v := [x["mean"] for x in g if x["share"] == s])]
+        bullets.append(f"**Real documents, noisy edges.** When random edges are added, the gate (strength {r['noise']['strength']:g}, not tuned) is "
+                       f"better than no gate in {n['better']} of {len(g)} comparisons and worse in {n['worse']}. Mean difference in points: "
+                       f"{listing(parts)} random edges. Against the cosine gate it is better in {m['better']} and worse in {m['worse']} of {len(c)}.")
+    lines = [f"# {r['title']}", "", f"**{r['question']}**", "",
              "*Real data: the four graphs of the article, public Planetoid splits (Photo: 20 labels per class), with the settings of "
-             "[results/table3_semi](../../../results/table3_semi/README.md) and no tuning. Five seeds.*", "",
-             "![The gate in four networks on four real graphs](figure.png)", "", "## What came out", "",
-             *[f"- {b}" if not b.startswith("  ") else f"  - {b.strip()}" for b in bullets], ""]
+             "[results/table3_semi](../../../results/table3_semi/README.md) and no tuning.*", "",
+             "![The gate in four networks on four real graphs, clean and with random edges](figure.png)", "", "## What came out", "",
+             *[f"- {b}" for b in bullets], ""]
     for b in r["strengths"]:
-        lines += [f"## Strength {b:g}{' (the published gate)' if b == 1 else ''}: difference to no gate, in points", "",
-                  "Mean ± 95% interval over the seeds; bold: Holm-adjusted p < 0.05 over both tables.", "",
+        lines += [f"## Clean graphs, strength {b:g}{' (the published gate)' if b == 1 else ''}: difference to no gate, in points", "",
+                  "Mean ± 95% interval over five seeds; bold: Holm-adjusted p < 0.05 over both strengths.", "",
                   *table(["graph", "layers"] + [NETWORKS[m] for m in r["models"]],
-                         [[title[d], str(k)] + [points(cell[m, b, d, k]) if (m, b, d, k) in cell else "–" for m in r["models"]]
+                         [[REAL[d], str(k)] + [points(cell[m, b, d, k]) if (m, b, d, k) in cell else "–" for m in r["models"]]
                           for d in r["datasets"] for k in r["depths"]]), ""]
-    lines += ["## Accuracy without a gate, in %", "",
+    if noise:
+        for pair, title, note in (("gate - none", "the n-HDP gate against no gate", ""), ("cosine - none", "the cosine gate against no gate", ""),
+                                  ("gate - cosine", "the n-HDP gate against the cosine gate", "")):
+            lines += [f"## Noisy edges: {title}, in points", "",
+                      f"Random edges are added until they make up the given share. {r['noise']['depth']} layers, strength {r['noise']['strength']:g} for "
+                      "both gates, five seeds; bold: Holm-adjusted p < 0.05 over the three tables.", "",
+                      *table(["graph", "random edges"] + [NETWORKS[m] for m in r["models"]],
+                             [[REAL[d], f"{100 * s:.0f}%"] + [points(noise[d, s, m, pair]) if (d, s, m, pair) in noise else "–" for m in r["models"]]
+                              for d in r["datasets"] for s in shares]), ""]
+    if alone:
+        names = [v["name"] for v in r["probe"]["variant"]]
+        lines += ["## The gate alone, with other settings of stage B (exploratory)", "",
+                  "Difference to no gate in points, no trained network, ten seeds. *Best*: strength and steps picked on the validation nodes; "
+                  "*64 steps*: full strength. In brackets the chance that an edge inside a class has the larger gate.", "",
+                  *table(["gate"] + [f"{REAL[d]}, {w}" for d in r["datasets"] for w in ("best", "64 steps")],
+                         [[n] + [(points(alone[d, n, w]) + (f" ({alone[d, n, w]['gate_auc']:.2f})" if w == "best" else "")) if (d, n, w) in alone else "–"
+                                 for d in r["datasets"] for w in ("best", "64 steps")] for n in names]), ""]
+    if noisy:
+        lines += ["## The gate alone on noisy edges", "", "Difference to no gate in points at the best strength and depth; in brackets as above.", "",
+                  *table(["graph", "random edges"] + r["noise"]["probe_gates"],
+                         [[REAL[d], f"{100 * s:.0f}%"] + [f"{points(noisy[f'{d}+noise={s:g}', g, 'best'])} ({noisy[f'{d}+noise={s:g}', g, 'best']['gate_auc']:.2f})"
+                                                        if (f"{d}+noise={s:g}", g, "best") in noisy else "–" for g in r["noise"]["probe_gates"]]
+                          for d in r["datasets"] for s in shares]), ""]
+    lines += ["## Accuracy without a gate on the clean graphs, in %", "",
               *table(["graph", "layers"] + [NETWORKS[m] for m in r["models"]],
-                     [[title[d], str(k)] + [f"{acc[m, d, k]['mean']:.1f} ± {acc[m, d, k]['ci95']:.1f}" if (m, d, k) in acc else "–"
-                                            for m in r["models"]] for d in r["datasets"] for k in r["depths"]]), "",
-              "## Files", "", f"- `runs.jsonl.gz`: {count_words(n_runs, 'run')}", "- `accuracy.csv`, `gain.csv`: the tables above "
-                                                                                  "with p-values"]
+                     [[REAL[d], str(k)] + [f"{acc[m, d, k]['mean']:.1f} ± {acc[m, d, k]['ci95']:.1f}" if (m, d, k) in acc else "–"
+                                           for m in r["models"]] for d in r["datasets"] for k in r["depths"]]), "",
+              "## Files", "", f"- `runs.jsonl.gz`: {count_words(n_runs, 'run')} of four sweeps",
+              "- `accuracy.csv`, `gain.csv`: trained networks on the clean graphs", "- `noise.csv`: trained networks on the noisy graphs",
+              "- `alone.csv`, `noise_alone.csv`: the gate without a trained network"]
     if failures:
         lines.append(f"- `failures.jsonl.gz`: {count_words(len(failures), 'run')} without a result")
     return "\n".join(lines) + "\n"
@@ -527,10 +595,13 @@ def index(p, chosen, done: dict) -> str:
         a = done[n]
         gain = a.get("gain", []) if n != "probe" else [r for r in a["gain"] if r["gate"] == "n-HDP" and r["what"] == "best"]
         c = Counter(r["verdict"] for r in gain)
+        ctl = a.get("control") or ([r for r in a["against"] if r["other"] == "cosine" and r["what"] == "best"] if n == "probe" else [])
+        t = Counter(r["verdict"] for r in ctl)
         v = [r for r in a.get("versus", []) if r["who"] == "best design"]
         w = Counter(r["verdict"] for r in v)
         rows.append([f"[{title[n]}]({n}/README.md)", f"{len(runs_of(n)):,}",
                      f"{c['better']} / {c['no clear difference']} / {c['worse']}" if gain else "",
+                     f"{t['better']} / {t['no clear difference']} / {t['worse']}" if ctl else "",
                      f"{w['better']} / {w['no clear difference']} / {w['worse']}" if v else "",
                      f"{signed(min(r['mean'] for r in v))} to {signed(max(r['mean'] for r in v))}" if len(v) > 1 else
                      (signed(v[0]["mean"]) if v else "")])
@@ -544,7 +615,7 @@ def index(p, chosen, done: dict) -> str:
              "drawn, how the study was planned, and which rules were fixed before the runs.*", "",
              "![All comparisons of the study at a glance](overview.png)", "", "## All scenarios", "",
              "Counts are *better / no clear difference / worse* (Holm-adjusted p < 0.05 inside each scenario).", "",
-             *table(["scenario", "runs", "the gate added to a tuned network", "best model with the gate against the best without",
+             *table(["scenario", "runs", "the gate against no gate, same network", "the gate against the cosine gate", "best model with the gate against the best without",
                      "range of that difference, points"], rows), "",
              f"Over all scenarios with trained networks, adding the gate to a tuned network makes it better in {c['better']} of {len(g)} "
              f"comparisons and worse in {c['worse']}. The best model with the gate is better than the best model without it in "

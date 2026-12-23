@@ -1,0 +1,10 @@
+name: Question or idea
+description: About the method, the code, the synthetic graphs, or something you would like to build
+title: "[question] "
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question or idea
+    validations:
+      required: true

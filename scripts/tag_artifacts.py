@@ -36,7 +36,8 @@ ALPHA = 0.05
 # the sweeps behind every artifact; the first one gives the folder its name
 SWEEPS = {"calibration": ["tag_calibration"], "tuning": ["tag_tuning"], "development": ["tag_development"],
           "probe": ["tag_probe", "tag_probe_labels"], "design": ["tag_design"],
-          "machines": ["tag_machines", "tag_machines_random"], "real": ["tag_real"]}
+          "machines": ["tag_machines", "tag_machines_random"],
+          "real": ["tag_real", "tag_real_probe", "tag_real_noise", "tag_real_noise_probe"]}
 # the graph of a scenario that is stored as a file (seed 0); the others are drawn again by their name
 STORED = {"reference": "tag", "noise": "tag+noise=0.4", "mixing": "tag+a0=3", "text": "tag+words=10",
           "imbalance": "tag+imbalance=30", "communities": "tag+community_size=1000",
@@ -190,6 +191,9 @@ def analyse(p: dict, chosen: dict, s: dict) -> dict:
     gain = adjust([{"network": n, "level": x, **compare(series(cells[f"{n}+gate", x], metric),
                                                         series(cells[n, x], metric))}
                    for n in NETWORKS for x in lv if cells.get((f"{n}+gate", x)) and cells.get((n, x))])
+    control = adjust([{"network": n, "level": x, **compare(series(cells[f"{n}+gate", x], metric),
+                                                           series(cells[f"{n}+cosine", x], metric))}
+                      for n in NETWORKS for x in lv if cells.get((f"{n}+gate", x)) and cells.get((f"{n}+cosine", x))])
     group = {a["name"]: a["group"] for a in p["arm"]}
     best = {}
     for x in lv:
@@ -217,8 +221,8 @@ def analyse(p: dict, chosen: dict, s: dict) -> dict:
                       "nmi_topic", "purity_class"):
                 row[k] = mean_ci([r["planted"][k] for r in c.values()])[0]
             gate.append(row)
-    out = {"metric": metric, "levels": lv, "arms": arms, "accuracy": accuracy, "gain": gain, "versus": versus,
-           "gate": gate}
+    out = {"metric": metric, "levels": lv, "arms": arms, "accuracy": accuracy, "gain": gain, "control": control,
+           "versus": versus, "gate": gate}
     if s.get("full_strength"):
         out["smoothing"] = smoothing(p, cells, arms, lv, metric)
     if s["name"] == "scale":
@@ -381,8 +385,12 @@ def analyse_machines(p: dict, chosen: dict) -> dict:
 
 
 def analyse_real(p: dict) -> dict:
-    cells = defaultdict(dict)
+    """The gate on the four real graphs: in trained networks, alone, and with random edges added."""
+    by_sweep = defaultdict(list)
     for r in runs_of("real"):
+        by_sweep[r["sweep"]].append(r)
+    cells = defaultdict(dict)
+    for r in by_sweep["tag_real"]:
         c = r["config"]
         cells[c["tag"], c["dataset"], c["depth"]][c["seed"]] = r
     accuracy, rows = [], []
@@ -400,7 +408,47 @@ def analyse_real(p: dict) -> dict:
                     if tag != m and plain:
                         rows.append({"network": m, "strength": float(tag.rsplit(" ", 1)[1]), "dataset": d,
                                      "depth": depth, **compare(series(c, "test"), series(plain, "test"))})
-    return {"accuracy": accuracy, "gain": adjust(rows)}
+    return {"accuracy": accuracy, "gain": adjust(rows), "alone": _alone(p, by_sweep["tag_real_probe"]),
+            "noise": _noise(p, by_sweep["tag_real_noise"]), "noise_alone": _alone(p, by_sweep["tag_real_noise_probe"])}
+
+
+def _alone(p: dict, records) -> list[dict]:
+    """The probe on real graphs: per graph and gate, the gate against no gate at the best depth and after 64 steps."""
+    cells = defaultdict(dict)
+    for r in records:
+        cells[r["config"]["dataset"], r["config"]["tag"]][r["config"]["seed"]] = r
+    order = [v["name"] for v in p["real"]["probe"]["variant"]]
+    rows = []
+    for (d, tag), c in sorted(cells.items(), key=lambda t: (p["real"]["datasets"].index(t[0][0].split("+")[0]), t[0][0], order.index(t[0][1]))):
+        for what, a, b in (("best", lambda r: r["probe"]["gated"]["test"], lambda r: r["probe"]["plain"]["test"]),
+                           ("64 steps", lambda r: r["probe"]["test"][-1][-1], lambda r: r["probe"]["test"][0][-1])):
+            x, y = {s: a(r) for s, r in c.items()}, {s: b(r) for s, r in c.items()}
+            rows.append({"dataset": d, "gate": tag, "what": what, "with": 100 * mean_ci(list(x.values()))[0],
+                         "without": 100 * mean_ci(list(y.values()))[0], **compare(x, y),
+                         **{k: mean_ci([r["by_class"][k] for r in c.values()])[0]
+                            for k in ("homophily", "homophily_gated", "gate_same_class", "gate_cross_class", "gate_auc")}})
+    return adjust(rows)
+
+
+def _noise(p: dict, records) -> list[dict]:
+    """Trained networks on real graphs with random edges: the n-HDP gate against no gate and against the control."""
+    cells = defaultdict(dict)
+    for r in records:
+        cells[r["config"]["tag"], r["config"]["dataset"]][r["config"]["seed"]] = r
+    rows = []
+    for d in p["real"]["datasets"]:
+        for x in p["real"]["noise"]["shares"]:
+            for m in p["real"]["models"]:
+                c = {k: cells.get((f"{m}{suffix}", f"{d}+noise={x:g}")) for k, suffix in
+                     (("none", ""), ("gate", "+gate"), ("cosine", "+cosine"))}
+                if not all(c.values()):
+                    continue
+                for a, b in (("gate", "none"), ("cosine", "none"), ("gate", "cosine")):
+                    rows.append({"dataset": d, "share": x, "network": m, "pair": f"{a} - {b}",
+                                 "with": 100 * mean_ci([r["test"] for r in c[a].values()])[0],
+                                 "without": 100 * mean_ci([r["test"] for r in c[b].values()])[0],
+                                 **compare(series(c[a], "test"), series(c[b], "test"))})
+    return adjust(rows)
 
 
 # ----------------------------------------------------------------------------- writing
@@ -441,7 +489,8 @@ def tables(name: str, a: dict) -> dict[str, str]:
         return {"accuracy.csv": to_csv(grid), "gain.csv": to_csv(a["gain"]), "against.csv": to_csv(a["against"])}
     names = {"accuracy": "accuracy.csv", "gain": "gain.csv", "versus": "versus.csv", "gate": "gate.csv",
              "cost": "cost.csv", "against": "against.csv", "rows": "accuracy.csv", "drop_vs_halo": "drop_vs_halo.csv",
-             "groups": "by_depth.csv"}
+             "groups": "by_depth.csv", "control": "control.csv", "alone": "alone.csv", "noise": "noise.csv",
+             "noise_alone": "noise_alone.csv"}
     out = {names[k]: to_csv(v) for k, v in a.items() if k in names and v}
     if "smoothing" in a:
         out["loss.csv"], out["rescue.csv"] = to_csv(a["smoothing"]["loss"]), to_csv(a["smoothing"]["rescue"])

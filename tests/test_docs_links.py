@@ -6,7 +6,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCUMENTS = sorted({ROOT / "README.md", ROOT / "CHANGELOG.md", *(ROOT / "docs").glob("*.md"),
-                    *(ROOT / "examples").glob("*.md"), ROOT / "examples" / "output" / "demo.md",
+                    ROOT / "CONTRIBUTING.md", *(ROOT / "examples").glob("*.md"), ROOT / "examples" / "output" / "demo.md",
                     ROOT / "examples" / "bnp" / "README.md", ROOT / "results" / "README.md",
                     ROOT / "results" / "net_traffic" / "README.md", ROOT / "results" / "net_emulated" / "README.md",
                     ROOT / "artifacts" / "README.md", ROOT / "legacy" / "README.md"})
