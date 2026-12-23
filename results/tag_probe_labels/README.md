@@ -1,6 +1,6 @@
 # tag_probe_labels
 
-Sweep `configs/tag_probe_labels.toml`: 200 runs expected, 46 completed, 0 failed, 154 missing.
+Sweep `configs/tag_probe_labels.toml`: 200 runs expected, 61 completed, 0 failed, 139 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
@@ -12,11 +12,11 @@ Code commit(s) of the runs: c7a4e0a78fc653ae705f0b8ec15ecd647fa6e1ae
 
 | tag | 1 | 5 | 100 | 500 |
 |---|---|---|---|---|
-| HDP | 58.08 ± 10.94 (n=3) | 77.82 ± 13.24 (n=2) | 87.12 ± 2.04 (n=3) | 87.45 ± 10.53 (n=2) |
-| Louvain | 51.23 (n=1) | 80.24 ± 4.68 (n=3) | 82.07 ± 15.48 (n=2) | 83.60 ± 1.22 (n=3) |
-| n-HDP | 55.86 ± 34.00 (n=2) | 82.73 ± 24.77 (n=2) | 86.38 ± 0.26 (n=3) | 88.70 ± 6.64 (n=2) |
-| n-HDP from DP | 51.70 ± 116.05 (n=2) | 83.05 ± 43.21 (n=2) | 86.55 ± 12.07 (n=2) | 86.70 ± 0.65 (n=3) |
-| random | 45.98 ± 10.12 (n=3) | 73.59 ± 61.03 (n=2) | 85.10 ± 28.28 (n=2) | 84.45 ± 13.02 (n=2) |
+| HDP | 58.08 ± 10.94 (n=3) | 80.76 ± 12.88 (n=3) | 86.74 ± 1.61 (n=4) | 87.20 ± 2.32 (n=3) |
+| Louvain | 45.98 ± 66.71 (n=2) | 80.24 ± 4.68 (n=3) | 83.71 ± 7.68 (n=3) | 83.08 ± 1.77 (n=4) |
+| n-HDP | 55.58 ± 6.76 (n=3) | 82.73 ± 24.77 (n=2) | 86.66 ± 0.90 (n=4) | 87.77 ± 4.19 (n=3) |
+| n-HDP from DP | 58.05 ± 35.53 (n=3) | 83.51 ± 8.68 (n=3) | 86.55 ± 12.07 (n=2) | 87.04 ± 1.13 (n=4) |
+| random | 44.58 ± 6.92 (n=4) | 75.05 ± 13.48 (n=3) | 85.05 ± 5.53 (n=3) | 84.45 ± 13.02 (n=2) |
 
 ## probe.plain.test (accuracy in %: the same probe without a gate)
 
@@ -24,11 +24,11 @@ Code commit(s) of the runs: c7a4e0a78fc653ae705f0b8ec15ecd647fa6e1ae
 
 | tag | 1 | 5 | 100 | 500 |
 |---|---|---|---|---|
-| HDP | 43.59 ± 3.55 (n=3) | 71.48 ± 18.77 (n=2) | 83.27 ± 2.34 (n=3) | 83.56 ± 7.52 (n=2) |
-| Louvain | 45.97 (n=1) | 79.36 ± 5.25 (n=3) | 81.76 ± 12.46 (n=2) | 83.44 ± 1.12 (n=3) |
-| n-HDP | 43.07 ± 21.45 (n=2) | 73.79 ± 48.11 (n=2) | 82.71 ± 1.10 (n=3) | 85.00 ± 13.93 (n=2) |
-| n-HDP from DP | 40.67 ± 16.87 (n=2) | 74.87 ± 86.74 (n=2) | 82.12 ± 16.99 (n=2) | 83.05 ± 0.29 (n=3) |
-| random | 42.65 ± 11.77 (n=3) | 74.40 ± 55.79 (n=2) | 84.42 ± 27.64 (n=2) | 82.37 ± 13.50 (n=2) |
+| HDP | 43.59 ± 3.55 (n=3) | 74.89 ± 15.10 (n=3) | 82.64 ± 2.33 (n=4) | 83.37 ± 1.68 (n=3) |
+| Louvain | 41.60 ± 55.58 (n=2) | 79.36 ± 5.25 (n=3) | 83.37 ± 7.35 (n=3) | 82.91 ± 1.80 (n=4) |
+| n-HDP | 42.71 ± 4.47 (n=3) | 73.79 ± 48.11 (n=2) | 82.89 ± 0.83 (n=4) | 84.32 ± 3.99 (n=3) |
+| n-HDP from DP | 42.44 ± 8.29 (n=3) | 76.18 ± 17.87 (n=3) | 82.12 ± 16.99 (n=2) | 83.14 ± 0.34 (n=4) |
+| random | 41.94 ± 6.57 (n=4) | 75.59 ± 12.05 (n=3) | 84.37 ± 5.41 (n=3) | 82.37 ± 13.50 (n=2) |
 
 ## Missing runs
 
@@ -44,7 +44,6 @@ Not attempted, or stopped by the job's deadline.
 | d04e5f67e0b1 | tag | probe | HDP | 2 | 1 |
 | 2b2aa4dae31b | tag | probe | n-HDP from DP | 2 | 1 |
 | 56b260caa764 | tag | probe | Louvain | 2 | 1 |
-| d187a92160ef | tag | probe | random | 2 | 1 |
 | 2d1759a94b87 | tag | probe | n-HDP from DP | 2 | 2 |
 | 241ce89ad3ed | tag | probe | Louvain | 2 | 2 |
 | c92d0439b2e9 | tag | probe | n-HDP | 2 | 3 |
@@ -54,7 +53,6 @@ Not attempted, or stopped by the job's deadline.
 | 72eaddf6c022 | tag | probe | random | 2 | 3 |
 | c19a170feb54 | tag | probe | n-HDP | 2 | 4 |
 | 4fef4aa7d737 | tag | probe | HDP | 2 | 4 |
-| f96943cdaba9 | tag | probe | n-HDP from DP | 2 | 4 |
 | dbc318b3cedc | tag | probe | n-HDP | 2 | 5 |
 | 411a208ea398 | tag | probe | HDP | 2 | 5 |
 | 208678fedf16 | tag | probe | Louvain | 2 | 5 |
@@ -64,7 +62,6 @@ Not attempted, or stopped by the job's deadline.
 | 339a8b2d28da | tag | probe | n-HDP from DP | 2 | 6 |
 | 730bd39ef1c6 | tag | probe | Louvain | 2 | 6 |
 | f5292caac6a5 | tag | probe | random | 2 | 6 |
-| 85e4231ba2ae | tag | probe | n-HDP | 2 | 7 |
 | 0a6b90bb38ee | tag | probe | Louvain | 2 | 7 |
 | 7c890de31f5d | tag | probe | random | 2 | 7 |
 | aa76e12f4188 | tag | probe | HDP | 2 | 8 |
@@ -74,7 +71,6 @@ Not attempted, or stopped by the job's deadline.
 | a625bc667462 | tag | probe | n-HDP | 2 | 9 |
 | 77b47050c7e4 | tag | probe | HDP | 2 | 9 |
 | 8d662b074aec | tag | probe | n-HDP from DP | 2 | 9 |
-| 75fc54c34a4c | tag | probe | Louvain | 2 | 9 |
 | 9a3d597a868f | tag | probe | HDP | 2 | 0 |
 | 785dccb4a6b5 | tag | probe | n-HDP from DP | 2 | 0 |
 | a4cb8e085fed | tag | probe | random | 2 | 0 |
@@ -84,7 +80,6 @@ Not attempted, or stopped by the job's deadline.
 | f26b48c43af9 | tag | probe | Louvain | 2 | 1 |
 | 433479444ecd | tag | probe | random | 2 | 1 |
 | 560f8a6bf480 | tag | probe | n-HDP | 2 | 2 |
-| 5a320c4f7390 | tag | probe | HDP | 2 | 2 |
 | 0d99123a510d | tag | probe | random | 2 | 2 |
 | 068f996cda09 | tag | probe | n-HDP | 2 | 3 |
 | 375691a0b7c0 | tag | probe | n-HDP from DP | 2 | 3 |
@@ -94,7 +89,6 @@ Not attempted, or stopped by the job's deadline.
 | 8ad68079a0b4 | tag | probe | HDP | 2 | 4 |
 | 59a9c542eb6f | tag | probe | n-HDP from DP | 2 | 4 |
 | 02f78166ff49 | tag | probe | Louvain | 2 | 4 |
-| f7f288d2ef62 | tag | probe | random | 2 | 4 |
 | cad723eb3dc3 | tag | probe | n-HDP from DP | 2 | 5 |
 | e97b7679f446 | tag | probe | Louvain | 2 | 5 |
 | 0ad65293cd6d | tag | probe | n-HDP | 2 | 6 |
@@ -104,7 +98,6 @@ Not attempted, or stopped by the job's deadline.
 | 75a654c40c29 | tag | probe | random | 2 | 6 |
 | 7da7e95c6786 | tag | probe | n-HDP | 2 | 7 |
 | faff921ef1e2 | tag | probe | HDP | 2 | 7 |
-| 12b6cf2552a2 | tag | probe | n-HDP from DP | 2 | 7 |
 | 1cdd3867a93e | tag | probe | n-HDP | 2 | 8 |
 | ca1a261ec029 | tag | probe | HDP | 2 | 8 |
 | c1ed3767b815 | tag | probe | Louvain | 2 | 8 |
@@ -114,7 +107,6 @@ Not attempted, or stopped by the job's deadline.
 | ed6e1f1361c1 | tag | probe | n-HDP from DP | 2 | 9 |
 | 3907b607b3c2 | tag | probe | Louvain | 2 | 9 |
 | f603e8900ce3 | tag | probe | random | 2 | 9 |
-| 88ea6b3395c7 | tag | probe | n-HDP | 2 | 0 |
 | b3214300d902 | tag | probe | Louvain | 2 | 0 |
 | 225987e3bd92 | tag | probe | random | 2 | 0 |
 | 638ca8b8be95 | tag | probe | HDP | 2 | 1 |
@@ -124,7 +116,6 @@ Not attempted, or stopped by the job's deadline.
 | 77cab35dc372 | tag | probe | n-HDP | 2 | 2 |
 | 0a4c88145ebf | tag | probe | HDP | 2 | 2 |
 | 6b5dae437fa8 | tag | probe | n-HDP from DP | 2 | 2 |
-| 7bd304b3157a | tag | probe | Louvain | 2 | 2 |
 | 28cc4bc6005e | tag | probe | HDP | 2 | 3 |
 | f712290aa9d9 | tag | probe | n-HDP from DP | 2 | 3 |
 | 6f941c10efa8 | tag | probe | random | 2 | 3 |
@@ -134,7 +125,6 @@ Not attempted, or stopped by the job's deadline.
 | 7213d6c60b7f | tag | probe | Louvain | 2 | 4 |
 | 5a03b135330d | tag | probe | random | 2 | 4 |
 | 89023990ae63 | tag | probe | n-HDP | 2 | 5 |
-| 28fddd087df2 | tag | probe | HDP | 2 | 5 |
 | 459245fc2854 | tag | probe | random | 2 | 5 |
 | 0031b9a2d3c2 | tag | probe | n-HDP | 2 | 6 |
 | 903cc332559e | tag | probe | n-HDP from DP | 2 | 6 |
@@ -144,7 +134,6 @@ Not attempted, or stopped by the job's deadline.
 | 87227c49ad18 | tag | probe | HDP | 2 | 7 |
 | dec66fba08b5 | tag | probe | n-HDP from DP | 2 | 7 |
 | cd6232f631a5 | tag | probe | Louvain | 2 | 7 |
-| 5969dc057fac | tag | probe | random | 2 | 7 |
 | 08909c2ca828 | tag | probe | n-HDP from DP | 2 | 8 |
 | d4a99ddfe383 | tag | probe | Louvain | 2 | 8 |
 | 5a6125c5f239 | tag | probe | n-HDP | 2 | 9 |
@@ -154,7 +143,6 @@ Not attempted, or stopped by the job's deadline.
 | 2e294c4e8657 | tag | probe | random | 2 | 9 |
 | 006706487136 | tag | probe | n-HDP | 2 | 0 |
 | 60e1468932fe | tag | probe | HDP | 2 | 0 |
-| 6215a61ba85f | tag | probe | n-HDP from DP | 2 | 0 |
 | 5b6e31772fb4 | tag | probe | n-HDP | 2 | 1 |
 | 2ca4b35049b3 | tag | probe | HDP | 2 | 1 |
 | 1bcb7b109448 | tag | probe | Louvain | 2 | 1 |
@@ -164,7 +152,6 @@ Not attempted, or stopped by the job's deadline.
 | f8e5598a60ab | tag | probe | n-HDP from DP | 2 | 2 |
 | 4f5788892a41 | tag | probe | Louvain | 2 | 2 |
 | d0f8223d9412 | tag | probe | random | 2 | 2 |
-| d54456b67734 | tag | probe | n-HDP | 2 | 3 |
 | 1c3d10be86c2 | tag | probe | Louvain | 2 | 3 |
 | 5c0744edc2a1 | tag | probe | random | 2 | 3 |
 | 859a75e194c2 | tag | probe | HDP | 2 | 4 |
@@ -174,7 +161,6 @@ Not attempted, or stopped by the job's deadline.
 | ed4f994b1ea5 | tag | probe | n-HDP | 2 | 5 |
 | 86f410194b2d | tag | probe | HDP | 2 | 5 |
 | fa82bb5853e9 | tag | probe | n-HDP from DP | 2 | 5 |
-| e681a4ef70f1 | tag | probe | Louvain | 2 | 5 |
 | 2e140f05268c | tag | probe | HDP | 2 | 6 |
 | e08f521911f0 | tag | probe | n-HDP from DP | 2 | 6 |
 | 9d06c9df9c12 | tag | probe | random | 2 | 6 |
@@ -184,7 +170,6 @@ Not attempted, or stopped by the job's deadline.
 | 90c7d5ada083 | tag | probe | Louvain | 2 | 7 |
 | fb1716f5470b | tag | probe | random | 2 | 7 |
 | 8f6f47753672 | tag | probe | n-HDP | 2 | 8 |
-| 0dec83cb4d4b | tag | probe | HDP | 2 | 8 |
 | 51b010de8f52 | tag | probe | random | 2 | 8 |
 | e481ab2ab304 | tag | probe | n-HDP | 2 | 9 |
 | b055b2ab8cb1 | tag | probe | n-HDP from DP | 2 | 9 |
