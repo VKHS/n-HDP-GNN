@@ -1,6 +1,6 @@
 # tag_probe
 
-Sweep `configs/tag_probe.toml`: 1050 runs expected, 64 completed, 0 failed, 986 missing.
+Sweep `configs/tag_probe.toml`: 1050 runs expected, 80 completed, 0 failed, 970 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
@@ -12,11 +12,11 @@ Code commit(s) of the runs: c7a4e0a78fc653ae705f0b8ec15ecd647fa6e1ae
 
 | tag | tag | tag+a0=1 | tag+a0=3 | tag+a0=10 | tag+community_size=10 | tag+community_size=30 | tag+community_size=300 | tag+community_size=1000 | tag+noise=0 | tag+noise=0.2 | tag+noise=0.6 | tag+noise=0.8 | tag+topics_per_class=1 | tag+topics_per_class=2 | tag+topics_per_class=8 | tag+topics_per_class=16 | tag+words=10 | tag+words=25 | tag+words=100 | tag+words=200 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| HDP | 84.78 (n=1) | 81.86 (n=1) |  |  | 88.23 (n=1) |  | 78.45 (n=1) | 64.38 (n=1) |  | 84.77 ± 2.18 (n=2) | 69.41 (n=1) |  | 92.68 (n=1) |  | 80.65 (n=1) |  | 68.22 ± 1.42 (n=2) | 77.15 (n=1) |  |  |
-| Louvain | 82.23 (n=1) | 74.05 (n=1) |  |  | 85.30 (n=1) |  | 71.23 (n=1) |  |  | 80.14 (n=1) |  | 43.09 ± 17.20 (n=2) |  | 85.37 ± 9.32 (n=2) | 73.61 (n=1) |  | 69.13 (n=1) |  | 84.15 (n=1) | 84.58 (n=1) |
-| n-HDP |  |  |  | 66.65 ± 1.11 (n=2) |  | 88.98 ± 6.05 (n=2) | 77.95 (n=1) |  | 88.32 ± 8.22 (n=2) | 84.32 (n=1) |  | 58.10 (n=1) |  | 90.52 (n=1) |  |  | 68.46 (n=1) |  |  | 95.20 (n=1) |
-| n-HDP from DP |  |  |  | 67.81 (n=1) |  | 89.35 (n=1) |  |  | 89.02 (n=1) |  | 70.11 ± 16.26 (n=2) | 65.23 (n=1) | 91.96 ± 4.60 (n=2) | 89.80 (n=1) |  |  |  | 75.26 ± 24.98 (n=2) | 92.30 (n=1) |  |
-| random | 83.64 ± 16.62 (n=2) | 73.69 ± 16.91 (n=2) | 65.16 (n=1) |  | 84.91 ± 2.97 (n=2) | 85.71 (n=1) |  |  | 82.84 (n=1) |  | 63.23 (n=1) |  | 89.45 (n=1) |  | 73.16 (n=1) | 65.00 (n=1) |  | 76.42 (n=1) |  |  |
+| HDP | 84.78 (n=1) | 81.86 (n=1) |  |  | 88.23 (n=1) |  | 78.45 (n=1) | 64.38 (n=1) |  | 84.77 ± 2.18 (n=2) | 69.41 (n=1) | 63.81 (n=1) | 92.68 (n=1) | 88.53 (n=1) | 80.65 (n=1) |  | 68.22 ± 1.42 (n=2) | 77.15 (n=1) |  | 95.60 (n=1) |
+| Louvain | 82.23 (n=1) | 74.05 (n=1) |  | 50.42 (n=1) | 85.30 (n=1) | 86.38 (n=1) | 71.23 (n=1) |  | 79.91 (n=1) | 80.14 (n=1) |  | 43.09 ± 17.20 (n=2) |  | 85.37 ± 9.32 (n=2) | 73.61 (n=1) |  | 69.13 (n=1) |  | 84.15 (n=1) | 84.58 (n=1) |
+| n-HDP |  |  |  | 66.65 ± 1.11 (n=2) |  | 88.98 ± 6.05 (n=2) | 77.95 (n=1) |  | 88.32 ± 8.22 (n=2) | 84.32 (n=1) | 68.17 (n=1) | 58.10 (n=1) | 91.53 (n=1) | 90.52 (n=1) |  |  | 68.46 (n=1) | 74.22 (n=1) |  | 95.20 (n=1) |
+| n-HDP from DP | 87.95 (n=1) | 80.26 (n=1) |  | 67.81 (n=1) | 89.13 (n=1) | 89.35 (n=1) |  |  | 89.02 (n=1) |  | 70.11 ± 16.26 (n=2) | 65.23 (n=1) | 91.96 ± 4.60 (n=2) | 89.80 (n=1) |  | 70.70 (n=1) |  | 75.26 ± 24.98 (n=2) | 92.30 (n=1) |  |
+| random | 83.64 ± 16.62 (n=2) | 73.69 ± 16.91 (n=2) | 65.16 (n=1) |  | 84.91 ± 2.97 (n=2) | 85.71 (n=1) |  | 52.09 (n=1) | 82.84 (n=1) | 74.92 (n=1) | 63.23 (n=1) |  | 89.45 (n=1) |  | 73.16 (n=1) | 65.00 (n=1) | 75.44 (n=1) | 76.42 (n=1) |  |  |
 
 ## probe.plain.test (accuracy in %: the same probe without a gate)
 
@@ -24,11 +24,11 @@ Code commit(s) of the runs: c7a4e0a78fc653ae705f0b8ec15ecd647fa6e1ae
 
 | tag | tag | tag+a0=1 | tag+a0=3 | tag+a0=10 | tag+community_size=10 | tag+community_size=30 | tag+community_size=300 | tag+community_size=1000 | tag+noise=0 | tag+noise=0.2 | tag+noise=0.6 | tag+noise=0.8 | tag+topics_per_class=1 | tag+topics_per_class=2 | tag+topics_per_class=8 | tag+topics_per_class=16 | tag+words=10 | tag+words=25 | tag+words=100 | tag+words=200 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| HDP | 80.95 (n=1) | 74.12 (n=1) |  |  | 84.00 (n=1) |  | 70.53 (n=1) | 47.55 (n=1) |  | 79.43 ± 1.05 (n=2) | 56.99 (n=1) |  | 88.83 (n=1) |  | 76.25 (n=1) |  | 67.85 ± 1.12 (n=2) | 76.00 (n=1) |  |  |
-| Louvain | 82.18 (n=1) | 74.22 (n=1) |  |  | 84.42 (n=1) |  | 70.53 (n=1) |  |  | 79.51 (n=1) |  | 42.89 ± 2.90 (n=2) |  | 85.23 ± 10.75 (n=2) | 72.74 (n=1) |  | 67.93 (n=1) |  | 84.55 (n=1) | 84.85 (n=1) |
-| n-HDP |  |  |  | 48.94 ± 12.63 (n=2) |  | 85.36 ± 2.41 (n=2) | 70.53 (n=1) |  | 85.08 ± 10.91 (n=2) | 79.51 (n=1) |  | 43.05 (n=1) |  | 85.75 (n=1) |  |  | 67.93 (n=1) |  |  | 84.25 (n=1) |
-| n-HDP from DP |  |  |  | 47.95 (n=1) |  | 85.17 (n=1) |  |  | 85.94 (n=1) |  | 58.46 ± 18.77 (n=2) | 43.12 (n=1) | 87.78 ± 13.34 (n=2) | 86.08 (n=1) |  |  |  | 74.60 ± 17.83 (n=2) | 84.55 (n=1) |  |
-| random | 83.36 ± 15.04 (n=2) | 72.71 ± 19.29 (n=2) | 60.56 (n=1) |  | 84.20 ± 2.81 (n=2) | 85.81 (n=1) |  |  | 82.99 (n=1) |  | 56.99 (n=1) |  | 88.83 (n=1) |  | 72.74 (n=1) | 64.30 (n=1) |  | 76.00 (n=1) |  |  |
+| HDP | 80.95 (n=1) | 74.12 (n=1) |  |  | 84.00 (n=1) |  | 70.53 (n=1) | 47.55 (n=1) |  | 79.43 ± 1.05 (n=2) | 56.99 (n=1) | 42.66 (n=1) | 88.83 (n=1) | 84.38 (n=1) | 76.25 (n=1) |  | 67.85 ± 1.12 (n=2) | 76.00 (n=1) |  | 84.85 (n=1) |
+| Louvain | 82.18 (n=1) | 74.22 (n=1) |  | 50.68 (n=1) | 84.42 (n=1) | 85.65 (n=1) | 70.53 (n=1) |  | 79.91 (n=1) | 79.51 (n=1) |  | 42.89 ± 2.90 (n=2) |  | 85.23 ± 10.75 (n=2) | 72.74 (n=1) |  | 67.93 (n=1) |  | 84.55 (n=1) | 84.85 (n=1) |
+| n-HDP |  |  |  | 48.94 ± 12.63 (n=2) |  | 85.36 ± 2.41 (n=2) | 70.53 (n=1) |  | 85.08 ± 10.91 (n=2) | 79.51 (n=1) | 59.94 (n=1) | 43.05 (n=1) | 86.73 (n=1) | 85.75 (n=1) |  |  | 67.93 (n=1) | 73.19 (n=1) |  | 84.25 (n=1) |
+| n-HDP from DP | 84.55 (n=1) | 71.19 (n=1) |  | 47.95 (n=1) | 83.98 (n=1) | 85.17 (n=1) |  |  | 85.94 (n=1) |  | 58.46 ± 18.77 (n=2) | 43.12 (n=1) | 87.78 ± 13.34 (n=2) | 86.08 (n=1) |  | 64.30 (n=1) |  | 74.60 ± 17.83 (n=2) | 84.55 (n=1) |  |
+| random | 83.36 ± 15.04 (n=2) | 72.71 ± 19.29 (n=2) | 60.56 (n=1) |  | 84.20 ± 2.81 (n=2) | 85.81 (n=1) |  | 45.11 (n=1) | 82.99 (n=1) | 76.92 (n=1) | 56.99 (n=1) |  | 88.83 (n=1) |  | 72.74 (n=1) | 64.30 (n=1) | 76.29 (n=1) | 76.00 (n=1) |  |  |
 
 ## planted.gate_auc (chance that an edge inside a class has a larger gate than an edge between classes)
 
@@ -36,11 +36,11 @@ Code commit(s) of the runs: c7a4e0a78fc653ae705f0b8ec15ecd647fa6e1ae
 
 | tag | tag | tag+a0=1 | tag+a0=3 | tag+a0=10 | tag+community_size=10 | tag+community_size=30 | tag+community_size=300 | tag+community_size=1000 | tag+noise=0 | tag+noise=0.2 | tag+noise=0.6 | tag+noise=0.8 | tag+topics_per_class=1 | tag+topics_per_class=2 | tag+topics_per_class=8 | tag+topics_per_class=16 | tag+words=10 | tag+words=25 | tag+words=100 | tag+words=200 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| HDP | 0.84 (n=1) | 0.82 (n=1) |  |  | 0.85 (n=1) |  | 0.81 (n=1) | 0.74 (n=1) |  | 0.84 ± 0.05 (n=2) | 0.76 (n=1) |  | 0.89 (n=1) |  | 0.80 (n=1) |  | 0.52 ± 0.03 (n=2) | 0.69 (n=1) |  |  |
-| Louvain | 0.60 (n=1) | 0.57 (n=1) |  |  | 0.64 (n=1) |  | 0.58 (n=1) |  |  | 0.66 (n=1) |  | 0.51 ± 0.01 (n=2) |  | 0.60 ± 0.05 (n=2) | 0.57 (n=1) |  | 0.59 (n=1) |  | 0.60 (n=1) | 0.59 (n=1) |
-| n-HDP |  |  |  | 0.75 ± 0.24 (n=2) |  | 0.88 ± 0.02 (n=2) | 0.79 (n=1) |  | 0.84 ± 0.07 (n=2) | 0.85 (n=1) |  | 0.63 (n=1) |  | 0.88 (n=1) |  |  | 0.54 (n=1) |  |  | 0.93 (n=1) |
-| n-HDP from DP |  |  |  | 0.76 (n=1) |  | 0.88 (n=1) |  |  | 0.86 (n=1) |  | 0.76 ± 0.14 (n=2) | 0.74 (n=1) | 0.88 ± 0.01 (n=2) | 0.87 (n=1) |  |  |  | 0.61 ± 0.33 (n=2) | 0.91 (n=1) |  |
-| random | 0.50 ± 0.00 (n=2) | 0.50 ± 0.00 (n=2) | 0.50 (n=1) |  | 0.50 ± 0.00 (n=2) | 0.50 (n=1) |  |  | 0.50 (n=1) |  | 0.50 (n=1) |  | 0.50 (n=1) |  | 0.50 (n=1) | 0.50 (n=1) |  | 0.50 (n=1) |  |  |
+| HDP | 0.84 (n=1) | 0.82 (n=1) |  |  | 0.85 (n=1) |  | 0.81 (n=1) | 0.74 (n=1) |  | 0.84 ± 0.05 (n=2) | 0.76 (n=1) | 0.73 (n=1) | 0.89 (n=1) | 0.87 (n=1) | 0.80 (n=1) |  | 0.52 ± 0.03 (n=2) | 0.69 (n=1) |  | 0.94 (n=1) |
+| Louvain | 0.60 (n=1) | 0.57 (n=1) |  | 0.54 (n=1) | 0.64 (n=1) | 0.63 (n=1) | 0.58 (n=1) |  | 0.50 (n=1) | 0.66 (n=1) |  | 0.51 ± 0.01 (n=2) |  | 0.60 ± 0.05 (n=2) | 0.57 (n=1) |  | 0.59 (n=1) |  | 0.60 (n=1) | 0.59 (n=1) |
+| n-HDP |  |  |  | 0.75 ± 0.24 (n=2) |  | 0.88 ± 0.02 (n=2) | 0.79 (n=1) |  | 0.84 ± 0.07 (n=2) | 0.85 (n=1) | 0.68 (n=1) | 0.63 (n=1) | 0.87 (n=1) | 0.88 (n=1) |  |  | 0.54 (n=1) | 0.65 (n=1) |  | 0.93 (n=1) |
+| n-HDP from DP | 0.86 (n=1) | 0.83 (n=1) |  | 0.76 (n=1) | 0.88 (n=1) | 0.88 (n=1) |  |  | 0.86 (n=1) |  | 0.76 ± 0.14 (n=2) | 0.74 (n=1) | 0.88 ± 0.01 (n=2) | 0.87 (n=1) |  | 0.76 (n=1) |  | 0.61 ± 0.33 (n=2) | 0.91 (n=1) |  |
+| random | 0.50 ± 0.00 (n=2) | 0.50 ± 0.00 (n=2) | 0.50 (n=1) |  | 0.50 ± 0.00 (n=2) | 0.50 (n=1) |  | 0.50 (n=1) | 0.50 (n=1) | 0.50 (n=1) | 0.50 (n=1) |  | 0.50 (n=1) |  | 0.50 (n=1) | 0.50 (n=1) | 0.50 (n=1) | 0.50 (n=1) |  |  |
 
 ## planted.homophily_gated (share of the gated edge weight that stays inside a class)
 
@@ -48,11 +48,11 @@ Code commit(s) of the runs: c7a4e0a78fc653ae705f0b8ec15ecd647fa6e1ae
 
 | tag | tag | tag+a0=1 | tag+a0=3 | tag+a0=10 | tag+community_size=10 | tag+community_size=30 | tag+community_size=300 | tag+community_size=1000 | tag+noise=0 | tag+noise=0.2 | tag+noise=0.6 | tag+noise=0.8 | tag+topics_per_class=1 | tag+topics_per_class=2 | tag+topics_per_class=8 | tag+topics_per_class=16 | tag+words=10 | tag+words=25 | tag+words=100 | tag+words=200 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| HDP | 0.94 (n=1) | 0.90 (n=1) |  |  | 0.96 (n=1) |  | 0.86 (n=1) | 0.62 (n=1) |  | 0.93 ± 0.06 (n=2) | 0.80 (n=1) |  | 0.97 (n=1) |  | 0.88 (n=1) |  | 0.63 ± 0.13 (n=2) | 0.84 (n=1) |  |  |
-| Louvain | 0.67 (n=1) | 0.55 (n=1) |  |  | 0.66 (n=1) |  | 0.52 (n=1) |  |  | 0.66 (n=1) |  | 0.22 ± 0.04 (n=2) |  | 0.67 ± 0.22 (n=2) | 0.53 (n=1) |  | 0.63 (n=1) |  | 0.66 (n=1) | 0.64 (n=1) |
-| n-HDP |  |  |  | 0.56 ± 0.25 (n=2) |  | 0.93 ± 0.01 (n=2) | 0.79 (n=1) |  | 0.92 ± 0.12 (n=2) | 0.91 (n=1) |  | 0.41 (n=1) |  | 0.94 (n=1) |  |  | 0.64 (n=1) |  |  | 0.98 (n=1) |
-| n-HDP from DP |  |  |  | 0.55 (n=1) |  | 0.93 (n=1) |  |  | 0.94 (n=1) |  | 0.64 ± 0.20 (n=2) | 0.49 (n=1) | 0.94 ± 0.04 (n=2) | 0.93 (n=1) |  |  |  | 0.70 ± 0.41 (n=2) | 0.96 (n=1) |  |
-| random | 0.61 ± 0.06 (n=2) | 0.49 ± 0.15 (n=2) | 0.38 (n=1) |  | 0.57 ± 0.05 (n=2) | 0.62 (n=1) |  |  | 0.63 (n=1) |  | 0.34 (n=1) |  | 0.66 (n=1) |  | 0.47 (n=1) | 0.41 (n=1) |  | 0.59 (n=1) |  |  |
+| HDP | 0.94 (n=1) | 0.90 (n=1) |  |  | 0.96 (n=1) |  | 0.86 (n=1) | 0.62 (n=1) |  | 0.93 ± 0.06 (n=2) | 0.80 (n=1) | 0.63 (n=1) | 0.97 (n=1) | 0.95 (n=1) | 0.88 (n=1) |  | 0.63 ± 0.13 (n=2) | 0.84 (n=1) |  | 0.99 (n=1) |
+| Louvain | 0.67 (n=1) | 0.55 (n=1) |  | 0.28 (n=1) | 0.66 (n=1) | 0.71 (n=1) | 0.52 (n=1) |  | 0.62 (n=1) | 0.66 (n=1) |  | 0.22 ± 0.04 (n=2) |  | 0.67 ± 0.22 (n=2) | 0.53 (n=1) |  | 0.63 (n=1) |  | 0.66 (n=1) | 0.64 (n=1) |
+| n-HDP |  |  |  | 0.56 ± 0.25 (n=2) |  | 0.93 ± 0.01 (n=2) | 0.79 (n=1) |  | 0.92 ± 0.12 (n=2) | 0.91 (n=1) | 0.62 (n=1) | 0.41 (n=1) | 0.92 (n=1) | 0.94 (n=1) |  |  | 0.64 (n=1) | 0.72 (n=1) |  | 0.98 (n=1) |
+| n-HDP from DP | 0.92 (n=1) | 0.84 (n=1) |  | 0.55 (n=1) | 0.92 (n=1) | 0.93 (n=1) |  |  | 0.94 (n=1) |  | 0.64 ± 0.20 (n=2) | 0.49 (n=1) | 0.94 ± 0.04 (n=2) | 0.93 (n=1) |  | 0.70 (n=1) |  | 0.70 ± 0.41 (n=2) | 0.96 (n=1) |  |
+| random | 0.61 ± 0.06 (n=2) | 0.49 ± 0.15 (n=2) | 0.38 (n=1) |  | 0.57 ± 0.05 (n=2) | 0.62 (n=1) |  | 0.23 (n=1) | 0.63 (n=1) | 0.52 (n=1) | 0.34 (n=1) |  | 0.66 (n=1) |  | 0.47 (n=1) | 0.41 (n=1) | 0.63 (n=1) | 0.59 (n=1) |  |  |
 
 ## planted.gate_same_class (mean gate of the edges inside a class)
 
@@ -60,11 +60,11 @@ Code commit(s) of the runs: c7a4e0a78fc653ae705f0b8ec15ecd647fa6e1ae
 
 | tag | tag | tag+a0=1 | tag+a0=3 | tag+a0=10 | tag+community_size=10 | tag+community_size=30 | tag+community_size=300 | tag+community_size=1000 | tag+noise=0 | tag+noise=0.2 | tag+noise=0.6 | tag+noise=0.8 | tag+topics_per_class=1 | tag+topics_per_class=2 | tag+topics_per_class=8 | tag+topics_per_class=16 | tag+words=10 | tag+words=25 | tag+words=100 | tag+words=200 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| HDP | 0.35 (n=1) | 0.35 (n=1) |  |  | 0.42 (n=1) |  | 0.31 (n=1) | 0.25 (n=1) |  | 0.34 ± 0.12 (n=2) | 0.24 (n=1) |  | 0.31 (n=1) |  | 0.28 (n=1) |  | 0.07 ± 0.01 (n=2) | 0.16 (n=1) |  |  |
-| Louvain | 0.97 (n=1) | 0.97 (n=1) |  |  | 0.97 (n=1) |  | 0.97 (n=1) |  |  | 0.93 (n=1) |  | 0.44 ± 0.39 (n=2) |  | 0.97 ± 0.00 (n=2) | 0.97 (n=1) |  | 0.97 (n=1) |  | 0.97 (n=1) | 0.97 (n=1) |
-| n-HDP |  |  |  | 0.37 ± 0.25 (n=2) |  | 0.54 ± 0.11 (n=2) | 0.39 (n=1) |  | 0.46 ± 0.07 (n=2) | 0.46 (n=1) |  | 0.26 (n=1) |  | 0.44 (n=1) |  |  | 0.15 (n=1) |  |  | 0.55 (n=1) |
-| n-HDP from DP |  |  |  | 0.41 (n=1) |  | 0.46 (n=1) |  |  | 0.50 (n=1) |  | 0.40 ± 0.16 (n=2) | 0.37 (n=1) | 0.42 ± 0.02 (n=2) | 0.46 (n=1) |  |  |  | 0.23 ± 0.03 (n=2) | 0.56 (n=1) |  |
-| random | 0.05 ± 0.01 (n=2) | 0.05 ± 0.00 (n=2) | 0.05 (n=1) |  | 0.01 ± 0.00 (n=2) | 0.01 (n=1) |  |  | 0.05 (n=1) |  | 0.05 (n=1) |  | 0.05 (n=1) |  | 0.05 (n=1) | 0.05 (n=1) |  | 0.05 (n=1) |  |  |
+| HDP | 0.35 (n=1) | 0.35 (n=1) |  |  | 0.42 (n=1) |  | 0.31 (n=1) | 0.25 (n=1) |  | 0.34 ± 0.12 (n=2) | 0.24 (n=1) | 0.21 (n=1) | 0.31 (n=1) | 0.35 (n=1) | 0.28 (n=1) |  | 0.07 ± 0.01 (n=2) | 0.16 (n=1) |  | 0.49 (n=1) |
+| Louvain | 0.97 (n=1) | 0.97 (n=1) |  | 0.95 (n=1) | 0.97 (n=1) | 0.97 (n=1) | 0.97 (n=1) |  | 1.00 (n=1) | 0.93 (n=1) |  | 0.44 ± 0.39 (n=2) |  | 0.97 ± 0.00 (n=2) | 0.97 (n=1) |  | 0.97 (n=1) |  | 0.97 (n=1) | 0.97 (n=1) |
+| n-HDP |  |  |  | 0.37 ± 0.25 (n=2) |  | 0.54 ± 0.11 (n=2) | 0.39 (n=1) |  | 0.46 ± 0.07 (n=2) | 0.46 (n=1) | 0.33 (n=1) | 0.26 (n=1) | 0.43 (n=1) | 0.44 (n=1) |  |  | 0.15 (n=1) | 0.27 (n=1) |  | 0.55 (n=1) |
+| n-HDP from DP | 0.47 (n=1) | 0.43 (n=1) |  | 0.41 (n=1) | 0.55 (n=1) | 0.46 (n=1) |  |  | 0.50 (n=1) |  | 0.40 ± 0.16 (n=2) | 0.37 (n=1) | 0.42 ± 0.02 (n=2) | 0.46 (n=1) |  | 0.35 (n=1) |  | 0.23 ± 0.03 (n=2) | 0.56 (n=1) |  |
+| random | 0.05 ± 0.01 (n=2) | 0.05 ± 0.00 (n=2) | 0.05 (n=1) |  | 0.01 ± 0.00 (n=2) | 0.01 (n=1) |  | 0.15 (n=1) | 0.05 (n=1) | 0.05 (n=1) | 0.05 (n=1) |  | 0.05 (n=1) |  | 0.05 (n=1) | 0.05 (n=1) | 0.05 (n=1) | 0.05 (n=1) |  |  |
 
 ## planted.gate_cross_class (mean gate of the edges between classes)
 
@@ -72,11 +72,11 @@ Code commit(s) of the runs: c7a4e0a78fc653ae705f0b8ec15ecd647fa6e1ae
 
 | tag | tag | tag+a0=1 | tag+a0=3 | tag+a0=10 | tag+community_size=10 | tag+community_size=30 | tag+community_size=300 | tag+community_size=1000 | tag+noise=0 | tag+noise=0.2 | tag+noise=0.6 | tag+noise=0.8 | tag+topics_per_class=1 | tag+topics_per_class=2 | tag+topics_per_class=8 | tag+topics_per_class=16 | tag+words=10 | tag+words=25 | tag+words=100 | tag+words=200 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| HDP | 0.03 (n=1) | 0.04 (n=1) |  |  | 0.03 (n=1) |  | 0.04 (n=1) | 0.05 (n=1) |  | 0.03 ± 0.01 (n=2) | 0.03 (n=1) |  | 0.02 (n=1) |  | 0.05 (n=1) |  | 0.06 ± 0.00 (n=2) | 0.05 (n=1) |  |  |
-| Louvain | 0.77 (n=1) | 0.82 (n=1) |  |  | 0.68 (n=1) |  | 0.80 (n=1) |  |  | 0.61 (n=1) |  | 0.43 ± 0.37 (n=2) |  | 0.77 ± 0.10 (n=2) | 0.82 (n=1) |  | 0.79 (n=1) |  | 0.78 (n=1) | 0.79 (n=1) |
-| n-HDP |  |  |  | 0.10 ± 0.06 (n=2) |  | 0.07 ± 0.00 (n=2) | 0.10 (n=1) |  | 0.08 ± 0.07 (n=2) | 0.06 (n=1) |  | 0.11 (n=1) |  | 0.05 (n=1) |  |  | 0.12 (n=1) |  |  | 0.02 (n=1) |
-| n-HDP from DP |  |  |  | 0.11 (n=1) |  | 0.06 (n=1) |  |  | 0.07 (n=1) |  | 0.11 ± 0.03 (n=2) | 0.11 (n=1) | 0.05 ± 0.01 (n=2) | 0.06 (n=1) |  |  |  | 0.14 ± 0.15 (n=2) | 0.04 (n=1) |  |
-| random | 0.05 ± 0.01 (n=2) | 0.05 ± 0.00 (n=2) | 0.05 (n=1) |  | 0.01 ± 0.00 (n=2) | 0.01 (n=1) |  |  | 0.05 (n=1) |  | 0.05 (n=1) |  | 0.05 (n=1) |  | 0.05 (n=1) | 0.05 (n=1) |  | 0.05 (n=1) |  |  |
+| HDP | 0.03 (n=1) | 0.04 (n=1) |  |  | 0.03 (n=1) |  | 0.04 (n=1) | 0.05 (n=1) |  | 0.03 ± 0.01 (n=2) | 0.03 (n=1) | 0.03 (n=1) | 0.02 (n=1) | 0.03 (n=1) | 0.05 (n=1) |  | 0.06 ± 0.00 (n=2) | 0.05 (n=1) |  | 0.01 (n=1) |
+| Louvain | 0.77 (n=1) | 0.82 (n=1) |  | 0.88 (n=1) | 0.68 (n=1) | 0.72 (n=1) | 0.80 (n=1) |  | 1.00 (n=1) | 0.61 (n=1) |  | 0.43 ± 0.37 (n=2) |  | 0.77 ± 0.10 (n=2) | 0.82 (n=1) |  | 0.79 (n=1) |  | 0.78 (n=1) | 0.79 (n=1) |
+| n-HDP |  |  |  | 0.10 ± 0.06 (n=2) |  | 0.07 ± 0.00 (n=2) | 0.10 (n=1) |  | 0.08 ± 0.07 (n=2) | 0.06 (n=1) | 0.11 (n=1) | 0.11 (n=1) | 0.06 (n=1) | 0.05 (n=1) |  |  | 0.12 (n=1) | 0.14 (n=1) |  | 0.02 (n=1) |
+| n-HDP from DP | 0.06 (n=1) | 0.08 (n=1) |  | 0.11 (n=1) | 0.07 (n=1) | 0.06 (n=1) |  |  | 0.07 (n=1) |  | 0.11 ± 0.03 (n=2) | 0.11 (n=1) | 0.05 ± 0.01 (n=2) | 0.06 (n=1) |  | 0.10 (n=1) |  | 0.14 ± 0.15 (n=2) | 0.04 (n=1) |  |
+| random | 0.05 ± 0.01 (n=2) | 0.05 ± 0.00 (n=2) | 0.05 (n=1) |  | 0.01 ± 0.00 (n=2) | 0.01 (n=1) |  | 0.14 (n=1) | 0.05 (n=1) | 0.05 (n=1) | 0.05 (n=1) |  | 0.05 (n=1) |  | 0.05 (n=1) | 0.05 (n=1) | 0.05 (n=1) | 0.05 (n=1) |  |  |
 
 ## Missing runs
 
@@ -93,7 +93,6 @@ Not attempted, or stopped by the job's deadline.
 | d19955e5eea7 | tag | probe | random | 2 | 1 |
 | 35aa433cdba5 | tag | probe | n-HDP | 2 | 2 |
 | cd3a74ee5ccd | tag | probe | HDP | 2 | 2 |
-| 0a58394a4157 | tag | probe | n-HDP from DP | 2 | 2 |
 | f9a19a469059 | tag | probe | Louvain | 2 | 2 |
 | 8feb6078546e | tag | probe | n-HDP | 2 | 3 |
 | cb1c97d873de | tag | probe | HDP | 2 | 3 |
@@ -155,7 +154,6 @@ Not attempted, or stopped by the job's deadline.
 | c136c2cc70f5 | tag+noise=0 | probe | n-HDP | 2 | 5 |
 | 47a549a4a988 | tag+noise=0 | probe | HDP | 2 | 5 |
 | 0d768cd487db | tag+noise=0 | probe | n-HDP from DP | 2 | 5 |
-| 031c404e755c | tag+noise=0 | probe | Louvain | 2 | 5 |
 | 6e5a6a9185da | tag+noise=0 | probe | random | 2 | 5 |
 | 86833ba14d7c | tag+noise=0 | probe | HDP | 2 | 6 |
 | efb9afd93333 | tag+noise=0 | probe | n-HDP from DP | 2 | 6 |
@@ -217,7 +215,6 @@ Not attempted, or stopped by the job's deadline.
 | 2720c291635e | tag+noise=0.2 | probe | HDP | 2 | 8 |
 | 58252ff9e35f | tag+noise=0.2 | probe | n-HDP from DP | 2 | 8 |
 | eeb842e4bd65 | tag+noise=0.2 | probe | Louvain | 2 | 8 |
-| 705969fb90d3 | tag+noise=0.2 | probe | random | 2 | 8 |
 | be28f73885ae | tag+noise=0.2 | probe | n-HDP | 2 | 9 |
 | bc0dca48c7cc | tag+noise=0.2 | probe | n-HDP from DP | 2 | 9 |
 | 8b7dbeca5791 | tag+noise=0.2 | probe | Louvain | 2 | 9 |
@@ -279,7 +276,6 @@ Not attempted, or stopped by the job's deadline.
 | 08455f23a95a | tag+noise=0.6 | probe | n-HDP from DP | 2 | 1 |
 | 090df032f0ab | tag+noise=0.6 | probe | Louvain | 2 | 1 |
 | 28367dc1e289 | tag+noise=0.6 | probe | random | 2 | 1 |
-| 582fc625d658 | tag+noise=0.6 | probe | n-HDP | 2 | 2 |
 | c4c0b2ef15d9 | tag+noise=0.6 | probe | HDP | 2 | 2 |
 | 39fdc56ba371 | tag+noise=0.6 | probe | Louvain | 2 | 2 |
 | d5e1efb87323 | tag+noise=0.6 | probe | random | 2 | 2 |
@@ -341,7 +337,6 @@ Not attempted, or stopped by the job's deadline.
 | b8ba42f49312 | tag+noise=0.8 | probe | Louvain | 2 | 4 |
 | 16b0657426e4 | tag+noise=0.8 | probe | random | 2 | 4 |
 | 71d57be1ec90 | tag+noise=0.8 | probe | n-HDP | 2 | 5 |
-| b997a64138e5 | tag+noise=0.8 | probe | HDP | 2 | 5 |
 | f96e7d4499dd | tag+noise=0.8 | probe | n-HDP from DP | 2 | 5 |
 | 622dc81e3915 | tag+noise=0.8 | probe | random | 2 | 5 |
 | 340702594d17 | tag+noise=0.8 | probe | n-HDP | 2 | 6 |
@@ -403,7 +398,6 @@ Not attempted, or stopped by the job's deadline.
 | d5286418e485 | tag+a0=1 | probe | random | 2 | 7 |
 | bac9b39336ac | tag+a0=1 | probe | n-HDP | 2 | 8 |
 | 1e7483dc169b | tag+a0=1 | probe | HDP | 2 | 8 |
-| 2f58c793832a | tag+a0=1 | probe | n-HDP from DP | 2 | 8 |
 | 00f86d994336 | tag+a0=1 | probe | Louvain | 2 | 8 |
 | 9a47af96bbdc | tag+a0=1 | probe | n-HDP | 2 | 9 |
 | ed5da177781d | tag+a0=1 | probe | HDP | 2 | 9 |
@@ -465,7 +459,6 @@ Not attempted, or stopped by the job's deadline.
 | fd849f13e6b7 | tag+a0=10 | probe | n-HDP | 2 | 1 |
 | ebe1051797d0 | tag+a0=10 | probe | HDP | 2 | 1 |
 | 249eddf79e14 | tag+a0=10 | probe | n-HDP from DP | 2 | 1 |
-| eccaa8e5090e | tag+a0=10 | probe | Louvain | 2 | 1 |
 | 0983f3f12a2a | tag+a0=10 | probe | random | 2 | 1 |
 | c7e7211a3be3 | tag+a0=10 | probe | HDP | 2 | 2 |
 | 08d7150c9486 | tag+a0=10 | probe | n-HDP from DP | 2 | 2 |
@@ -527,7 +520,6 @@ Not attempted, or stopped by the job's deadline.
 | cde8a94457a8 | tag+words=10 | probe | HDP | 2 | 4 |
 | 839115dac94a | tag+words=10 | probe | n-HDP from DP | 2 | 4 |
 | 4a6707e00dd2 | tag+words=10 | probe | Louvain | 2 | 4 |
-| 8f404163ae80 | tag+words=10 | probe | random | 2 | 4 |
 | 372be8240ceb | tag+words=10 | probe | n-HDP | 2 | 5 |
 | 3b00916db975 | tag+words=10 | probe | n-HDP from DP | 2 | 5 |
 | 22e9ae83a621 | tag+words=10 | probe | Louvain | 2 | 5 |
@@ -589,7 +581,6 @@ Not attempted, or stopped by the job's deadline.
 | d1789d47806c | tag+words=25 | probe | n-HDP from DP | 2 | 7 |
 | becb8cfc8580 | tag+words=25 | probe | Louvain | 2 | 7 |
 | a0991d7f19ae | tag+words=25 | probe | random | 2 | 7 |
-| a3bdf98f4a31 | tag+words=25 | probe | n-HDP | 2 | 8 |
 | 0e1752ce1248 | tag+words=25 | probe | HDP | 2 | 8 |
 | 27b053fead9c | tag+words=25 | probe | Louvain | 2 | 8 |
 | 860131d49717 | tag+words=25 | probe | random | 2 | 8 |
@@ -651,7 +642,6 @@ Not attempted, or stopped by the job's deadline.
 | 75093ee9db8d | tag+words=200 | probe | Louvain | 2 | 0 |
 | b1667ffbd6a1 | tag+words=200 | probe | random | 2 | 0 |
 | 51880370fe49 | tag+words=200 | probe | n-HDP | 2 | 1 |
-| 42f25479675f | tag+words=200 | probe | HDP | 2 | 1 |
 | b083a67c3993 | tag+words=200 | probe | n-HDP from DP | 2 | 1 |
 | e1fd5f283e99 | tag+words=200 | probe | random | 2 | 1 |
 | 702b0a6e0114 | tag+words=200 | probe | n-HDP | 2 | 2 |
@@ -713,7 +703,6 @@ Not attempted, or stopped by the job's deadline.
 | a99d19a61436 | tag+community_size=10 | probe | random | 2 | 3 |
 | b7340717876e | tag+community_size=10 | probe | n-HDP | 2 | 4 |
 | 3f4de2f70f87 | tag+community_size=10 | probe | HDP | 2 | 4 |
-| ce2379058c4d | tag+community_size=10 | probe | n-HDP from DP | 2 | 4 |
 | fd87f96e388e | tag+community_size=10 | probe | Louvain | 2 | 4 |
 | a2890c4a5940 | tag+community_size=10 | probe | n-HDP | 2 | 5 |
 | 1fe7ffe4be90 | tag+community_size=10 | probe | HDP | 2 | 5 |
@@ -775,7 +764,6 @@ Not attempted, or stopped by the job's deadline.
 | f00a5e1efe24 | tag+community_size=30 | probe | n-HDP | 2 | 7 |
 | 6f1916925821 | tag+community_size=30 | probe | HDP | 2 | 7 |
 | 91608ad1511b | tag+community_size=30 | probe | n-HDP from DP | 2 | 7 |
-| 296930a44f05 | tag+community_size=30 | probe | Louvain | 2 | 7 |
 | 44fdae1cc51f | tag+community_size=30 | probe | random | 2 | 7 |
 | 951ddb054809 | tag+community_size=30 | probe | HDP | 2 | 8 |
 | f88169e637d9 | tag+community_size=30 | probe | n-HDP from DP | 2 | 8 |
@@ -837,7 +825,6 @@ Not attempted, or stopped by the job's deadline.
 | 6a552c5a34df | tag+community_size=1000 | probe | HDP | 2 | 0 |
 | 61052f19b5ad | tag+community_size=1000 | probe | n-HDP from DP | 2 | 0 |
 | 1a8e82f8fec4 | tag+community_size=1000 | probe | Louvain | 2 | 0 |
-| 38a1ec21d300 | tag+community_size=1000 | probe | random | 2 | 0 |
 | a115af3f03b9 | tag+community_size=1000 | probe | n-HDP | 2 | 1 |
 | fd5daca4ccff | tag+community_size=1000 | probe | n-HDP from DP | 2 | 1 |
 | 9e7c936a8979 | tag+community_size=1000 | probe | Louvain | 2 | 1 |
@@ -899,7 +886,6 @@ Not attempted, or stopped by the job's deadline.
 | 5d243f13c9e6 | tag+topics_per_class=1 | probe | n-HDP from DP | 2 | 3 |
 | 8ab67e264659 | tag+topics_per_class=1 | probe | Louvain | 2 | 3 |
 | c666e2da8a9f | tag+topics_per_class=1 | probe | random | 2 | 3 |
-| e59bfb96909b | tag+topics_per_class=1 | probe | n-HDP | 2 | 4 |
 | 0264ab0acac6 | tag+topics_per_class=1 | probe | HDP | 2 | 4 |
 | dc6eedcabf84 | tag+topics_per_class=1 | probe | Louvain | 2 | 4 |
 | a010710ffc66 | tag+topics_per_class=1 | probe | random | 2 | 4 |
@@ -961,7 +947,6 @@ Not attempted, or stopped by the job's deadline.
 | 391a4ef2de48 | tag+topics_per_class=2 | probe | Louvain | 2 | 6 |
 | 7da540e2499c | tag+topics_per_class=2 | probe | random | 2 | 6 |
 | 17eb79a9fd2b | tag+topics_per_class=2 | probe | n-HDP | 2 | 7 |
-| 50cfaf5cd184 | tag+topics_per_class=2 | probe | HDP | 2 | 7 |
 | 8542ba693ae6 | tag+topics_per_class=2 | probe | n-HDP from DP | 2 | 7 |
 | 7e2518a051d3 | tag+topics_per_class=2 | probe | random | 2 | 7 |
 | 3422514e50b7 | tag+topics_per_class=2 | probe | n-HDP | 2 | 8 |
@@ -1023,7 +1008,6 @@ Not attempted, or stopped by the job's deadline.
 | 72aa488bcf67 | tag+topics_per_class=8 | probe | random | 2 | 9 |
 | 15e8a197dc70 | tag+topics_per_class=16 | probe | n-HDP | 2 | 0 |
 | 0f2609f9bd49 | tag+topics_per_class=16 | probe | HDP | 2 | 0 |
-| b872b1393795 | tag+topics_per_class=16 | probe | n-HDP from DP | 2 | 0 |
 | f06b850ff6f9 | tag+topics_per_class=16 | probe | Louvain | 2 | 0 |
 | afd9674b0260 | tag+topics_per_class=16 | probe | n-HDP | 2 | 1 |
 | c67143eaf96d | tag+topics_per_class=16 | probe | HDP | 2 | 1 |
