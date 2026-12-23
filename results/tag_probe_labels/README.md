@@ -1,6 +1,6 @@
 # tag_probe_labels
 
-Sweep `configs/tag_probe_labels.toml`: 240 runs expected, 230 completed, 0 failed, 10 missing.
+Sweep `configs/tag_probe_labels.toml`: 240 runs expected, 240 completed, 0 failed, 0 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
@@ -14,7 +14,7 @@ Code commit(s) of the runs: ae9b3a03cb12851fbb4bb3c6c22ca743aa467e55, c7a4e0a78f
 |---|---|---|---|---|
 | HDP | 51.88 ± 4.79 (n=10) | 81.99 ± 2.36 (n=10) | 87.39 ± 0.73 (n=10) | 87.88 ± 0.80 (n=10) |
 | Louvain | 42.93 ± 4.17 (n=10) | 76.06 ± 2.74 (n=10) | 83.83 ± 1.22 (n=10) | 84.09 ± 1.16 (n=10) |
-| cosine | 50.18 ± 5.33 (n=8) | 79.82 ± 3.17 (n=7) | 86.42 ± 1.26 (n=8) | 87.50 ± 1.09 (n=7) |
+| cosine | 50.18 ± 4.98 (n=10) | 79.22 ± 2.22 (n=10) | 86.40 ± 0.98 (n=10) | 87.19 ± 0.87 (n=10) |
 | n-HDP | 54.04 ± 6.19 (n=10) | 82.86 ± 1.77 (n=10) | 87.46 ± 0.92 (n=10) | 87.76 ± 0.88 (n=10) |
 | n-HDP from DP | 56.74 ± 7.42 (n=10) | 82.08 ± 2.04 (n=10) | 87.36 ± 0.89 (n=10) | 87.70 ± 0.75 (n=10) |
 | random | 41.23 ± 3.76 (n=10) | 74.20 ± 3.04 (n=10) | 84.63 ± 0.97 (n=10) | 85.29 ± 0.89 (n=10) |
@@ -27,24 +27,8 @@ Code commit(s) of the runs: ae9b3a03cb12851fbb4bb3c6c22ca743aa467e55, c7a4e0a78f
 |---|---|---|---|---|
 | HDP | 40.04 ± 3.27 (n=10) | 74.78 ± 3.06 (n=10) | 83.67 ± 1.17 (n=10) | 84.01 ± 1.18 (n=10) |
 | Louvain | 40.04 ± 3.27 (n=10) | 74.78 ± 3.06 (n=10) | 83.67 ± 1.17 (n=10) | 84.01 ± 1.18 (n=10) |
-| cosine | 40.66 ± 3.64 (n=8) | 75.83 ± 4.20 (n=7) | 83.71 ± 1.51 (n=8) | 84.50 ± 1.45 (n=7) |
+| cosine | 40.04 ± 3.27 (n=10) | 74.78 ± 3.06 (n=10) | 83.67 ± 1.17 (n=10) | 84.01 ± 1.18 (n=10) |
 | n-HDP | 40.04 ± 3.27 (n=10) | 74.78 ± 3.06 (n=10) | 83.67 ± 1.17 (n=10) | 84.01 ± 1.18 (n=10) |
 | n-HDP from DP | 40.04 ± 3.27 (n=10) | 74.78 ± 3.06 (n=10) | 83.67 ± 1.17 (n=10) | 84.01 ± 1.18 (n=10) |
 | random | 40.04 ± 3.27 (n=10) | 74.78 ± 3.06 (n=10) | 83.67 ± 1.17 (n=10) | 84.01 ± 1.18 (n=10) |
 
-## Missing runs
-
-Not attempted, or stopped by the job's deadline.
-
-| key | dataset | model | tag | depth | seed |
-|---|---|---|---|---|---|
-| 0dfada0f2b2b | tag | probe | cosine | 2 | 3 |
-| 31e163ea6bae | tag | probe | cosine | 2 | 7 |
-| e7e7a1ec4143 | tag | probe | cosine | 2 | 1 |
-| 639fa431b57e | tag | probe | cosine | 2 | 5 |
-| b980376fbae0 | tag | probe | cosine | 2 | 9 |
-| 89be86be4da9 | tag | probe | cosine | 2 | 3 |
-| 745b1072799b | tag | probe | cosine | 2 | 7 |
-| 76264656adc4 | tag | probe | cosine | 2 | 1 |
-| 54b7567c3380 | tag | probe | cosine | 2 | 5 |
-| 9fb4a9506d99 | tag | probe | cosine | 2 | 9 |
