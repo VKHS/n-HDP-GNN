@@ -1,6 +1,6 @@
 # tag_machines
 
-Sweep `configs/tag_machines.toml`: 180 runs expected, 36 completed, 0 failed, 144 missing.
+Sweep `configs/tag_machines.toml`: 180 runs expected, 48 completed, 0 failed, 132 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
@@ -12,11 +12,11 @@ Code commit(s) of the runs: c4bcf353559642c3745a092f3bb9ccd325887982
 
 | tag | 2 | 4 | 8 | 14 |
 |---|---|---|---|---|
-| appnp drop | 84.32 ± 3.33 (n=2) | 84.55 ± 7.30 (n=2) | 84.43 ± 6.03 (n=2) | 84.35 ± 12.07 (n=2) |
-| appnp+gate drop | 86.86 ± 19.88 (n=2) | 86.87 ± 16.23 (n=2) | 86.34 ± 21.95 (n=2) | 86.58 ± 18.93 (n=2) |
+| appnp drop | 85.03 ± 3.15 (n=3) | 84.88 ± 2.01 (n=3) | 85.10 ± 3.12 (n=3) | 85.16 ± 4.19 (n=3) |
+| appnp+gate drop | 86.33 ± 4.50 (n=3) | 86.26 ± 4.10 (n=3) | 85.86 ± 4.78 (n=3) | 85.98 ± 4.52 (n=3) |
 | gcn drop | 81.78 (n=1) | 81.98 (n=1) | 82.08 (n=1) | 82.18 (n=1) |
 | gcn+gate drop | 87.07 (n=1) | 86.65 (n=1) | 86.65 (n=1) | 86.62 (n=1) |
-| gcnii halo | 82.32 ± 14.62 (n=2) | 82.55 ± 17.96 (n=2) | 82.47 ± 26.70 (n=2) | 82.77 ± 14.30 (n=2) |
+| gcnii halo | 83.23 ± 4.85 (n=3) | 82.71 ± 3.57 (n=3) | 83.08 ± 5.84 (n=3) | 83.12 ± 3.18 (n=3) |
 | nhdp-published drop | 76.44 (n=1) | 76.69 (n=1) | 77.16 (n=1) | 77.71 (n=1) |
 
 ## systems.bytes_per_step_sent_per_rank (KiB that a rank sends per training step: the gradient all-reduce (ring estimate) plus, for the halo arms, the halo exchange)
@@ -25,11 +25,11 @@ Code commit(s) of the runs: c4bcf353559642c3745a092f3bb9ccd325887982
 
 | tag | 2 | 4 | 8 | 14 |
 |---|---|---|---|---|
-| appnp drop | 127.79 ± 0.00 (n=2) | 191.68 ± 0.00 (n=2) | 223.63 ± 0.00 (n=2) | 237.32 ± 0.00 (n=2) |
-| appnp+gate drop | 127.79 ± 0.00 (n=2) | 191.68 ± 0.00 (n=2) | 223.63 ± 0.00 (n=2) | 237.32 ± 0.00 (n=2) |
+| appnp drop | 127.79 ± 0.00 (n=3) | 191.68 ± 0.00 (n=3) | 223.63 ± 0.00 (n=3) | 237.32 ± 0.00 (n=3) |
+| appnp+gate drop | 127.79 ± 0.00 (n=3) | 191.68 ± 0.00 (n=3) | 223.63 ± 0.00 (n=3) | 237.32 ± 0.00 (n=3) |
 | gcn drop | 127.79 (n=1) | 191.68 (n=1) | 223.63 (n=1) | 237.32 (n=1) |
 | gcn+gate drop | 127.79 (n=1) | 191.68 (n=1) | 223.63 (n=1) | 237.32 (n=1) |
-| gcnii halo | 9225.41 ± 366.89 (n=2) | 7784.00 ± 1039.53 (n=2) | 5015.57 ± 416.92 (n=2) | 3312.91 ± 223.95 (n=2) |
+| gcnii halo | 9231.54 ± 76.42 (n=3) | 7815.35 ± 243.93 (n=3) | 5034.96 ± 116.66 (n=3) | 3325.45 ± 69.49 (n=3) |
 | nhdp-published drop | 228.79 (n=1) | 343.18 (n=1) | 400.38 (n=1) | 424.89 (n=1) |
 
 ## systems.rho (share of the edges that the partition cuts)
@@ -38,11 +38,11 @@ Code commit(s) of the runs: c4bcf353559642c3745a092f3bb9ccd325887982
 
 | tag | 2 | 4 | 8 | 14 |
 |---|---|---|---|---|
-| appnp drop | 0.06 ± 0.01 (n=2) | 0.08 ± 0.00 (n=2) | 0.10 ± 0.01 (n=2) | 0.10 ± 0.00 (n=2) |
-| appnp+gate drop | 0.06 ± 0.01 (n=2) | 0.08 ± 0.01 (n=2) | 0.10 ± 0.01 (n=2) | 0.10 ± 0.01 (n=2) |
+| appnp drop | 0.06 ± 0.00 (n=3) | 0.08 ± 0.00 (n=3) | 0.10 ± 0.00 (n=3) | 0.10 ± 0.00 (n=3) |
+| appnp+gate drop | 0.06 ± 0.00 (n=3) | 0.08 ± 0.00 (n=3) | 0.10 ± 0.00 (n=3) | 0.10 ± 0.00 (n=3) |
 | gcn drop | 0.06 (n=1) | 0.08 (n=1) | 0.10 (n=1) | 0.10 (n=1) |
 | gcn+gate drop | 0.06 (n=1) | 0.08 (n=1) | 0.10 (n=1) | 0.10 (n=1) |
-| gcnii halo | 0.06 ± 0.00 (n=2) | 0.08 ± 0.01 (n=2) | 0.10 ± 0.01 (n=2) | 0.10 ± 0.01 (n=2) |
+| gcnii halo | 0.06 ± 0.00 (n=3) | 0.08 ± 0.00 (n=3) | 0.10 ± 0.00 (n=3) | 0.10 ± 0.00 (n=3) |
 | nhdp-published drop | 0.06 (n=1) | 0.08 (n=1) | 0.09 (n=1) | 0.10 (n=1) |
 
 ## Missing runs
@@ -59,7 +59,6 @@ Not attempted, or stopped by the job's deadline.
 | 96ee80c07e8c | tag | gcnii | gcnii halo | 8 | 0 |
 | 4ca1544375d1 | tag | gcn | gcn halo | 2 | 0 |
 | 532ceb53054e | tag | nhdp | nhdp-published drop | 2 | 1 |
-| cdad334c922d | tag | appnp | appnp+gate drop | 8 | 1 |
 | 3ca0f2812b11 | tag | gcnii | gcnii+gate drop | 16 | 1 |
 | a397d607475d | tag | gcn | gcn+gate drop | 2 | 1 |
 | 30f10a487942 | tag | gcnii | gcnii drop | 8 | 1 |
@@ -71,7 +70,6 @@ Not attempted, or stopped by the job's deadline.
 | 50dd1400a3ee | tag | appnp | appnp drop | 8 | 2 |
 | 65d49beca04f | tag | gcnii | gcnii drop | 8 | 2 |
 | 63f987b5aaf8 | tag | gcn | gcn drop | 2 | 2 |
-| aa9e30cd7d1b | tag | gcnii | gcnii halo | 8 | 2 |
 | 3fa3a50adac4 | tag | gcn | gcn halo | 2 | 2 |
 | 5521ba5b8006 | tag | nhdp | nhdp-published drop | 2 | 3 |
 | 730e5fa3cfca | tag | gcnii | gcnii+gate drop | 16 | 3 |
@@ -83,7 +81,6 @@ Not attempted, or stopped by the job's deadline.
 | ffd737f7c8c1 | tag | appnp | appnp+gate drop | 8 | 4 |
 | 6a6ae253568f | tag | gcnii | gcnii+gate drop | 16 | 4 |
 | 729b612ff701 | tag | gcn | gcn+gate drop | 2 | 4 |
-| 739aba9d54f1 | tag | appnp | appnp drop | 8 | 4 |
 | 076b506e8388 | tag | gcnii | gcnii drop | 8 | 4 |
 | d8d06f83eb06 | tag | gcn | gcn drop | 2 | 4 |
 | e029c764a0e4 | tag | gcn | gcn halo | 2 | 4 |
@@ -95,7 +92,6 @@ Not attempted, or stopped by the job's deadline.
 | 6d59c28a74a0 | tag | gcnii | gcnii halo | 8 | 0 |
 | 014c5f61cbfa | tag | gcn | gcn halo | 2 | 0 |
 | d1c79bcc3128 | tag | nhdp | nhdp-published drop | 2 | 1 |
-| 62f71ad54483 | tag | appnp | appnp+gate drop | 8 | 1 |
 | f192dc98f4a3 | tag | gcnii | gcnii+gate drop | 16 | 1 |
 | 1582b89caa9f | tag | gcn | gcn+gate drop | 2 | 1 |
 | 08eaedc28957 | tag | gcnii | gcnii drop | 8 | 1 |
@@ -107,7 +103,6 @@ Not attempted, or stopped by the job's deadline.
 | a908b5821276 | tag | appnp | appnp drop | 8 | 2 |
 | 27ee7e0bdd44 | tag | gcnii | gcnii drop | 8 | 2 |
 | dfc35cd8aa49 | tag | gcn | gcn drop | 2 | 2 |
-| 279ffcd50346 | tag | gcnii | gcnii halo | 8 | 2 |
 | 8f334b572505 | tag | gcn | gcn halo | 2 | 2 |
 | 166befa6b4d6 | tag | nhdp | nhdp-published drop | 2 | 3 |
 | c39192a51b15 | tag | gcnii | gcnii+gate drop | 16 | 3 |
@@ -119,7 +114,6 @@ Not attempted, or stopped by the job's deadline.
 | d393b30431b4 | tag | appnp | appnp+gate drop | 8 | 4 |
 | 1ad6039268eb | tag | gcnii | gcnii+gate drop | 16 | 4 |
 | 4fc1d297da9f | tag | gcn | gcn+gate drop | 2 | 4 |
-| 2add783ccd49 | tag | appnp | appnp drop | 8 | 4 |
 | d48e662c1e0c | tag | gcnii | gcnii drop | 8 | 4 |
 | 2e1e1ff3fe99 | tag | gcn | gcn drop | 2 | 4 |
 | 584355f7728c | tag | gcn | gcn halo | 2 | 4 |
@@ -131,7 +125,6 @@ Not attempted, or stopped by the job's deadline.
 | 871d0b20fef3 | tag | gcnii | gcnii halo | 8 | 0 |
 | a46d609b9802 | tag | gcn | gcn halo | 2 | 0 |
 | 9be28be24213 | tag | nhdp | nhdp-published drop | 2 | 1 |
-| e261dc7cec45 | tag | appnp | appnp+gate drop | 8 | 1 |
 | cfe4ca27fcff | tag | gcnii | gcnii+gate drop | 16 | 1 |
 | 84bf97044515 | tag | gcn | gcn+gate drop | 2 | 1 |
 | 54e535bfeb4e | tag | gcnii | gcnii drop | 8 | 1 |
@@ -143,7 +136,6 @@ Not attempted, or stopped by the job's deadline.
 | 951c0294b0c0 | tag | appnp | appnp drop | 8 | 2 |
 | 9afad788827e | tag | gcnii | gcnii drop | 8 | 2 |
 | 431c1e0c0501 | tag | gcn | gcn drop | 2 | 2 |
-| 4ab57589df9f | tag | gcnii | gcnii halo | 8 | 2 |
 | 1c2931dd4298 | tag | gcn | gcn halo | 2 | 2 |
 | 34230df97845 | tag | nhdp | nhdp-published drop | 2 | 3 |
 | e7c830b74db0 | tag | gcnii | gcnii+gate drop | 16 | 3 |
@@ -155,7 +147,6 @@ Not attempted, or stopped by the job's deadline.
 | 8592445bd904 | tag | appnp | appnp+gate drop | 8 | 4 |
 | 01dc8e79185b | tag | gcnii | gcnii+gate drop | 16 | 4 |
 | b0df0cb6f835 | tag | gcn | gcn+gate drop | 2 | 4 |
-| b12aaa1a83bb | tag | appnp | appnp drop | 8 | 4 |
 | 2b06f03e523a | tag | gcnii | gcnii drop | 8 | 4 |
 | e31ca5b010fc | tag | gcn | gcn drop | 2 | 4 |
 | a90226f27362 | tag | gcn | gcn halo | 2 | 4 |
@@ -167,7 +158,6 @@ Not attempted, or stopped by the job's deadline.
 | feb6fcfbeda0 | tag | gcnii | gcnii halo | 8 | 0 |
 | 7bd62263f31f | tag | gcn | gcn halo | 2 | 0 |
 | 4ff64f086012 | tag | nhdp | nhdp-published drop | 2 | 1 |
-| 83faca9e8b15 | tag | appnp | appnp+gate drop | 8 | 1 |
 | 1b803a93ee24 | tag | gcnii | gcnii+gate drop | 16 | 1 |
 | 4138c3776ce5 | tag | gcn | gcn+gate drop | 2 | 1 |
 | 0c42a9172382 | tag | gcnii | gcnii drop | 8 | 1 |
@@ -179,7 +169,6 @@ Not attempted, or stopped by the job's deadline.
 | c7f7705e6886 | tag | appnp | appnp drop | 8 | 2 |
 | 9a257a0a7b57 | tag | gcnii | gcnii drop | 8 | 2 |
 | 7d6a271d3813 | tag | gcn | gcn drop | 2 | 2 |
-| 9bb0d4a00239 | tag | gcnii | gcnii halo | 8 | 2 |
 | 42073c5eebc2 | tag | gcn | gcn halo | 2 | 2 |
 | 7387a2334f9b | tag | nhdp | nhdp-published drop | 2 | 3 |
 | d68daa14994d | tag | gcnii | gcnii+gate drop | 16 | 3 |
@@ -191,7 +180,6 @@ Not attempted, or stopped by the job's deadline.
 | bee781768e8e | tag | appnp | appnp+gate drop | 8 | 4 |
 | cd60dfb2f785 | tag | gcnii | gcnii+gate drop | 16 | 4 |
 | f93100b29177 | tag | gcn | gcn+gate drop | 2 | 4 |
-| bf0f9f99be85 | tag | appnp | appnp drop | 8 | 4 |
 | ff67c9a053c2 | tag | gcnii | gcnii drop | 8 | 4 |
 | 634ab685ce2f | tag | gcn | gcn drop | 2 | 4 |
 | 84d7ec136170 | tag | gcn | gcn halo | 2 | 4 |
