@@ -41,6 +41,21 @@ def test_every_action_is_pinned_to_a_major_version():
                 assert "@v" in step["uses"], f"{path.name}: {step['uses']}"
 
 
+def test_a_push_never_cancels_a_run_on_main():
+    """GitHub's badge calls a cancelled run failing, and a group that all pushes share also drops the runs that wait."""
+    checked = []
+    for path in FILES:
+        data = load(path.stem)
+        push = data["triggers"].get("push") if isinstance(data["triggers"], dict) else None
+        if push is None or "main" not in push.get("branches", ["main"]) or "concurrency" not in data:
+            continue
+        rule = data["concurrency"]
+        assert rule["group"] == f"{path.stem}-${{{{ github.ref == 'refs/heads/main' && github.sha || github.ref }}}}", path.name
+        assert rule["cancel-in-progress"] == "${{ github.ref != 'refs/heads/main' }}", path.name
+        checked.append(path.stem)
+    assert {"tests", "smoke"} <= set(checked)
+
+
 def test_the_tests_workflow_installs_what_the_figure_and_yaml_tests_need():
     installs = " ".join(s["run"] for s in steps(load("tests")) if "run" in s and "pip install" in s["run"])
     assert "torch_geometric" in installs and ".[test,figures]" in installs

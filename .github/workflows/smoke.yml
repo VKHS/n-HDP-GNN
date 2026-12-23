@@ -26,9 +26,11 @@ on:
 permissions:
   contents: read
 
+# On a branch a newer push replaces a run that has not finished. On main every commit keeps its own run: a replaced run
+# counts as cancelled, and GitHub's badge shows a cancelled run as failing.
 concurrency:
-  group: smoke-${{ github.ref }}
-  cancel-in-progress: true
+  group: smoke-${{ github.ref == 'refs/heads/main' && github.sha || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   smoke:
