@@ -23,7 +23,7 @@ save_curves = false
 
 [actions]
 pip = "igraph"
-runs_per_job = 16
+runs_per_job = 32
 max_parallel = 18
 memory_gb = 13
 run_minutes = 150
@@ -183,6 +183,8 @@ field = "depth"
 axis = "Layers (propagation steps)"
 levels = [2, 4, 8, 16, 32]
 full_strength = true                 # adds the four networks with the published gate (strength 1)
+[scenario.actions]
+runs_per_job = 14                    # the deepest networks take up to half an hour each
 
 [[scenario]]
 name = "noise"

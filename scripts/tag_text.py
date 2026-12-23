@@ -375,6 +375,40 @@ def design_readme(p, a: dict, n_runs: int, failures: list) -> str:
     return "\n".join(lines) + "\n"
 
 
+def tuning_readme(p, chosen, a: dict, n_runs: int, failures: list) -> str:
+    label = {x["name"]: x["label"] for x in p["arm"]}
+    knobs = {x["name"]: x.get("knobs", []) for x in p["arm"]}
+    trials = int(p["tuning"]["trials"])
+    cell = {(g["network"], g["depth"]): g for g in a["groups"]}
+    depths = p["tuning"]["depth"]
+    deep, shallow = [r for r in a["rows"] if r["depth"] >= 8], [r for r in a["rows"] if r["depth"] < 8]
+    bullets = [f"**Same settings, with and without the gate.** At {depths[2]} and {depths[3]} layers the gate gives the higher validation "
+               f"accuracy in {sum(r['mean'] > 0 for r in deep)} of {len(deep)} pairs, at {depths[0]} and {depths[1]} layers in "
+               f"{sum(r['mean'] > 0 for r in shallow)} of {len(shallow)}.",
+               "**The strength that won.** The search picked a gate strength of "
+               + listing([f"{chosen[k]['settings']['gate_strength']:g} for {v}" for k, v in
+                          [(f"{n}+gate", NETWORKS[n]) for n in NETWORKS] + [("nhdp", "n-HDP-GNN")]]) + " (1 is the published gate)."]
+    show = lambda v: ("yes" if v else "no") if isinstance(v, bool) else f"{v:.3g}" if isinstance(v, float) else str(v)  # noqa: E731
+    rows = [[label[n], f"{100 * c['val']:.1f}", str(c["trial"]), ", ".join(
+        f"{k.replace('_', ' ')} {show(v)}" for k, v in c["settings"].items() if k == "depth" or k in knobs[n])] for n, c in chosen.items()]
+    lines = ["# The hyper-parameter search", "", "**Which settings does each model run with, and does the gate depend on them?**", "", SYNTHETIC, "",
+             f"Every model got {trials} trials on two graphs that are used nowhere else (seeds {listing([str(x) for x in p['seeds']['tuning']])}). A trial "
+             "gives all models the same value of the settings they share, so SGC, APPNP, GCN and GCNII exist with and without the gate "
+             "at every trial.", "", "![Every trial with the gate against the same trial without it](figure.png)", "", "## What came out", "",
+             *[f"- {b}" for b in bullets], "", "## Trials in which the gate gives the higher validation accuracy", "",
+             "Number of trials, and the median difference in points.", "",
+             *table(["network"] + [f"{d} layers" for d in depths],
+                    [[NETWORKS[n]] + [f"{cell[n, d]['higher']} of {cell[n, d]['trials']} ({signed(cell[n, d]['median'])})" if (n, d) in cell
+                                      else "–" for d in depths] for n in NETWORKS]), "",
+             "## The chosen settings", "", "The trial with the highest mean validation accuracy. All other settings are the defaults.", "",
+             *table(["model", "validation accuracy, %", "trial", "settings"], rows), "",
+             "## Files", "", f"- `runs.jsonl.gz`: {count_words(n_runs, 'run')}", "- `accuracy.csv`: the pairs of trials", "- `by_depth.csv`: the first table",
+             "- `graphs.csv`: the two graphs and their SHA-256"]
+    if failures:
+        lines.append(f"- `failures.jsonl.gz`: {count_words(len(failures), 'run')} without a result; a trial needs both graphs to be chosen")
+    return "\n".join(lines) + "\n"
+
+
 def machines_readme(p, a: dict, n_runs: int, failures: list) -> str:
     rows = {(r["arm"], r["partition"], r["parts"]): r for r in a["rows"]}
     arms, parts, most = [x["name"] for x in p["machines"]["arms"]], p["machines"]["parts"], max(p["machines"]["parts"])
@@ -470,6 +504,8 @@ def readme(p, chosen, name: str, done: dict) -> str:
 
     args = (len(runs_of(name)), failures_of(name))
     special = {"probe": probe_readme, "design": design_readme, "machines": machines_readme, "real": real_readme}
+    if name == "tuning":
+        return tuning_readme(p, chosen, done[name], *args)
     if name in special:
         return special[name](p, done[name], *args)
     return scenario_readme(p, chosen, name, done[name], label, *args)
@@ -483,8 +519,9 @@ def index(p, chosen, done: dict) -> str:
     total, failed = sum(len(runs_of(n)) for n in names), sum(len(failures_of(n)) for n in names)
     graphs = {(r["planted"]["sha256"]) for n in names for r in runs_of(n) if (r.get("planted") or {}).get("sha256")}
     title = {s["name"]: s["title"] for s in p["scenario"]} | {k: p[k]["title"] for k in ("probe", "design", "machines", "real")}
+    title["tuning"] = "The hyper-parameter search"
     rows = []
-    for n in ["probe"] + [s["name"] for s in p["scenario"]] + ["machines", "design", "real"]:
+    for n in ["probe"] + [s["name"] for s in p["scenario"]] + ["machines", "design", "tuning", "real"]:
         if n not in done:
             continue
         a = done[n]

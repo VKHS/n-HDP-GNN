@@ -298,6 +298,36 @@ def analyse_probe(p: dict) -> dict:
     return {"grids": grids, "gain": rows, "against": adjust(against)}
 
 
+# ----------------------------------------------------------------------------- the search: the gate at equal settings
+def analyse_tuning(p: dict) -> dict:
+    """Every trial of the four networks with the gate minus the trial of the same network without it.  The two share
+    every setting, so the pairs show whether what the gate does depends on the setting.  Validation accuracy, the
+    mean over the tuning graphs."""
+    val = defaultdict(dict)
+    for r in runs_of("tuning"):
+        val[r["config"]["tag"]][r["config"]["seed"]] = r
+    seeds = p["seeds"]["tuning"]
+    rows = []
+    for n in NETWORKS:
+        a, b = tag_study.arm(p, f"{n}+gate"), tag_study.arm(p, n)
+        for k in range(int(p["tuning"]["trials"])):
+            x, y = val.get(tag_study.trial_name(a, k), {}), val.get(tag_study.trial_name(b, k), {})
+            if set(x) == set(y) == set(seeds):
+                c = x[seeds[0]]["config"]
+                with_, without = (100 * float(sum(t[s]["val"] for s in seeds)) / len(seeds) for t in (x, y))
+                rows.append({"network": n, "trial": k + 1, "depth": c["depth"], "gate_strength": c["gate_strength"],
+                             "lr": c["lr"], "with": with_, "without": without, "mean": with_ - without})
+    groups = []
+    for n in NETWORKS:
+        for d in p["tuning"]["depth"]:
+            v = [r for r in rows if r["network"] == n and r["depth"] == d]
+            if v:
+                groups.append({"network": n, "depth": d, "trials": len(v), "higher": sum(r["mean"] > 0 for r in v),
+                               "median": float(sorted(r["mean"] for r in v)[len(v) // 2] if len(v) % 2 else
+                                               sum(sorted(r["mean"] for r in v)[len(v) // 2 - 1: len(v) // 2 + 1]) / 2)})
+    return {"rows": rows, "groups": groups}
+
+
 # ----------------------------------------------------------------------------- the design, the machines, real graphs
 def analyse_design(p: dict) -> dict:
     cells = defaultdict(dict)
@@ -395,7 +425,7 @@ def to_csv(rows: list[dict]) -> str:
 def everything(p: dict, chosen: dict) -> dict:
     """All analyses of the scenarios that have records."""
     out = {s["name"]: analyse(p, chosen, s) for s in p["scenario"] if runs_of(s["name"])}
-    for name, f in (("probe", lambda: analyse_probe(p)), ("design", lambda: analyse_design(p)),
+    for name, f in (("probe", lambda: analyse_probe(p)), ("tuning", lambda: analyse_tuning(p)), ("design", lambda: analyse_design(p)),
                     ("machines", lambda: analyse_machines(p, chosen)), ("real", lambda: analyse_real(p))):
         if runs_of(name):
             out[name] = f()
@@ -410,7 +440,8 @@ def tables(name: str, a: dict) -> dict[str, str]:
                 for g in a["grids"] for i, b in enumerate(g["strengths"]) for j, L in enumerate(g["steps"])]
         return {"accuracy.csv": to_csv(grid), "gain.csv": to_csv(a["gain"]), "against.csv": to_csv(a["against"])}
     names = {"accuracy": "accuracy.csv", "gain": "gain.csv", "versus": "versus.csv", "gate": "gate.csv",
-             "cost": "cost.csv", "against": "against.csv", "rows": "accuracy.csv", "drop_vs_halo": "drop_vs_halo.csv"}
+             "cost": "cost.csv", "against": "against.csv", "rows": "accuracy.csv", "drop_vs_halo": "drop_vs_halo.csv",
+             "groups": "by_depth.csv"}
     out = {names[k]: to_csv(v) for k, v in a.items() if k in names and v}
     if "smoothing" in a:
         out["loss.csv"], out["rescue.csv"] = to_csv(a["smoothing"]["loss"]), to_csv(a["smoothing"]["rescue"])

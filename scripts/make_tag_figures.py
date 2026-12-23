@@ -380,6 +380,30 @@ def fig_probe(p: dict, a: dict):
     return fig
 
 
+# ----------------------------------------------------------------------------- the search
+def fig_tuning(p: dict, a: dict):
+    import matplotlib.pyplot as plt
+
+    shade = dict(zip(p["tuning"]["depth"], ("#9ec5e8", "#4f9bd3", "#0072B2", "#07304d")))
+    fig, axes = plt.subplots(1, 4, figsize=(WIDTH, 2.5), layout="constrained", sharex=True, sharey=True)
+    for i, (n, title) in enumerate(NETWORKS.items()):
+        ax = axes[i]
+        ax.plot([0, 100], [0, 100], color=MUTED, lw=0.8)
+        for d, c in shade.items():
+            v = [r for r in a["rows"] if r["network"] == n and r["depth"] == d]
+            ax.plot([r["without"] for r in v], [r["with"] for r in v], "o", color=c, ms=4.5, mec="white", mew=0.5, label=f"{d} layers")
+        ax.set_xlim(0, 100)
+        ax.set_ylim(0, 100)
+        ax.set_aspect("equal")
+        ax.set_title(title)
+        ax.set_xlabel("No gate (%)")
+        letter(ax, "abcd"[i])
+    axes[0].set_ylabel("With the gate (%)")
+    axes[0].text(6, 94, "gate higher", fontsize=7, color=MUTED, va="top")
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="outside lower center", ncols=4, fontsize=7.5, handlelength=1)
+    return fig
+
+
 # ----------------------------------------------------------------------------- the design, the machines, real graphs
 def fig_design(p: dict, a: dict):
     import matplotlib.pyplot as plt
@@ -497,14 +521,22 @@ def fig_real(p: dict, a: dict):
 
 # ----------------------------------------------------------------------------- everything at a glance
 def strips(ax, rows_of, title: str, xlabel: str) -> None:
-    """One row per scenario, one dot per comparison, coloured by its verdict."""
-    for i, (_, rows) in enumerate(reversed(rows_of)):
+    """One row per scenario, one dot per comparison, coloured by its verdict; None leaves a gap."""
+    y = len(rows_of)
+    places, names = [], []
+    for name, rows in rows_of:
+        y -= 1
+        if rows is None:
+            ax.axhline(y, color=GRID, lw=0.8, zorder=0)
+            continue
+        places.append(y)
+        names.append(name)
         rows = sorted(rows, key=lambda r: r["mean"])
-        off = np.linspace(-0.24, 0.24, len(rows)) if len(rows) > 1 else [0.0]
+        off = np.linspace(-0.26, 0.26, len(rows)) if len(rows) > 1 else [0.0]
         for r, dy in zip(rows, off):
-            ax.plot(r["mean"], i + dy, "o", ms=4.2, color=VERDICT[r["verdict"]], mec="white", mew=0.5, zorder=3)
+            ax.plot(r["mean"], y + dy, "o", ms=4, color=VERDICT[r["verdict"]], mec="white", mew=0.45, zorder=3)
     ax.axvline(0, color=INK, lw=0.8, zorder=1)
-    ax.set_yticks(range(len(rows_of)), [n for n, _ in reversed(rows_of)], fontsize=7.4)
+    ax.set_yticks(places, names, fontsize=7.4)
     ax.set_ylim(-0.6, len(rows_of) - 0.4)
     ax.set_title(title)
     ax.set_xlabel(xlabel)
@@ -516,16 +548,23 @@ def fig_overview(p: dict, done: dict):
     import matplotlib.pyplot as plt
 
     title = {s["name"]: s["title"] for s in p["scenario"]}
-    fig = plt.figure(figsize=(WIDTH, 3.7), layout="constrained")
-    axes = fig.subplots(1, 3, gridspec_kw={"width_ratios": [1.25, 1, 1]})
+    fig = plt.figure(figsize=(WIDTH, 4.0), layout="constrained")
+    axes = fig.subplots(1, 3, gridspec_kw={"width_ratios": [1.2, 1.05, 0.95]})
     if "probe" in done:
         step_curves(axes[0], done["probe"], "tag", gates=[g for g in GATES if g[0] in ("n-HDP", "Louvain")])
-        axes[0].set_title("The gate alone: no over-smoothing")
+        axes[0].set_title("The gate alone, reference graph")
     names = [s["name"] for s in p["scenario"] if s["name"] in done]
-    strips(axes[1], [(title[n], done[n]["gain"]) for n in names if done[n]["gain"]], "The gate in SGC, APPNP, GCN, GCNII", "Gate − no gate (points)")
-    strips(axes[2], [(title[n], [r for r in done[n]["versus"] if r["who"] == "best design"]) for n in names if done[n]["versus"]],
-           "Best model with − best without", "Points")
-    axes[2].tick_params(labelleft=False)
+    gain = [(title[n], done[n]["gain"]) for n in names if done[n]["gain"]]
+    best = [(title[n], [r for r in done[n]["versus"] if r["who"] == "best design"]) for n in names if done[n]["versus"]]
+    if "real" in done:                           # the real graphs stand apart, below a line
+        gain.append(("", None))
+        best.append(("", None))
+        for b in p["real"]["strengths"]:
+            gain.append((f"Real graphs, strength {b:g}", [r for r in done["real"]["gain"] if r["strength"] == b]))
+            best.append(("", []))
+    strips(axes[1], gain, "Adding the gate", "Gate − no gate (points)")
+    strips(axes[2], best, "Best with − best without", "Difference (points)")
+    axes[2].set_yticks([])
     for c in ("better", "worse", "no clear difference"):
         axes[2].plot([], [], "o", color=VERDICT[c], ms=4.5, label=c)
     fig.legend(*axes[2].get_legend_handles_labels(), loc="outside lower right", ncols=3, fontsize=7, handlelength=1)
@@ -649,7 +688,7 @@ def build(p: dict, chosen: dict, only=()) -> dict:
         if n in done and want(n):
             f = {"reference": lambda: fig_reference(p, done[n]), "scale": lambda: fig_scale(p, done[n], s)}.get(n, lambda: fig_scenario(p, done[n], s))
             out[f"artifacts/tag/{n}/figure.png"] = f()
-    for n, f in (("probe", fig_probe), ("design", fig_design), ("machines", fig_machines), ("real", fig_real)):
+    for n, f in (("probe", fig_probe), ("tuning", fig_tuning), ("design", fig_design), ("machines", fig_machines), ("real", fig_real)):
         if n in done and want(n):
             out[f"artifacts/tag/{n}/figure.png"] = f(p, done[n])
     if want("overview") and "probe" in done and "reference" in done:

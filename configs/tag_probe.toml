@@ -34,7 +34,7 @@ assign = "random"
 
 [actions]
 pip = "igraph"
-runs_per_job = 16
+runs_per_job = 32
 max_parallel = 18
 memory_gb = 13
 run_minutes = 150
