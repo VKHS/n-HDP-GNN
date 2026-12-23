@@ -1,6 +1,6 @@
 # tag_text
 
-Sweep `configs/tag_text.toml`: 640 runs expected, 512 completed, 0 failed, 128 missing.
+Sweep `configs/tag_text.toml`: 640 runs expected, 544 completed, 0 failed, 96 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
@@ -19,10 +19,10 @@ Code commit(s) of the runs: 68acb45d589a218180030d51492e29e40e43f8c8
 | gcn | 60.94 ± 2.41 (n=10) | 76.61 ± 1.54 (n=10) | 83.92 ± 1.19 (n=10) | 84.87 ± 1.05 (n=10) |
 | gcn+cosine | 48.14 ± 2.17 (n=10) | 71.96 ± 1.60 (n=10) | 89.21 ± 0.93 (n=10) | 91.62 ± 0.70 (n=10) |
 | gcn+gate | 47.36 ± 2.23 (n=10) | 73.67 ± 1.68 (n=10) | 89.87 ± 0.95 (n=10) | 92.15 ± 0.72 (n=10) |
-| gcnii | 53.67 ± 3.61 (n=4) | 74.24 ± 3.20 (n=4) | 88.28 ± 1.98 (n=4) | 91.23 ± 1.40 (n=4) |
-| gcnii+cosine | 42.20 ± 3.71 (n=4) | 64.95 ± 0.76 (n=4) | 89.27 ± 1.05 (n=4) | 93.67 ± 0.47 (n=4) |
-| gcnii+gate | 46.02 ± 5.21 (n=4) | 69.27 ± 2.72 (n=4) | 90.82 ± 1.96 (n=4) | 94.05 ± 1.44 (n=4) |
-| mlp | 21.13 ± 0.65 (n=4) | 37.19 ± 1.46 (n=4) | 73.60 ± 3.18 (n=4) | 86.67 ± 1.54 (n=4) |
+| gcnii | 52.45 ± 2.72 (n=6) | 73.06 ± 2.56 (n=6) | 87.72 ± 1.63 (n=6) | 90.65 ± 1.20 (n=6) |
+| gcnii+cosine | 43.16 ± 2.92 (n=6) | 66.36 ± 3.05 (n=6) | 89.59 ± 1.00 (n=6) | 93.74 ± 0.67 (n=6) |
+| gcnii+gate | 44.49 ± 3.66 (n=6) | 68.46 ± 1.98 (n=6) | 90.39 ± 1.26 (n=6) | 93.86 ± 0.80 (n=6) |
+| mlp | 21.28 ± 0.47 (n=6) | 36.72 ± 1.45 (n=6) | 73.61 ± 1.66 (n=6) | 86.65 ± 0.96 (n=6) |
 | nhdp | 34.66 ± 2.07 (n=10) | 61.35 ± 2.37 (n=10) | 87.81 ± 0.96 (n=10) | 91.85 ± 0.84 (n=10) |
 | nhdp-published | 22.97 ± 0.95 (n=10) | 53.40 ± 1.69 (n=10) | 86.90 ± 0.87 (n=10) | 91.96 ± 0.76 (n=10) |
 | sgc | 47.85 ± 2.82 (n=10) | 66.22 ± 2.46 (n=10) | 81.01 ± 1.49 (n=10) | 83.30 ± 1.44 (n=10) |
@@ -42,10 +42,10 @@ Code commit(s) of the runs: 68acb45d589a218180030d51492e29e40e43f8c8
 | gcn | 59.60 ± 2.42 (n=10) | 75.45 ± 1.73 (n=10) | 83.07 ± 1.29 (n=10) | 84.05 ± 1.18 (n=10) |
 | gcn+cosine | 46.87 ± 2.11 (n=10) | 70.63 ± 1.71 (n=10) | 88.56 ± 1.00 (n=10) | 91.10 ± 0.82 (n=10) |
 | gcn+gate | 45.97 ± 2.18 (n=10) | 72.37 ± 1.90 (n=10) | 89.24 ± 1.04 (n=10) | 91.66 ± 0.85 (n=10) |
-| gcnii | 52.30 ± 3.75 (n=4) | 73.06 ± 3.27 (n=4) | 87.66 ± 2.35 (n=4) | 90.79 ± 1.71 (n=4) |
-| gcnii+cosine | 41.03 ± 3.14 (n=4) | 63.60 ± 1.39 (n=4) | 88.61 ± 1.01 (n=4) | 93.17 ± 0.43 (n=4) |
-| gcnii+gate | 44.71 ± 4.53 (n=4) | 68.23 ± 1.95 (n=4) | 90.47 ± 1.83 (n=4) | 93.87 ± 1.35 (n=4) |
-| mlp | 20.59 ± 0.97 (n=4) | 36.21 ± 1.22 (n=4) | 72.66 ± 3.02 (n=4) | 86.05 ± 1.20 (n=4) |
+| gcnii | 50.94 ± 2.93 (n=6) | 72.05 ± 2.48 (n=6) | 87.14 ± 1.88 (n=6) | 90.25 ± 1.25 (n=6) |
+| gcnii+cosine | 41.88 ± 2.75 (n=6) | 65.12 ± 3.44 (n=6) | 88.99 ± 1.15 (n=6) | 93.29 ± 0.79 (n=6) |
+| gcnii+gate | 43.42 ± 3.19 (n=6) | 67.32 ± 1.93 (n=6) | 89.97 ± 1.30 (n=6) | 93.57 ± 0.85 (n=6) |
+| mlp | 20.27 ± 1.00 (n=6) | 35.76 ± 1.51 (n=6) | 72.75 ± 1.56 (n=6) | 85.97 ± 0.80 (n=6) |
 | nhdp | 33.26 ± 2.00 (n=10) | 60.02 ± 2.50 (n=10) | 87.14 ± 1.11 (n=10) | 91.39 ± 0.97 (n=10) |
 | nhdp-published | 21.47 ± 0.91 (n=10) | 51.80 ± 2.29 (n=10) | 86.26 ± 1.03 (n=10) | 91.58 ± 0.92 (n=10) |
 | sgc | 46.55 ± 2.57 (n=10) | 64.88 ± 2.59 (n=10) | 80.01 ± 1.60 (n=10) | 82.37 ± 1.51 (n=10) |
@@ -59,130 +59,98 @@ Not attempted, or stopped by the job's deadline.
 | key | dataset | model | tag | depth | seed |
 |---|---|---|---|---|---|
 | 2c8d01917932 | tag+words=10 | gcnii | gcnii+cosine | 16 | 0 |
-| 31cd18380294 | tag+words=10 | gcnii | gcnii | 8 | 0 |
 | d8dee9ec1c42 | tag+words=10 | appnp | appnp+gate | 8 | 1 |
 | 9f2ee41020aa | tag+words=10 | gcnii | gcnii+gate | 16 | 1 |
 | 049bea6cd349 | tag+words=10 | gcnii | gcnii | 8 | 1 |
-| 441a16ed84bb | tag+words=10 | mlp | mlp | 2 | 1 |
 | 6123524b096c | tag+words=10 | appnp | appnp+cosine | 8 | 2 |
 | 48e4ba826d6d | tag+words=10 | gcnii | gcnii+cosine | 16 | 2 |
 | e3c26bbb8abb | tag+words=10 | mlp | mlp | 2 | 2 |
-| b0ab1603fc11 | tag+words=10 | gcnii | gcnii+gate | 16 | 3 |
 | 2d0c83fe12f3 | tag+words=10 | appnp | appnp | 8 | 3 |
 | f7a8bbbb5114 | tag+words=10 | gcnii | gcnii | 8 | 3 |
 | 40246b8d0697 | tag+words=10 | gcnii | gcnii+gate | 16 | 4 |
-| b4744439d349 | tag+words=10 | gcnii | gcnii+cosine | 16 | 4 |
 | 4e91731668f6 | tag+words=10 | gat | gat | 2 | 4 |
 | c86307bb9650 | tag+words=10 | mlp | mlp | 2 | 4 |
 | c89f2e0a5617 | tag+words=10 | gcnii | gcnii+cosine | 16 | 5 |
-| ad8e060a0dbe | tag+words=10 | gcnii | gcnii | 8 | 5 |
 | 995ea4c8abcb | tag+words=10 | appnp | appnp+gate | 8 | 6 |
 | 57ee11c621d5 | tag+words=10 | gcnii | gcnii+gate | 16 | 6 |
 | 1ebbceb91693 | tag+words=10 | gcnii | gcnii | 8 | 6 |
-| 71c514a067c5 | tag+words=10 | mlp | mlp | 2 | 6 |
 | 0f76091f3044 | tag+words=10 | appnp | appnp+cosine | 8 | 7 |
 | d6ba65ecb01b | tag+words=10 | gcnii | gcnii+cosine | 16 | 7 |
 | 22dcda128506 | tag+words=10 | mlp | mlp | 2 | 7 |
-| 23d6bfac01d2 | tag+words=10 | gcnii | gcnii+gate | 16 | 8 |
 | 864dd1170094 | tag+words=10 | appnp | appnp | 8 | 8 |
 | 7cc4a6123ab2 | tag+words=10 | gcnii | gcnii | 8 | 8 |
 | d009ae8a17c5 | tag+words=10 | gcnii | gcnii+gate | 16 | 9 |
-| ce9d8c6a542f | tag+words=10 | gcnii | gcnii+cosine | 16 | 9 |
 | df80e72c6249 | tag+words=10 | gat | gat | 2 | 9 |
 | d0cc653a7bd2 | tag+words=10 | mlp | mlp | 2 | 9 |
 | becebb8a358a | tag+words=25 | gcnii | gcnii+cosine | 16 | 0 |
-| db8aa991f3de | tag+words=25 | gcnii | gcnii | 8 | 0 |
 | f8efa774a450 | tag+words=25 | appnp | appnp+gate | 8 | 1 |
 | 5fa6f4470b57 | tag+words=25 | gcnii | gcnii+gate | 16 | 1 |
 | cd95e8c9ce04 | tag+words=25 | gcnii | gcnii | 8 | 1 |
-| 608c33aa4dd9 | tag+words=25 | mlp | mlp | 2 | 1 |
 | 1170d30ee2a8 | tag+words=25 | appnp | appnp+cosine | 8 | 2 |
 | 0b8ab3c8cd44 | tag+words=25 | gcnii | gcnii+cosine | 16 | 2 |
 | 5ca046a2b05d | tag+words=25 | mlp | mlp | 2 | 2 |
-| a241a27bb3ba | tag+words=25 | gcnii | gcnii+gate | 16 | 3 |
 | 969ba5717843 | tag+words=25 | appnp | appnp | 8 | 3 |
 | 6915913b9087 | tag+words=25 | gcnii | gcnii | 8 | 3 |
 | 6daf144e2b6d | tag+words=25 | gcnii | gcnii+gate | 16 | 4 |
-| 3ca18acf754a | tag+words=25 | gcnii | gcnii+cosine | 16 | 4 |
 | 3dba770d6691 | tag+words=25 | gat | gat | 2 | 4 |
 | b0b3d1fe5052 | tag+words=25 | mlp | mlp | 2 | 4 |
 | 0de03ba00fdb | tag+words=25 | gcnii | gcnii+cosine | 16 | 5 |
-| 533c8116517d | tag+words=25 | gcnii | gcnii | 8 | 5 |
 | 632390c8d530 | tag+words=25 | appnp | appnp+gate | 8 | 6 |
 | a8335557420b | tag+words=25 | gcnii | gcnii+gate | 16 | 6 |
 | 045bb66f9b66 | tag+words=25 | gcnii | gcnii | 8 | 6 |
-| 6274395d65b4 | tag+words=25 | mlp | mlp | 2 | 6 |
 | 67e5f56652eb | tag+words=25 | appnp | appnp+cosine | 8 | 7 |
 | 1decdbb50eb6 | tag+words=25 | gcnii | gcnii+cosine | 16 | 7 |
 | adc67030e375 | tag+words=25 | mlp | mlp | 2 | 7 |
-| 6e4f2f46838c | tag+words=25 | gcnii | gcnii+gate | 16 | 8 |
 | d2d49ea1dc10 | tag+words=25 | appnp | appnp | 8 | 8 |
 | e474b2e44ef3 | tag+words=25 | gcnii | gcnii | 8 | 8 |
 | f1cbab8c7570 | tag+words=25 | gcnii | gcnii+gate | 16 | 9 |
-| ecc125033fce | tag+words=25 | gcnii | gcnii+cosine | 16 | 9 |
 | 78595704e5bd | tag+words=25 | gat | gat | 2 | 9 |
 | 6de6c1d98d5e | tag+words=25 | mlp | mlp | 2 | 9 |
 | 6f9d3d925cc9 | tag+words=100 | gcnii | gcnii+cosine | 16 | 0 |
-| 34e2d93cbb58 | tag+words=100 | gcnii | gcnii | 8 | 0 |
 | 767336c41b4b | tag+words=100 | appnp | appnp+gate | 8 | 1 |
 | 6c97c16547ce | tag+words=100 | gcnii | gcnii+gate | 16 | 1 |
 | e3940f8a568f | tag+words=100 | gcnii | gcnii | 8 | 1 |
-| 29ae041e7d91 | tag+words=100 | mlp | mlp | 2 | 1 |
 | 4c406c910f86 | tag+words=100 | appnp | appnp+cosine | 8 | 2 |
 | 70cf271e7a91 | tag+words=100 | gcnii | gcnii+cosine | 16 | 2 |
 | 0b5e5fa0a856 | tag+words=100 | mlp | mlp | 2 | 2 |
-| cfbd9d0abd7f | tag+words=100 | gcnii | gcnii+gate | 16 | 3 |
 | 068a307ab1c0 | tag+words=100 | appnp | appnp | 8 | 3 |
 | e73efb11baf2 | tag+words=100 | gcnii | gcnii | 8 | 3 |
 | 31af254cf92d | tag+words=100 | gcnii | gcnii+gate | 16 | 4 |
-| 73172489160d | tag+words=100 | gcnii | gcnii+cosine | 16 | 4 |
 | 12da91fc63dc | tag+words=100 | gat | gat | 2 | 4 |
 | 0caedc4da403 | tag+words=100 | mlp | mlp | 2 | 4 |
 | 529187cc6ad4 | tag+words=100 | gcnii | gcnii+cosine | 16 | 5 |
-| 9b42fb0fb318 | tag+words=100 | gcnii | gcnii | 8 | 5 |
 | d7e4339d1d14 | tag+words=100 | appnp | appnp+gate | 8 | 6 |
 | 3f02402d16b0 | tag+words=100 | gcnii | gcnii+gate | 16 | 6 |
 | d4f4fa8638ae | tag+words=100 | gcnii | gcnii | 8 | 6 |
-| 1eab8223143c | tag+words=100 | mlp | mlp | 2 | 6 |
 | 1f87d22d5fb0 | tag+words=100 | appnp | appnp+cosine | 8 | 7 |
 | 68b2146c55a1 | tag+words=100 | gcnii | gcnii+cosine | 16 | 7 |
 | c14b41bb63ba | tag+words=100 | mlp | mlp | 2 | 7 |
-| cd201ed98041 | tag+words=100 | gcnii | gcnii+gate | 16 | 8 |
 | ca3fc4a7fa30 | tag+words=100 | appnp | appnp | 8 | 8 |
 | 27ae34138af2 | tag+words=100 | gcnii | gcnii | 8 | 8 |
 | 62bd7e98dc76 | tag+words=100 | gcnii | gcnii+gate | 16 | 9 |
-| fba475bc53fd | tag+words=100 | gcnii | gcnii+cosine | 16 | 9 |
 | c6fc3ebdff77 | tag+words=100 | gat | gat | 2 | 9 |
 | 514576428c44 | tag+words=100 | mlp | mlp | 2 | 9 |
 | e8ae4cd2c97d | tag+words=200 | gcnii | gcnii+cosine | 16 | 0 |
-| 4a85241d9e56 | tag+words=200 | gcnii | gcnii | 8 | 0 |
 | 4d64c528f67f | tag+words=200 | appnp | appnp+gate | 8 | 1 |
 | 3ce3f674e875 | tag+words=200 | gcnii | gcnii+gate | 16 | 1 |
 | c07c17858027 | tag+words=200 | gcnii | gcnii | 8 | 1 |
-| 0c1056d4b32a | tag+words=200 | mlp | mlp | 2 | 1 |
 | d788ee2e7963 | tag+words=200 | appnp | appnp+cosine | 8 | 2 |
 | 18ec9fab3dea | tag+words=200 | gcnii | gcnii+cosine | 16 | 2 |
 | 6d9d4abf2b10 | tag+words=200 | mlp | mlp | 2 | 2 |
-| 38b7eac92b7b | tag+words=200 | gcnii | gcnii+gate | 16 | 3 |
 | 65106163f9b9 | tag+words=200 | appnp | appnp | 8 | 3 |
 | 2411a23d5c4a | tag+words=200 | gcnii | gcnii | 8 | 3 |
 | 388c6859da34 | tag+words=200 | gcnii | gcnii+gate | 16 | 4 |
-| 3f9aff316ad9 | tag+words=200 | gcnii | gcnii+cosine | 16 | 4 |
 | a4748a3eb61a | tag+words=200 | gat | gat | 2 | 4 |
 | 6eed988b897f | tag+words=200 | mlp | mlp | 2 | 4 |
 | 82391c7cc570 | tag+words=200 | gcnii | gcnii+cosine | 16 | 5 |
-| 01c649214e35 | tag+words=200 | gcnii | gcnii | 8 | 5 |
 | d2ef232f9d20 | tag+words=200 | appnp | appnp+gate | 8 | 6 |
 | bf7d91e8908a | tag+words=200 | gcnii | gcnii+gate | 16 | 6 |
 | ec7d61202d69 | tag+words=200 | gcnii | gcnii | 8 | 6 |
-| f7e5aba5a58b | tag+words=200 | mlp | mlp | 2 | 6 |
 | 7eafd1494fa9 | tag+words=200 | appnp | appnp+cosine | 8 | 7 |
 | 94f18bb305fa | tag+words=200 | gcnii | gcnii+cosine | 16 | 7 |
 | 902e4cc5eef5 | tag+words=200 | mlp | mlp | 2 | 7 |
-| edcd034e3111 | tag+words=200 | gcnii | gcnii+gate | 16 | 8 |
 | b575a63c6ad3 | tag+words=200 | appnp | appnp | 8 | 8 |
 | ff701f07c8ec | tag+words=200 | gcnii | gcnii | 8 | 8 |
 | dcd7c62926b7 | tag+words=200 | gcnii | gcnii+gate | 16 | 9 |
-| 996c0e603b69 | tag+words=200 | gcnii | gcnii+cosine | 16 | 9 |
 | 0ca9eba98ac5 | tag+words=200 | gat | gat | 2 | 9 |
 | 31fd2d200f23 | tag+words=200 | mlp | mlp | 2 | 9 |
