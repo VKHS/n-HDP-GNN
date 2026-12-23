@@ -1,6 +1,6 @@
 # tag_text
 
-Sweep `configs/tag_text.toml`: 640 runs expected, 256 completed, 0 failed, 384 missing.
+Sweep `configs/tag_text.toml`: 640 runs expected, 288 completed, 0 failed, 352 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
@@ -16,10 +16,10 @@ Code commit(s) of the runs: 68acb45d589a218180030d51492e29e40e43f8c8
 | appnp+cosine | 56.73 ± 2.72 (n=4) | 77.38 ± 2.61 (n=4) | 88.68 ± 2.53 (n=4) | 90.59 ± 2.06 (n=4) |
 | appnp+gate | 55.26 ± 4.67 (n=4) | 78.51 ± 3.51 (n=4) | 89.43 ± 2.03 (n=4) | 91.03 ± 1.16 (n=4) |
 | gat | 61.76 ± 8.19 (n=4) | 76.67 ± 4.34 (n=4) | 83.05 ± 2.44 (n=4) | 83.90 ± 2.46 (n=4) |
-| gcn | 57.73 ± 4.70 (n=2) | 74.89 ± 14.58 (n=2) | 82.79 ± 7.28 (n=2) | 84.11 ± 4.26 (n=2) |
-| gcn+cosine | 52.87 ± 13.58 (n=2) | 74.14 ± 7.99 (n=2) | 90.75 ± 2.87 (n=2) | 92.63 ± 1.76 (n=2) |
-| gcn+gate | 45.82 ± 17.86 (n=2) | 72.20 ± 0.59 (n=2) | 89.78 ± 12.37 (n=2) | 92.23 ± 3.48 (n=2) |
-| nhdp | 33.23 ± 7.78 (n=2) | 60.31 ± 9.84 (n=2) | 87.83 ± 10.80 (n=2) | 91.03 ± 11.75 (n=2) |
+| gcn | 58.22 ± 1.88 (n=4) | 75.55 ± 1.94 (n=4) | 83.27 ± 1.47 (n=4) | 84.29 ± 0.66 (n=4) |
+| gcn+cosine | 49.93 ± 5.70 (n=4) | 72.68 ± 2.90 (n=4) | 89.44 ± 2.73 (n=4) | 91.71 ± 2.21 (n=4) |
+| gcn+gate | 46.75 ± 2.89 (n=4) | 73.86 ± 3.50 (n=4) | 90.22 ± 1.87 (n=4) | 92.34 ± 1.27 (n=4) |
+| nhdp | 32.57 ± 1.80 (n=4) | 60.09 ± 2.11 (n=4) | 87.02 ± 1.90 (n=4) | 91.03 ± 1.48 (n=4) |
 | nhdp-published | 22.97 ± 0.95 (n=10) | 53.40 ± 1.69 (n=10) | 86.90 ± 0.87 (n=10) | 91.96 ± 0.76 (n=10) |
 | sgc | 47.85 ± 2.82 (n=10) | 66.22 ± 2.46 (n=10) | 81.01 ± 1.49 (n=10) | 83.30 ± 1.44 (n=10) |
 | sgc+cosine | 42.43 ± 2.11 (n=10) | 65.56 ± 2.02 (n=10) | 86.51 ± 1.19 (n=10) | 89.52 ± 0.95 (n=10) |
@@ -35,10 +35,10 @@ Code commit(s) of the runs: 68acb45d589a218180030d51492e29e40e43f8c8
 | appnp+cosine | 55.31 ± 2.91 (n=4) | 76.53 ± 3.01 (n=4) | 88.19 ± 2.88 (n=4) | 90.28 ± 2.25 (n=4) |
 | appnp+gate | 54.04 ± 4.94 (n=4) | 77.27 ± 4.23 (n=4) | 88.69 ± 2.42 (n=4) | 90.40 ± 1.64 (n=4) |
 | gat | 60.54 ± 7.93 (n=4) | 75.53 ± 4.12 (n=4) | 82.24 ± 2.45 (n=4) | 83.07 ± 2.65 (n=4) |
-| gcn | 56.87 ± 12.51 (n=2) | 73.33 ± 20.37 (n=2) | 81.61 ± 11.02 (n=2) | 82.84 ± 7.88 (n=2) |
-| gcn+cosine | 51.68 ± 1.60 (n=2) | 72.83 ± 0.48 (n=2) | 90.14 ± 1.74 (n=2) | 92.23 ± 1.70 (n=2) |
-| gcn+gate | 44.05 ± 13.31 (n=2) | 70.39 ± 3.58 (n=2) | 89.06 ± 11.66 (n=2) | 91.58 ± 4.80 (n=2) |
-| nhdp | 32.28 ± 0.31 (n=2) | 59.77 ± 15.62 (n=2) | 87.64 ± 15.59 (n=2) | 90.89 ± 14.35 (n=2) |
+| gcn | 56.96 ± 1.59 (n=4) | 74.03 ± 2.46 (n=4) | 82.15 ± 1.60 (n=4) | 83.14 ± 0.99 (n=4) |
+| gcn+cosine | 48.71 ± 5.47 (n=4) | 71.59 ± 2.60 (n=4) | 88.93 ± 2.75 (n=4) | 91.40 ± 2.30 (n=4) |
+| gcn+gate | 45.08 ± 3.20 (n=4) | 72.34 ± 4.14 (n=4) | 89.53 ± 2.12 (n=4) | 91.78 ± 1.72 (n=4) |
+| nhdp | 31.64 ± 1.16 (n=4) | 59.00 ± 3.23 (n=4) | 86.48 ± 2.71 (n=4) | 90.62 ± 1.87 (n=4) |
 | nhdp-published | 21.47 ± 0.91 (n=10) | 51.80 ± 2.29 (n=10) | 86.26 ± 1.03 (n=10) | 91.58 ± 0.92 (n=10) |
 | sgc | 46.55 ± 2.57 (n=10) | 64.88 ± 2.59 (n=10) | 80.01 ± 1.60 (n=10) | 82.37 ± 1.51 (n=10) |
 | sgc+cosine | 41.15 ± 1.91 (n=10) | 64.00 ± 2.02 (n=10) | 85.66 ± 1.28 (n=10) | 88.82 ± 1.04 (n=10) |
@@ -54,7 +54,6 @@ Not attempted, or stopped by the job's deadline.
 | ae81734ea051 | tag+words=10 | gcnii | gcnii+gate | 16 | 0 |
 | 436726976ff8 | tag+words=10 | gcn | gcn+gate | 2 | 0 |
 | 2c8d01917932 | tag+words=10 | gcnii | gcnii+cosine | 16 | 0 |
-| 5c82b29d6ad2 | tag+words=10 | gcn | gcn+cosine | 2 | 0 |
 | 31cd18380294 | tag+words=10 | gcnii | gcnii | 8 | 0 |
 | b41fbc622919 | tag+words=10 | gcn | gcn | 2 | 0 |
 | 0f32772e263b | tag+words=10 | gat | gat | 2 | 0 |
@@ -66,7 +65,6 @@ Not attempted, or stopped by the job's deadline.
 | ecf9dabd3cda | tag+words=10 | gcnii | gcnii+cosine | 16 | 1 |
 | c18f9eeec7a2 | tag+words=10 | gcn | gcn+cosine | 2 | 1 |
 | 049bea6cd349 | tag+words=10 | gcnii | gcnii | 8 | 1 |
-| 152f1c7a2881 | tag+words=10 | gcn | gcn | 2 | 1 |
 | 441a16ed84bb | tag+words=10 | mlp | mlp | 2 | 1 |
 | 139405d0a04e | tag+words=10 | nhdp | nhdp | 2 | 2 |
 | 5ae9f7a1f220 | tag+words=10 | appnp | appnp+gate | 8 | 2 |
@@ -78,7 +76,6 @@ Not attempted, or stopped by the job's deadline.
 | de4ae8632721 | tag+words=10 | gcnii | gcnii | 8 | 2 |
 | 7100530a4583 | tag+words=10 | gcn | gcn | 2 | 2 |
 | e3c26bbb8abb | tag+words=10 | mlp | mlp | 2 | 2 |
-| 9f54764557a0 | tag+words=10 | nhdp | nhdp | 2 | 3 |
 | b0ab1603fc11 | tag+words=10 | gcnii | gcnii+gate | 16 | 3 |
 | b8f3b3d90e62 | tag+words=10 | gcn | gcn+gate | 2 | 3 |
 | 6e1fb283bd18 | tag+words=10 | appnp | appnp+cosine | 8 | 3 |
@@ -90,7 +87,6 @@ Not attempted, or stopped by the job's deadline.
 | faf47c7ca61e | tag+words=10 | mlp | mlp | 2 | 3 |
 | b054857044e5 | tag+words=10 | nhdp | nhdp | 2 | 4 |
 | 40246b8d0697 | tag+words=10 | gcnii | gcnii+gate | 16 | 4 |
-| 581a27f83dd4 | tag+words=10 | gcn | gcn+gate | 2 | 4 |
 | b4744439d349 | tag+words=10 | gcnii | gcnii+cosine | 16 | 4 |
 | 5ea3602b14c8 | tag+words=10 | gcn | gcn+cosine | 2 | 4 |
 | 4d0ac88cb689 | tag+words=10 | appnp | appnp | 8 | 4 |
@@ -102,7 +98,6 @@ Not attempted, or stopped by the job's deadline.
 | 6a7d9efa5f54 | tag+words=10 | gcnii | gcnii+gate | 16 | 5 |
 | f9b3fe012334 | tag+words=10 | gcn | gcn+gate | 2 | 5 |
 | c89f2e0a5617 | tag+words=10 | gcnii | gcnii+cosine | 16 | 5 |
-| 5dc4a3a40728 | tag+words=10 | gcn | gcn+cosine | 2 | 5 |
 | ad8e060a0dbe | tag+words=10 | gcnii | gcnii | 8 | 5 |
 | 1b57e4b169bb | tag+words=10 | gcn | gcn | 2 | 5 |
 | 26f3a6893703 | tag+words=10 | gat | gat | 2 | 5 |
@@ -114,7 +109,6 @@ Not attempted, or stopped by the job's deadline.
 | d7362a0a7ec1 | tag+words=10 | gcnii | gcnii+cosine | 16 | 6 |
 | f58bfc48bffc | tag+words=10 | gcn | gcn+cosine | 2 | 6 |
 | 1ebbceb91693 | tag+words=10 | gcnii | gcnii | 8 | 6 |
-| 917ac6c0a830 | tag+words=10 | gcn | gcn | 2 | 6 |
 | 71c514a067c5 | tag+words=10 | mlp | mlp | 2 | 6 |
 | ed14056c934c | tag+words=10 | nhdp | nhdp | 2 | 7 |
 | 15764df15b50 | tag+words=10 | appnp | appnp+gate | 8 | 7 |
@@ -126,7 +120,6 @@ Not attempted, or stopped by the job's deadline.
 | f008437d367c | tag+words=10 | gcnii | gcnii | 8 | 7 |
 | e4cd43fe2f02 | tag+words=10 | gcn | gcn | 2 | 7 |
 | 22dcda128506 | tag+words=10 | mlp | mlp | 2 | 7 |
-| 08e46f0c4e45 | tag+words=10 | nhdp | nhdp | 2 | 8 |
 | 23d6bfac01d2 | tag+words=10 | gcnii | gcnii+gate | 16 | 8 |
 | b1090e4c82e5 | tag+words=10 | gcn | gcn+gate | 2 | 8 |
 | b21877103a49 | tag+words=10 | appnp | appnp+cosine | 8 | 8 |
@@ -138,7 +131,6 @@ Not attempted, or stopped by the job's deadline.
 | facfff73a5d2 | tag+words=10 | mlp | mlp | 2 | 8 |
 | 4f4df753e66d | tag+words=10 | nhdp | nhdp | 2 | 9 |
 | d009ae8a17c5 | tag+words=10 | gcnii | gcnii+gate | 16 | 9 |
-| a62c77357399 | tag+words=10 | gcn | gcn+gate | 2 | 9 |
 | ce9d8c6a542f | tag+words=10 | gcnii | gcnii+cosine | 16 | 9 |
 | 77c769612dd6 | tag+words=10 | gcn | gcn+cosine | 2 | 9 |
 | 9fe97ea6dc1c | tag+words=10 | appnp | appnp | 8 | 9 |
@@ -150,7 +142,6 @@ Not attempted, or stopped by the job's deadline.
 | 2072295ae5f2 | tag+words=25 | gcnii | gcnii+gate | 16 | 0 |
 | 53a443dcebd1 | tag+words=25 | gcn | gcn+gate | 2 | 0 |
 | becebb8a358a | tag+words=25 | gcnii | gcnii+cosine | 16 | 0 |
-| 6c28dd79a24e | tag+words=25 | gcn | gcn+cosine | 2 | 0 |
 | db8aa991f3de | tag+words=25 | gcnii | gcnii | 8 | 0 |
 | 6c05aed4fd45 | tag+words=25 | gcn | gcn | 2 | 0 |
 | 3c0130c6cb10 | tag+words=25 | gat | gat | 2 | 0 |
@@ -162,7 +153,6 @@ Not attempted, or stopped by the job's deadline.
 | ae7b011a0bf4 | tag+words=25 | gcnii | gcnii+cosine | 16 | 1 |
 | d901acb95890 | tag+words=25 | gcn | gcn+cosine | 2 | 1 |
 | cd95e8c9ce04 | tag+words=25 | gcnii | gcnii | 8 | 1 |
-| 071cf54f6ba8 | tag+words=25 | gcn | gcn | 2 | 1 |
 | 608c33aa4dd9 | tag+words=25 | mlp | mlp | 2 | 1 |
 | 0a44e3bec0b8 | tag+words=25 | nhdp | nhdp | 2 | 2 |
 | b58c2b5b7dcd | tag+words=25 | appnp | appnp+gate | 8 | 2 |
@@ -174,7 +164,6 @@ Not attempted, or stopped by the job's deadline.
 | 3f9fff99a189 | tag+words=25 | gcnii | gcnii | 8 | 2 |
 | c12751356821 | tag+words=25 | gcn | gcn | 2 | 2 |
 | 5ca046a2b05d | tag+words=25 | mlp | mlp | 2 | 2 |
-| f7d2559cff0a | tag+words=25 | nhdp | nhdp | 2 | 3 |
 | a241a27bb3ba | tag+words=25 | gcnii | gcnii+gate | 16 | 3 |
 | 5a7381b9b60f | tag+words=25 | gcn | gcn+gate | 2 | 3 |
 | 8a3baa48eda4 | tag+words=25 | appnp | appnp+cosine | 8 | 3 |
@@ -186,7 +175,6 @@ Not attempted, or stopped by the job's deadline.
 | a005dd6a7007 | tag+words=25 | mlp | mlp | 2 | 3 |
 | cd5cd6a25ba0 | tag+words=25 | nhdp | nhdp | 2 | 4 |
 | 6daf144e2b6d | tag+words=25 | gcnii | gcnii+gate | 16 | 4 |
-| 983339bfa27e | tag+words=25 | gcn | gcn+gate | 2 | 4 |
 | 3ca18acf754a | tag+words=25 | gcnii | gcnii+cosine | 16 | 4 |
 | bc3e4c6c40db | tag+words=25 | gcn | gcn+cosine | 2 | 4 |
 | ed6a1028e7e0 | tag+words=25 | appnp | appnp | 8 | 4 |
@@ -198,7 +186,6 @@ Not attempted, or stopped by the job's deadline.
 | aa251e859250 | tag+words=25 | gcnii | gcnii+gate | 16 | 5 |
 | e3cd0cb0d32c | tag+words=25 | gcn | gcn+gate | 2 | 5 |
 | 0de03ba00fdb | tag+words=25 | gcnii | gcnii+cosine | 16 | 5 |
-| cc3c9fa17e69 | tag+words=25 | gcn | gcn+cosine | 2 | 5 |
 | 533c8116517d | tag+words=25 | gcnii | gcnii | 8 | 5 |
 | eba77d1b3a93 | tag+words=25 | gcn | gcn | 2 | 5 |
 | 9a64c495a99b | tag+words=25 | gat | gat | 2 | 5 |
@@ -210,7 +197,6 @@ Not attempted, or stopped by the job's deadline.
 | 0db49d53327e | tag+words=25 | gcnii | gcnii+cosine | 16 | 6 |
 | 1f2406457ea4 | tag+words=25 | gcn | gcn+cosine | 2 | 6 |
 | 045bb66f9b66 | tag+words=25 | gcnii | gcnii | 8 | 6 |
-| a2ebf6294cf7 | tag+words=25 | gcn | gcn | 2 | 6 |
 | 6274395d65b4 | tag+words=25 | mlp | mlp | 2 | 6 |
 | 00776ee03d7a | tag+words=25 | nhdp | nhdp | 2 | 7 |
 | 4bc53b38ab3e | tag+words=25 | appnp | appnp+gate | 8 | 7 |
@@ -222,7 +208,6 @@ Not attempted, or stopped by the job's deadline.
 | a3901cd0b843 | tag+words=25 | gcnii | gcnii | 8 | 7 |
 | 61f5408af2be | tag+words=25 | gcn | gcn | 2 | 7 |
 | adc67030e375 | tag+words=25 | mlp | mlp | 2 | 7 |
-| b0b4dde7da7b | tag+words=25 | nhdp | nhdp | 2 | 8 |
 | 6e4f2f46838c | tag+words=25 | gcnii | gcnii+gate | 16 | 8 |
 | caeae287ce5f | tag+words=25 | gcn | gcn+gate | 2 | 8 |
 | 286d60993e24 | tag+words=25 | appnp | appnp+cosine | 8 | 8 |
@@ -234,7 +219,6 @@ Not attempted, or stopped by the job's deadline.
 | d1a238477193 | tag+words=25 | mlp | mlp | 2 | 8 |
 | 0ce79ae49bba | tag+words=25 | nhdp | nhdp | 2 | 9 |
 | f1cbab8c7570 | tag+words=25 | gcnii | gcnii+gate | 16 | 9 |
-| f1a9ce7b9f3e | tag+words=25 | gcn | gcn+gate | 2 | 9 |
 | ecc125033fce | tag+words=25 | gcnii | gcnii+cosine | 16 | 9 |
 | 2a3ecdc1e609 | tag+words=25 | gcn | gcn+cosine | 2 | 9 |
 | 44a0c17b8b2c | tag+words=25 | appnp | appnp | 8 | 9 |
@@ -246,7 +230,6 @@ Not attempted, or stopped by the job's deadline.
 | 134bef6db203 | tag+words=100 | gcnii | gcnii+gate | 16 | 0 |
 | 8eb3d17dc1f5 | tag+words=100 | gcn | gcn+gate | 2 | 0 |
 | 6f9d3d925cc9 | tag+words=100 | gcnii | gcnii+cosine | 16 | 0 |
-| c51e85173bbc | tag+words=100 | gcn | gcn+cosine | 2 | 0 |
 | 34e2d93cbb58 | tag+words=100 | gcnii | gcnii | 8 | 0 |
 | 1d7b38457925 | tag+words=100 | gcn | gcn | 2 | 0 |
 | b3ee14cbdfc6 | tag+words=100 | gat | gat | 2 | 0 |
@@ -258,7 +241,6 @@ Not attempted, or stopped by the job's deadline.
 | 62fac2196a20 | tag+words=100 | gcnii | gcnii+cosine | 16 | 1 |
 | 4ef8f8f33ae7 | tag+words=100 | gcn | gcn+cosine | 2 | 1 |
 | e3940f8a568f | tag+words=100 | gcnii | gcnii | 8 | 1 |
-| 8b9c721d143d | tag+words=100 | gcn | gcn | 2 | 1 |
 | 29ae041e7d91 | tag+words=100 | mlp | mlp | 2 | 1 |
 | 14b805a8da53 | tag+words=100 | nhdp | nhdp | 2 | 2 |
 | bc6303d328a6 | tag+words=100 | appnp | appnp+gate | 8 | 2 |
@@ -270,7 +252,6 @@ Not attempted, or stopped by the job's deadline.
 | c31e03de8c26 | tag+words=100 | gcnii | gcnii | 8 | 2 |
 | 963e1ea0d4dc | tag+words=100 | gcn | gcn | 2 | 2 |
 | 0b5e5fa0a856 | tag+words=100 | mlp | mlp | 2 | 2 |
-| 21a051773b63 | tag+words=100 | nhdp | nhdp | 2 | 3 |
 | cfbd9d0abd7f | tag+words=100 | gcnii | gcnii+gate | 16 | 3 |
 | 58aa19c00735 | tag+words=100 | gcn | gcn+gate | 2 | 3 |
 | ecfa74f3886c | tag+words=100 | appnp | appnp+cosine | 8 | 3 |
@@ -282,7 +263,6 @@ Not attempted, or stopped by the job's deadline.
 | cddc8b99b760 | tag+words=100 | mlp | mlp | 2 | 3 |
 | 93b070ae3834 | tag+words=100 | nhdp | nhdp | 2 | 4 |
 | 31af254cf92d | tag+words=100 | gcnii | gcnii+gate | 16 | 4 |
-| 24697b95e4fb | tag+words=100 | gcn | gcn+gate | 2 | 4 |
 | 73172489160d | tag+words=100 | gcnii | gcnii+cosine | 16 | 4 |
 | 5e8b2db44847 | tag+words=100 | gcn | gcn+cosine | 2 | 4 |
 | c728c746fdfa | tag+words=100 | appnp | appnp | 8 | 4 |
@@ -294,7 +274,6 @@ Not attempted, or stopped by the job's deadline.
 | 265c38dfe190 | tag+words=100 | gcnii | gcnii+gate | 16 | 5 |
 | 2220214cfe45 | tag+words=100 | gcn | gcn+gate | 2 | 5 |
 | 529187cc6ad4 | tag+words=100 | gcnii | gcnii+cosine | 16 | 5 |
-| 6b9b633e4297 | tag+words=100 | gcn | gcn+cosine | 2 | 5 |
 | 9b42fb0fb318 | tag+words=100 | gcnii | gcnii | 8 | 5 |
 | 8b7b8198bc86 | tag+words=100 | gcn | gcn | 2 | 5 |
 | 7d1852b14a4d | tag+words=100 | gat | gat | 2 | 5 |
@@ -306,7 +285,6 @@ Not attempted, or stopped by the job's deadline.
 | b564cb6c2a11 | tag+words=100 | gcnii | gcnii+cosine | 16 | 6 |
 | d6db1f5e9c54 | tag+words=100 | gcn | gcn+cosine | 2 | 6 |
 | d4f4fa8638ae | tag+words=100 | gcnii | gcnii | 8 | 6 |
-| 25af64aa3553 | tag+words=100 | gcn | gcn | 2 | 6 |
 | 1eab8223143c | tag+words=100 | mlp | mlp | 2 | 6 |
 | 94a7473e94c7 | tag+words=100 | nhdp | nhdp | 2 | 7 |
 | c7b13a2b7651 | tag+words=100 | appnp | appnp+gate | 8 | 7 |
@@ -318,7 +296,6 @@ Not attempted, or stopped by the job's deadline.
 | 016918b5025c | tag+words=100 | gcnii | gcnii | 8 | 7 |
 | 2527fa34b703 | tag+words=100 | gcn | gcn | 2 | 7 |
 | c14b41bb63ba | tag+words=100 | mlp | mlp | 2 | 7 |
-| 2fe07f2a35a5 | tag+words=100 | nhdp | nhdp | 2 | 8 |
 | cd201ed98041 | tag+words=100 | gcnii | gcnii+gate | 16 | 8 |
 | ce7a828ed754 | tag+words=100 | gcn | gcn+gate | 2 | 8 |
 | 121bf1beaf64 | tag+words=100 | appnp | appnp+cosine | 8 | 8 |
@@ -330,7 +307,6 @@ Not attempted, or stopped by the job's deadline.
 | 04008484891e | tag+words=100 | mlp | mlp | 2 | 8 |
 | e9a1516f67a0 | tag+words=100 | nhdp | nhdp | 2 | 9 |
 | 62bd7e98dc76 | tag+words=100 | gcnii | gcnii+gate | 16 | 9 |
-| 32fb6c087422 | tag+words=100 | gcn | gcn+gate | 2 | 9 |
 | fba475bc53fd | tag+words=100 | gcnii | gcnii+cosine | 16 | 9 |
 | c95f60783e83 | tag+words=100 | gcn | gcn+cosine | 2 | 9 |
 | 61ea4c0cbc80 | tag+words=100 | appnp | appnp | 8 | 9 |
@@ -342,7 +318,6 @@ Not attempted, or stopped by the job's deadline.
 | 9445afa48f17 | tag+words=200 | gcnii | gcnii+gate | 16 | 0 |
 | c947ec23110a | tag+words=200 | gcn | gcn+gate | 2 | 0 |
 | e8ae4cd2c97d | tag+words=200 | gcnii | gcnii+cosine | 16 | 0 |
-| 0ba4edf0d21e | tag+words=200 | gcn | gcn+cosine | 2 | 0 |
 | 4a85241d9e56 | tag+words=200 | gcnii | gcnii | 8 | 0 |
 | 27a8a983475b | tag+words=200 | gcn | gcn | 2 | 0 |
 | a1e90d23e76b | tag+words=200 | gat | gat | 2 | 0 |
@@ -354,7 +329,6 @@ Not attempted, or stopped by the job's deadline.
 | 3941d8665566 | tag+words=200 | gcnii | gcnii+cosine | 16 | 1 |
 | be6ba6b629ac | tag+words=200 | gcn | gcn+cosine | 2 | 1 |
 | c07c17858027 | tag+words=200 | gcnii | gcnii | 8 | 1 |
-| c76bfa21dac0 | tag+words=200 | gcn | gcn | 2 | 1 |
 | 0c1056d4b32a | tag+words=200 | mlp | mlp | 2 | 1 |
 | 20514bb54809 | tag+words=200 | nhdp | nhdp | 2 | 2 |
 | 6b46c376369c | tag+words=200 | appnp | appnp+gate | 8 | 2 |
@@ -366,7 +340,6 @@ Not attempted, or stopped by the job's deadline.
 | 5d08755a28fa | tag+words=200 | gcnii | gcnii | 8 | 2 |
 | f46d45135506 | tag+words=200 | gcn | gcn | 2 | 2 |
 | 6d9d4abf2b10 | tag+words=200 | mlp | mlp | 2 | 2 |
-| 18561272075f | tag+words=200 | nhdp | nhdp | 2 | 3 |
 | 38b7eac92b7b | tag+words=200 | gcnii | gcnii+gate | 16 | 3 |
 | 85097254467e | tag+words=200 | gcn | gcn+gate | 2 | 3 |
 | 5194c25bc6b9 | tag+words=200 | appnp | appnp+cosine | 8 | 3 |
@@ -378,7 +351,6 @@ Not attempted, or stopped by the job's deadline.
 | 71f6b0dbcfda | tag+words=200 | mlp | mlp | 2 | 3 |
 | ad54ce28bd11 | tag+words=200 | nhdp | nhdp | 2 | 4 |
 | 388c6859da34 | tag+words=200 | gcnii | gcnii+gate | 16 | 4 |
-| 58af0e4f1c55 | tag+words=200 | gcn | gcn+gate | 2 | 4 |
 | 3f9aff316ad9 | tag+words=200 | gcnii | gcnii+cosine | 16 | 4 |
 | 8333283083db | tag+words=200 | gcn | gcn+cosine | 2 | 4 |
 | 35843adfa8be | tag+words=200 | appnp | appnp | 8 | 4 |
@@ -390,7 +362,6 @@ Not attempted, or stopped by the job's deadline.
 | bfbb80eab94e | tag+words=200 | gcnii | gcnii+gate | 16 | 5 |
 | b2a213dc3ce1 | tag+words=200 | gcn | gcn+gate | 2 | 5 |
 | 82391c7cc570 | tag+words=200 | gcnii | gcnii+cosine | 16 | 5 |
-| 3f30e4de7cbf | tag+words=200 | gcn | gcn+cosine | 2 | 5 |
 | 01c649214e35 | tag+words=200 | gcnii | gcnii | 8 | 5 |
 | 17f7622e406e | tag+words=200 | gcn | gcn | 2 | 5 |
 | dc1c56310b0c | tag+words=200 | gat | gat | 2 | 5 |
@@ -402,7 +373,6 @@ Not attempted, or stopped by the job's deadline.
 | 9d15dfc68e15 | tag+words=200 | gcnii | gcnii+cosine | 16 | 6 |
 | b61aca0d03d1 | tag+words=200 | gcn | gcn+cosine | 2 | 6 |
 | ec7d61202d69 | tag+words=200 | gcnii | gcnii | 8 | 6 |
-| 39dffaa7e1e7 | tag+words=200 | gcn | gcn | 2 | 6 |
 | f7e5aba5a58b | tag+words=200 | mlp | mlp | 2 | 6 |
 | 4889f776ac26 | tag+words=200 | nhdp | nhdp | 2 | 7 |
 | bbd8f5ed5ce9 | tag+words=200 | appnp | appnp+gate | 8 | 7 |
@@ -414,7 +384,6 @@ Not attempted, or stopped by the job's deadline.
 | 4941c5f0eb47 | tag+words=200 | gcnii | gcnii | 8 | 7 |
 | 7389cda0c183 | tag+words=200 | gcn | gcn | 2 | 7 |
 | 902e4cc5eef5 | tag+words=200 | mlp | mlp | 2 | 7 |
-| a3a1aafc0c10 | tag+words=200 | nhdp | nhdp | 2 | 8 |
 | edcd034e3111 | tag+words=200 | gcnii | gcnii+gate | 16 | 8 |
 | af09c771ff42 | tag+words=200 | gcn | gcn+gate | 2 | 8 |
 | d2c1a1310d6b | tag+words=200 | appnp | appnp+cosine | 8 | 8 |
@@ -426,7 +395,6 @@ Not attempted, or stopped by the job's deadline.
 | b133a0e1d908 | tag+words=200 | mlp | mlp | 2 | 8 |
 | 85e6f64b099d | tag+words=200 | nhdp | nhdp | 2 | 9 |
 | dcd7c62926b7 | tag+words=200 | gcnii | gcnii+gate | 16 | 9 |
-| 0d85a1ba47a3 | tag+words=200 | gcn | gcn+gate | 2 | 9 |
 | 996c0e603b69 | tag+words=200 | gcnii | gcnii+cosine | 16 | 9 |
 | a68dfc05c42a | tag+words=200 | gcn | gcn+cosine | 2 | 9 |
 | 36e6e6da86dc | tag+words=200 | appnp | appnp | 8 | 9 |
