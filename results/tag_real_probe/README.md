@@ -1,6 +1,6 @@
 # tag_real_probe
 
-Sweep `configs/tag_real_probe.toml`: 400 runs expected, 31 completed, 0 failed, 369 missing.
+Sweep `configs/tag_real_probe.toml`: 400 runs expected, 61 completed, 0 failed, 339 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
@@ -12,16 +12,16 @@ Code commit(s) of the runs: 74cc7b0404bfee46976a9299d7e9f8ee44577f97
 
 | tag | citeseer | cora | photo | pubmed |
 |---|---|---|---|---|
-| 16 atoms | 72.20 (n=1) | 80.30 (n=1) |  | 79.40 (n=1) |
-| HDP | 72.40 (n=1) | 78.60 (n=1) | 90.32 (n=1) |  |
-| Louvain | 72.60 (n=1) |  | 88.62 (n=1) | 79.50 (n=1) |
-| n-HDP | 72.90 (n=1) |  | 91.63 (n=1) | 79.50 (n=1) |
-| n-HDP from DP | 72.00 (n=1) | 79.40 (n=1) |  | 79.70 (n=1) |
-| random |  | 81.80 (n=1) | 88.88 (n=1) | 79.70 (n=1) |
-| text smoothed 1 | 72.20 (n=1) |  | 89.01 (n=1) | 79.30 (n=1) |
-| text smoothed 2 |  | 80.90 (n=1) | 90.45 (n=1) | 79.10 (n=1) |
-| text smoothed 2 with 16 atoms | 72.40 (n=1) | 79.30 (n=1) | 91.76 (n=1) | 78.00 (n=1) |
-| text smoothed 4 | 72.10 (n=1) | 80.80 (n=1) | 86.27 (n=1) |  |
+| 16 atoms | 72.40 ± 2.54 (n=2) | 80.30 (n=1) | 90.19 (n=1) | 79.45 ± 0.64 (n=2) |
+| HDP | 72.45 ± 0.64 (n=2) | 79.55 ± 12.07 (n=2) | 90.32 (n=1) | 80.10 (n=1) |
+| Louvain | 72.50 ± 1.27 (n=2) | 79.10 (n=1) | 89.57 ± 12.05 (n=2) | 79.50 (n=1) |
+| n-HDP | 72.60 ± 3.81 (n=2) | 81.50 (n=1) | 91.43 ± 2.49 (n=2) | 79.50 (n=1) |
+| n-HDP from DP | 71.90 ± 1.27 (n=2) | 79.40 (n=1) | 91.89 (n=1) | 79.40 ± 3.81 (n=2) |
+| random | 72.10 (n=1) | 81.35 ± 5.72 (n=2) | 88.88 (n=1) | 79.50 ± 2.54 (n=2) |
+| text smoothed 1 | 72.20 (n=1) | 80.60 (n=1) | 89.21 ± 2.49 (n=2) | 79.50 ± 2.54 (n=2) |
+| text smoothed 2 | 72.00 (n=1) | 80.85 ± 0.64 (n=2) | 90.45 (n=1) | 79.30 ± 2.54 (n=2) |
+| text smoothed 2 with 16 atoms | 72.40 (n=1) | 80.05 ± 9.53 (n=2) | 91.30 ± 5.82 (n=2) | 77.90 ± 1.27 (n=2) |
+| text smoothed 4 | 72.15 ± 0.64 (n=2) | 80.80 (n=1) | 87.61 ± 17.04 (n=2) | 79.20 (n=1) |
 
 ## probe.plain.test (accuracy in %: the same probe without a gate)
 
@@ -29,16 +29,16 @@ Code commit(s) of the runs: 74cc7b0404bfee46976a9299d7e9f8ee44577f97
 
 | tag | citeseer | cora | photo | pubmed |
 |---|---|---|---|---|
-| 16 atoms | 72.50 (n=1) | 80.70 (n=1) |  | 79.40 (n=1) |
-| HDP | 72.50 (n=1) | 80.70 (n=1) | 90.19 (n=1) |  |
-| Louvain | 72.50 (n=1) |  | 89.67 (n=1) | 79.40 (n=1) |
-| n-HDP | 72.50 (n=1) |  | 92.22 (n=1) | 79.40 (n=1) |
-| n-HDP from DP | 72.50 (n=1) | 80.70 (n=1) |  | 79.40 (n=1) |
-| random |  | 80.70 (n=1) | 89.01 (n=1) | 79.40 (n=1) |
-| text smoothed 1 | 72.50 (n=1) |  | 88.55 (n=1) | 79.40 (n=1) |
-| text smoothed 2 |  | 80.70 (n=1) | 90.97 (n=1) | 79.40 (n=1) |
-| text smoothed 2 with 16 atoms | 72.50 (n=1) | 80.70 (n=1) | 91.89 (n=1) | 79.40 (n=1) |
-| text smoothed 4 | 72.50 (n=1) | 80.70 (n=1) | 86.33 (n=1) |  |
+| 16 atoms | 72.50 ± 0.00 (n=2) | 80.70 (n=1) | 89.67 (n=1) | 79.40 ± 0.00 (n=2) |
+| HDP | 72.50 ± 0.00 (n=2) | 80.70 ± 0.00 (n=2) | 90.19 (n=1) | 79.40 (n=1) |
+| Louvain | 72.50 ± 0.00 (n=2) | 80.70 (n=1) | 89.93 ± 3.32 (n=2) | 79.40 (n=1) |
+| n-HDP | 72.50 ± 0.00 (n=2) | 80.70 (n=1) | 91.69 ± 6.65 (n=2) | 79.40 (n=1) |
+| n-HDP from DP | 72.50 ± 0.00 (n=2) | 80.70 (n=1) | 92.22 (n=1) | 79.40 ± 0.00 (n=2) |
+| random | 72.50 (n=1) | 80.70 ± 0.00 (n=2) | 89.01 (n=1) | 79.40 ± 0.00 (n=2) |
+| text smoothed 1 | 72.50 (n=1) | 80.70 (n=1) | 88.78 ± 2.91 (n=2) | 79.40 ± 0.00 (n=2) |
+| text smoothed 2 | 72.50 (n=1) | 80.70 ± 0.00 (n=2) | 90.97 (n=1) | 79.40 ± 0.00 (n=2) |
+| text smoothed 2 with 16 atoms | 72.50 (n=1) | 80.70 ± 0.00 (n=2) | 91.43 ± 5.82 (n=2) | 79.40 ± 0.00 (n=2) |
+| text smoothed 4 | 72.50 ± 0.00 (n=2) | 80.70 (n=1) | 87.44 ± 14.13 (n=2) | 79.40 (n=1) |
 
 ## by_class.gate_auc (chance that an edge inside a class has a larger gate than an edge between classes)
 
@@ -46,16 +46,16 @@ Code commit(s) of the runs: 74cc7b0404bfee46976a9299d7e9f8ee44577f97
 
 | tag | citeseer | cora | photo | pubmed |
 |---|---|---|---|---|
-| 16 atoms | 0.59 (n=1) | 0.59 (n=1) |  | 0.56 (n=1) |
-| HDP | 0.60 (n=1) | 0.58 (n=1) | 0.63 (n=1) |  |
-| Louvain | 0.50 (n=1) |  | 0.69 (n=1) | 0.52 (n=1) |
-| n-HDP | 0.57 (n=1) |  | 0.64 (n=1) | 0.54 (n=1) |
-| n-HDP from DP | 0.58 (n=1) | 0.57 (n=1) |  | 0.53 (n=1) |
-| random |  | 0.50 (n=1) | 0.50 (n=1) | 0.50 (n=1) |
-| text smoothed 1 | 0.50 (n=1) |  | 0.74 (n=1) | 0.49 (n=1) |
-| text smoothed 2 |  | 0.64 (n=1) | 0.77 (n=1) | 0.50 (n=1) |
-| text smoothed 2 with 16 atoms | 0.55 (n=1) | 0.68 (n=1) | 0.71 (n=1) | 0.55 (n=1) |
-| text smoothed 4 | 0.48 (n=1) | 0.68 (n=1) | 0.75 (n=1) |  |
+| 16 atoms | 0.59 ± 0.03 (n=2) | 0.59 (n=1) | 0.66 (n=1) | 0.56 ± 0.04 (n=2) |
+| HDP | 0.61 ± 0.07 (n=2) | 0.58 ± 0.03 (n=2) | 0.63 (n=1) | 0.55 (n=1) |
+| Louvain | 0.50 ± 0.05 (n=2) | 0.61 (n=1) | 0.69 ± 0.00 (n=2) | 0.52 (n=1) |
+| n-HDP | 0.56 ± 0.06 (n=2) | 0.57 (n=1) | 0.64 ± 0.05 (n=2) | 0.54 (n=1) |
+| n-HDP from DP | 0.58 ± 0.11 (n=2) | 0.57 (n=1) | 0.66 (n=1) | 0.53 ± 0.05 (n=2) |
+| random | 0.50 (n=1) | 0.50 ± 0.05 (n=2) | 0.50 (n=1) | 0.50 ± 0.01 (n=2) |
+| text smoothed 1 | 0.50 (n=1) | 0.61 (n=1) | 0.73 ± 0.10 (n=2) | 0.49 ± 0.00 (n=2) |
+| text smoothed 2 | 0.48 (n=1) | 0.64 ± 0.03 (n=2) | 0.77 (n=1) | 0.52 ± 0.25 (n=2) |
+| text smoothed 2 with 16 atoms | 0.55 (n=1) | 0.66 ± 0.20 (n=2) | 0.70 ± 0.16 (n=2) | 0.53 ± 0.18 (n=2) |
+| text smoothed 4 | 0.48 ± 0.03 (n=2) | 0.68 (n=1) | 0.74 ± 0.11 (n=2) | 0.51 (n=1) |
 
 ## by_class.homophily_gated (share of the gated edge weight that stays inside a class)
 
@@ -63,16 +63,16 @@ Code commit(s) of the runs: 74cc7b0404bfee46976a9299d7e9f8ee44577f97
 
 | tag | citeseer | cora | photo | pubmed |
 |---|---|---|---|---|
-| 16 atoms | 0.78 (n=1) | 0.85 (n=1) |  | 0.83 (n=1) |
-| HDP | 0.80 (n=1) | 0.87 (n=1) | 0.89 (n=1) |  |
-| Louvain | 0.74 (n=1) |  | 0.89 (n=1) | 0.81 (n=1) |
-| n-HDP | 0.77 (n=1) |  | 0.89 (n=1) | 0.83 (n=1) |
-| n-HDP from DP | 0.79 (n=1) | 0.86 (n=1) |  | 0.82 (n=1) |
-| random |  | 0.83 (n=1) | 0.83 (n=1) | 0.80 (n=1) |
-| text smoothed 1 | 0.73 (n=1) |  | 0.93 (n=1) | 0.80 (n=1) |
-| text smoothed 2 |  | 0.86 (n=1) | 0.93 (n=1) | 0.80 (n=1) |
-| text smoothed 2 with 16 atoms | 0.75 (n=1) | 0.85 (n=1) | 0.90 (n=1) | 0.82 (n=1) |
-| text smoothed 4 | 0.73 (n=1) | 0.86 (n=1) | 0.92 (n=1) |  |
+| 16 atoms | 0.78 ± 0.03 (n=2) | 0.85 (n=1) | 0.90 (n=1) | 0.83 ± 0.01 (n=2) |
+| HDP | 0.81 ± 0.09 (n=2) | 0.87 ± 0.10 (n=2) | 0.89 (n=1) | 0.83 (n=1) |
+| Louvain | 0.74 ± 0.02 (n=2) | 0.85 (n=1) | 0.89 ± 0.01 (n=2) | 0.81 (n=1) |
+| n-HDP | 0.77 ± 0.02 (n=2) | 0.86 (n=1) | 0.89 ± 0.00 (n=2) | 0.83 (n=1) |
+| n-HDP from DP | 0.79 ± 0.08 (n=2) | 0.86 (n=1) | 0.90 (n=1) | 0.82 ± 0.04 (n=2) |
+| random | 0.76 (n=1) | 0.81 ± 0.29 (n=2) | 0.83 (n=1) | 0.80 ± 0.05 (n=2) |
+| text smoothed 1 | 0.73 (n=1) | 0.86 (n=1) | 0.93 ± 0.05 (n=2) | 0.79 ± 0.02 (n=2) |
+| text smoothed 2 | 0.74 (n=1) | 0.85 ± 0.02 (n=2) | 0.93 (n=1) | 0.81 ± 0.14 (n=2) |
+| text smoothed 2 with 16 atoms | 0.75 (n=1) | 0.84 ± 0.02 (n=2) | 0.89 ± 0.08 (n=2) | 0.82 ± 0.06 (n=2) |
+| text smoothed 4 | 0.73 ± 0.03 (n=2) | 0.86 (n=1) | 0.91 ± 0.02 (n=2) | 0.81 (n=1) |
 
 ## by_class.gate_same_class (mean gate of the edges inside a class)
 
@@ -80,16 +80,16 @@ Code commit(s) of the runs: 74cc7b0404bfee46976a9299d7e9f8ee44577f97
 
 | tag | citeseer | cora | photo | pubmed |
 |---|---|---|---|---|
-| 16 atoms | 0.58 (n=1) | 0.45 (n=1) |  | 0.51 (n=1) |
-| HDP | 0.28 (n=1) | 0.23 (n=1) | 0.23 (n=1) |  |
-| Louvain | 0.93 (n=1) |  | 0.95 (n=1) | 0.86 (n=1) |
-| n-HDP | 0.37 (n=1) |  | 0.25 (n=1) | 0.31 (n=1) |
-| n-HDP from DP | 0.44 (n=1) | 0.24 (n=1) |  | 0.29 (n=1) |
-| random |  | 0.06 (n=1) | 0.10 (n=1) | 0.07 (n=1) |
-| text smoothed 1 | 0.71 (n=1) |  | 0.47 (n=1) | 0.28 (n=1) |
-| text smoothed 2 |  | 0.70 (n=1) | 0.68 (n=1) | 0.48 (n=1) |
-| text smoothed 2 with 16 atoms | 0.90 (n=1) | 0.85 (n=1) | 0.78 (n=1) | 0.61 (n=1) |
-| text smoothed 4 | 0.77 (n=1) | 0.75 (n=1) | 0.66 (n=1) |  |
+| 16 atoms | 0.59 ± 0.15 (n=2) | 0.45 (n=1) | 0.34 (n=1) | 0.51 ± 0.02 (n=2) |
+| HDP | 0.30 ± 0.14 (n=2) | 0.23 ± 0.04 (n=2) | 0.23 (n=1) | 0.26 (n=1) |
+| Louvain | 0.94 ± 0.10 (n=2) | 0.92 (n=1) | 0.95 ± 0.08 (n=2) | 0.86 (n=1) |
+| n-HDP | 0.37 ± 0.00 (n=2) | 0.32 (n=1) | 0.25 ± 0.02 (n=2) | 0.31 (n=1) |
+| n-HDP from DP | 0.43 ± 0.06 (n=2) | 0.24 (n=1) | 0.23 (n=1) | 0.30 ± 0.14 (n=2) |
+| random | 0.02 (n=1) | 0.06 ± 0.08 (n=2) | 0.10 (n=1) | 0.06 ± 0.10 (n=2) |
+| text smoothed 1 | 0.71 (n=1) | 0.58 (n=1) | 0.46 ± 0.12 (n=2) | 0.29 ± 0.09 (n=2) |
+| text smoothed 2 | 0.80 (n=1) | 0.72 ± 0.16 (n=2) | 0.68 (n=1) | 0.49 ± 0.17 (n=2) |
+| text smoothed 2 with 16 atoms | 0.90 (n=1) | 0.81 ± 0.55 (n=2) | 0.75 ± 0.46 (n=2) | 0.61 ± 0.00 (n=2) |
+| text smoothed 4 | 0.78 ± 0.11 (n=2) | 0.75 (n=1) | 0.63 ± 0.41 (n=2) | 0.47 (n=1) |
 
 ## by_class.gate_cross_class (mean gate of the edges between classes)
 
@@ -97,16 +97,16 @@ Code commit(s) of the runs: 74cc7b0404bfee46976a9299d7e9f8ee44577f97
 
 | tag | citeseer | cora | photo | pubmed |
 |---|---|---|---|---|
-| 16 atoms | 0.45 (n=1) | 0.33 (n=1) |  | 0.43 (n=1) |
-| HDP | 0.19 (n=1) | 0.15 (n=1) | 0.14 (n=1) |  |
-| Louvain | 0.93 (n=1) |  | 0.56 (n=1) | 0.81 (n=1) |
-| n-HDP | 0.32 (n=1) |  | 0.15 (n=1) | 0.26 (n=1) |
-| n-HDP from DP | 0.32 (n=1) | 0.17 (n=1) |  | 0.26 (n=1) |
-| random |  | 0.05 (n=1) | 0.10 (n=1) | 0.07 (n=1) |
-| text smoothed 1 | 0.73 (n=1) |  | 0.17 (n=1) | 0.30 (n=1) |
-| text smoothed 2 |  | 0.51 (n=1) | 0.26 (n=1) | 0.48 (n=1) |
-| text smoothed 2 with 16 atoms | 0.85 (n=1) | 0.66 (n=1) | 0.43 (n=1) | 0.54 (n=1) |
-| text smoothed 4 | 0.81 (n=1) | 0.54 (n=1) | 0.29 (n=1) |  |
+| 16 atoms | 0.46 ± 0.05 (n=2) | 0.33 (n=1) | 0.18 (n=1) | 0.43 ± 0.06 (n=2) |
+| HDP | 0.19 ± 0.01 (n=2) | 0.14 ± 0.15 (n=2) | 0.14 (n=1) | 0.21 (n=1) |
+| Louvain | 0.93 ± 0.01 (n=2) | 0.71 (n=1) | 0.57 ± 0.08 (n=2) | 0.81 (n=1) |
+| n-HDP | 0.31 ± 0.03 (n=2) | 0.22 (n=1) | 0.15 ± 0.00 (n=2) | 0.26 (n=1) |
+| n-HDP from DP | 0.33 ± 0.11 (n=2) | 0.17 (n=1) | 0.12 (n=1) | 0.26 ± 0.05 (n=2) |
+| random | 0.02 (n=1) | 0.06 ± 0.03 (n=2) | 0.10 (n=1) | 0.06 ± 0.12 (n=2) |
+| text smoothed 1 | 0.73 (n=1) | 0.40 (n=1) | 0.18 ± 0.08 (n=2) | 0.31 ± 0.14 (n=2) |
+| text smoothed 2 | 0.79 (n=1) | 0.52 ± 0.19 (n=2) | 0.26 (n=1) | 0.46 ± 0.26 (n=2) |
+| text smoothed 2 with 16 atoms | 0.85 (n=1) | 0.63 ± 0.35 (n=2) | 0.43 ± 0.10 (n=2) | 0.56 ± 0.22 (n=2) |
+| text smoothed 4 | 0.81 ± 0.01 (n=2) | 0.54 (n=1) | 0.28 ± 0.10 (n=2) | 0.45 (n=1) |
 
 ## Missing runs
 
@@ -124,7 +124,6 @@ Not attempted, or stopped by the job's deadline.
 | 40b03d484a3d | cora | probe | text smoothed 2 | 2 | 0 |
 | e038177622cc | cora | probe | text smoothed 4 | 2 | 0 |
 | 14555cb17fd4 | cora | probe | n-HDP | 2 | 1 |
-| f30ab40ca19a | cora | probe | HDP | 2 | 1 |
 | 37d2bb061cde | cora | probe | n-HDP from DP | 2 | 1 |
 | ae0f6f6a6544 | cora | probe | Louvain | 2 | 1 |
 | bdf06f6d82d5 | cora | probe | random | 2 | 1 |
@@ -136,7 +135,6 @@ Not attempted, or stopped by the job's deadline.
 | ebbd0aa68752 | cora | probe | n-HDP | 2 | 2 |
 | 5d2efaa1a219 | cora | probe | HDP | 2 | 2 |
 | 90a93f4379a8 | cora | probe | Louvain | 2 | 2 |
-| a72a8bda415d | cora | probe | random | 2 | 2 |
 | 9a88f42f85f2 | cora | probe | 16 atoms | 2 | 2 |
 | bc8dde195589 | cora | probe | text smoothed 1 | 2 | 2 |
 | fbaf3c95c51e | cora | probe | text smoothed 2 | 2 | 2 |
@@ -148,7 +146,6 @@ Not attempted, or stopped by the job's deadline.
 | 900c630256a2 | cora | probe | Louvain | 2 | 3 |
 | 628a921a9d4e | cora | probe | random | 2 | 3 |
 | af5842febe18 | cora | probe | text smoothed 1 | 2 | 3 |
-| 57c01660052d | cora | probe | text smoothed 2 | 2 | 3 |
 | db20ecfa0b40 | cora | probe | text smoothed 4 | 2 | 3 |
 | 378744b91150 | cora | probe | text smoothed 2 with 16 atoms | 2 | 3 |
 | 91ec714a0613 | cora | probe | n-HDP | 2 | 4 |
@@ -160,7 +157,6 @@ Not attempted, or stopped by the job's deadline.
 | a397a92ca173 | cora | probe | text smoothed 1 | 2 | 4 |
 | 1b59b3556a62 | cora | probe | text smoothed 2 | 2 | 4 |
 | 2733d25a1a66 | cora | probe | text smoothed 2 with 16 atoms | 2 | 4 |
-| 5193e3481506 | cora | probe | n-HDP | 2 | 5 |
 | aedd6289c165 | cora | probe | HDP | 2 | 5 |
 | 20ed9e87bb36 | cora | probe | n-HDP from DP | 2 | 5 |
 | 61baf6f410e2 | cora | probe | Louvain | 2 | 5 |
@@ -172,7 +168,6 @@ Not attempted, or stopped by the job's deadline.
 | fa6d5ecd484a | cora | probe | text smoothed 2 with 16 atoms | 2 | 5 |
 | 22dc70699366 | cora | probe | n-HDP | 2 | 6 |
 | 32a4656e0e80 | cora | probe | n-HDP from DP | 2 | 6 |
-| 8530c212fbea | cora | probe | Louvain | 2 | 6 |
 | fa0188bd27ab | cora | probe | random | 2 | 6 |
 | 9ed11bdc170b | cora | probe | 16 atoms | 2 | 6 |
 | f2956a3b6425 | cora | probe | text smoothed 1 | 2 | 6 |
@@ -184,7 +179,6 @@ Not attempted, or stopped by the job's deadline.
 | a5f9d3e05f37 | cora | probe | n-HDP from DP | 2 | 7 |
 | 785b14b9d9db | cora | probe | Louvain | 2 | 7 |
 | 700e3931b0fe | cora | probe | 16 atoms | 2 | 7 |
-| 896d18a96f01 | cora | probe | text smoothed 1 | 2 | 7 |
 | 4461a087328e | cora | probe | text smoothed 2 | 2 | 7 |
 | ab2566b2cac1 | cora | probe | text smoothed 4 | 2 | 7 |
 | 30abd1bf056a | cora | probe | text smoothed 2 with 16 atoms | 2 | 7 |
@@ -196,7 +190,6 @@ Not attempted, or stopped by the job's deadline.
 | ee8ffbdea98c | cora | probe | 16 atoms | 2 | 8 |
 | 15b812bd8683 | cora | probe | text smoothed 1 | 2 | 8 |
 | f7e6851df315 | cora | probe | text smoothed 4 | 2 | 8 |
-| 8051162e2940 | cora | probe | text smoothed 2 with 16 atoms | 2 | 8 |
 | 9954621a3453 | cora | probe | n-HDP | 2 | 9 |
 | d010965a1ada | cora | probe | HDP | 2 | 9 |
 | a58c52545b1c | cora | probe | n-HDP from DP | 2 | 9 |
@@ -208,7 +201,6 @@ Not attempted, or stopped by the job's deadline.
 | e1ab424e60a5 | cora | probe | text smoothed 4 | 2 | 9 |
 | 9b4dfb8d0b35 | cora | probe | text smoothed 2 with 16 atoms | 2 | 9 |
 | 8511d69383b5 | citeseer | probe | HDP | 2 | 0 |
-| 892afc3f7c9e | citeseer | probe | n-HDP from DP | 2 | 0 |
 | 8c75a4a30208 | citeseer | probe | Louvain | 2 | 0 |
 | 948c0556cf39 | citeseer | probe | random | 2 | 0 |
 | ba9b0e71ebde | citeseer | probe | 16 atoms | 2 | 0 |
@@ -220,7 +212,6 @@ Not attempted, or stopped by the job's deadline.
 | 4d683cf6c628 | citeseer | probe | HDP | 2 | 1 |
 | 44ca4b189632 | citeseer | probe | n-HDP from DP | 2 | 1 |
 | 5eebf69a34a3 | citeseer | probe | random | 2 | 1 |
-| 0abf7a1145b3 | citeseer | probe | 16 atoms | 2 | 1 |
 | f9dee6a92bbb | citeseer | probe | text smoothed 1 | 2 | 1 |
 | 761fc75efb93 | citeseer | probe | text smoothed 2 | 2 | 1 |
 | 04e2c4955507 | citeseer | probe | text smoothed 4 | 2 | 1 |
@@ -232,7 +223,6 @@ Not attempted, or stopped by the job's deadline.
 | dfd452513793 | citeseer | probe | random | 2 | 2 |
 | 733bfad949d4 | citeseer | probe | 16 atoms | 2 | 2 |
 | 01ef15ed77e2 | citeseer | probe | text smoothed 2 | 2 | 2 |
-| 86694b6d76c9 | citeseer | probe | text smoothed 4 | 2 | 2 |
 | 69ce1d1affd3 | citeseer | probe | text smoothed 2 with 16 atoms | 2 | 2 |
 | 311692af9e78 | citeseer | probe | n-HDP | 2 | 3 |
 | a12864c20109 | citeseer | probe | HDP | 2 | 3 |
@@ -244,7 +234,6 @@ Not attempted, or stopped by the job's deadline.
 | d572a1767368 | citeseer | probe | text smoothed 2 | 2 | 3 |
 | a6e5f17bf207 | citeseer | probe | text smoothed 4 | 2 | 3 |
 | 41e7e8fb3803 | citeseer | probe | n-HDP | 2 | 4 |
-| d2feb66aac60 | citeseer | probe | HDP | 2 | 4 |
 | bcfa84a67a8a | citeseer | probe | n-HDP from DP | 2 | 4 |
 | a96ae1bffeb3 | citeseer | probe | Louvain | 2 | 4 |
 | 3c58321373bc | citeseer | probe | random | 2 | 4 |
@@ -256,7 +245,6 @@ Not attempted, or stopped by the job's deadline.
 | e11c8ba42adf | citeseer | probe | n-HDP | 2 | 5 |
 | 915b5443338d | citeseer | probe | HDP | 2 | 5 |
 | 29adea4a4318 | citeseer | probe | Louvain | 2 | 5 |
-| 80173885913a | citeseer | probe | random | 2 | 5 |
 | 76c1310bac4e | citeseer | probe | 16 atoms | 2 | 5 |
 | 0892ae853a38 | citeseer | probe | text smoothed 1 | 2 | 5 |
 | 348c1dcb9ddf | citeseer | probe | text smoothed 2 | 2 | 5 |
@@ -268,7 +256,6 @@ Not attempted, or stopped by the job's deadline.
 | f4539d5f0117 | citeseer | probe | Louvain | 2 | 6 |
 | 7a1a597c1454 | citeseer | probe | random | 2 | 6 |
 | d857e9688c6e | citeseer | probe | text smoothed 1 | 2 | 6 |
-| c41e2740aecf | citeseer | probe | text smoothed 2 | 2 | 6 |
 | 33cfac8d598f | citeseer | probe | text smoothed 4 | 2 | 6 |
 | db1b712c23ae | citeseer | probe | text smoothed 2 with 16 atoms | 2 | 6 |
 | 06e2f8285fe8 | citeseer | probe | n-HDP | 2 | 7 |
@@ -280,7 +267,6 @@ Not attempted, or stopped by the job's deadline.
 | cac677098b32 | citeseer | probe | text smoothed 1 | 2 | 7 |
 | 3b764cc5f5ba | citeseer | probe | text smoothed 2 | 2 | 7 |
 | 3b88a836c583 | citeseer | probe | text smoothed 2 with 16 atoms | 2 | 7 |
-| 593a1fc2e7c4 | citeseer | probe | n-HDP | 2 | 8 |
 | 39eec80665cb | citeseer | probe | HDP | 2 | 8 |
 | 909c18c91a30 | citeseer | probe | n-HDP from DP | 2 | 8 |
 | dca4995f2035 | citeseer | probe | Louvain | 2 | 8 |
@@ -292,7 +278,6 @@ Not attempted, or stopped by the job's deadline.
 | 95f3c836b1fe | citeseer | probe | text smoothed 2 with 16 atoms | 2 | 8 |
 | cad472e1dae6 | citeseer | probe | n-HDP | 2 | 9 |
 | dca9afeb8adc | citeseer | probe | n-HDP from DP | 2 | 9 |
-| cc054be8f75c | citeseer | probe | Louvain | 2 | 9 |
 | 5553a362ff9a | citeseer | probe | random | 2 | 9 |
 | d8b704fd1096 | citeseer | probe | 16 atoms | 2 | 9 |
 | 9904a478327e | citeseer | probe | text smoothed 1 | 2 | 9 |
@@ -304,7 +289,6 @@ Not attempted, or stopped by the job's deadline.
 | 22c922ade622 | pubmed | probe | n-HDP from DP | 2 | 0 |
 | 3f0b2047e8b0 | pubmed | probe | Louvain | 2 | 0 |
 | cb17fc5b002e | pubmed | probe | 16 atoms | 2 | 0 |
-| a150ffbe7cd7 | pubmed | probe | text smoothed 1 | 2 | 0 |
 | ba3e8ff18586 | pubmed | probe | text smoothed 2 | 2 | 0 |
 | ef1f316996e8 | pubmed | probe | text smoothed 4 | 2 | 0 |
 | 1e159de909d8 | pubmed | probe | text smoothed 2 with 16 atoms | 2 | 0 |
@@ -316,7 +300,6 @@ Not attempted, or stopped by the job's deadline.
 | 89c751a5b72d | pubmed | probe | 16 atoms | 2 | 1 |
 | db714fd5a9be | pubmed | probe | text smoothed 1 | 2 | 1 |
 | 628f65b5963d | pubmed | probe | text smoothed 4 | 2 | 1 |
-| 145f5c3a34b8 | pubmed | probe | text smoothed 2 with 16 atoms | 2 | 1 |
 | a99176803163 | pubmed | probe | n-HDP | 2 | 2 |
 | 47775eb7b0dd | pubmed | probe | HDP | 2 | 2 |
 | 846275832060 | pubmed | probe | n-HDP from DP | 2 | 2 |
@@ -328,7 +311,6 @@ Not attempted, or stopped by the job's deadline.
 | 3865004ffdd3 | pubmed | probe | text smoothed 4 | 2 | 2 |
 | 8c50336acf2e | pubmed | probe | text smoothed 2 with 16 atoms | 2 | 2 |
 | 0f2c03f262c9 | pubmed | probe | HDP | 2 | 3 |
-| 7e7efc6ba1bc | pubmed | probe | n-HDP from DP | 2 | 3 |
 | 37c5221ce3bd | pubmed | probe | Louvain | 2 | 3 |
 | b0ed944d70a6 | pubmed | probe | random | 2 | 3 |
 | 9d224915c70c | pubmed | probe | 16 atoms | 2 | 3 |
@@ -340,7 +322,6 @@ Not attempted, or stopped by the job's deadline.
 | eda21cdbb65d | pubmed | probe | HDP | 2 | 4 |
 | d92a24dd3485 | pubmed | probe | n-HDP from DP | 2 | 4 |
 | aabf5f712e7a | pubmed | probe | random | 2 | 4 |
-| bf234fb19da0 | pubmed | probe | 16 atoms | 2 | 4 |
 | 2e4d95ca6dfd | pubmed | probe | text smoothed 1 | 2 | 4 |
 | 8da212acf3b6 | pubmed | probe | text smoothed 2 | 2 | 4 |
 | 7d1d59c67273 | pubmed | probe | text smoothed 4 | 2 | 4 |
@@ -352,7 +333,6 @@ Not attempted, or stopped by the job's deadline.
 | 56ef76b07e36 | pubmed | probe | random | 2 | 5 |
 | f317e859842d | pubmed | probe | 16 atoms | 2 | 5 |
 | 1f430e33d67e | pubmed | probe | text smoothed 2 | 2 | 5 |
-| 37d9bc68650d | pubmed | probe | text smoothed 4 | 2 | 5 |
 | 8054df40bc19 | pubmed | probe | text smoothed 2 with 16 atoms | 2 | 5 |
 | fce6cb3bcd4b | pubmed | probe | n-HDP | 2 | 6 |
 | c9f09685d9fa | pubmed | probe | HDP | 2 | 6 |
@@ -364,7 +344,6 @@ Not attempted, or stopped by the job's deadline.
 | 11626bda8122 | pubmed | probe | text smoothed 2 | 2 | 6 |
 | bb3679e481fd | pubmed | probe | text smoothed 4 | 2 | 6 |
 | b66fa0a57ed3 | pubmed | probe | n-HDP | 2 | 7 |
-| b7c4d13d0d9b | pubmed | probe | HDP | 2 | 7 |
 | 5574620aa746 | pubmed | probe | n-HDP from DP | 2 | 7 |
 | a56dfab6de68 | pubmed | probe | Louvain | 2 | 7 |
 | 30366baf8277 | pubmed | probe | random | 2 | 7 |
@@ -376,7 +355,6 @@ Not attempted, or stopped by the job's deadline.
 | 824b8bdfbf8d | pubmed | probe | n-HDP | 2 | 8 |
 | 1a78ccba6de8 | pubmed | probe | HDP | 2 | 8 |
 | d61935fb4f7d | pubmed | probe | Louvain | 2 | 8 |
-| aa4c6180ee36 | pubmed | probe | random | 2 | 8 |
 | d1db868cce98 | pubmed | probe | 16 atoms | 2 | 8 |
 | f721688bef53 | pubmed | probe | text smoothed 1 | 2 | 8 |
 | dd64f38f98af | pubmed | probe | text smoothed 2 | 2 | 8 |
@@ -388,7 +366,6 @@ Not attempted, or stopped by the job's deadline.
 | e41a4e32618d | pubmed | probe | Louvain | 2 | 9 |
 | 091d52cb7af2 | pubmed | probe | random | 2 | 9 |
 | 435a75cc793e | pubmed | probe | text smoothed 1 | 2 | 9 |
-| 6258491cb211 | pubmed | probe | text smoothed 2 | 2 | 9 |
 | bef77549362f | pubmed | probe | text smoothed 4 | 2 | 9 |
 | 3b1734bd050a | pubmed | probe | text smoothed 2 with 16 atoms | 2 | 9 |
 | c4bcb9f05b93 | photo | probe | n-HDP | 2 | 0 |
@@ -400,7 +377,6 @@ Not attempted, or stopped by the job's deadline.
 | 2a6445390516 | photo | probe | text smoothed 1 | 2 | 0 |
 | 4fff6458c8d6 | photo | probe | text smoothed 2 | 2 | 0 |
 | 3a0b63d2a8c5 | photo | probe | text smoothed 2 with 16 atoms | 2 | 0 |
-| 5a78ff9b7e47 | photo | probe | n-HDP | 2 | 1 |
 | 70da95eb50be | photo | probe | HDP | 2 | 1 |
 | 04e47faadc50 | photo | probe | n-HDP from DP | 2 | 1 |
 | 26b2321ce6af | photo | probe | Louvain | 2 | 1 |
@@ -412,7 +388,6 @@ Not attempted, or stopped by the job's deadline.
 | c67fc2416aff | photo | probe | text smoothed 2 with 16 atoms | 2 | 1 |
 | 2992ee0beb72 | photo | probe | n-HDP | 2 | 2 |
 | 960b6766f2ff | photo | probe | n-HDP from DP | 2 | 2 |
-| 354ef9843f2f | photo | probe | Louvain | 2 | 2 |
 | 89c6eda21e61 | photo | probe | random | 2 | 2 |
 | bde4a8b25011 | photo | probe | 16 atoms | 2 | 2 |
 | a8365c1779f6 | photo | probe | text smoothed 1 | 2 | 2 |
@@ -424,7 +399,6 @@ Not attempted, or stopped by the job's deadline.
 | f10f695dcd0e | photo | probe | n-HDP from DP | 2 | 3 |
 | 39e9a05600c0 | photo | probe | Louvain | 2 | 3 |
 | 0ebec0fa9479 | photo | probe | 16 atoms | 2 | 3 |
-| 5a0c0f618492 | photo | probe | text smoothed 1 | 2 | 3 |
 | a19a1c199b9d | photo | probe | text smoothed 2 | 2 | 3 |
 | 02e0d08e090b | photo | probe | text smoothed 4 | 2 | 3 |
 | dbe0d113e52e | photo | probe | text smoothed 2 with 16 atoms | 2 | 3 |
@@ -436,7 +410,6 @@ Not attempted, or stopped by the job's deadline.
 | cdc0912b9b41 | photo | probe | 16 atoms | 2 | 4 |
 | 4feadb3f6bec | photo | probe | text smoothed 1 | 2 | 4 |
 | d418b7a4e63e | photo | probe | text smoothed 4 | 2 | 4 |
-| f3afd3f20a39 | photo | probe | text smoothed 2 with 16 atoms | 2 | 4 |
 | 7fb8e1b55ea9 | photo | probe | n-HDP | 2 | 5 |
 | 4d3d351f9d8f | photo | probe | HDP | 2 | 5 |
 | 14e7ac154ecf | photo | probe | n-HDP from DP | 2 | 5 |
@@ -448,7 +421,6 @@ Not attempted, or stopped by the job's deadline.
 | 98a2e357fe9f | photo | probe | text smoothed 4 | 2 | 5 |
 | db0be9289ae1 | photo | probe | text smoothed 2 with 16 atoms | 2 | 5 |
 | fbc516455021 | photo | probe | HDP | 2 | 6 |
-| 77d41e3edb2d | photo | probe | n-HDP from DP | 2 | 6 |
 | 942ff94c497c | photo | probe | Louvain | 2 | 6 |
 | 07ec888bc303 | photo | probe | random | 2 | 6 |
 | 426b3480fdf1 | photo | probe | 16 atoms | 2 | 6 |
@@ -460,7 +432,6 @@ Not attempted, or stopped by the job's deadline.
 | 9bca2dcd53b5 | photo | probe | HDP | 2 | 7 |
 | 48ceede00f9b | photo | probe | n-HDP from DP | 2 | 7 |
 | d68a8187ef57 | photo | probe | random | 2 | 7 |
-| 83d792f18b73 | photo | probe | 16 atoms | 2 | 7 |
 | a90d4cf88d16 | photo | probe | text smoothed 1 | 2 | 7 |
 | 0a353a93e869 | photo | probe | text smoothed 2 | 2 | 7 |
 | a37bc83543c3 | photo | probe | text smoothed 4 | 2 | 7 |
@@ -472,7 +443,6 @@ Not attempted, or stopped by the job's deadline.
 | 94d36491328c | photo | probe | random | 2 | 8 |
 | f599fa4cea7f | photo | probe | 16 atoms | 2 | 8 |
 | be69ac53e08e | photo | probe | text smoothed 2 | 2 | 8 |
-| c0e5eacffb69 | photo | probe | text smoothed 4 | 2 | 8 |
 | e0b6a2312351 | photo | probe | text smoothed 2 with 16 atoms | 2 | 8 |
 | 80aed03c09a0 | photo | probe | n-HDP | 2 | 9 |
 | 3731180bd405 | photo | probe | HDP | 2 | 9 |
