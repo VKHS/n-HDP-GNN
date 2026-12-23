@@ -1,0 +1,13 @@
+partition,tag,num_parts,mean,ci95,n,seeds,failed
+community,gcn drop,2,0.056216666666666665,nan,1,"{""0"": 0.056216666666666665}",
+community,gcn drop,4,0.08315,nan,1,"{""0"": 0.08315}",
+community,gcn drop,8,0.09653333333333333,nan,1,"{""0"": 0.09653333333333333}",
+community,gcn drop,14,0.1019,nan,1,"{""0"": 0.1019}",
+community,gcn+gate drop,2,0.056933333333333336,nan,1,"{""2"": 0.056933333333333336}",
+community,gcn+gate drop,4,0.08408333333333333,nan,1,"{""2"": 0.08408333333333333}",
+community,gcn+gate drop,8,0.09756666666666666,nan,1,"{""2"": 0.09756666666666666}",
+community,gcn+gate drop,14,0.10301666666666667,nan,1,"{""2"": 0.10301666666666667}",
+community,nhdp-published drop,2,0.05538333333333333,nan,1,"{""4"": 0.05538333333333333}",
+community,nhdp-published drop,4,0.08145,nan,1,"{""4"": 0.08145}",
+community,nhdp-published drop,8,0.09478333333333333,nan,1,"{""4"": 0.09478333333333333}",
+community,nhdp-published drop,14,0.10041666666666667,nan,1,"{""4"": 0.10041666666666667}",
