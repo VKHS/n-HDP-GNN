@@ -1,6 +1,6 @@
 # tag_labels
 
-Sweep `configs/tag_labels.toml`: 640 runs expected, 32 completed, 0 failed, 608 missing.
+Sweep `configs/tag_labels.toml`: 640 runs expected, 64 completed, 0 failed, 576 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
@@ -12,10 +12,10 @@ Code commit(s) of the runs: 68acb45d589a218180030d51492e29e40e43f8c8
 
 | tag | 1 | 5 | 100 | 500 |
 |---|---|---|---|---|
-| nhdp-published | 40.17 ± 15.22 (n=2) | 65.47 ± 28.80 (n=2) | 82.53 ± 2.44 (n=2) | 85.63 ± 5.51 (n=2) |
-| sgc | 34.91 ± 13.08 (n=2) | 66.99 ± 3.23 (n=2) | 83.47 ± 18.14 (n=2) | 85.04 ± 13.69 (n=2) |
-| sgc+cosine | 31.86 ± 5.29 (n=2) | 64.03 ± 5.66 (n=2) | 83.39 ± 7.76 (n=2) | 83.95 ± 13.00 (n=2) |
-| sgc+gate | 37.45 ± 9.69 (n=2) | 70.51 ± 30.17 (n=2) | 83.62 ± 21.44 (n=2) | 84.78 ± 19.69 (n=2) |
+| nhdp-published | 34.94 ± 16.09 (n=4) | 64.98 ± 3.46 (n=4) | 81.79 ± 2.71 (n=4) | 85.04 ± 1.81 (n=4) |
+| sgc | 29.19 ± 10.70 (n=4) | 62.35 ± 9.13 (n=4) | 81.78 ± 3.62 (n=4) | 83.17 ± 3.72 (n=4) |
+| sgc+cosine | 35.95 ± 7.80 (n=4) | 68.58 ± 8.53 (n=4) | 84.14 ± 2.08 (n=4) | 85.14 ± 3.01 (n=4) |
+| sgc+gate | 34.91 ± 5.37 (n=4) | 68.69 ± 4.54 (n=4) | 84.00 ± 2.51 (n=4) | 84.93 ± 2.13 (n=4) |
 
 ## Missing runs
 
@@ -23,7 +23,6 @@ Not attempted, or stopped by the job's deadline.
 
 | key | dataset | model | tag | depth | seed |
 |---|---|---|---|---|---|
-| e408b6cc9200 | tag | nhdp | nhdp-published | 2 | 0 |
 | 7f2a137b548b | tag | nhdp | nhdp | 2 | 0 |
 | 7051322c39ca | tag | appnp | appnp+gate | 8 | 0 |
 | 9ff6d80b6303 | tag | gcnii | gcnii+gate | 16 | 0 |
@@ -42,7 +41,6 @@ Not attempted, or stopped by the job's deadline.
 | 78fed85368c9 | tag | nhdp | nhdp | 2 | 1 |
 | 1d9d4534675b | tag | appnp | appnp+gate | 8 | 1 |
 | 344590f90ea7 | tag | gcnii | gcnii+gate | 16 | 1 |
-| efb774f7362b | tag | sgc | sgc+gate | 4 | 1 |
 | 397391800693 | tag | gcn | gcn+gate | 2 | 1 |
 | dc588b6ac715 | tag | appnp | appnp+cosine | 8 | 1 |
 | 966867d4462d | tag | gcnii | gcnii+cosine | 16 | 1 |
@@ -61,7 +59,6 @@ Not attempted, or stopped by the job's deadline.
 | 09d4cb58798f | tag | gcn | gcn+gate | 2 | 2 |
 | 331bae1932a9 | tag | appnp | appnp+cosine | 8 | 2 |
 | 94010e8966d0 | tag | gcnii | gcnii+cosine | 16 | 2 |
-| 40b39c1aa798 | tag | sgc | sgc+cosine | 4 | 2 |
 | dd6b2c53fce8 | tag | gcn | gcn+cosine | 2 | 2 |
 | cdf491f1dd7c | tag | appnp | appnp | 8 | 2 |
 | 4ef4bf539b50 | tag | gcnii | gcnii | 8 | 2 |
@@ -80,7 +77,6 @@ Not attempted, or stopped by the job's deadline.
 | c7b45a19d436 | tag | gcn | gcn+cosine | 2 | 3 |
 | 176ff1970bca | tag | appnp | appnp | 8 | 3 |
 | df8cdebc21dd | tag | gcnii | gcnii | 8 | 3 |
-| 5515c2f03113 | tag | sgc | sgc | 2 | 3 |
 | 33d411ebcf56 | tag | gcn | gcn | 2 | 3 |
 | ef7e0ab1da54 | tag | gat | gat | 2 | 3 |
 | 4cd41f2990f6 | tag | mlp | mlp | 2 | 3 |
@@ -99,7 +95,6 @@ Not attempted, or stopped by the job's deadline.
 | ac6c7b748272 | tag | gcn | gcn | 2 | 4 |
 | 833a4638b3c1 | tag | gat | gat | 2 | 4 |
 | 85025fa46480 | tag | mlp | mlp | 2 | 4 |
-| d92990a37115 | tag | nhdp | nhdp-published | 2 | 5 |
 | 46da220517ce | tag | nhdp | nhdp | 2 | 5 |
 | a579a2f8aa3e | tag | appnp | appnp+gate | 8 | 5 |
 | 08e9460125a7 | tag | gcnii | gcnii+gate | 16 | 5 |
@@ -118,7 +113,6 @@ Not attempted, or stopped by the job's deadline.
 | ed17f19c6e99 | tag | nhdp | nhdp | 2 | 6 |
 | b8f4fddaf767 | tag | appnp | appnp+gate | 8 | 6 |
 | af6372f3b0f9 | tag | gcnii | gcnii+gate | 16 | 6 |
-| 5e3ae54ec6c4 | tag | sgc | sgc+gate | 4 | 6 |
 | 5c2cb73c278d | tag | gcn | gcn+gate | 2 | 6 |
 | 588b9111b6d0 | tag | appnp | appnp+cosine | 8 | 6 |
 | 8eb9e00b76bc | tag | gcnii | gcnii+cosine | 16 | 6 |
@@ -137,7 +131,6 @@ Not attempted, or stopped by the job's deadline.
 | 4fc4d5f4bb48 | tag | gcn | gcn+gate | 2 | 7 |
 | 3c4ca36086d9 | tag | appnp | appnp+cosine | 8 | 7 |
 | dea987fdb86b | tag | gcnii | gcnii+cosine | 16 | 7 |
-| 04783ab56d24 | tag | sgc | sgc+cosine | 4 | 7 |
 | 1c5842ecf2ba | tag | gcn | gcn+cosine | 2 | 7 |
 | b362e464e212 | tag | appnp | appnp | 8 | 7 |
 | 47c553374f24 | tag | gcnii | gcnii | 8 | 7 |
@@ -156,7 +149,6 @@ Not attempted, or stopped by the job's deadline.
 | 68e40daad8e9 | tag | gcn | gcn+cosine | 2 | 8 |
 | d02dc15769ac | tag | appnp | appnp | 8 | 8 |
 | 91f93c4a7498 | tag | gcnii | gcnii | 8 | 8 |
-| eb6871cbf05b | tag | sgc | sgc | 2 | 8 |
 | a9fcd2e3fcdf | tag | gcn | gcn | 2 | 8 |
 | a697f21cc8d0 | tag | gat | gat | 2 | 8 |
 | 9622b2ab9f05 | tag | mlp | mlp | 2 | 8 |
@@ -175,7 +167,6 @@ Not attempted, or stopped by the job's deadline.
 | deb9423afc93 | tag | gcn | gcn | 2 | 9 |
 | 0965943cd52a | tag | gat | gat | 2 | 9 |
 | de03e9887acb | tag | mlp | mlp | 2 | 9 |
-| 94db20d9d7ca | tag | nhdp | nhdp-published | 2 | 0 |
 | b57caa5d2e43 | tag | nhdp | nhdp | 2 | 0 |
 | 16164e4610e4 | tag | appnp | appnp+gate | 8 | 0 |
 | c4e6c864fc01 | tag | gcnii | gcnii+gate | 16 | 0 |
@@ -194,7 +185,6 @@ Not attempted, or stopped by the job's deadline.
 | 575a0789afaf | tag | nhdp | nhdp | 2 | 1 |
 | bcf7c26533cf | tag | appnp | appnp+gate | 8 | 1 |
 | 38928195b430 | tag | gcnii | gcnii+gate | 16 | 1 |
-| 1385fab2e371 | tag | sgc | sgc+gate | 4 | 1 |
 | 8c8d45f6fc3c | tag | gcn | gcn+gate | 2 | 1 |
 | 74c28cf1c940 | tag | appnp | appnp+cosine | 8 | 1 |
 | 1e9c9127c873 | tag | gcnii | gcnii+cosine | 16 | 1 |
@@ -213,7 +203,6 @@ Not attempted, or stopped by the job's deadline.
 | 51c48d631fa4 | tag | gcn | gcn+gate | 2 | 2 |
 | 56637a3dc797 | tag | appnp | appnp+cosine | 8 | 2 |
 | 71cdd5643101 | tag | gcnii | gcnii+cosine | 16 | 2 |
-| e27fd9df29de | tag | sgc | sgc+cosine | 4 | 2 |
 | 3f77e24278ac | tag | gcn | gcn+cosine | 2 | 2 |
 | ce5e066c6fb7 | tag | appnp | appnp | 8 | 2 |
 | 1b683229ed1d | tag | gcnii | gcnii | 8 | 2 |
@@ -232,7 +221,6 @@ Not attempted, or stopped by the job's deadline.
 | f35b90a38449 | tag | gcn | gcn+cosine | 2 | 3 |
 | 4df06c8d4332 | tag | appnp | appnp | 8 | 3 |
 | d3bcd4e4a13c | tag | gcnii | gcnii | 8 | 3 |
-| c3056592803c | tag | sgc | sgc | 2 | 3 |
 | 7fae3f336047 | tag | gcn | gcn | 2 | 3 |
 | 4123b288ecf5 | tag | gat | gat | 2 | 3 |
 | 37d20d4fe7de | tag | mlp | mlp | 2 | 3 |
@@ -251,7 +239,6 @@ Not attempted, or stopped by the job's deadline.
 | 226db75a5e78 | tag | gcn | gcn | 2 | 4 |
 | e632cc37ebde | tag | gat | gat | 2 | 4 |
 | 980b1671caae | tag | mlp | mlp | 2 | 4 |
-| 2fa1a18e8c66 | tag | nhdp | nhdp-published | 2 | 5 |
 | b6e153d334d7 | tag | nhdp | nhdp | 2 | 5 |
 | 47763f561d8f | tag | appnp | appnp+gate | 8 | 5 |
 | 88b19d47f53f | tag | gcnii | gcnii+gate | 16 | 5 |
@@ -270,7 +257,6 @@ Not attempted, or stopped by the job's deadline.
 | b95d02d66c50 | tag | nhdp | nhdp | 2 | 6 |
 | aab0726212b5 | tag | appnp | appnp+gate | 8 | 6 |
 | fe428a9414ba | tag | gcnii | gcnii+gate | 16 | 6 |
-| e68e8b2240ff | tag | sgc | sgc+gate | 4 | 6 |
 | d9e45542318f | tag | gcn | gcn+gate | 2 | 6 |
 | 4e3520955c0b | tag | appnp | appnp+cosine | 8 | 6 |
 | 05e343459040 | tag | gcnii | gcnii+cosine | 16 | 6 |
@@ -289,7 +275,6 @@ Not attempted, or stopped by the job's deadline.
 | 187b07a47882 | tag | gcn | gcn+gate | 2 | 7 |
 | bbd16328cd51 | tag | appnp | appnp+cosine | 8 | 7 |
 | 93755d8842be | tag | gcnii | gcnii+cosine | 16 | 7 |
-| 01c4e45d4518 | tag | sgc | sgc+cosine | 4 | 7 |
 | bf2b567d89cf | tag | gcn | gcn+cosine | 2 | 7 |
 | f45f7c863bfa | tag | appnp | appnp | 8 | 7 |
 | c75ea60b6ce4 | tag | gcnii | gcnii | 8 | 7 |
@@ -308,7 +293,6 @@ Not attempted, or stopped by the job's deadline.
 | c2076f1d39f7 | tag | gcn | gcn+cosine | 2 | 8 |
 | bee1b04e4284 | tag | appnp | appnp | 8 | 8 |
 | caee8f40b528 | tag | gcnii | gcnii | 8 | 8 |
-| e7ebe5fae388 | tag | sgc | sgc | 2 | 8 |
 | 73766b6e7d58 | tag | gcn | gcn | 2 | 8 |
 | f2e0e47e0323 | tag | gat | gat | 2 | 8 |
 | f1e41d5877d4 | tag | mlp | mlp | 2 | 8 |
@@ -327,7 +311,6 @@ Not attempted, or stopped by the job's deadline.
 | 71a689b6ac14 | tag | gcn | gcn | 2 | 9 |
 | d7c1a3705845 | tag | gat | gat | 2 | 9 |
 | e6430c98b836 | tag | mlp | mlp | 2 | 9 |
-| 9e8ff0f77a0e | tag | nhdp | nhdp-published | 2 | 0 |
 | f29fe1979413 | tag | nhdp | nhdp | 2 | 0 |
 | 26e36858a7d0 | tag | appnp | appnp+gate | 8 | 0 |
 | fe68362a0932 | tag | gcnii | gcnii+gate | 16 | 0 |
@@ -346,7 +329,6 @@ Not attempted, or stopped by the job's deadline.
 | 1b3e46faffba | tag | nhdp | nhdp | 2 | 1 |
 | c74070a05e4a | tag | appnp | appnp+gate | 8 | 1 |
 | a3d02f8d09f8 | tag | gcnii | gcnii+gate | 16 | 1 |
-| 9334ff9d83f1 | tag | sgc | sgc+gate | 4 | 1 |
 | 236a12473c74 | tag | gcn | gcn+gate | 2 | 1 |
 | c983410f3204 | tag | appnp | appnp+cosine | 8 | 1 |
 | 6ff49041d297 | tag | gcnii | gcnii+cosine | 16 | 1 |
@@ -365,7 +347,6 @@ Not attempted, or stopped by the job's deadline.
 | 7d600077c8fd | tag | gcn | gcn+gate | 2 | 2 |
 | ef5f43182762 | tag | appnp | appnp+cosine | 8 | 2 |
 | 3c6a397f2711 | tag | gcnii | gcnii+cosine | 16 | 2 |
-| 38f7baf6b4c1 | tag | sgc | sgc+cosine | 4 | 2 |
 | c70ebd480cd9 | tag | gcn | gcn+cosine | 2 | 2 |
 | e7728a87cc4c | tag | appnp | appnp | 8 | 2 |
 | 2bfd263bb686 | tag | gcnii | gcnii | 8 | 2 |
@@ -384,7 +365,6 @@ Not attempted, or stopped by the job's deadline.
 | e1893fc71555 | tag | gcn | gcn+cosine | 2 | 3 |
 | 6494ee3b70f1 | tag | appnp | appnp | 8 | 3 |
 | a5fc5e037b84 | tag | gcnii | gcnii | 8 | 3 |
-| 653aad1011ce | tag | sgc | sgc | 2 | 3 |
 | 15a12c4365f0 | tag | gcn | gcn | 2 | 3 |
 | 1ba6846b8465 | tag | gat | gat | 2 | 3 |
 | 1a50434d9b0a | tag | mlp | mlp | 2 | 3 |
@@ -403,7 +383,6 @@ Not attempted, or stopped by the job's deadline.
 | 037f51de9997 | tag | gcn | gcn | 2 | 4 |
 | e29cacbdba0d | tag | gat | gat | 2 | 4 |
 | c0021ec0fab7 | tag | mlp | mlp | 2 | 4 |
-| 9f4c6b4a0afa | tag | nhdp | nhdp-published | 2 | 5 |
 | 098daff280dc | tag | nhdp | nhdp | 2 | 5 |
 | 582cccdb6d51 | tag | appnp | appnp+gate | 8 | 5 |
 | 852d78f72e6d | tag | gcnii | gcnii+gate | 16 | 5 |
@@ -422,7 +401,6 @@ Not attempted, or stopped by the job's deadline.
 | 677f4b46ca5e | tag | nhdp | nhdp | 2 | 6 |
 | dce70bc0b6b9 | tag | appnp | appnp+gate | 8 | 6 |
 | 903a4ff9b4ad | tag | gcnii | gcnii+gate | 16 | 6 |
-| 49e5cff46ecf | tag | sgc | sgc+gate | 4 | 6 |
 | 86e03b75f9ee | tag | gcn | gcn+gate | 2 | 6 |
 | 450e28b1e2a1 | tag | appnp | appnp+cosine | 8 | 6 |
 | e84ed4cca0f4 | tag | gcnii | gcnii+cosine | 16 | 6 |
@@ -441,7 +419,6 @@ Not attempted, or stopped by the job's deadline.
 | 618b20d64d6c | tag | gcn | gcn+gate | 2 | 7 |
 | af9d10857b79 | tag | appnp | appnp+cosine | 8 | 7 |
 | 4357bfa31b86 | tag | gcnii | gcnii+cosine | 16 | 7 |
-| 3b1db610b418 | tag | sgc | sgc+cosine | 4 | 7 |
 | 7412f82919b9 | tag | gcn | gcn+cosine | 2 | 7 |
 | e527cf66ea86 | tag | appnp | appnp | 8 | 7 |
 | af6e0d5e0729 | tag | gcnii | gcnii | 8 | 7 |
@@ -460,7 +437,6 @@ Not attempted, or stopped by the job's deadline.
 | 83bb7625a8a9 | tag | gcn | gcn+cosine | 2 | 8 |
 | 4c8960c70588 | tag | appnp | appnp | 8 | 8 |
 | 40dfa71da12f | tag | gcnii | gcnii | 8 | 8 |
-| b9c1f03f5857 | tag | sgc | sgc | 2 | 8 |
 | 7dfef5a4a0be | tag | gcn | gcn | 2 | 8 |
 | f46153469eec | tag | gat | gat | 2 | 8 |
 | 82cc17835aef | tag | mlp | mlp | 2 | 8 |
@@ -479,7 +455,6 @@ Not attempted, or stopped by the job's deadline.
 | b4e89797e5e5 | tag | gcn | gcn | 2 | 9 |
 | 7e89b282c80f | tag | gat | gat | 2 | 9 |
 | a5573f4f0d36 | tag | mlp | mlp | 2 | 9 |
-| 19cf776346c4 | tag | nhdp | nhdp-published | 2 | 0 |
 | d6a7e42a36c2 | tag | nhdp | nhdp | 2 | 0 |
 | 5fcbbbd1dffc | tag | appnp | appnp+gate | 8 | 0 |
 | f0defd8f7bf5 | tag | gcnii | gcnii+gate | 16 | 0 |
@@ -498,7 +473,6 @@ Not attempted, or stopped by the job's deadline.
 | 5fa262d1e873 | tag | nhdp | nhdp | 2 | 1 |
 | 0145768ff7ed | tag | appnp | appnp+gate | 8 | 1 |
 | a71379ad23d5 | tag | gcnii | gcnii+gate | 16 | 1 |
-| e4a9629b8b10 | tag | sgc | sgc+gate | 4 | 1 |
 | 4b5371fb0e2b | tag | gcn | gcn+gate | 2 | 1 |
 | 68462e589c18 | tag | appnp | appnp+cosine | 8 | 1 |
 | 4dc435395d7e | tag | gcnii | gcnii+cosine | 16 | 1 |
@@ -517,7 +491,6 @@ Not attempted, or stopped by the job's deadline.
 | 4a3736535620 | tag | gcn | gcn+gate | 2 | 2 |
 | 0f211fc84156 | tag | appnp | appnp+cosine | 8 | 2 |
 | a24c6dd24e17 | tag | gcnii | gcnii+cosine | 16 | 2 |
-| 7a72a97d5bc8 | tag | sgc | sgc+cosine | 4 | 2 |
 | cf15424e778e | tag | gcn | gcn+cosine | 2 | 2 |
 | eafe82487ff3 | tag | appnp | appnp | 8 | 2 |
 | 51406b64ad87 | tag | gcnii | gcnii | 8 | 2 |
@@ -536,7 +509,6 @@ Not attempted, or stopped by the job's deadline.
 | dd6aae402c47 | tag | gcn | gcn+cosine | 2 | 3 |
 | 7b606ea22dac | tag | appnp | appnp | 8 | 3 |
 | 654c82ffaaf8 | tag | gcnii | gcnii | 8 | 3 |
-| 858280ea378a | tag | sgc | sgc | 2 | 3 |
 | 301113e9ca90 | tag | gcn | gcn | 2 | 3 |
 | c276506754e7 | tag | gat | gat | 2 | 3 |
 | 5c07754cad7c | tag | mlp | mlp | 2 | 3 |
@@ -555,7 +527,6 @@ Not attempted, or stopped by the job's deadline.
 | d951ca6bee8a | tag | gcn | gcn | 2 | 4 |
 | d60822416772 | tag | gat | gat | 2 | 4 |
 | e67398ab9aad | tag | mlp | mlp | 2 | 4 |
-| d6659e4b2597 | tag | nhdp | nhdp-published | 2 | 5 |
 | eba9df2c6b1a | tag | nhdp | nhdp | 2 | 5 |
 | 1d8ac716dc45 | tag | appnp | appnp+gate | 8 | 5 |
 | c8415e4c416f | tag | gcnii | gcnii+gate | 16 | 5 |
@@ -574,7 +545,6 @@ Not attempted, or stopped by the job's deadline.
 | d0a4bd520949 | tag | nhdp | nhdp | 2 | 6 |
 | 16f5b3d543e8 | tag | appnp | appnp+gate | 8 | 6 |
 | 324110ad9add | tag | gcnii | gcnii+gate | 16 | 6 |
-| eadfc85d6955 | tag | sgc | sgc+gate | 4 | 6 |
 | 8ab02cbea443 | tag | gcn | gcn+gate | 2 | 6 |
 | fb72afc34bcf | tag | appnp | appnp+cosine | 8 | 6 |
 | b15d199b3182 | tag | gcnii | gcnii+cosine | 16 | 6 |
@@ -593,7 +563,6 @@ Not attempted, or stopped by the job's deadline.
 | 224b8a071117 | tag | gcn | gcn+gate | 2 | 7 |
 | 452c7d0f596a | tag | appnp | appnp+cosine | 8 | 7 |
 | 341fa9355889 | tag | gcnii | gcnii+cosine | 16 | 7 |
-| 5ea3350fad25 | tag | sgc | sgc+cosine | 4 | 7 |
 | 45f66b73f898 | tag | gcn | gcn+cosine | 2 | 7 |
 | 78af8f36b907 | tag | appnp | appnp | 8 | 7 |
 | f1b2f3fff0f0 | tag | gcnii | gcnii | 8 | 7 |
@@ -612,7 +581,6 @@ Not attempted, or stopped by the job's deadline.
 | 27f0a806e9fd | tag | gcn | gcn+cosine | 2 | 8 |
 | 75337a278cbb | tag | appnp | appnp | 8 | 8 |
 | 05b583270539 | tag | gcnii | gcnii | 8 | 8 |
-| 849861510052 | tag | sgc | sgc | 2 | 8 |
 | a187677e682f | tag | gcn | gcn | 2 | 8 |
 | 5174ada2d706 | tag | gat | gat | 2 | 8 |
 | efbc34e8c32b | tag | mlp | mlp | 2 | 8 |
