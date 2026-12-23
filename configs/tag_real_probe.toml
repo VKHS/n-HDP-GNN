@@ -1,0 +1,59 @@
+# Exploratory: the gate on its own on the four real graphs, with other settings of stage B.
+# Written by `python scripts/tag_study.py` from configs/tag_study.toml. Do not edit.
+name = "tag_real_probe"
+runner = "nhdp_gnn.tagprobe:run"
+
+[base]
+model = "probe"
+edge_gate = true
+regime = "semi"
+
+[grid]
+dataset = ["cora", "citeseer", "pubmed", "photo"]
+seed = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+[[variant]]
+name = "n-HDP"
+
+[[variant]]
+name = "HDP"
+nhdp_levels = 2
+
+[[variant]]
+name = "n-HDP from DP"
+nhdp_init = "dp"
+
+[[variant]]
+name = "Louvain"
+assign = "louvain"
+
+[[variant]]
+name = "random"
+assign = "random"
+
+[[variant]]
+name = "16 atoms"
+nhdp_K = 16
+
+[[variant]]
+name = "text smoothed 1"
+feature_hops = 1
+
+[[variant]]
+name = "text smoothed 2"
+feature_hops = 2
+
+[[variant]]
+name = "text smoothed 4"
+feature_hops = 4
+
+[[variant]]
+name = "text smoothed 2 with 16 atoms"
+feature_hops = 2
+nhdp_K = 16
+
+[actions]
+runs_per_job = 16
+max_parallel = 18
+memory_gb = 13
+run_minutes = 150

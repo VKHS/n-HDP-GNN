@@ -145,6 +145,12 @@ def plan(p: dict) -> dict[str, str]:
         [(f"{m}{suffix}", {"model": m, **extra}) for m in r["models"] for suffix, extra in
          [("", {})] + [(f"+gate {b:g}", {"edge_gate": True, "gate_strength": float(b)}) for b in r["strengths"]]],
         {k: v for k, v in actions.items() if k != "pip"})
+    files["tag_real_probe.toml"] = _sweep(
+        "tag_real_probe", "Exploratory: the gate on its own on the four real graphs, with other settings of stage B.",
+        {"model": "probe", "edge_gate": True, "regime": "semi"},
+        {"dataset": r["datasets"], "seed": r["probe"]["seeds"]},
+        [(v["name"], {k: x for k, x in v.items() if k != "name"}) for v in r["probe"]["variant"]],
+        {k: v for k, v in actions.items() if k != "pip"}, "nhdp_gnn.tagprobe:run")
     return files
 
 

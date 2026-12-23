@@ -57,9 +57,10 @@ def class_scores(outputs: np.ndarray, y: np.ndarray, mask: np.ndarray) -> dict:
             "balanced_acc": float((hit / np.maximum(n_true, 1))[seen].mean())}
 
 
-def planted_report(edge_index: np.ndarray, y: np.ndarray, topic: np.ndarray, R: np.ndarray | None,
+def planted_report(edge_index: np.ndarray, y: np.ndarray, topic: np.ndarray | None, R: np.ndarray | None,
                    gate: np.ndarray | None = None) -> dict:
-    """The assignment R (N x K) and its gate on the edges against the planted classes and topics.
+    """The assignment R (N x K) and its gate on the edges against the classes and, where they are known, the planted
+    topics (``topic`` is None for a real graph).
 
     ``homophily`` is the share of the edges that join one class, ``homophily_gated`` the same share with every edge
     weighted by its gate: what the gate changes in the messages.  ``gate_same_class`` and ``gate_cross_class`` are
@@ -77,12 +78,13 @@ def planted_report(edge_index: np.ndarray, y: np.ndarray, topic: np.ndarray, R: 
         "homophily_gated": float(g[same].sum() / max(g.sum(), 1e-12)), "gate_mean": float(g.mean()),
         "gate_same_class": float(g[same].mean()) if same.any() else float("nan"),
         "gate_cross_class": float(g[~same].mean()) if (~same).any() else float("nan"),
-        "gate_same_topic": float(g[np.asarray(topic)[src] == np.asarray(topic)[dst]].mean()),
         "gate_auc": _auc(g, same),
         "atoms": int((size > 0).sum()), "atoms_90": int(np.searchsorted(np.cumsum(size), 0.9 * lab.size) + 1),
-        "nmi_topic": float(normalized_mutual_info_score(topic, lab)),
-        "nmi_class": float(normalized_mutual_info_score(y, lab)),
-        "purity_topic": partition_purity(lab, np.asarray(topic)), "purity_class": partition_purity(lab, np.asarray(y))})
+        "nmi_class": float(normalized_mutual_info_score(y, lab)), "purity_class": partition_purity(lab, np.asarray(y))})
+    if topic is not None:
+        t = np.asarray(topic)
+        out.update({"gate_same_topic": float(g[t[src] == t[dst]].mean()), "purity_topic": partition_purity(lab, t),
+                    "nmi_topic": float(normalized_mutual_info_score(t, lab))})
     return out
 
 

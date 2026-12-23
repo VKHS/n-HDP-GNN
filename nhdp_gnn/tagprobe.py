@@ -4,8 +4,8 @@ For one graph and one assignment (n-HDP, two-level HDP, Louvain, random) the fea
 article's operator, P_ij = A_hat_ij w_ij, w_ij = (1 - b) + b <pi_i, pi_j>, and a linear classifier (ridge regression on
 the class indicators, its penalty chosen on the validation nodes) is fitted to the labelled nodes.  Nothing else is
 learned, so a difference between two strengths b, or between two assignments, is a difference between the operators.
-b = 0 is plain propagation (the features SGC uses), b = 1 the published gate.  On a synthetic text-attributed graph
-the operator that keeps exactly the edges inside a class shows how much a perfect gate could give.
+b = 0 is plain propagation (the features SGC uses), b = 1 the published gate.  The operator that keeps exactly the edges
+inside a class shows how much a perfect gate could give.  Works on every graph with one class per node.
 
 A sweep file uses it with ``runner = "nhdp_gnn.tagprobe:run"``, ``model = "probe"`` and ``edge_gate = true``; the
 fields ``assign``, ``nhdp_levels``, ``nhdp_init``, ``topk`` and so on say which assignment is probed.
@@ -93,6 +93,8 @@ def run(cfg: RunConfig, verbose: bool = True) -> dict:
     set_seed(cfg.seed)
     t0 = time.perf_counter()
     data = load_dataset(cfg.dataset, cfg.root, cfg.synthetic, cfg.seed)
+    if data.multilabel:
+        raise ValueError("the probe needs one class per node")
     split = split_for(cfg, data)
     stages = run_stages(data, cfg.pipeline(), cache_dir=cfg.cache_dir)
     t_stages = time.perf_counter() - t0
@@ -113,13 +115,16 @@ def run(cfg: RunConfig, verbose: bool = True) -> dict:
               "stages": {k: v for k, v in stages.diagnostics.items() if k != "nhdp_elbo_trace"},
               "probe": {"steps": list(STEPS), "strengths": list(STRENGTHS), "val": val, "test": test,
                         "gated": gated, "plain": plain}}
+    src, dst = ei
+    v, t = curve(operator(ei, n, (y[src] == y[dst]).astype(np.float64)), X, y, split, data.num_classes)
+    result["probe"].update(oracle_val=v, oracle_test=t)
+    v, t = linear_probe(X, y, *split, data.num_classes)
+    result["probe"].update(text_val=v, text_test=t)
+    report = planted_report(ei, y, data.topic, stages.R)
     if data.topic is not None:
-        src, dst = ei
-        v, t = curve(operator(ei, n, (y[src] == y[dst]).astype(np.float64)), X, y, split, data.num_classes)
-        result["probe"].update(oracle_val=v, oracle_test=t)
-        v, t = linear_probe(X, y, *split, data.num_classes)
-        result["probe"].update(text_val=v, text_test=t)
-        result["planted"] = {"sha256": data.sha256, **planted_report(ei, y, data.topic, stages.R)}
+        result["planted"] = {"sha256": data.sha256, **report}
+    else:                                                # a real graph: only the classes are known
+        result["by_class"] = report
     save_json(Path(cfg.out_dir) / f"{cfg.key()}.json", result)
     if verbose:
         print(f"[{cfg.dataset} {cfg.regime} probe {cfg.tag} seed={cfg.seed}] plain {plain['test']:.4f} "

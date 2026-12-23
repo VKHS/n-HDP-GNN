@@ -431,3 +431,37 @@ models = ["sgc", "appnp", "gcn", "gcnii"]
 depths = [2, 10, 30]
 strengths = [0.9, 1.0]
 seeds = [0, 1, 2, 3, 4]
+
+# Exploratory: the gate alone on the same graphs (nhdp_gnn/tagprobe.py), with settings of stage B that could sharpen it.
+[real.probe]
+seeds = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[[real.probe.variant]]
+name = "n-HDP"
+[[real.probe.variant]]
+name = "HDP"
+nhdp_levels = 2
+[[real.probe.variant]]
+name = "n-HDP from DP"
+nhdp_init = "dp"
+[[real.probe.variant]]
+name = "Louvain"
+assign = "louvain"
+[[real.probe.variant]]
+name = "random"
+assign = "random"
+[[real.probe.variant]]
+name = "16 atoms"
+nhdp_K = 16
+[[real.probe.variant]]
+name = "text smoothed 1"
+feature_hops = 1
+[[real.probe.variant]]
+name = "text smoothed 2"
+feature_hops = 2
+[[real.probe.variant]]
+name = "text smoothed 4"
+feature_hops = 4
+[[real.probe.variant]]
+name = "text smoothed 2 with 16 atoms"
+feature_hops = 2
+nhdp_K = 16

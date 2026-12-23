@@ -44,6 +44,8 @@ def test_metrics_against_a_count_by_hand():
     assert r["homophily"] == 0.75 and r["homophily_gated"] == 1.0 and r["gate_cross_class"] == 0.0
     assert r["gate_same_class"] == pytest.approx(2 / 3) and r["gate_auc"] == pytest.approx((2 + 0.5) / 3)
     assert planted_report(ei, y, y, None) == {"homophily": 0.75}
+    real = planted_report(ei, y, None, R)                              # a real graph has no planted topics
+    assert "nmi_topic" not in real and {k: v for k, v in r.items() if k in real} == real
 
 
 # ----------------------------------------------------------------------------- the gate in the baselines
@@ -181,6 +183,9 @@ def test_probe_run(tmp_path):
     assert json.loads((tmp_path / f"{cfg.key()}.json").read_text())["planted"]["sha256"] == r["planted"]["sha256"]
     with pytest.raises(ValueError, match="probe needs"):
         tagprobe.run(replace(cfg, model="gcn"))
+    syn = dict(num_super=3, comm_per_super=2, nodes_per_comm=45, num_classes=3, feature_dim=12, seed=1)
+    r = tagprobe.run(replace(cfg, dataset="synthetic", synthetic=syn, assign="louvain"), verbose=False)
+    assert "planted" not in r and r["by_class"]["gate_auc"] > 0.5 and len(r["probe"]["oracle_test"]) == len(p["steps"])
 
 
 # ----------------------------------------------------------------------------- the protocol
