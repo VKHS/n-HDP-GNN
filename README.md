@@ -643,13 +643,16 @@ accuracy on real graphs; [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) shows how 
 ```bash
 python scripts/reproduce.py tables      # under a minute: every published table and quoted number again, from the run records
 python scripts/reproduce.py runs        # about 10 minutes: random published runs trained again, next to their records
-python scripts/reproduce.py figures     # seconds: every chart drawn again from the records and compared pixel by pixel
+python scripts/reproduce.py figures     # seconds: every chart drawn again from the records
 python scripts/reproduce.py studies     # about 15 minutes: what needs no training, measured again, value by value
 ```
 
 Every run record holds its whole configuration, its seeds and its scores, and since December 2026 the machine and the library
 versions. The [environment](requirements/README.md) is pinned, the datasets are checked against their SHA-256, and a
 [workflow](.github/workflows/reproducibility.yml) repeats a new random sample of the published runs on GitHub every Monday.
+The first check, on 23 December 2026, repeated 96 published runs: 57 gave exactly the recorded score, the mean difference was
+−0.02 ± 0.25 points, and all 8 runs that met the CPU model of their record agreed in every digit
+([results/repeated](results/repeated/README.md)).
 [docs/REPRODUCING.md](docs/REPRODUCING.md) says what every result cost and what may differ on another machine, and why.
 
 `configs/` holds one sweep per table and figure of the article; a whole table from nothing:

@@ -3,7 +3,7 @@
 
     python scripts/reproduce.py tables      # every table and quoted number again from the run records: a minute, no download
     python scripts/reproduce.py runs        # 8 random published runs again, next to their records: about 10 minutes
-    python scripts/reproduce.py figures     # every chart drawn again from the records, compared pixel by pixel: seconds
+    python scripts/reproduce.py figures     # every chart drawn again from the records: seconds
     python scripts/reproduce.py studies     # the studies that train nothing, measured again, value by value: about 15 minutes
     python scripts/reproduce.py list        # every result: its runs, what they cost, and the command that repeats all of them
 
@@ -26,6 +26,7 @@ import io
 import json
 import re
 import shutil
+import statistics
 import subprocess
 import sys
 import tempfile
@@ -60,7 +61,8 @@ CHARTS = (
 )
 DOCUMENT = ROOT / "docs" / "REPRODUCING.md"
 MARKS = {"costs": ("<!-- costs, written by scripts/reproduce.py list --write -->", "<!-- end of costs -->"),
-         "studies": ("<!-- studies, written by scripts/reproduce.py list --write -->", "<!-- end of studies -->")}
+         "studies": ("<!-- studies, written by scripts/reproduce.py list --write -->", "<!-- end of studies -->"),
+         "repeated": ("<!-- repeated runs, written by scripts/reproduce.py list --write -->", "<!-- end of repeated runs -->")}
 
 
 # ----------------------------------------------------------------------------- tables
@@ -175,8 +177,9 @@ def pictures(old: Path, new: Path) -> tuple[int, list[str]]:
 
 
 def figures() -> int:
-    """Every chart again from the records.  Another version of matplotlib or another font draws a picture a little
-    differently, so a difference is shown and is no failure; a script that stops or draws nothing is one."""
+    """Every chart again from the records.  Where fonts and library builds are the same, the pictures are the committed ones
+    pixel for pixel; elsewhere text sits a pixel further left or right.  So other pixels are no failure; a script that
+    stops or draws nothing is one.  The numbers behind the charts are what ``tables`` compares."""
     if importlib.util.find_spec("matplotlib") is None:
         print("skipped: needs matplotlib")
         return 0
@@ -193,8 +196,10 @@ def figures() -> int:
             except Exception as e:                       # noqa: BLE001 -- reported, the other scripts go on
                 n, other = 0, [f"{type(e).__name__}: {e}"]
         bad, drawn, same = bad + (n == 0), drawn + n, same + n - (len(other) if n else 0)
-        print(f"{script:32} " + (f"{n - len(other)} of {n} the same picture" if n else "nothing drawn") + (f"; {', '.join(other)}" if other else ""), flush=True)
-    print(f"\n{drawn} pictures drawn, {same} pixel for pixel the committed ones.")
+        print(f"{script:32} " + (f"{n} drawn, {n - len(other)} pixel for pixel as committed" if n else f"nothing drawn: {other[0]}"), flush=True)
+    print(f"\n{drawn} pictures drawn, {same} pixel for pixel the committed ones."
+          + ("" if same == drawn else " Other fonts or library builds place text a little differently; the numbers behind the charts\n"
+                                      "are what `tables` compares."))
     return 1 if bad else 0
 
 
@@ -202,7 +207,7 @@ def study_statistics(tmp: Path) -> tuple[int, int, list, str]:
     _script("examples/bnp_demo.py", "--out", tmp, "--seeds", 10)
     old = ROOT / "examples" / "bnp"
     return (*_values(json.loads((old / "results.json").read_text()), json.loads((tmp / "results.json").read_text()), ("provenance",)),
-            "{1} of {0} figures are the same picture".format(*(lambda n, other: (n, n - len(other)))(*pictures(old, tmp))))
+            "{1} of {0} figures pixel for pixel as committed".format(*(lambda n, other: (n, n - len(other)))(*pictures(old, tmp))))
 
 
 def study_stages(tmp: Path) -> tuple[int, int, list, str]:
@@ -299,9 +304,76 @@ def study_table() -> str:
     return "\n".join(lines) + "\n"
 
 
+def repetitions() -> list[dict]:
+    """The stored comparisons of results/repeated, oldest first: reports of the reproducibility workflow."""
+    from nhdp_gnn.repeat import judge, with_scatter
+
+    out = []
+    for path in sorted((RESULTS / "repeated").glob("*.json")):
+        d = json.loads(path.read_text(encoding="utf-8"))
+        rows = with_scatter(d["comparisons"])
+        out.append({**d, **judge(rows, d["failed"]), "comparisons": rows, "file": path.name})
+    return out
+
+
+def _groups(rows: list[dict]) -> list[tuple[str, list[dict]]]:
+    ours = lambda r: re.search(r"\bnhdp\b", r["run"]) is not None  # noqa: E731
+    same = lambda r: r["cpu_recorded"] is not None and r["cpu_recorded"] == r["cpu_repeated"]  # noqa: E731
+    return [("n-HDP-GNN", [r for r in rows if ours(r)]), ("the other models", [r for r in rows if not ours(r)]),
+            ("runs on the CPU model of their record", [r for r in rows if same(r)])]
+
+
+def _signed(x: float) -> str:
+    text = f"{x:+.2f}"
+    return "0.00" if float(text) == 0 else text.replace("-", "−")
+
+
+def repeated_table(d: dict) -> str:
+    lines = ["| | runs | exactly the recorded score | every digit of everything | median distance, points | mean difference, points | largest |",
+             "|---|---|---|---|---|---|---|"]
+    for name, rows in [("all", d["comparisons"]), *_groups(d["comparisons"])]:
+        if rows:
+            x = [r["points"] for r in rows]
+            lines.append(f"| {name} | {len(rows)} | {sum(r['same_score'] for r in rows)} | {sum(r['identical'] for r in rows)} | "
+                         f"{statistics.median(map(abs, x)):.2f} | {_signed(statistics.mean(x))} | {_signed(max(x, key=abs))} |")
+    return "\n".join(lines) + "\n"
+
+
+def repeated_text() -> str:
+    """What docs/REPRODUCING.md says about the repetitions so far."""
+    out = []
+    for d in repetitions():
+        worst = max(d["comparisons"], key=lambda r: abs(r["points"]))
+        out += [f"**Measured on {d['date']}** ([all runs](../results/repeated/README.md), [workflow run]({d['workflow_run']})): {d['runs']} published runs, "
+                f"drawn at random, trained again on GitHub's machines. The mean difference is {_signed(d['mean'])} ± {d['ci95']:.2f} points (95% interval).", "",
+                repeated_table(d),
+                f"The largest difference, {_signed(worst['points'])} points, belongs to a configuration whose own seeds scatter by {worst['seed_sd']:.1f} "
+                f"points ({worst['run']}, {worst['source']})." if worst.get("seed_sd") else "", ""]
+    return "\n".join(out).rstrip("\n") + "\n"
+
+
+def repeated_page() -> str:
+    """results/repeated/README.md."""
+    from collections import Counter
+
+    from nhdp_gnn.repeat import report
+
+    lines = ["# Published runs, repeated on GitHub", "",
+             "Reports of the [reproducibility workflow](../../.github/workflows/reproducibility.yml): published runs, drawn at random, were trained again "
+             "from their recorded configuration and compared with their records (`python -m nhdp_gnn.repeat`). The workflow repeats another sample every "
+             "Monday; its newest result is in the [Actions tab](https://github.com/VKHS/n-HDP-GNN/actions/workflows/reproducibility.yml), and this folder "
+             "keeps the ones that the documents quote. [docs/REPRODUCING.md](../../docs/REPRODUCING.md#what-may-differ-on-another-machine-and-why) says why "
+             "runs differ between machines.", ""]
+    for d in reversed(repetitions()):
+        body = report(d["comparisons"], d["failed"], d, Counter(d.get("not_drawn") or {})).split("\n", 2)[2]
+        lines += [f"## {d['date']}", "", f"[Workflow run]({d['workflow_run']}), commit `{d['comparisons'][0]['commit_repeated'][:7]}`, data in "
+                  f"[{d['file']}]({d['file']}).", "", repeated_table(d), body]
+    return "\n".join(lines).rstrip("\n") + "\n"
+
+
 def written(document: str) -> str:
-    """docs/REPRODUCING.md with its two generated tables."""
-    for name, text in (("costs", cost_table()), ("studies", study_table())):
+    """docs/REPRODUCING.md with its generated parts."""
+    for name, text in (("costs", cost_table()), ("studies", study_table()), ("repeated", repeated_text())):
         start, end = MARKS[name]
         a, b = document.index(start) + len(start), document.index(end)
         document = document[:a] + "\n" + text + document[b:]
@@ -331,7 +403,7 @@ def main(argv=None) -> int:
     d = sub.add_parser("studies", help="measure again what needs no training, and compare value by value")
     d.add_argument("study", nargs="*", choices=[[], *REPEATED], help="only these (default: all three)")
     w = sub.add_parser("list", help="every result with its cost and its command")
-    w.add_argument("--write", action="store_true", help="write the two tables into docs/REPRODUCING.md")
+    w.add_argument("--write", action="store_true", help="write the tables of docs/REPRODUCING.md and results/repeated/README.md")
     args, rest = ap.parse_known_args(argv)
     if args.what == "runs":
         from nhdp_gnn import repeat
@@ -348,7 +420,8 @@ def main(argv=None) -> int:
         return studies(args.study)
     if args.write:
         DOCUMENT.write_text(written(DOCUMENT.read_text(encoding="utf-8")), encoding="utf-8")
-        print(f"wrote the tables of {DOCUMENT.relative_to(ROOT)}")
+        (RESULTS / "repeated" / "README.md").write_text(repeated_page(), encoding="utf-8")
+        print(f"wrote the tables of {DOCUMENT.relative_to(ROOT)} and results/repeated/README.md")
         return 0
     return show_list()
 

@@ -12,7 +12,8 @@ all that most readers need; the others are the reference for running, extending 
 | 3 | `python scripts/reproduce.py studies` | about 15 minutes | at most 57 MB | what needs no training comes back value by value: the statistical study (56,000 values and its figures), stages A and B on two graphs, the traffic of a training step |
 | 4 | `python -m nhdp_gnn.sweep configs/table3_semi.toml --workers 4` | hours, see [below](#what-every-result-cost) | at most 57 MB, and OGB for two sweeps | a whole table from nothing; then `scripts/make_tables.py` writes it |
 
-`python scripts/reproduce.py figures` draws every chart again from the records in seconds and compares the pictures.
+`python scripts/reproduce.py figures` draws every chart again from the records in seconds. On the machine that drew them the
+pictures come out pixel for pixel the same; other fonts or library builds move the text by a pixel.
 `make reproduce` does the first two ways. Way 1 needs no PyTorch. On GitHub the `reproducibility` workflow does ways 1 and 2
 every Monday with a new random sample, and anyone can start it in a fork (Actions tab, "reproducibility", "Run workflow").
 
@@ -51,6 +52,19 @@ tables in [results/](../results/README.md) are this repository's runs of the art
 | the datasets | a changed file would change everything | the 26 raw files of Cora, CiteSeer, PubMed, Photo and Computers are checked against their SHA-256 when they are read; the synthetic graphs carry the SHA-256 of the drawn graph in every record |
 | MADGap | It counts pairs of nodes at a distance above zero, and for equal rows rounding decides that | may move by 0.02; nothing is concluded from smaller differences |
 | time and memory | depend on the machine | recorded, never compared |
+
+<!-- repeated runs, written by scripts/reproduce.py list --write -->
+**Measured on 23 December 2026** ([all runs](../results/repeated/README.md), [workflow run](https://github.com/VKHS/n-HDP-GNN/actions/runs/51410826571)): 96 published runs, drawn at random, trained again on GitHub's machines. The mean difference is −0.02 ± 0.25 points (95% interval).
+
+| | runs | exactly the recorded score | every digit of everything | median distance, points | mean difference, points | largest |
+|---|---|---|---|---|---|---|
+| all | 96 | 57 | 38 | 0.00 | −0.02 | −9.55 |
+| n-HDP-GNN | 40 | 19 | 15 | 0.18 | −0.09 | −9.55 |
+| the other models | 56 | 38 | 23 | 0.00 | +0.03 | +2.49 |
+| runs on the CPU model of their record | 8 | 8 | 8 | 0.00 | 0.00 | 0.00 |
+
+The largest difference, −9.55 points, belongs to a configuration whose own seeds scatter by 10.0 points (photo full nhdp depth=10 seed=2 heads-8, results/fig11_heads).
+<!-- end of repeated runs -->
 
 ## What every result cost
 

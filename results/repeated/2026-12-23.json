@@ -1,0 +1,1886 @@
+{
+ "date": "23 December 2026",
+ "workflow_run": "https://github.com/VKHS/n-HDP-GNN/actions/runs/51410826571",
+ "sample": 96,
+ "seed": 20261223,
+ "not_drawn": {
+  "for more processes than this machine has cores": 807,
+  "longer than 15 minutes": 1945,
+  "without a recorded time": 13
+ },
+ "comparisons": [
+  {
+   "source": "results/table2_full",
+   "key": "c57cb0e88ac5",
+   "run": "citeseer full gat depth=4 seed=0",
+   "recorded": 0.7003012048192772,
+   "repeated": 0.7003012048192772,
+   "points": 0.0,
+   "same_score": true,
+   "identical": false,
+   "verdict": "same score; the record does not name its machine",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+   "versions": {},
+   "commit_recorded": "4f00db1371643ba63fd5a37ce4d9e24d08bf1f24",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table2_full",
+   "key": "60e1ff837c89",
+   "run": "cora full dropedge depth=2 seed=9",
+   "recorded": 0.8777777777777778,
+   "repeated": 0.8777777777777778,
+   "points": 0.0,
+   "same_score": true,
+   "identical": false,
+   "verdict": "same score; the record does not name its machine",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+   "versions": {},
+   "commit_recorded": "4f00db1371643ba63fd5a37ce4d9e24d08bf1f24",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table2_full",
+   "key": "0dcaff27d9c0",
+   "run": "citeseer full arma depth=2 seed=5",
+   "recorded": 0.7831325301204819,
+   "repeated": 0.7831325301204819,
+   "points": 0.0,
+   "same_score": true,
+   "identical": false,
+   "verdict": "same score; the record does not name its machine",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+   "versions": {},
+   "commit_recorded": "20d9d0fac98f9a83bb60e54bf36ddf1c98869b65",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table2_full",
+   "key": "b2faf198038a",
+   "run": "photo full nhdp depth=8 seed=3",
+   "recorded": 0.8626553302812295,
+   "repeated": 0.8848920863309353,
+   "points": 2.2236756049705764,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; the record does not name its machine",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+   "versions": {},
+   "commit_recorded": "0f7045972e60a86d7966841bc3e5c4bfe0caa016",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table2_full",
+   "key": "55a4c56186ec",
+   "run": "pubmed full gat depth=20 seed=1",
+   "recorded": 0.40096373319807255,
+   "repeated": 0.40096373319807255,
+   "points": 0.0,
+   "same_score": true,
+   "identical": true,
+   "verdict": "identical in every digit",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+   "versions": {},
+   "commit_recorded": "20d9d0fac98f9a83bb60e54bf36ddf1c98869b65",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table2_full",
+   "key": "8e7e0bcf7adb",
+   "run": "cora full pairnorm depth=8 seed=2",
+   "recorded": 0.8555555555555555,
+   "repeated": 0.8537037037037037,
+   "points": -0.18518518518517713,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; the record does not name its machine",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+   "versions": {},
+   "commit_recorded": "0f7045972e60a86d7966841bc3e5c4bfe0caa016",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table2_full",
+   "key": "0b1d570f230e",
+   "run": "cora full dropedge depth=8 seed=0",
+   "recorded": 0.8648148148148148,
+   "repeated": 0.8574074074074074,
+   "points": -0.7407407407407418,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; the record does not name its machine",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+   "versions": {},
+   "commit_recorded": "4f00db1371643ba63fd5a37ce4d9e24d08bf1f24",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table2_full",
+   "key": "153d9bea2526",
+   "run": "citeseer full nhdp depth=2 seed=2",
+   "recorded": 0.7123493975903614,
+   "repeated": 0.7093373493975904,
+   "points": -0.3012048192771011,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; the record does not name its machine",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+   "versions": {},
+   "commit_recorded": "20d9d0fac98f9a83bb60e54bf36ddf1c98869b65",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/comm_reference",
+   "key": "a4d09001bb4a",
+   "run": "photo full nhdp depth=2 seed=1 nhdp-nogate",
+   "recorded": 0.9450621321124918,
+   "repeated": 0.9450621321124918,
+   "points": 0.0,
+   "same_score": true,
+   "identical": false,
+   "verdict": "same score; another CPU model and other versions",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 9V74 80-Core Processor",
+   "cpu_repeated": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "66270525eaf5bd3cbaf19a7238233ef6655d5546",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/comm_reference",
+   "key": "d703a9c34adc",
+   "run": "citeseer full nhdp depth=2 seed=0 nhdp-nogate",
+   "recorded": 0.7274096385542169,
+   "repeated": 0.7259036144578314,
+   "points": -0.1506024096385561,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; another CPU model and other versions",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 9V74 80-Core Processor",
+   "cpu_repeated": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "66270525eaf5bd3cbaf19a7238233ef6655d5546",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/comm_reference",
+   "key": "2440dd885bd7",
+   "run": "pubmed full gcn depth=2 seed=0 gcn",
+   "recorded": 0.8782652802434694,
+   "repeated": 0.8782652802434694,
+   "points": 0.0,
+   "same_score": true,
+   "identical": true,
+   "verdict": "identical in every digit",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 9V45 96-Core Processor",
+   "cpu_repeated": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "66270525eaf5bd3cbaf19a7238233ef6655d5546",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/comm_reference",
+   "key": "74a13769315e",
+   "run": "pubmed full nhdp depth=2 seed=2 nhdp",
+   "recorded": 0.8805478062389044,
+   "repeated": 0.8805478062389044,
+   "points": 0.0,
+   "same_score": true,
+   "identical": true,
+   "verdict": "identical in every digit",
+   "same_machine": false,
+   "cpu_recorded": "Intel(R) Xeon(R) 6975P-C",
+   "cpu_repeated": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "66270525eaf5bd3cbaf19a7238233ef6655d5546",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/comm_reference",
+   "key": "0601224615dd",
+   "run": "computers full nhdp depth=2 seed=0 nhdp",
+   "recorded": 0.8763636363636363,
+   "repeated": 0.8763636363636363,
+   "points": 0.0,
+   "same_score": true,
+   "identical": true,
+   "verdict": "identical in every digit",
+   "same_machine": false,
+   "cpu_recorded": "Intel(R) Xeon(R) 6975P-C",
+   "cpu_repeated": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "66270525eaf5bd3cbaf19a7238233ef6655d5546",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/comm_reference",
+   "key": "3b7c69520c87",
+   "run": "pubmed full gcnii depth=2 seed=0 gcnii",
+   "recorded": 0.889931524220137,
+   "repeated": 0.8929748922140502,
+   "points": 0.30433679939132485,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; another CPU model and other versions",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 9V74 80-Core Processor",
+   "cpu_repeated": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "66270525eaf5bd3cbaf19a7238233ef6655d5546",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/comm_reference",
+   "key": "e6db2dfb7bea",
+   "run": "citeseer full nhdp depth=2 seed=0 nhdp-louvain",
+   "recorded": 0.7364457831325302,
+   "repeated": 0.7364457831325302,
+   "points": 0.0,
+   "same_score": true,
+   "identical": true,
+   "verdict": "identical in every digit",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 9V45 96-Core Processor",
+   "cpu_repeated": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "66270525eaf5bd3cbaf19a7238233ef6655d5546",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/comm_reference",
+   "key": "e7219e75e9db",
+   "run": "citeseer full nhdp depth=2 seed=1 nhdp-nogate",
+   "recorded": 0.7816265060240963,
+   "repeated": 0.7816265060240963,
+   "points": 0.0,
+   "same_score": true,
+   "identical": false,
+   "verdict": "same score; another CPU model and other versions",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 9V74 80-Core Processor",
+   "cpu_repeated": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "66270525eaf5bd3cbaf19a7238233ef6655d5546",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table3_semi",
+   "key": "2bd1cbbcf12b",
+   "run": "citeseer semi gcnii depth=2 seed=8",
+   "recorded": 0.636,
+   "repeated": 0.636,
+   "points": 0.0,
+   "same_score": true,
+   "identical": true,
+   "verdict": "identical in every digit",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "AMD EPYC 9V74 80-Core Processor",
+   "versions": {},
+   "commit_recorded": "4f00db1371643ba63fd5a37ce4d9e24d08bf1f24",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/tuned_search",
+   "key": "0f9e3f4cbe65",
+   "run": "pubmed full nhdp depth=2 seed=0 trial-09",
+   "recorded": 0.8701496322597008,
+   "repeated": 0.8863809282272381,
+   "points": 1.6231295967537362,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; another CPU model and other versions",
+   "same_machine": false,
+   "cpu_recorded": "Intel(R) Xeon(R) 6975P-C",
+   "cpu_repeated": "AMD EPYC 9V74 80-Core Processor",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "19cbc3dbfd489724f16a7dbce5e369f1ad5d36b4",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table3_semi",
+   "key": "1166798326d8",
+   "run": "photo semi appnp depth=2 seed=7",
+   "recorded": 0.8848920863309353,
+   "repeated": 0.8848920863309353,
+   "points": 0.0,
+   "same_score": true,
+   "identical": false,
+   "verdict": "same score; the record does not name its machine",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "AMD EPYC 9V74 80-Core Processor",
+   "versions": {},
+   "commit_recorded": "0f7045972e60a86d7966841bc3e5c4bfe0caa016",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/tuned_search",
+   "key": "152ba6f2a3e0",
+   "run": "citeseer full pairnorm depth=30 seed=0 trial-05",
+   "recorded": 0.21686746987951808,
+   "repeated": 0.21536144578313254,
+   "points": -0.15060240963855331,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; another CPU model and other versions",
+   "same_machine": false,
+   "cpu_recorded": "Intel(R) Xeon(R) 6975P-C",
+   "cpu_repeated": "AMD EPYC 9V74 80-Core Processor",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "19cbc3dbfd489724f16a7dbce5e369f1ad5d36b4",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table3_semi",
+   "key": "0f3a2992fcf8",
+   "run": "photo semi arma depth=4 seed=2",
+   "recorded": 0.907782864617397,
+   "repeated": 0.907782864617397,
+   "points": 0.0,
+   "same_score": true,
+   "identical": true,
+   "verdict": "identical in every digit",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "AMD EPYC 9V74 80-Core Processor",
+   "versions": {},
+   "commit_recorded": "0f7045972e60a86d7966841bc3e5c4bfe0caa016",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/tuned_search",
+   "key": "df02a77cd25d",
+   "run": "pubmed full dropedge depth=30 seed=0 trial-08",
+   "recorded": 0.3999492772001014,
+   "repeated": 0.4047679431904641,
+   "points": 0.48186659903626805,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; another CPU model and other versions",
+   "same_machine": false,
+   "cpu_recorded": "Intel(R) Xeon(R) 6975P-C",
+   "cpu_repeated": "AMD EPYC 9V74 80-Core Processor",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "19cbc3dbfd489724f16a7dbce5e369f1ad5d36b4",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table3_semi",
+   "key": "73e5a4e104d2",
+   "run": "cora semi arma depth=30 seed=5",
+   "recorded": 0.312,
+   "repeated": 0.312,
+   "points": 0.0,
+   "same_score": true,
+   "identical": true,
+   "verdict": "identical in every digit",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "AMD EPYC 9V74 80-Core Processor",
+   "versions": {},
+   "commit_recorded": "0f7045972e60a86d7966841bc3e5c4bfe0caa016",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/tuned_search",
+   "key": "ede98ee7872c",
+   "run": "photo full dropedge depth=2 seed=0 trial-07",
+   "recorded": 0.9032047089601046,
+   "repeated": 0.9032047089601046,
+   "points": 0.0,
+   "same_score": true,
+   "identical": true,
+   "verdict": "identical in every digit",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 9V74 80-Core Processor",
+   "cpu_repeated": "AMD EPYC 9V74 80-Core Processor",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "19cbc3dbfd489724f16a7dbce5e369f1ad5d36b4",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table3_semi",
+   "key": "af805bfc4bf6",
+   "run": "pubmed semi nhdp depth=10 seed=8",
+   "recorded": 0.708,
+   "repeated": 0.712,
+   "points": 0.40000000000000036,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; the record does not name its machine",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "AMD EPYC 9V74 80-Core Processor",
+   "versions": {},
+   "commit_recorded": "0f7045972e60a86d7966841bc3e5c4bfe0caa016",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/tuned_search",
+   "key": "068b6afe5d7c",
+   "run": "citeseer full appnp depth=10 seed=0 trial-08",
+   "recorded": 0.7123493975903614,
+   "repeated": 0.7123493975903614,
+   "points": 0.0,
+   "same_score": true,
+   "identical": true,
+   "verdict": "identical in every digit",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 7763 64-Core Processor",
+   "cpu_repeated": "AMD EPYC 9V74 80-Core Processor",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "19cbc3dbfd489724f16a7dbce5e369f1ad5d36b4",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table3_semi",
+   "key": "1c133f98330a",
+   "run": "cora semi gcn depth=10 seed=3",
+   "recorded": 0.732,
+   "repeated": 0.732,
+   "points": 0.0,
+   "same_score": true,
+   "identical": true,
+   "verdict": "identical in every digit",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "AMD EPYC 9V74 80-Core Processor",
+   "versions": {},
+   "commit_recorded": "0f7045972e60a86d7966841bc3e5c4bfe0caa016",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/tuned_search",
+   "key": "5f3e17ac5e5d",
+   "run": "citeseer full arma depth=30 seed=0 trial-15",
+   "recorded": 0.2003012048192771,
+   "repeated": 0.2003012048192771,
+   "points": 0.0,
+   "same_score": true,
+   "identical": false,
+   "verdict": "same score; another CPU model and other versions",
+   "same_machine": false,
+   "cpu_recorded": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "cpu_repeated": "AMD EPYC 9V74 80-Core Processor",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "19cbc3dbfd489724f16a7dbce5e369f1ad5d36b4",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table3_semi",
+   "key": "b34a75629179",
+   "run": "photo semi arma depth=4 seed=1",
+   "recorded": 0.9025506867233486,
+   "repeated": 0.9110529758011773,
+   "points": 0.8502289077828684,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; the record does not name its machine",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "AMD EPYC 9V74 80-Core Processor",
+   "versions": {},
+   "commit_recorded": "0f7045972e60a86d7966841bc3e5c4bfe0caa016",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/tuned_search",
+   "key": "1921eb4751d6",
+   "run": "citeseer full dropedge depth=30 seed=0 trial-20",
+   "recorded": 0.4713855421686747,
+   "repeated": 0.4713855421686747,
+   "points": 0.0,
+   "same_score": true,
+   "identical": true,
+   "verdict": "identical in every digit",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 9V74 80-Core Processor",
+   "cpu_repeated": "AMD EPYC 9V74 80-Core Processor",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "19cbc3dbfd489724f16a7dbce5e369f1ad5d36b4",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table3_semi",
+   "key": "a3f5f13f1a60",
+   "run": "cora semi dropedge depth=20 seed=8",
+   "recorded": 0.282,
+   "repeated": 0.282,
+   "points": 0.0,
+   "same_score": true,
+   "identical": true,
+   "verdict": "identical in every digit",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "AMD EPYC 9V74 80-Core Processor",
+   "versions": {},
+   "commit_recorded": "0f7045972e60a86d7966841bc3e5c4bfe0caa016",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/tuned_search",
+   "key": "d59b9f842772",
+   "run": "cora full pairnorm depth=10 seed=0 trial-10",
+   "recorded": 0.8574074074074074,
+   "repeated": 0.8574074074074074,
+   "points": 0.0,
+   "same_score": true,
+   "identical": true,
+   "verdict": "identical in every digit",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 9V45 96-Core Processor",
+   "cpu_repeated": "AMD EPYC 9V74 80-Core Processor",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "19cbc3dbfd489724f16a7dbce5e369f1ad5d36b4",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table1_ablation",
+   "key": "3a28c9437bad",
+   "run": "citeseer full nhdp depth=2 seed=4 nhdp-gnn+res+gat2",
+   "recorded": 0.7274096385542169,
+   "repeated": 0.7243975903614458,
+   "points": -0.3012048192771122,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; the record does not name its machine",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "AMD EPYC 9V74 80-Core Processor",
+   "versions": {},
+   "commit_recorded": "4f00db1371643ba63fd5a37ce4d9e24d08bf1f24",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table1_ablation",
+   "key": "bb04d788291d",
+   "run": "citeseer full nhdp depth=2 seed=7 full-louvain-hard",
+   "recorded": 0.7319277108433735,
+   "repeated": 0.7439759036144579,
+   "points": 1.2048192771084376,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; the record does not name its machine",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "AMD EPYC 9V74 80-Core Processor",
+   "versions": {},
+   "commit_recorded": "4f00db1371643ba63fd5a37ce4d9e24d08bf1f24",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table1_ablation",
+   "key": "823655c38bd7",
+   "run": "cora full nhdp depth=2 seed=7 full-louvain-hard",
+   "recorded": 0.8740740740740741,
+   "repeated": 0.8740740740740741,
+   "points": 0.0,
+   "same_score": true,
+   "identical": true,
+   "verdict": "identical in every digit",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "AMD EPYC 9V74 80-Core Processor",
+   "versions": {},
+   "commit_recorded": "4f00db1371643ba63fd5a37ce4d9e24d08bf1f24",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table1_ablation",
+   "key": "2aa95d189d3e",
+   "run": "citeseer full nhdp depth=2 seed=3 nhdp-gnn+res+gat2",
+   "recorded": 0.7304216867469879,
+   "repeated": 0.7213855421686747,
+   "points": -0.9036144578313254,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; the record does not name its machine",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "AMD EPYC 9V74 80-Core Processor",
+   "versions": {},
+   "commit_recorded": "4f00db1371643ba63fd5a37ce4d9e24d08bf1f24",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table1_ablation",
+   "key": "1272abf944d1",
+   "run": "cora full nhdp depth=2 seed=0 full",
+   "recorded": 0.7925925925925926,
+   "repeated": 0.7925925925925926,
+   "points": 0.0,
+   "same_score": true,
+   "identical": true,
+   "verdict": "identical in every digit",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "AMD EPYC 9V74 80-Core Processor",
+   "versions": {},
+   "commit_recorded": "4f00db1371643ba63fd5a37ce4d9e24d08bf1f24",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table1_ablation",
+   "key": "31a57a72e266",
+   "run": "pubmed full nhdp depth=2 seed=4 nhdp-gnn+res",
+   "recorded": 0.8846056302307888,
+   "repeated": 0.8846056302307888,
+   "points": 0.0,
+   "same_score": true,
+   "identical": true,
+   "verdict": "identical in every digit",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "AMD EPYC 9V74 80-Core Processor",
+   "versions": {},
+   "commit_recorded": "4f00db1371643ba63fd5a37ce4d9e24d08bf1f24",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table1_ablation",
+   "key": "0dce5b061216",
+   "run": "photo full nhdp depth=2 seed=9 full-random-partition",
+   "recorded": 0.8561151079136691,
+   "repeated": 0.8561151079136691,
+   "points": 0.0,
+   "same_score": true,
+   "identical": true,
+   "verdict": "identical in every digit",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "AMD EPYC 9V74 80-Core Processor",
+   "versions": {},
+   "commit_recorded": "4f00db1371643ba63fd5a37ce4d9e24d08bf1f24",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table1_ablation",
+   "key": "437a4c85c940",
+   "run": "photo full nhdp depth=2 seed=2 full-louvain-hard",
+   "recorded": 0.9359058207979072,
+   "repeated": 0.9359058207979072,
+   "points": 0.0,
+   "same_score": true,
+   "identical": true,
+   "verdict": "identical in every digit",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "AMD EPYC 9V74 80-Core Processor",
+   "versions": {},
+   "commit_recorded": "4f00db1371643ba63fd5a37ce4d9e24d08bf1f24",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/comm_study",
+   "key": "d9f3f0f07bd9",
+   "run": "photo full gcn depth=2 seed=1 gcn-drop",
+   "recorded": 0.9215173315892741,
+   "repeated": 0.9215173315892741,
+   "points": 0.0,
+   "same_score": true,
+   "identical": true,
+   "verdict": "identical in every digit",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 9V74 80-Core Processor",
+   "cpu_repeated": "AMD EPYC 9V74 80-Core Processor",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "66270525eaf5bd3cbaf19a7238233ef6655d5546",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/comm_study",
+   "key": "460e2a2020a3",
+   "run": "photo full gcnii depth=2 seed=0 gcnii-drop",
+   "recorded": 0.9195552648790059,
+   "repeated": 0.9195552648790059,
+   "points": 0.0,
+   "same_score": true,
+   "identical": true,
+   "verdict": "identical in every digit",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 9V45 96-Core Processor",
+   "cpu_repeated": "AMD EPYC 9V74 80-Core Processor",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "66270525eaf5bd3cbaf19a7238233ef6655d5546",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/comm_study",
+   "key": "28fd275b4628",
+   "run": "cora full nhdp depth=2 seed=2 nhdp",
+   "recorded": 0.7833333333333333,
+   "repeated": 0.7833333333333333,
+   "points": 0.0,
+   "same_score": true,
+   "identical": false,
+   "verdict": "same score; another CPU model and other versions",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 7763 64-Core Processor",
+   "cpu_repeated": "AMD EPYC 9V74 80-Core Processor",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "66270525eaf5bd3cbaf19a7238233ef6655d5546",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/comm_study",
+   "key": "58cf4aaa3c01",
+   "run": "photo full nhdp depth=2 seed=0 nhdp-nogate",
+   "recorded": 0.9372138652714193,
+   "repeated": 0.933943754087639,
+   "points": -0.3270111183780289,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; another CPU model and other versions",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 7763 64-Core Processor",
+   "cpu_repeated": "AMD EPYC 9V74 80-Core Processor",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "66270525eaf5bd3cbaf19a7238233ef6655d5546",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/comm_study",
+   "key": "c3dfbe744a5f",
+   "run": "cora full gcn depth=2 seed=0 gcn-drop",
+   "recorded": 0.8777777777777778,
+   "repeated": 0.8777777777777778,
+   "points": 0.0,
+   "same_score": true,
+   "identical": true,
+   "verdict": "identical in every digit",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 7763 64-Core Processor",
+   "cpu_repeated": "AMD EPYC 9V74 80-Core Processor",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "7437ee83b995f2c576f38cf6bec2ea1bd9bc329a",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/comm_study",
+   "key": "f8c22f7b2f26",
+   "run": "computers full nhdp depth=2 seed=1 nhdp-nogate",
+   "recorded": 0.897090909090909,
+   "repeated": 0.897090909090909,
+   "points": 0.0,
+   "same_score": true,
+   "identical": true,
+   "verdict": "identical in every digit",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 9V74 80-Core Processor",
+   "cpu_repeated": "AMD EPYC 9V74 80-Core Processor",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "66270525eaf5bd3cbaf19a7238233ef6655d5546",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/comm_study",
+   "key": "5bc30db7f12d",
+   "run": "pubmed full gcnii depth=2 seed=2 gcnii-halo",
+   "recorded": 0.8868881562262236,
+   "repeated": 0.8868881562262236,
+   "points": 0.0,
+   "same_score": true,
+   "identical": true,
+   "verdict": "identical in every digit",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 7763 64-Core Processor",
+   "cpu_repeated": "AMD EPYC 9V74 80-Core Processor",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "66270525eaf5bd3cbaf19a7238233ef6655d5546",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/comm_study",
+   "key": "eb99d192dba9",
+   "run": "computers full nhdp depth=2 seed=1 nhdp",
+   "recorded": 0.8643636363636363,
+   "repeated": 0.8665454545454545,
+   "points": 0.21818181818181737,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; another CPU model and other versions",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 7763 64-Core Processor",
+   "cpu_repeated": "AMD EPYC 9V74 80-Core Processor",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "66270525eaf5bd3cbaf19a7238233ef6655d5546",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/fig11_heads",
+   "key": "5d892c7a27e9",
+   "run": "cora full nhdp depth=10 seed=1 heads-1",
+   "recorded": 0.5462962962962963,
+   "repeated": 0.5611111111111111,
+   "points": 1.4814814814814836,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; the record does not name its machine",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "Intel(R) Xeon(R) 6975P-C",
+   "versions": {},
+   "commit_recorded": "20d9d0fac98f9a83bb60e54bf36ddf1c98869b65",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "examples/output",
+   "key": "34297315b50a",
+   "run": "synthetic semi appnp depth=32 seed=1 appnp",
+   "recorded": 0.921875,
+   "repeated": 0.921875,
+   "points": 0.0,
+   "same_score": true,
+   "identical": false,
+   "verdict": "same score; another CPU model and other versions",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 9V74 80-Core Processor",
+   "cpu_repeated": "Intel(R) Xeon(R) 6975P-C",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "c9540feb54fad8516d548177d855a7aadbb2fae6",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/fig11_heads",
+   "key": "7e9241884bd9",
+   "run": "cora full nhdp depth=10 seed=1 heads-4",
+   "recorded": 0.8388888888888889,
+   "repeated": 0.8388888888888889,
+   "points": 0.0,
+   "same_score": true,
+   "identical": true,
+   "verdict": "identical in every digit",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "Intel(R) Xeon(R) 6975P-C",
+   "versions": {},
+   "commit_recorded": "20d9d0fac98f9a83bb60e54bf36ddf1c98869b65",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "examples/output",
+   "key": "ac58c471a4e9",
+   "run": "synthetic semi gcn depth=32 seed=2 gcn",
+   "recorded": 0.22395833333333334,
+   "repeated": 0.22916666666666666,
+   "points": 0.5208333333333315,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; another CPU model and other versions",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 9V74 80-Core Processor",
+   "cpu_repeated": "Intel(R) Xeon(R) 6975P-C",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "c9540feb54fad8516d548177d855a7aadbb2fae6",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/fig11_heads",
+   "key": "e66daa61dab6",
+   "run": "cora full nhdp depth=10 seed=1 heads-2",
+   "recorded": 0.7907407407407407,
+   "repeated": 0.7907407407407407,
+   "points": 0.0,
+   "same_score": true,
+   "identical": true,
+   "verdict": "identical in every digit",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "Intel(R) Xeon(R) 6975P-C",
+   "versions": {},
+   "commit_recorded": "20d9d0fac98f9a83bb60e54bf36ddf1c98869b65",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "examples/output",
+   "key": "07c772278132",
+   "run": "synthetic semi nhdp depth=2 seed=0 nhdp",
+   "recorded": 0.9791666666666666,
+   "repeated": 0.96875,
+   "points": -1.041666666666663,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; another CPU model and other versions",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 9V74 80-Core Processor",
+   "cpu_repeated": "Intel(R) Xeon(R) 6975P-C",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "c9540feb54fad8516d548177d855a7aadbb2fae6",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/fig11_heads",
+   "key": "fdd77fce6669",
+   "run": "cora full nhdp depth=10 seed=2 heads-1",
+   "recorded": 0.737037037037037,
+   "repeated": 0.737037037037037,
+   "points": 0.0,
+   "same_score": true,
+   "identical": true,
+   "verdict": "identical in every digit",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "Intel(R) Xeon(R) 6975P-C",
+   "versions": {},
+   "commit_recorded": "20d9d0fac98f9a83bb60e54bf36ddf1c98869b65",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "examples/output",
+   "key": "670aa3b427eb",
+   "run": "synthetic semi nhdp depth=32 seed=2 nhdp_gate_off",
+   "recorded": 0.9166666666666666,
+   "repeated": 0.9270833333333334,
+   "points": 1.041666666666674,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; another CPU model and other versions",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 9V74 80-Core Processor",
+   "cpu_repeated": "Intel(R) Xeon(R) 6975P-C",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "c9540feb54fad8516d548177d855a7aadbb2fae6",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/fig11_heads",
+   "key": "e4a4ee29edb5",
+   "run": "cora full nhdp depth=10 seed=4 heads-14",
+   "recorded": 0.812962962962963,
+   "repeated": 0.8388888888888889,
+   "points": 2.592592592592591,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; the record does not name its machine",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "Intel(R) Xeon(R) 6975P-C",
+   "versions": {},
+   "commit_recorded": "20d9d0fac98f9a83bb60e54bf36ddf1c98869b65",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "examples/output",
+   "key": "d74b4294d9c4",
+   "run": "synthetic semi nhdp depth=32 seed=3 nhdp",
+   "recorded": 0.96875,
+   "repeated": 0.9635416666666666,
+   "points": -0.520833333333337,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; another CPU model and other versions",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 9V74 80-Core Processor",
+   "cpu_repeated": "Intel(R) Xeon(R) 6975P-C",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "c9540feb54fad8516d548177d855a7aadbb2fae6",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/fig11_heads",
+   "key": "bd3ed6406369",
+   "run": "citeseer full nhdp depth=10 seed=3 heads-12",
+   "recorded": 0.7078313253012049,
+   "repeated": 0.7213855421686747,
+   "points": 1.3554216867469826,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; the record does not name its machine",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "Intel(R) Xeon(R) 6975P-C",
+   "versions": {},
+   "commit_recorded": "20d9d0fac98f9a83bb60e54bf36ddf1c98869b65",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "examples/output",
+   "key": "e42fba883931",
+   "run": "synthetic semi gcn depth=8 seed=4 gcn",
+   "recorded": 0.9270833333333334,
+   "repeated": 0.9270833333333334,
+   "points": 0.0,
+   "same_score": true,
+   "identical": false,
+   "verdict": "same score; another CPU model and other versions",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 9V74 80-Core Processor",
+   "cpu_repeated": "Intel(R) Xeon(R) 6975P-C",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "c9540feb54fad8516d548177d855a7aadbb2fae6",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/fig11_heads",
+   "key": "d1f6fbcc6abe",
+   "run": "photo full nhdp depth=10 seed=2 heads-8",
+   "recorded": 0.7854807063440157,
+   "repeated": 0.6899934597776325,
+   "points": -9.548724656638319,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; the record does not name its machine",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "Intel(R) Xeon(R) 6975P-C",
+   "versions": {},
+   "commit_recorded": "20d9d0fac98f9a83bb60e54bf36ddf1c98869b65",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "examples/output",
+   "key": "208530073e71",
+   "run": "synthetic semi nhdp depth=32 seed=3 nhdp_gate_off",
+   "recorded": 0.9010416666666666,
+   "repeated": 0.921875,
+   "points": 2.083333333333337,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; another CPU model and other versions",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 9V74 80-Core Processor",
+   "cpu_repeated": "Intel(R) Xeon(R) 6975P-C",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "c9540feb54fad8516d548177d855a7aadbb2fae6",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/fig11_heads",
+   "key": "1503db4ac182",
+   "run": "citeseer full nhdp depth=10 seed=4 heads-10",
+   "recorded": 0.7063253012048193,
+   "repeated": 0.6822289156626506,
+   "points": -2.409638554216864,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; the record does not name its machine",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "Intel(R) Xeon(R) 6975P-C",
+   "versions": {},
+   "commit_recorded": "20d9d0fac98f9a83bb60e54bf36ddf1c98869b65",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "examples/output",
+   "key": "6e75f6f129a6",
+   "run": "synthetic semi nhdp depth=2 seed=3 nhdp",
+   "recorded": 0.96875,
+   "repeated": 0.96875,
+   "points": 0.0,
+   "same_score": true,
+   "identical": false,
+   "verdict": "same score; another CPU model and other versions",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 9V74 80-Core Processor",
+   "cpu_repeated": "Intel(R) Xeon(R) 6975P-C",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "c9540feb54fad8516d548177d855a7aadbb2fae6",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table5_clustering",
+   "key": "0a5b436aa747",
+   "run": "citeseer full gcn depth=2 seed=3",
+   "recorded": 0.7680722891566265,
+   "repeated": 0.7680722891566265,
+   "points": 0.0,
+   "same_score": true,
+   "identical": false,
+   "verdict": "same score; the record does not name its machine",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "Intel(R) Xeon(R) 6975P-C",
+   "versions": {},
+   "commit_recorded": "20d9d0fac98f9a83bb60e54bf36ddf1c98869b65",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/tuned_final",
+   "key": "21ffb68cedf0",
+   "run": "photo full pairnorm depth=2 seed=4 tuned",
+   "recorded": 0.934597776324395,
+   "repeated": 0.933943754087639,
+   "points": -0.06540222367560355,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; another CPU model and other versions",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 9V74 80-Core Processor",
+   "cpu_repeated": "Intel(R) Xeon(R) 6975P-C",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "18dd5a61846d48cb40f508d6a0102e6504c02b23",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table5_clustering",
+   "key": "3419936540d9",
+   "run": "photo full gcn depth=2 seed=3",
+   "recorded": 0.9162851536952257,
+   "repeated": 0.9162851536952257,
+   "points": 0.0,
+   "same_score": true,
+   "identical": false,
+   "verdict": "same score; the record does not name its machine",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "Intel(R) Xeon(R) 6975P-C",
+   "versions": {},
+   "commit_recorded": "20d9d0fac98f9a83bb60e54bf36ddf1c98869b65",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/tuned_final",
+   "key": "0341a824754f",
+   "run": "pubmed full dropedge depth=2 seed=7 tuned",
+   "recorded": 0.8950038042099924,
+   "repeated": 0.8950038042099924,
+   "points": 0.0,
+   "same_score": true,
+   "identical": true,
+   "verdict": "identical in every digit",
+   "same_machine": false,
+   "cpu_recorded": "Intel(R) Xeon(R) 6975P-C",
+   "cpu_repeated": "Intel(R) Xeon(R) 6975P-C",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "18dd5a61846d48cb40f508d6a0102e6504c02b23",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table5_clustering",
+   "key": "aa594e6c04ce",
+   "run": "cora full sgc depth=2 seed=0",
+   "recorded": 0.5518518518518518,
+   "repeated": 0.5518518518518518,
+   "points": 0.0,
+   "same_score": true,
+   "identical": false,
+   "verdict": "same score; the record does not name its machine",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "Intel(R) Xeon(R) 6975P-C",
+   "versions": {},
+   "commit_recorded": "4f00db1371643ba63fd5a37ce4d9e24d08bf1f24",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/tuned_final",
+   "key": "339ac4861a9b",
+   "run": "citeseer full pairnorm depth=10 seed=8 tuned",
+   "recorded": 0.7243975903614458,
+   "repeated": 0.7259036144578314,
+   "points": 0.1506024096385561,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; another CPU model and other versions",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 9V74 80-Core Processor",
+   "cpu_repeated": "Intel(R) Xeon(R) 6975P-C",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "18dd5a61846d48cb40f508d6a0102e6504c02b23",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table5_clustering",
+   "key": "7a9832278a28",
+   "run": "pubmed full appnp depth=2 seed=0",
+   "recorded": 0.8856200862287599,
+   "repeated": 0.8856200862287599,
+   "points": 0.0,
+   "same_score": true,
+   "identical": false,
+   "verdict": "same score; the record does not name its machine",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "Intel(R) Xeon(R) 6975P-C",
+   "versions": {},
+   "commit_recorded": "20d9d0fac98f9a83bb60e54bf36ddf1c98869b65",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/tuned_final",
+   "key": "b28d7774128c",
+   "run": "pubmed full dropedge depth=10 seed=0 tuned",
+   "recorded": 0.8579761602840477,
+   "repeated": 0.8574689322850622,
+   "points": -0.05072279989855044,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; another CPU model and other versions",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 9V74 80-Core Processor",
+   "cpu_repeated": "Intel(R) Xeon(R) 6975P-C",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "18dd5a61846d48cb40f508d6a0102e6504c02b23",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table5_clustering",
+   "key": "8fdde96b7832",
+   "run": "cora full gcnii depth=2 seed=3",
+   "recorded": 0.8666666666666667,
+   "repeated": 0.8666666666666667,
+   "points": 0.0,
+   "same_score": true,
+   "identical": false,
+   "verdict": "same score; the record does not name its machine",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "Intel(R) Xeon(R) 6975P-C",
+   "versions": {},
+   "commit_recorded": "20d9d0fac98f9a83bb60e54bf36ddf1c98869b65",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/tuned_final",
+   "key": "4e8dc9e36f61",
+   "run": "citeseer full appnp depth=10 seed=2 tuned",
+   "recorded": 0.7951807228915663,
+   "repeated": 0.7951807228915663,
+   "points": 0.0,
+   "same_score": true,
+   "identical": false,
+   "verdict": "same score; another CPU model and other versions",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 7763 64-Core Processor",
+   "cpu_repeated": "Intel(R) Xeon(R) 6975P-C",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "18dd5a61846d48cb40f508d6a0102e6504c02b23",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table5_clustering",
+   "key": "9a6519190b53",
+   "run": "citeseer full nhdp depth=2 seed=3",
+   "recorded": 0.7198795180722891,
+   "repeated": 0.7198795180722891,
+   "points": 0.0,
+   "same_score": true,
+   "identical": true,
+   "verdict": "identical in every digit",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "Intel(R) Xeon(R) 6975P-C",
+   "versions": {},
+   "commit_recorded": "20d9d0fac98f9a83bb60e54bf36ddf1c98869b65",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/tuned_final",
+   "key": "2fe6444f1026",
+   "run": "citeseer full gat depth=10 seed=7 tuned",
+   "recorded": 0.7484939759036144,
+   "repeated": 0.7454819277108434,
+   "points": -0.3012048192771011,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; another CPU model and other versions",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 9V74 80-Core Processor",
+   "cpu_repeated": "Intel(R) Xeon(R) 6975P-C",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "18dd5a61846d48cb40f508d6a0102e6504c02b23",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table5_clustering",
+   "key": "1ad4c89b40ea",
+   "run": "photo full gcn depth=2 seed=1",
+   "recorded": 0.9254414650098103,
+   "repeated": 0.9254414650098103,
+   "points": 0.0,
+   "same_score": true,
+   "identical": false,
+   "verdict": "same score; the record does not name its machine",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "Intel(R) Xeon(R) 6975P-C",
+   "versions": {},
+   "commit_recorded": "4f00db1371643ba63fd5a37ce4d9e24d08bf1f24",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/tuned_final",
+   "key": "5f66bb60ed79",
+   "run": "photo full gcn depth=30 seed=8 tuned",
+   "recorded": 0.421190320470896,
+   "repeated": 0.4460431654676259,
+   "points": 2.4852844996729906,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; another CPU model and other versions",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 9V45 96-Core Processor",
+   "cpu_repeated": "Intel(R) Xeon(R) 6975P-C",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "18dd5a61846d48cb40f508d6a0102e6504c02b23",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table5_clustering",
+   "key": "3d92b817e915",
+   "run": "pubmed full gcnii depth=2 seed=3",
+   "recorded": 0.884352016231296,
+   "repeated": 0.885366472229267,
+   "points": 0.10144559979710088,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; the record does not name its machine",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "Intel(R) Xeon(R) 6975P-C",
+   "versions": {},
+   "commit_recorded": "20d9d0fac98f9a83bb60e54bf36ddf1c98869b65",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/tuned_final",
+   "key": "f55f217b312c",
+   "run": "pubmed full gat depth=10 seed=7 tuned",
+   "recorded": 0.8513821962972357,
+   "repeated": 0.85087496829825,
+   "points": -0.050722799898561544,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; another CPU model and other versions",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 9V74 80-Core Processor",
+   "cpu_repeated": "Intel(R) Xeon(R) 6975P-C",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "18dd5a61846d48cb40f508d6a0102e6504c02b23",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table4_scarce",
+   "key": "ed03dc50eeba",
+   "run": "pubmed scarce dropedge depth=20 seed=5",
+   "recorded": 0.4047679431904641,
+   "repeated": 0.4040071011919858,
+   "points": -0.07608419984783121,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; the record does not name its machine",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "AMD EPYC 9V45 96-Core Processor",
+   "versions": {},
+   "commit_recorded": "0f7045972e60a86d7966841bc3e5c4bfe0caa016",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/variance",
+   "key": "103a1226cdaa",
+   "run": "citeseer full gat depth=10 seed=3",
+   "recorded": 0.7530120481927711,
+   "repeated": 0.75,
+   "points": -0.3012048192771122,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; another CPU model and other versions",
+   "same_machine": false,
+   "cpu_recorded": "Intel(R) Xeon(R) 6973P-C",
+   "cpu_repeated": "AMD EPYC 9V45 96-Core Processor",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "66270525eaf5bd3cbaf19a7238233ef6655d5546",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table4_scarce",
+   "key": "83fc5cf5263b",
+   "run": "citeseer scarce appnp depth=4 seed=7",
+   "recorded": 0.6927710843373494,
+   "repeated": 0.6927710843373494,
+   "points": 0.0,
+   "same_score": true,
+   "identical": false,
+   "verdict": "same score; the record does not name its machine",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "AMD EPYC 9V45 96-Core Processor",
+   "versions": {},
+   "commit_recorded": "0f7045972e60a86d7966841bc3e5c4bfe0caa016",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/variance",
+   "key": "2460ff2b7afa",
+   "run": "cora full nhdp depth=10 seed=0",
+   "recorded": 0.8444444444444444,
+   "repeated": 0.8444444444444444,
+   "points": 0.0,
+   "same_score": true,
+   "identical": true,
+   "verdict": "identical in every digit",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 9V74 80-Core Processor",
+   "cpu_repeated": "AMD EPYC 9V45 96-Core Processor",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "66270525eaf5bd3cbaf19a7238233ef6655d5546",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table4_scarce",
+   "key": "e273132cf697",
+   "run": "cora scarce gcnii depth=4 seed=9",
+   "recorded": 0.7092592592592593,
+   "repeated": 0.7092592592592593,
+   "points": 0.0,
+   "same_score": true,
+   "identical": true,
+   "verdict": "identical in every digit",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "AMD EPYC 9V45 96-Core Processor",
+   "versions": {},
+   "commit_recorded": "0f7045972e60a86d7966841bc3e5c4bfe0caa016",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/variance",
+   "key": "e2357030fb5e",
+   "run": "cora full gcn depth=10 seed=1",
+   "recorded": 0.8611111111111112,
+   "repeated": 0.8611111111111112,
+   "points": 0.0,
+   "same_score": true,
+   "identical": true,
+   "verdict": "identical in every digit",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 9V45 96-Core Processor",
+   "cpu_repeated": "AMD EPYC 9V45 96-Core Processor",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "66270525eaf5bd3cbaf19a7238233ef6655d5546",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table4_scarce",
+   "key": "99e5b791799e",
+   "run": "citeseer scarce gcnii depth=8 seed=1",
+   "recorded": 0.6536144578313253,
+   "repeated": 0.6536144578313253,
+   "points": 0.0,
+   "same_score": true,
+   "identical": true,
+   "verdict": "identical in every digit",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "AMD EPYC 9V45 96-Core Processor",
+   "versions": {},
+   "commit_recorded": "0f7045972e60a86d7966841bc3e5c4bfe0caa016",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/variance",
+   "key": "7fb4fab66e39",
+   "run": "cora full nhdp depth=10 seed=0",
+   "recorded": 0.825925925925926,
+   "repeated": 0.825925925925926,
+   "points": 0.0,
+   "same_score": true,
+   "identical": true,
+   "verdict": "identical in every digit",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 9V45 96-Core Processor",
+   "cpu_repeated": "AMD EPYC 9V45 96-Core Processor",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "66270525eaf5bd3cbaf19a7238233ef6655d5546",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table4_scarce",
+   "key": "240127dc6aae",
+   "run": "photo scarce gcn depth=2 seed=3",
+   "recorded": 0.907782864617397,
+   "repeated": 0.907782864617397,
+   "points": 0.0,
+   "same_score": true,
+   "identical": true,
+   "verdict": "identical in every digit",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "AMD EPYC 9V45 96-Core Processor",
+   "versions": {},
+   "commit_recorded": "0f7045972e60a86d7966841bc3e5c4bfe0caa016",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/variance",
+   "key": "6448891e3bb1",
+   "run": "citeseer full appnp depth=10 seed=4",
+   "recorded": 0.786144578313253,
+   "repeated": 0.786144578313253,
+   "points": 0.0,
+   "same_score": true,
+   "identical": true,
+   "verdict": "identical in every digit",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 7763 64-Core Processor",
+   "cpu_repeated": "AMD EPYC 9V45 96-Core Processor",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "66270525eaf5bd3cbaf19a7238233ef6655d5546",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table4_scarce",
+   "key": "4c17652a3c84",
+   "run": "photo scarce gcnii depth=4 seed=2",
+   "recorded": 0.9097449313276651,
+   "repeated": 0.9123610202746893,
+   "points": 0.2616088947024253,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; the record does not name its machine",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "AMD EPYC 9V45 96-Core Processor",
+   "versions": {},
+   "commit_recorded": "0f7045972e60a86d7966841bc3e5c4bfe0caa016",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/variance",
+   "key": "f7d31679796c",
+   "run": "cora full gat depth=10 seed=4",
+   "recorded": 0.8703703703703703,
+   "repeated": 0.8555555555555555,
+   "points": -1.4814814814814836,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; another CPU model and other versions",
+   "same_machine": false,
+   "cpu_recorded": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "cpu_repeated": "AMD EPYC 9V45 96-Core Processor",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "66270525eaf5bd3cbaf19a7238233ef6655d5546",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table4_scarce",
+   "key": "512f83554188",
+   "run": "citeseer scarce nhdp depth=2 seed=4",
+   "recorded": 0.6234939759036144,
+   "repeated": 0.6265060240963856,
+   "points": 0.3012048192771122,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; the record does not name its machine",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "AMD EPYC 9V45 96-Core Processor",
+   "versions": {},
+   "commit_recorded": "0f7045972e60a86d7966841bc3e5c4bfe0caa016",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/variance",
+   "key": "16d340bb8820",
+   "run": "citeseer full appnp depth=2 seed=3",
+   "recorded": 0.7891566265060241,
+   "repeated": 0.7891566265060241,
+   "points": 0.0,
+   "same_score": true,
+   "identical": true,
+   "verdict": "identical in every digit",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 9V45 96-Core Processor",
+   "cpu_repeated": "AMD EPYC 9V45 96-Core Processor",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "66270525eaf5bd3cbaf19a7238233ef6655d5546",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/table4_scarce",
+   "key": "b1054a359055",
+   "run": "cora scarce gat depth=8 seed=1",
+   "recorded": 0.7814814814814814,
+   "repeated": 0.7814814814814814,
+   "points": 0.0,
+   "same_score": true,
+   "identical": true,
+   "verdict": "identical in every digit",
+   "same_machine": null,
+   "cpu_recorded": null,
+   "cpu_repeated": "AMD EPYC 9V45 96-Core Processor",
+   "versions": {},
+   "commit_recorded": "0f7045972e60a86d7966841bc3e5c4bfe0caa016",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  },
+  {
+   "source": "results/variance",
+   "key": "d8a128e18f48",
+   "run": "citeseer full nhdp depth=10 seed=3",
+   "recorded": 0.6852409638554217,
+   "repeated": 0.6596385542168675,
+   "points": -2.56024096385542,
+   "same_score": false,
+   "identical": false,
+   "verdict": "other score; another CPU model and other versions",
+   "same_machine": false,
+   "cpu_recorded": "AMD EPYC 7763 64-Core Processor",
+   "cpu_repeated": "AMD EPYC 9V45 96-Core Processor",
+   "versions": {
+    "scikit-learn": [
+     "1.9.1",
+     "1.10.0"
+    ]
+   },
+   "commit_recorded": "66270525eaf5bd3cbaf19a7238233ef6655d5546",
+   "commit_repeated": "c4bcf353559642c3745a092f3bb9ccd325887982"
+  }
+ ],
+ "failed": []
+}

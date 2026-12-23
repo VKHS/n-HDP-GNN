@@ -38,6 +38,25 @@ def test_the_tables_of_the_guide_are_what_the_records_give():
     assert int(total.replace(",", "")) == sum(c["runs"] for c in R.listed())
 
 
+def test_the_page_of_the_repeated_runs_follows_from_the_stored_comparisons():
+    page = ROOT / "results" / "repeated" / "README.md"
+    assert page.read_text(encoding="utf-8") == R.repeated_page(), "run python scripts/reproduce.py list --write"
+    for d in R.repetitions():
+        assert d["reproduced"] and not d["failed"] and d["runs"] == len(d["comparisons"]) and d["workflow_run"].startswith("https://github.com/VKHS/")
+        for r in d["comparisons"]:                     # the recorded score is the one in this repository
+            assert r["points"] == pytest.approx(100 * (r["repeated"] - r["recorded"]))
+
+
+def test_the_first_page_quotes_the_first_check_as_it_was():
+    text = re.sub(r"\s+", " ", (ROOT / "README.md").read_text(encoding="utf-8"))
+    said = re.search(r"on 23 December 2026, repeated (\d+) published runs: (\d+) gave exactly the recorded score, the mean difference was "
+                     r"(\S+) ± (\S+) points, and all (\d+) runs that met the CPU model of their record agreed in every digit", text).groups()
+    d = R.repetitions()[0]
+    same = dict(R._groups(d["comparisons"]))["runs on the CPU model of their record"]
+    assert said == (str(d["runs"]), str(d["same_score"]), R._signed(d["mean"]), f"{d['ci95']:.2f}", str(len(same)))
+    assert d["date"] == "23 December 2026" and all(r["identical"] for r in same)
+
+
 def test_the_commands_of_the_guide_exist():
     makefile = (ROOT / "Makefile").read_text()
     assert "make reproduce" in GUIDE and re.search(r"^reproduce:", makefile, flags=re.M)

@@ -1,5 +1,8 @@
 # Results of trained models
 
+[repeated/](repeated/README.md) asks whether the runs below come back: a random sample of them, trained again on GitHub's
+machines, next to their records. [docs/REPRODUCING.md](../docs/REPRODUCING.md) has the commands.
+
 Each directory holds one sweep from `configs/`, run on GitHub-hosted CPU runners by
 `.github/workflows/reproduce.yml` (one torch thread per run) and aggregated by
 `scripts/make_tables.py`:

@@ -70,8 +70,10 @@ def read(path: Path) -> list[dict]:
     name = name.relative_to(ROOT).as_posix() if name.is_relative_to(ROOT) else name.name
     cells = {}                                   # the runs that differ only in their seed: how much do they scatter?
     for r in rows:
-        r["cell"] = json.dumps({k: v for k, v in r["config"].items() if k not in ("seed", "out_dir", "cache_dir", "root", "checkpoint_seeds")},
-                               sort_keys=True)
+        try:                                     # the key of the same configuration with seed 0; the tag is not part of a key
+            r["cell"] = config_from_dict({**r["config"], "seed": 0}).key() + r["config"].get("tag", "")
+        except ValueError:                       # settings of another version
+            r["cell"] = r["key"]
         if r.get("test") is not None:
             cells.setdefault(r["cell"], []).append(100.0 * r["test"])
     scatter = {k: statistics.stdev(v) if len(v) > 2 else None for k, v in cells.items()}
@@ -266,6 +268,18 @@ def repeat(records: list[dict], out: Path, root: str, workers: int, memory_gb: f
     return rows, failed
 
 
+def with_scatter(rows: list[dict]) -> list[dict]:
+    """The rows of an older report with the scatter of the seeds, looked up in the committed records."""
+    known = {}
+    for r in rows:
+        if "seed_sd" not in r:
+            path = ROOT / r["source"] / "runs.jsonl.gz"
+            if path.exists() and r["source"] not in known:
+                known[r["source"]] = {x["key"]: x["seed_sd"] for x in read(path)}
+            r["seed_sd"] = known.get(r["source"], {}).get(r["key"])
+    return rows
+
+
 def conclude(rows: list[dict], failed: list[dict], left: Counter, out: Path | None) -> int:
     """Print the report, keep it in ``out``, and return the exit status."""
     summary = judge(rows, failed)
@@ -297,7 +311,7 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     if args.combine:
         parts = [json.loads(p.read_text(encoding="utf-8")) for p in args.combine]
-        return conclude([r for p in parts for r in p["comparisons"]], [f for p in parts for f in p["failed"]],
+        return conclude(with_scatter([r for p in parts for r in p["comparisons"]]), [f for p in parts for f in p["failed"]],
                         Counter(parts[0].get("not_drawn") or {}), args.out)
     if not args.records:
         ap.error("name a folder with run records, e.g. results/table3_semi")
