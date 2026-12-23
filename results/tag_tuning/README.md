@@ -1,6 +1,6 @@
 # tag_tuning
 
-Sweep `configs/tag_tuning.toml`: 624 runs expected, 608 completed, 0 failed, 16 missing.
+Sweep `configs/tag_tuning.toml`: 624 runs expected, 624 completed, 0 failed, 0 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
@@ -50,6 +50,7 @@ Code commit(s) of the runs: c7a4e0a78fc653ae705f0b8ec15ecd647fa6e1ae
 | appnp+gate trial 12 | 77.07 ± 1.08 (n=2) |
 | appnp+gate trial 13 | 83.10 ± 4.74 (n=2) |
 | appnp+gate trial 14 | 84.91 ± 12.52 (n=2) |
+| appnp+gate trial 15 | 82.99 ± 13.47 (n=2) |
 | appnp+gate trial 16 | 84.53 ± 2.52 (n=2) |
 | appnp+gate trial 17 | 76.52 ± 0.51 (n=2) |
 | appnp+gate trial 18 | 76.23 ± 0.60 (n=2) |
@@ -67,6 +68,7 @@ Code commit(s) of the runs: c7a4e0a78fc653ae705f0b8ec15ecd647fa6e1ae
 | dropedge trial 06 | 75.45 ± 35.85 (n=2) |
 | dropedge trial 07 | 26.15 ± 28.94 (n=2) |
 | dropedge trial 08 | 16.40 ± 0.93 (n=2) |
+| dropedge trial 09 | 82.48 ± 19.66 (n=2) |
 | dropedge trial 10 | 76.85 ± 33.31 (n=2) |
 | dropedge trial 11 | 68.70 ± 38.70 (n=2) |
 | dropedge trial 12 | 15.32 ± 13.32 (n=2) |
@@ -99,6 +101,7 @@ Code commit(s) of the runs: c7a4e0a78fc653ae705f0b8ec15ecd647fa6e1ae
 | gat trial 15 | 25.47 ± 7.03 (n=2) |
 | gat trial 16 | 13.59 ± 9.07 (n=2) |
 | gat trial 17 | 81.39 ± 13.47 (n=2) |
+| gat trial 18 | 75.87 ± 17.91 (n=2) |
 | gat trial 19 | 12.16 ± 23.68 (n=2) |
 | gat trial 20 | 16.37 ± 0.03 (n=2) |
 | gat trial 21 | 81.79 ± 20.77 (n=2) |
@@ -107,6 +110,7 @@ Code commit(s) of the runs: c7a4e0a78fc653ae705f0b8ec15ecd647fa6e1ae
 | gat trial 24 | 36.77 ± 33.29 (n=2) |
 | gcn trial 01 | 82.33 ± 17.44 (n=2) |
 | gcn trial 02 | 77.54 ± 26.49 (n=2) |
+| gcn trial 03 | 60.27 ± 4.86 (n=2) |
 | gcn trial 04 | 16.14 ± 5.27 (n=2) |
 | gcn trial 05 | 82.53 ± 18.08 (n=2) |
 | gcn trial 06 | 74.48 ± 32.36 (n=2) |
@@ -148,6 +152,7 @@ Code commit(s) of the runs: c7a4e0a78fc653ae705f0b8ec15ecd647fa6e1ae
 | gcn+gate trial 18 | 79.07 ± 5.53 (n=2) |
 | gcn+gate trial 19 | 58.77 ± 90.93 (n=2) |
 | gcn+gate trial 20 | 18.74 ± 25.28 (n=2) |
+| gcn+gate trial 21 | 86.06 ± 10.62 (n=2) |
 | gcn+gate trial 22 | 83.14 ± 9.98 (n=2) |
 | gcn+gate trial 23 | 68.49 ± 36.95 (n=2) |
 | gcn+gate trial 24 | 17.81 ± 2.67 (n=2) |
@@ -162,6 +167,7 @@ Code commit(s) of the runs: c7a4e0a78fc653ae705f0b8ec15ecd647fa6e1ae
 | gcnii trial 09 | 76.92 ± 13.78 (n=2) |
 | gcnii trial 10 | 83.09 ± 9.34 (n=2) |
 | gcnii trial 11 | 82.44 ± 1.72 (n=2) |
+| gcnii trial 12 | 77.00 ± 5.68 (n=2) |
 | gcnii trial 13 | 81.34 ± 10.93 (n=2) |
 | gcnii trial 14 | 73.83 ± 29.50 (n=2) |
 | gcnii trial 15 | 83.81 ± 9.03 (n=2) |
@@ -269,6 +275,7 @@ Code commit(s) of the runs: c7a4e0a78fc653ae705f0b8ec15ecd647fa6e1ae
 | pairnorm trial 21 | 81.70 ± 18.71 (n=2) |
 | pairnorm trial 22 | 75.29 ± 48.08 (n=2) |
 | pairnorm trial 23 | 56.72 ± 28.99 (n=2) |
+| pairnorm trial 24 | 45.33 ± 1.04 (n=2) |
 | sgc trial 01 | 78.80 ± 20.29 (n=2) |
 | sgc trial 02 | 78.05 ± 24.74 (n=2) |
 | sgc trial 03 | 65.80 ± 4.18 (n=2) |
@@ -298,6 +305,7 @@ Code commit(s) of the runs: c7a4e0a78fc653ae705f0b8ec15ecd647fa6e1ae
 | sgc+gate trial 03 | 80.92 ± 22.36 (n=2) |
 | sgc+gate trial 04 | 60.04 ± 1.49 (n=2) |
 | sgc+gate trial 05 | 80.12 ± 10.61 (n=2) |
+| sgc+gate trial 06 | 82.63 ± 19.66 (n=2) |
 | sgc+gate trial 07 | 81.22 ± 21.09 (n=2) |
 | sgc+gate trial 08 | 80.69 ± 20.14 (n=2) |
 | sgc+gate trial 09 | 75.50 ± 11.71 (n=2) |
@@ -317,25 +325,3 @@ Code commit(s) of the runs: c7a4e0a78fc653ae705f0b8ec15ecd647fa6e1ae
 | sgc+gate trial 23 | 76.82 ± 18.23 (n=2) |
 | sgc+gate trial 24 | 58.93 ± 3.24 (n=2) |
 
-## Missing runs
-
-Not attempted, or stopped by the job's deadline.
-
-| key | dataset | model | tag | depth | seed |
-|---|---|---|---|---|---|
-| 136919ca835d | tag | appnp | appnp+gate trial 15 | 8 | 900 |
-| d2db3e630648 | tag | sgc | sgc+gate trial 06 | 4 | 900 |
-| c02595ea3852 | tag | gcn | gcn+gate trial 21 | 2 | 900 |
-| e3677c7fb75d | tag | gcnii | gcnii trial 12 | 16 | 900 |
-| 6ad6f61b0e87 | tag | gcn | gcn trial 03 | 8 | 900 |
-| 2927b4452d99 | tag | gat | gat trial 18 | 4 | 900 |
-| aeb7d78a7754 | tag | dropedge | dropedge trial 09 | 2 | 900 |
-| 236b3dc6621f | tag | pairnorm | pairnorm trial 24 | 16 | 900 |
-| 786372eb58eb | tag | appnp | appnp+gate trial 15 | 8 | 901 |
-| 44b5db5cd5fa | tag | sgc | sgc+gate trial 06 | 4 | 901 |
-| 80c33fcbf9a6 | tag | gcn | gcn+gate trial 21 | 2 | 901 |
-| caae2a37d639 | tag | gcnii | gcnii trial 12 | 16 | 901 |
-| 0c3ae2d44f35 | tag | gcn | gcn trial 03 | 8 | 901 |
-| b535202f5e7b | tag | gat | gat trial 18 | 4 | 901 |
-| ead5434515b1 | tag | dropedge | dropedge trial 09 | 2 | 901 |
-| 10df2ec215a0 | tag | pairnorm | pairnorm trial 24 | 16 | 901 |
