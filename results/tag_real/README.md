@@ -1,6 +1,6 @@
 # tag_real
 
-Sweep `configs/tag_real.toml`: 720 runs expected, 250 completed, 0 failed, 470 missing.
+Sweep `configs/tag_real.toml`: 720 runs expected, 281 completed, 0 failed, 439 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
@@ -12,52 +12,52 @@ Code commit(s) of the runs: 74cc7b0404bfee46976a9299d7e9f8ee44577f97
 
 | tag | 2 | 10 | 30 |
 |---|---|---|---|
-| appnp | 69.57 ± 1.58 (n=3) |  | 70.25 ± 3.18 (n=2) |
-| appnp+gate 0.9 | 67.35 ± 3.18 (n=2) | 68.60 (n=1) | 69.60 ± 3.81 (n=2) |
-| appnp+gate 1 | 60.20 (n=1) | 64.45 ± 5.72 (n=2) | 65.60 (n=1) |
-| gcn |  | 55.70 ± 13.98 (n=2) | 37.15 ± 0.64 (n=2) |
-| gcn+gate 0.9 | 68.60 (n=1) | 50.80 ± 11.44 (n=2) | 30.70 ± 8.89 (n=2) |
+| appnp | 69.57 ± 1.58 (n=3) | 70.50 (n=1) | 70.25 ± 3.18 (n=2) |
+| appnp+gate 0.9 | 67.35 ± 3.18 (n=2) | 69.60 ± 12.71 (n=2) | 69.60 ± 3.81 (n=2) |
+| appnp+gate 1 | 60.20 (n=1) | 65.37 ± 4.10 (n=3) | 65.60 (n=1) |
+| gcn | 69.10 (n=1) | 55.70 ± 13.98 (n=2) | 37.15 ± 0.64 (n=2) |
+| gcn+gate 0.9 | 67.00 ± 20.33 (n=2) | 50.80 ± 11.44 (n=2) | 30.70 ± 8.89 (n=2) |
 | gcn+gate 1 | 63.25 ± 27.32 (n=2) | 30.70 (n=1) | 17.23 ± 1.83 (n=3) |
 | gcnii | 62.00 ± 2.54 (n=2) | 63.90 (n=1) | 68.87 ± 3.52 (n=3) |
 | gcnii+gate 0.9 | 61.00 (n=1) | 65.50 ± 25.41 (n=2) | 68.80 ± 1.24 (n=3) |
 | gcnii+gate 1 | 55.95 ± 12.07 (n=2) | 58.60 ± 10.43 (n=3) | 62.90 (n=1) |
 | sgc | 66.30 (n=1) | 69.17 ± 0.72 (n=3) | 70.10 (n=1) |
-| sgc+gate 0.9 | 65.45 ± 8.26 (n=2) | 67.87 ± 2.17 (n=3) |  |
-| sgc+gate 1 | 58.83 ± 2.31 (n=3) | 61.20 (n=1) | 62.20 (n=1) |
+| sgc+gate 0.9 | 65.45 ± 8.26 (n=2) | 67.87 ± 2.17 (n=3) | 69.40 (n=1) |
+| sgc+gate 1 | 58.83 ± 2.31 (n=3) | 61.20 (n=1) | 62.45 ± 3.18 (n=2) |
 
 **cora** -- test
 
 | tag | 2 | 10 | 30 |
 |---|---|---|---|
-| appnp | 81.90 (n=1) | 82.50 ± 5.08 (n=2) | 82.10 ± 3.81 (n=2) |
+| appnp | 81.50 ± 5.08 (n=2) | 82.50 ± 5.08 (n=2) | 82.10 ± 3.81 (n=2) |
 | appnp+gate 0.9 | 74.30 ± 1.27 (n=2) | 77.80 (n=1) | 79.50 ± 0.43 (n=3) |
 | appnp+gate 1 | 66.30 ± 0.00 (n=2) | 66.30 (n=1) | 68.40 ± 4.99 (n=3) |
 | gcn | 82.00 (n=1) | 71.80 ± 17.79 (n=2) | 28.00 ± 16.78 (n=3) |
 | gcn+gate 0.9 | 76.40 ± 0.00 (n=2) | 64.27 ± 10.95 (n=3) | 31.80 (n=1) |
-| gcn+gate 1 | 66.85 ± 10.80 (n=2) | 34.10 ± 9.90 (n=3) |  |
-| gcnii | 78.47 ± 0.63 (n=3) | 78.95 ± 3.18 (n=2) | 79.40 (n=1) |
-| gcnii+gate 0.9 | 72.57 ± 6.22 (n=3) | 78.50 (n=1) | 79.75 ± 1.91 (n=2) |
-| gcnii+gate 1 | 64.00 ± 9.73 (n=3) |  | 67.35 ± 29.86 (n=2) |
-| sgc | 78.30 ± 5.08 (n=2) | 77.80 (n=1) | 70.20 ± 1.27 (n=2) |
-| sgc+gate 0.9 | 71.60 (n=1) | 76.65 ± 1.91 (n=2) | 78.50 (n=1) |
-| sgc+gate 1 |  | 61.30 ± 20.33 (n=2) | 64.05 ± 10.80 (n=2) |
+| gcn+gate 1 | 66.85 ± 10.80 (n=2) | 34.10 ± 9.90 (n=3) | 16.00 (n=1) |
+| gcnii | 78.47 ± 0.63 (n=3) | 78.95 ± 3.18 (n=2) | 79.15 ± 3.18 (n=2) |
+| gcnii+gate 0.9 | 72.57 ± 6.22 (n=3) | 78.50 (n=1) | 79.07 ± 2.96 (n=3) |
+| gcnii+gate 1 | 64.00 ± 9.73 (n=3) | 58.40 (n=1) | 67.35 ± 29.86 (n=2) |
+| sgc | 78.30 ± 5.08 (n=2) | 77.75 ± 0.64 (n=2) | 70.20 ± 1.27 (n=2) |
+| sgc+gate 0.9 | 71.60 (n=1) | 77.13 ± 2.11 (n=3) | 78.50 (n=1) |
+| sgc+gate 1 | 59.70 (n=1) | 61.30 ± 20.33 (n=2) | 64.05 ± 10.80 (n=2) |
 
 **photo** -- test
 
 | tag | 2 | 10 | 30 |
 |---|---|---|---|
-| appnp | 91.30 (n=1) | 90.91 ± 4.16 (n=2) | 89.93 (n=1) |
-| appnp+gate 0.9 | 88.72 ± 17.04 (n=2) | 88.88 (n=1) | 89.83 ± 6.23 (n=2) |
+| appnp | 90.94 ± 4.57 (n=2) | 90.91 ± 4.16 (n=2) | 89.93 (n=1) |
+| appnp+gate 0.9 | 88.38 ± 3.63 (n=3) | 88.88 (n=1) | 89.83 ± 6.23 (n=2) |
 | appnp+gate 1 | 84.60 ± 9.56 (n=2) | 86.95 ± 16.20 (n=2) | 86.37 ± 3.42 (n=3) |
 | gcn | 87.44 ± 15.79 (n=2) | 67.63 ± 33.24 (n=2) | 25.51 ± 0.65 (n=3) |
 | gcn+gate 0.9 | 89.40 (n=1) | 79.44 ± 16.77 (n=3) | 40.48 ± 208.58 (n=2) |
 | gcn+gate 1 | 84.43 (n=1) | 71.92 ± 10.96 (n=3) | 12.23 (n=1) |
-| gcnii | 89.47 ± 12.47 (n=2) | 83.21 ± 6.73 (n=3) |  |
-| gcnii+gate 0.9 | 84.89 ± 8.68 (n=3) | 86.66 (n=1) | 84.37 (n=1) |
-| gcnii+gate 1 | 80.79 ± 9.59 (n=3) |  | 63.90 ± 92.24 (n=2) |
-| sgc | 65.84 ± 8.93 (n=3) |  | 37.74 ± 81.44 (n=2) |
-| sgc+gate 0.9 | 76.78 (n=1) | 57.95 (n=1) | 48.07 ± 12.47 (n=2) |
-| sgc+gate 1 |  | 68.38 ± 51.94 (n=2) | 70.44 (n=1) |
+| gcnii | 89.47 ± 12.47 (n=2) | 83.21 ± 6.73 (n=3) | 65.86 (n=1) |
+| gcnii+gate 0.9 | 84.89 ± 8.68 (n=3) | 86.66 (n=1) | 79.07 ± 67.31 (n=2) |
+| gcnii+gate 1 | 80.79 ± 9.59 (n=3) | 77.44 (n=1) | 63.90 ± 92.24 (n=2) |
+| sgc | 65.84 ± 8.93 (n=3) | 48.72 (n=1) | 37.74 ± 81.44 (n=2) |
+| sgc+gate 0.9 | 76.78 (n=1) | 55.26 ± 34.07 (n=2) | 48.07 ± 12.47 (n=2) |
+| sgc+gate 1 | 66.25 (n=1) | 68.38 ± 51.94 (n=2) | 70.44 (n=1) |
 
 **pubmed** -- test
 
@@ -65,14 +65,14 @@ Code commit(s) of the runs: 74cc7b0404bfee46976a9299d7e9f8ee44577f97
 |---|---|---|---|
 | appnp | 76.60 (n=1) | 77.93 ± 0.76 (n=3) | 77.95 ± 0.64 (n=2) |
 | appnp+gate 0.9 | 74.30 (n=1) | 75.87 ± 3.07 (n=3) | 76.90 (n=1) |
-| appnp+gate 1 | 72.15 ± 14.61 (n=2) | 72.83 ± 4.88 (n=3) |  |
-| gcn | 77.10 ± 0.25 (n=3) | 75.20 (n=1) | 45.80 (n=1) |
-| gcn+gate 0.9 | 74.57 ± 0.52 (n=3) |  | 58.05 ± 34.94 (n=2) |
-| gcn+gate 1 | 71.20 ± 10.16 (n=2) | 73.30 (n=1) | 48.55 ± 99.74 (n=2) |
-| gcnii | 77.40 (n=1) | 78.70 ± 6.35 (n=2) | 78.70 (n=1) |
-| gcnii+gate 0.9 |  | 77.65 ± 4.45 (n=2) | 78.50 ± 13.98 (n=2) |
-| gcnii+gate 1 | 71.90 (n=1) | 74.45 ± 6.99 (n=2) | 73.00 ± 8.89 (n=2) |
-| sgc | 74.45 ± 13.34 (n=2) | 69.00 (n=1) | 67.85 ± 9.53 (n=2) |
+| appnp+gate 1 | 72.15 ± 14.61 (n=2) | 72.83 ± 4.88 (n=3) | 70.60 (n=1) |
+| gcn | 77.10 ± 0.25 (n=3) | 75.20 (n=1) | 45.00 ± 10.16 (n=2) |
+| gcn+gate 0.9 | 74.57 ± 0.52 (n=3) | 75.10 (n=1) | 58.05 ± 34.94 (n=2) |
+| gcn+gate 1 | 71.20 ± 10.16 (n=2) | 62.70 ± 134.69 (n=2) | 48.55 ± 99.74 (n=2) |
+| gcnii | 77.40 (n=1) | 77.87 ± 3.79 (n=3) | 78.70 (n=1) |
+| gcnii+gate 0.9 | 74.60 (n=1) | 77.65 ± 4.45 (n=2) | 78.50 ± 13.98 (n=2) |
+| gcnii+gate 1 | 71.75 ± 1.91 (n=2) | 74.45 ± 6.99 (n=2) | 73.00 ± 8.89 (n=2) |
+| sgc | 74.77 ± 2.94 (n=3) | 69.00 (n=1) | 67.85 ± 9.53 (n=2) |
 | sgc+gate 0.9 | 72.85 ± 13.34 (n=2) | 72.95 ± 33.67 (n=2) | 71.20 ± 2.58 (n=3) |
 | sgc+gate 1 | 69.10 ± 2.54 (n=2) | 69.90 ± 0.00 (n=2) | 72.43 ± 5.48 (n=3) |
 
@@ -91,7 +91,6 @@ Not attempted, or stopped by the job's deadline.
 | 9c1df509125f | cora | sgc | sgc | 2 | 1 |
 | 6de21d348da3 | cora | sgc | sgc+gate 0.9 | 2 | 1 |
 | df4255c49d49 | cora | sgc | sgc+gate 1 | 2 | 1 |
-| 9ded2a198255 | cora | appnp | appnp | 2 | 1 |
 | a2c3e7592920 | cora | gcn | gcn | 2 | 1 |
 | a9837d238c24 | cora | gcn | gcn+gate 0.9 | 2 | 1 |
 | 8b1c8382eb12 | cora | gcn | gcn+gate 1 | 2 | 1 |
@@ -106,7 +105,6 @@ Not attempted, or stopped by the job's deadline.
 | 64572c10327b | cora | gcnii | gcnii+gate 1 | 2 | 2 |
 | 2af240b5786d | cora | sgc | sgc | 2 | 3 |
 | 026db8ce96ac | cora | sgc | sgc+gate 0.9 | 2 | 3 |
-| 25557fe46396 | cora | sgc | sgc+gate 1 | 2 | 3 |
 | d2942182c315 | cora | appnp | appnp+gate 1 | 2 | 3 |
 | 29033a2b6b6c | cora | gcn | gcn | 2 | 3 |
 | 91c311fda949 | cora | gcn | gcn+gate 0.9 | 2 | 3 |
@@ -121,7 +119,6 @@ Not attempted, or stopped by the job's deadline.
 | ee2b894546d2 | cora | gcnii | gcnii+gate 0.9 | 2 | 4 |
 | 2bb65b4bf3eb | cora | gcnii | gcnii+gate 1 | 2 | 4 |
 | f59bdc0f104f | cora | sgc | sgc | 10 | 0 |
-| cd7a335f47c4 | cora | sgc | sgc+gate 0.9 | 10 | 0 |
 | cbe6bc10e829 | cora | appnp | appnp+gate 0.9 | 10 | 0 |
 | b3c7da905622 | cora | appnp | appnp+gate 1 | 10 | 0 |
 | ad703ed8c2dc | cora | gcn | gcn | 10 | 0 |
@@ -136,7 +133,6 @@ Not attempted, or stopped by the job's deadline.
 | 2f71ef880066 | cora | gcnii | gcnii | 10 | 1 |
 | 02d09d34c27e | cora | gcnii | gcnii+gate 0.9 | 10 | 1 |
 | acfd335c7c94 | cora | gcnii | gcnii+gate 1 | 10 | 1 |
-| 3ec3e5ee9795 | cora | sgc | sgc | 10 | 2 |
 | bdfb48a78627 | cora | appnp | appnp | 10 | 2 |
 | ec79dd3c744d | cora | appnp | appnp+gate 0.9 | 10 | 2 |
 | c422a4e9d130 | cora | appnp | appnp+gate 1 | 10 | 2 |
@@ -151,7 +147,6 @@ Not attempted, or stopped by the job's deadline.
 | f216ae2161b0 | cora | gcn | gcn+gate 1 | 10 | 3 |
 | 4bf60a9aea82 | cora | gcnii | gcnii | 10 | 3 |
 | 0f04a046c71b | cora | gcnii | gcnii+gate 0.9 | 10 | 3 |
-| 19a25a4adf14 | cora | gcnii | gcnii+gate 1 | 10 | 3 |
 | 8dc618911a9f | cora | sgc | sgc+gate 1 | 10 | 4 |
 | d33d3250b7c6 | cora | appnp | appnp | 10 | 4 |
 | 99f9fe723c0e | cora | appnp | appnp+gate 0.9 | 10 | 4 |
@@ -166,7 +161,6 @@ Not attempted, or stopped by the job's deadline.
 | 41c17c38b695 | cora | gcn | gcn+gate 0.9 | 30 | 0 |
 | 6d46a255f111 | cora | gcn | gcn+gate 1 | 30 | 0 |
 | 80dfacd64494 | cora | gcnii | gcnii | 30 | 0 |
-| 89b9bdc1e535 | cora | gcnii | gcnii+gate 0.9 | 30 | 0 |
 | a08a885aeab6 | cora | sgc | sgc+gate 0.9 | 30 | 1 |
 | 76e73e7c331a | cora | sgc | sgc+gate 1 | 30 | 1 |
 | df9c97a853e2 | cora | appnp | appnp | 30 | 1 |
@@ -181,7 +175,6 @@ Not attempted, or stopped by the job's deadline.
 | e5668e586e53 | cora | gcn | gcn | 30 | 2 |
 | 3ceb37d93fb0 | cora | gcn | gcn+gate 0.9 | 30 | 2 |
 | 07b51f2f866a | cora | gcn | gcn+gate 1 | 30 | 2 |
-| b7a6acbda454 | cora | gcnii | gcnii | 30 | 2 |
 | cc97d30ab53f | cora | sgc | sgc | 30 | 3 |
 | b7bcca910655 | cora | sgc | sgc+gate 0.9 | 30 | 3 |
 | c0e7d81430eb | cora | sgc | sgc+gate 1 | 30 | 3 |
@@ -196,7 +189,6 @@ Not attempted, or stopped by the job's deadline.
 | 425104217e32 | cora | appnp | appnp+gate 1 | 30 | 4 |
 | 999aa64acc52 | cora | gcn | gcn | 30 | 4 |
 | 3a1465926734 | cora | gcn | gcn+gate 0.9 | 30 | 4 |
-| c7bff2446061 | cora | gcn | gcn+gate 1 | 30 | 4 |
 | b8255b3d74f8 | cora | gcnii | gcnii+gate 1 | 30 | 4 |
 | 3980eb98b156 | citeseer | sgc | sgc | 2 | 0 |
 | 0a6cb48331a8 | citeseer | sgc | sgc+gate 0.9 | 2 | 0 |
@@ -211,7 +203,6 @@ Not attempted, or stopped by the job's deadline.
 | 4b4e97e5fbe2 | citeseer | appnp | appnp+gate 0.9 | 2 | 1 |
 | 2eb29bb1d666 | citeseer | appnp | appnp+gate 1 | 2 | 1 |
 | a413983e97f1 | citeseer | gcn | gcn | 2 | 1 |
-| 3d55086caf40 | citeseer | gcn | gcn+gate 0.9 | 2 | 1 |
 | d406c85c681c | citeseer | gcnii | gcnii+gate 0.9 | 2 | 1 |
 | 58248735bee6 | citeseer | gcnii | gcnii+gate 1 | 2 | 1 |
 | 610b47e519df | citeseer | sgc | sgc | 2 | 2 |
@@ -226,7 +217,6 @@ Not attempted, or stopped by the job's deadline.
 | 00cff23b6d30 | citeseer | appnp | appnp | 2 | 3 |
 | 6d777df77cdd | citeseer | appnp | appnp+gate 0.9 | 2 | 3 |
 | df3d6bbd167c | citeseer | appnp | appnp+gate 1 | 2 | 3 |
-| 9b0d2a2fc31f | citeseer | gcn | gcn | 2 | 3 |
 | b5d8c55a67c2 | citeseer | gcnii | gcnii | 2 | 3 |
 | 924c8d81548d | citeseer | gcnii | gcnii+gate 0.9 | 2 | 3 |
 | 79f6f1beb184 | citeseer | gcnii | gcnii+gate 1 | 2 | 3 |
@@ -241,7 +231,6 @@ Not attempted, or stopped by the job's deadline.
 | e6c78ae6d05e | citeseer | sgc | sgc+gate 1 | 10 | 0 |
 | 204ee90af1e2 | citeseer | appnp | appnp | 10 | 0 |
 | 8d49083b9560 | citeseer | appnp | appnp+gate 0.9 | 10 | 0 |
-| 779b8b347045 | citeseer | appnp | appnp+gate 1 | 10 | 0 |
 | 57362c7bd23a | citeseer | gcn | gcn+gate 1 | 10 | 0 |
 | 8810d9a8d2c6 | citeseer | gcnii | gcnii | 10 | 0 |
 | b90fdc6feb90 | citeseer | gcnii | gcnii+gate 0.9 | 10 | 0 |
@@ -256,7 +245,6 @@ Not attempted, or stopped by the job's deadline.
 | 892805cf080f | citeseer | sgc | sgc+gate 0.9 | 10 | 2 |
 | e211bb36c719 | citeseer | sgc | sgc+gate 1 | 10 | 2 |
 | ed7483cf7c1f | citeseer | appnp | appnp | 10 | 2 |
-| 934da0a45e83 | citeseer | appnp | appnp+gate 0.9 | 10 | 2 |
 | 6b65f02641de | citeseer | gcn | gcn+gate 0.9 | 10 | 2 |
 | f8031065d6a7 | citeseer | gcn | gcn+gate 1 | 10 | 2 |
 | c1398fbea2a3 | citeseer | gcnii | gcnii | 10 | 2 |
@@ -271,7 +259,6 @@ Not attempted, or stopped by the job's deadline.
 | 054c0a66a65c | citeseer | sgc | sgc | 10 | 4 |
 | f319332792bd | citeseer | sgc | sgc+gate 0.9 | 10 | 4 |
 | a6691263187b | citeseer | sgc | sgc+gate 1 | 10 | 4 |
-| 37bf92156ef1 | citeseer | appnp | appnp | 10 | 4 |
 | 30e40134aaa0 | citeseer | gcn | gcn | 10 | 4 |
 | 439155bc05fd | citeseer | gcn | gcn+gate 0.9 | 10 | 4 |
 | a352409dbf71 | citeseer | gcn | gcn+gate 1 | 10 | 4 |
@@ -286,7 +273,6 @@ Not attempted, or stopped by the job's deadline.
 | 47860cf25c75 | citeseer | gcnii | gcnii+gate 1 | 30 | 0 |
 | 4a8a5ac75d34 | citeseer | sgc | sgc | 30 | 1 |
 | 67c2e65a1fb9 | citeseer | sgc | sgc+gate 0.9 | 30 | 1 |
-| 33f11afd35d4 | citeseer | sgc | sgc+gate 1 | 30 | 1 |
 | ae829eaca6a1 | citeseer | appnp | appnp+gate 1 | 30 | 1 |
 | b4ab2cc3f759 | citeseer | gcn | gcn | 30 | 1 |
 | e7ab20cc521c | citeseer | gcn | gcn+gate 0.9 | 30 | 1 |
@@ -301,7 +287,6 @@ Not attempted, or stopped by the job's deadline.
 | f8b2d67f22d8 | citeseer | gcnii | gcnii+gate 0.9 | 30 | 2 |
 | a5ab228b396f | citeseer | gcnii | gcnii+gate 1 | 30 | 2 |
 | 74cc6b15fd02 | citeseer | sgc | sgc | 30 | 3 |
-| 21b4d603881b | citeseer | sgc | sgc+gate 0.9 | 30 | 3 |
 | 58bd820722c8 | citeseer | appnp | appnp+gate 0.9 | 30 | 3 |
 | 39b6aa8ff271 | citeseer | appnp | appnp+gate 1 | 30 | 3 |
 | ceecd308e75e | citeseer | gcn | gcn | 30 | 3 |
@@ -316,7 +301,6 @@ Not attempted, or stopped by the job's deadline.
 | f9e542d0447e | citeseer | gcnii | gcnii | 30 | 4 |
 | 1ad5cf61acc7 | citeseer | gcnii | gcnii+gate 0.9 | 30 | 4 |
 | c6a59982f387 | citeseer | gcnii | gcnii+gate 1 | 30 | 4 |
-| 8cc4b10446e2 | pubmed | sgc | sgc | 2 | 0 |
 | b5b52b5a3edd | pubmed | appnp | appnp | 2 | 0 |
 | 7e777bfb4ac8 | pubmed | appnp | appnp+gate 0.9 | 2 | 0 |
 | 418d11e811cd | pubmed | appnp | appnp+gate 1 | 2 | 0 |
@@ -331,7 +315,6 @@ Not attempted, or stopped by the job's deadline.
 | c8f2d6a02f13 | pubmed | gcn | gcn+gate 1 | 2 | 1 |
 | e77f164926f0 | pubmed | gcnii | gcnii | 2 | 1 |
 | 5d3ba20c793c | pubmed | gcnii | gcnii+gate 0.9 | 2 | 1 |
-| eeaa215bfed2 | pubmed | gcnii | gcnii+gate 1 | 2 | 1 |
 | 0c1c8d1a7a4a | pubmed | sgc | sgc+gate 1 | 2 | 2 |
 | 33b883f86f0e | pubmed | appnp | appnp | 2 | 2 |
 | 0e91c2f3b529 | pubmed | appnp | appnp+gate 0.9 | 2 | 2 |
@@ -346,7 +329,6 @@ Not attempted, or stopped by the job's deadline.
 | 4f0767da771f | pubmed | gcn | gcn+gate 0.9 | 2 | 3 |
 | 1d0aed763830 | pubmed | gcn | gcn+gate 1 | 2 | 3 |
 | b532ec85cc67 | pubmed | gcnii | gcnii | 2 | 3 |
-| 33033bbe18ab | pubmed | gcnii | gcnii+gate 0.9 | 2 | 3 |
 | aeb5d44a7a90 | pubmed | sgc | sgc+gate 0.9 | 2 | 4 |
 | e62f3041f47b | pubmed | sgc | sgc+gate 1 | 2 | 4 |
 | e57fa7d99cb3 | pubmed | appnp | appnp | 2 | 4 |
@@ -361,7 +343,6 @@ Not attempted, or stopped by the job's deadline.
 | 1baaddafba51 | pubmed | gcn | gcn | 10 | 0 |
 | e9ce3dfb6aca | pubmed | gcn | gcn+gate 0.9 | 10 | 0 |
 | 30a47d1f4852 | pubmed | gcn | gcn+gate 1 | 10 | 0 |
-| 85299b5ab968 | pubmed | gcnii | gcnii | 10 | 0 |
 | 52eea41f9e9e | pubmed | sgc | sgc | 10 | 1 |
 | 0a6759d6ec80 | pubmed | sgc | sgc+gate 0.9 | 10 | 1 |
 | 57b9feed3d5c | pubmed | sgc | sgc+gate 1 | 10 | 1 |
@@ -376,7 +357,6 @@ Not attempted, or stopped by the job's deadline.
 | 57bae89f7947 | pubmed | appnp | appnp+gate 1 | 10 | 2 |
 | 0d9a5276f6fa | pubmed | gcn | gcn | 10 | 2 |
 | 3b2990bd8ce4 | pubmed | gcn | gcn+gate 0.9 | 10 | 2 |
-| bf5cfc6d39d9 | pubmed | gcn | gcn+gate 1 | 10 | 2 |
 | 673a03222b1c | pubmed | gcnii | gcnii+gate 1 | 10 | 2 |
 | a26e765c4460 | pubmed | sgc | sgc | 10 | 3 |
 | 8c55cec98184 | pubmed | sgc | sgc+gate 0.9 | 10 | 3 |
@@ -391,7 +371,6 @@ Not attempted, or stopped by the job's deadline.
 | 5fe4f43efd38 | pubmed | appnp | appnp+gate 0.9 | 10 | 4 |
 | 7a9c514b4420 | pubmed | appnp | appnp+gate 1 | 10 | 4 |
 | 3675d5f2d3c7 | pubmed | gcn | gcn | 10 | 4 |
-| cf587ee28b7a | pubmed | gcn | gcn+gate 0.9 | 10 | 4 |
 | 5342adf94299 | pubmed | gcnii | gcnii+gate 0.9 | 10 | 4 |
 | 1adafb635068 | pubmed | gcnii | gcnii+gate 1 | 10 | 4 |
 | e18cbba44409 | pubmed | sgc | sgc | 30 | 0 |
@@ -406,7 +385,6 @@ Not attempted, or stopped by the job's deadline.
 | 89d6265903d9 | pubmed | appnp | appnp | 30 | 1 |
 | 41042c339d03 | pubmed | appnp | appnp+gate 0.9 | 30 | 1 |
 | 471ed7297a3e | pubmed | appnp | appnp+gate 1 | 30 | 1 |
-| fcfd3c94adb2 | pubmed | gcn | gcn | 30 | 1 |
 | dd95caf600c0 | pubmed | gcnii | gcnii | 30 | 1 |
 | 712ec7994d11 | pubmed | gcnii | gcnii+gate 0.9 | 30 | 1 |
 | cfd5decfed9b | pubmed | gcnii | gcnii+gate 1 | 30 | 1 |
@@ -421,7 +399,6 @@ Not attempted, or stopped by the job's deadline.
 | 95fbac06233d | pubmed | sgc | sgc+gate 1 | 30 | 3 |
 | f229c5d2849b | pubmed | appnp | appnp | 30 | 3 |
 | 8535f8614ae5 | pubmed | appnp | appnp+gate 0.9 | 30 | 3 |
-| 029b47cc46ed | pubmed | appnp | appnp+gate 1 | 30 | 3 |
 | 9439d77c1d14 | pubmed | gcn | gcn+gate 1 | 30 | 3 |
 | b88c3dc5f86a | pubmed | gcnii | gcnii | 30 | 3 |
 | ab61c06c7504 | pubmed | gcnii | gcnii+gate 0.9 | 30 | 3 |
@@ -436,7 +413,6 @@ Not attempted, or stopped by the job's deadline.
 | 281ed581ece5 | photo | sgc | sgc+gate 0.9 | 2 | 0 |
 | 908fc11793cf | photo | sgc | sgc+gate 1 | 2 | 0 |
 | 03632589340f | photo | appnp | appnp | 2 | 0 |
-| 1baeffcbcb93 | photo | appnp | appnp+gate 0.9 | 2 | 0 |
 | 0740534551cf | photo | gcn | gcn+gate 0.9 | 2 | 0 |
 | 845352b87f72 | photo | gcn | gcn+gate 1 | 2 | 0 |
 | cb0ce8ed00f7 | photo | gcnii | gcnii | 2 | 0 |
@@ -451,7 +427,6 @@ Not attempted, or stopped by the job's deadline.
 | 3567f0437124 | photo | sgc | sgc | 2 | 2 |
 | 4d4eb3be4af3 | photo | sgc | sgc+gate 0.9 | 2 | 2 |
 | 9c436d4def29 | photo | sgc | sgc+gate 1 | 2 | 2 |
-| f31a7b5481c4 | photo | appnp | appnp | 2 | 2 |
 | f2261b01dfa2 | photo | gcn | gcn | 2 | 2 |
 | fb491da79b2a | photo | gcn | gcn+gate 0.9 | 2 | 2 |
 | e79b2924ca8a | photo | gcn | gcn+gate 1 | 2 | 2 |
@@ -466,7 +441,6 @@ Not attempted, or stopped by the job's deadline.
 | 6d7d8f7fa552 | photo | gcnii | gcnii+gate 1 | 2 | 3 |
 | 8bff1e54fa68 | photo | sgc | sgc | 2 | 4 |
 | 8febb0b54a20 | photo | sgc | sgc+gate 0.9 | 2 | 4 |
-| e75d6a1acd99 | photo | sgc | sgc+gate 1 | 2 | 4 |
 | 78d8e8debf7e | photo | appnp | appnp+gate 1 | 2 | 4 |
 | 99b2561fcbef | photo | gcn | gcn | 2 | 4 |
 | 67f83f6b0411 | photo | gcn | gcn+gate 0.9 | 2 | 4 |
@@ -481,7 +455,6 @@ Not attempted, or stopped by the job's deadline.
 | a21cb54f6276 | photo | gcnii | gcnii+gate 0.9 | 10 | 0 |
 | f1e7e05c9d37 | photo | gcnii | gcnii+gate 1 | 10 | 0 |
 | bcde978dc97d | photo | sgc | sgc | 10 | 1 |
-| aa4b7dd1aaeb | photo | sgc | sgc+gate 0.9 | 10 | 1 |
 | c7f941ff3825 | photo | appnp | appnp+gate 0.9 | 10 | 1 |
 | 59a3b7006e94 | photo | appnp | appnp+gate 1 | 10 | 1 |
 | c846fa707284 | photo | gcn | gcn | 10 | 1 |
@@ -496,7 +469,6 @@ Not attempted, or stopped by the job's deadline.
 | a193c6ebb2e4 | photo | gcnii | gcnii | 10 | 2 |
 | fd5166cff268 | photo | gcnii | gcnii+gate 0.9 | 10 | 2 |
 | bb1951a61649 | photo | gcnii | gcnii+gate 1 | 10 | 2 |
-| 91772d42e7b1 | photo | sgc | sgc | 10 | 3 |
 | 1ccf403b704b | photo | appnp | appnp | 10 | 3 |
 | 3317e14249f6 | photo | appnp | appnp+gate 0.9 | 10 | 3 |
 | 0570ad1d1dcf | photo | appnp | appnp+gate 1 | 10 | 3 |
@@ -511,7 +483,6 @@ Not attempted, or stopped by the job's deadline.
 | b43a69c52baa | photo | gcn | gcn+gate 1 | 10 | 4 |
 | babb64d2a868 | photo | gcnii | gcnii | 10 | 4 |
 | c4f3857609b4 | photo | gcnii | gcnii+gate 0.9 | 10 | 4 |
-| b6874687e71c | photo | gcnii | gcnii+gate 1 | 10 | 4 |
 | 1907f9a0ad57 | photo | sgc | sgc+gate 1 | 30 | 0 |
 | 06a46ddbb3ae | photo | appnp | appnp | 30 | 0 |
 | da75ee016333 | photo | appnp | appnp+gate 0.9 | 30 | 0 |
@@ -526,7 +497,6 @@ Not attempted, or stopped by the job's deadline.
 | 1b7f0d94ca89 | photo | gcn | gcn+gate 0.9 | 30 | 1 |
 | f8ecec2af6b9 | photo | gcn | gcn+gate 1 | 30 | 1 |
 | b8b128a9c1f0 | photo | gcnii | gcnii | 30 | 1 |
-| a50ca5461bf7 | photo | gcnii | gcnii+gate 0.9 | 30 | 1 |
 | d56810ff3fd4 | photo | sgc | sgc+gate 0.9 | 30 | 2 |
 | a704786a740a | photo | sgc | sgc+gate 1 | 30 | 2 |
 | 3a0051b84e10 | photo | appnp | appnp | 30 | 2 |
@@ -541,7 +511,6 @@ Not attempted, or stopped by the job's deadline.
 | 85e1660be72d | photo | gcn | gcn | 30 | 3 |
 | 09d73ec109d4 | photo | gcn | gcn+gate 0.9 | 30 | 3 |
 | 374194f4a417 | photo | gcn | gcn+gate 1 | 30 | 3 |
-| ee646dc542c2 | photo | gcnii | gcnii | 30 | 3 |
 | 320377439850 | photo | sgc | sgc | 30 | 4 |
 | f6753fa2ca42 | photo | sgc | sgc+gate 0.9 | 30 | 4 |
 | 522a82f1535d | photo | sgc | sgc+gate 1 | 30 | 4 |
