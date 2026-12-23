@@ -12,6 +12,8 @@ The generator follows the order that the nested HDP assumes ([METHOD.md](METHOD.
 features. Everything that is hidden in real data is known here: topic, community, super-community, and which edges are
 noise.
 
+![From the topic tree to the checks: what the generator draws and hides, what the model sees, stages A and B, the networks, and the checks](diagrams/tag.svg)
+
 | step | what is drawn |
 |---|---|
 | topics | 10 classes with 4 topics each; the largest class is 3 times the smallest |
@@ -25,6 +27,12 @@ The model sees the TF-IDF features of the documents (500 words) and the edges, n
 has 20,000 nodes and 60,000 edges. A name says what differs from it: `tag+noise=0.4` has 40% random edges,
 `tag+nodes=500000` half a million documents. A name and a seed always give the same graph, and every run records the
 graph's SHA-256.
+
+![The reference graph: edges between its 200 communities, the topics of the communities, the three kinds of edges, and two documents](images/tag_anatomy.png)
+
+*The reference graph, seed 0. **a** The communities sit in 20 super-communities (blocks on the diagonal); the scattered dots are random
+edges. **b** Most communities hold one or two of the 40 topics. **c** Three quarters of the edges stay inside a community, but not all of
+those join one class; almost no random edge does. **d** The text is noisy on purpose: only the blue words point to the topic.*
 
 ```bash
 python -m nhdp_gnn.tag tag+noise=0.4 --seed 0          # draw it: sizes, homophily, fingerprint
@@ -49,7 +57,7 @@ Two graphs (seeds 900 and 901) served for development. Three findings shaped the
 - **Depth is where the gate matters.** Plain propagation loses most of its accuracy after 64 steps, the gated operator
   hardly any.
 - **The gate is too strict at full strength.** It also removes about half of the useful edges. A leaky gate,
-  w_ij = (1 − β) + β⟨π_i, π_j⟩, keeps a little of every edge. β = 1 is the published gate and the default; β is one more
+  w_ij = (1 − b) + b⟨π_i, π_j⟩, keeps a little of every edge. b = 1 is the published gate and the default; b is one more
   setting (`gate_strength`) that the hyper-parameter search may choose. This is an extension, not part of the article.
 
 ## 4. The scenarios
@@ -88,7 +96,9 @@ accuracy is kept for all scenarios; nothing is tuned again when the graph change
 ## 6. Questions and rules fixed in advance
 
 Every level has ten graphs (seeds 0 to 9; three for `scale`, five for `machines`), which were not drawn before the
-final runs. A seed fixes the graph, the split and the initial weights, so two models are compared on the same ten
+final runs. One thing was amended before any run of that scenario: `scale` also trains the published design on 8 parts of
+the graph, one after the other, and runs a reduced set of models from 200,000 nodes on, because a graph of 500,000 nodes in
+one piece needs more memory than a 16 GB machine has. A seed fixes the graph, the split and the initial weights, so two models are compared on the same ten
 graphs.
 
 - Reported: the mean and its 95% t-interval; for a comparison the mean paired difference in points with its interval,

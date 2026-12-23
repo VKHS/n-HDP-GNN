@@ -49,6 +49,10 @@
       "source_sha256": "0dd2069edaa12f24e04097e62d7106782dc8cc42ead2b66003356085b0aa2351",
       "svg_sha256": "de0dc6945f49b99a6d0c7eb9f0fe3b663242aaefda664801b309e40d6a69c107"
     },
+    "tag": {
+      "source_sha256": "388c392205739c2b8a5539a6519d576b3e4e2e520b998512ab60be7ecf0a0b12",
+      "svg_sha256": "8cbdfb6b1bf2db57923c53deae8187934c2c700f1bdae1c5d97cd577e5f81885"
+    },
     "traffic": {
       "source_sha256": "77e8409ca5ac9a693eecb3d5bbd6a6db0e59dfa96f8a1f9d64c9a3de5e128dce",
       "svg_sha256": "9d6e9a697edc788a2ef5012f73e6a064001cf218a8b02a009bfef01787ff9871"

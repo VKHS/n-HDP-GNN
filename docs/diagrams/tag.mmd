@@ -1,0 +1,67 @@
+flowchart TB
+  classDef hid fill:#fcfcfb,stroke:#8a8985,color:#0b0b0b,stroke-dasharray: 4 3
+  classDef data fill:#f1f0ec,stroke:#8a8985,color:#0b0b0b
+  classDef sa fill:#e7f0fb,stroke:#2a78d6,color:#0b0b0b
+  classDef sb fill:#fdf1d6,stroke:#c98a00,color:#0b0b0b
+  classDef sc fill:#e2f3e9,stroke:#1f8a55,color:#0b0b0b
+  classDef out fill:#efe9f7,stroke:#7a54b0,color:#0b0b0b
+
+  subgraph GEN["Drawn by the generator  ·  known to the checks, hidden from the model"]
+    direction LR
+    TP("`10 classes
+40 topics`"):::hid
+    SU("`Super-communities
+G_s ~ Dir(a1 β)`"):::hid
+    CO("`Communities
+G_j ~ Dir(a0 G_s)`"):::hid
+    ND("`Nodes
+topic z_i ~ G_j, class of z_i`"):::hid
+    TP --> SU --> CO --> ND
+  end
+
+  subgraph SEE["What the model sees"]
+    direction LR
+    TX("`Documents
+words of the topic, the class and the background
+TF-IDF features`"):::data
+    ED("`Edges
+inside a community, between two of a
+super-community, or random (noise)`"):::data
+    LB("`A few labels
+20 per class`"):::data
+    TX ~~~ ED ~~~ LB
+  end
+
+  subgraph ST["Stages A and B  ·  no labels"]
+    direction LR
+    LO("`Nested Louvain
+communities found in the edges`"):::sa
+    NH("`Nested HDP on the text
+responsibilities π`"):::sb
+    GT("`Gate of every edge
+w_ij = (1 − b) + b ⟨π_i, π_j⟩`"):::sb
+    LO --> NH --> GT
+  end
+
+  subgraph NW["Networks  ·  same hyper-parameter search for all"]
+    direction LR
+    N1("`n-HDP-GNN
+as published, and tuned`"):::sc
+    N2("`SGC, APPNP, GCN, GCNII
+with the gate and without it`"):::sc
+    N3("`GAT, DropEdge, PairNorm,
+MLP on the text`"):::sc
+    N1 ~~~ N2 ~~~ N3
+  end
+
+  subgraph CK["Checks"]
+    direction LR
+    C1("`Gate against the planted truth
+same-class share of the messages`"):::out
+    C2("`Accuracy on held-out nodes
+ten graphs per level, paired tests`"):::out
+    C1 ~~~ C2
+  end
+
+  GEN --> SEE --> ST --> NW --> CK
+  GEN -. "truth, for the checks only" .-> CK

@@ -198,20 +198,33 @@ def scenario_arms(p: dict, chosen: dict, s: dict) -> list[tuple[str, dict]]:
     if s.get("full_strength"):                   # where the search chose strength 1, the arm itself is this one
         out += [(f"{n} b=1", {**d, "gate_strength": 1.0}) for n, d in list(out)
                 if n in GATED_NETWORKS and d["gate_strength"] != 1.0]
+    if "parts" in s:                             # an arm on a graph cut into parts, trained one after the other
+        extra = {k: v for k, v in s["parts"].items() if k not in ("name", "arm")}
+        out.append((s["parts"]["name"], {**arm_settings(p, chosen, s["parts"]["arm"]), **extra}))
     if s["field"] == "depth":                    # the depth comes from the grid; the MLP has none
         out = [(n, {k: v for k, v in d.items() if k != "depth"}) for n, d in out if n != "mlp"]
     return out
 
 
-def scenario_sweep(p: dict, chosen: dict, s: dict) -> str:
+def scenario_sweeps(p: dict, chosen: dict, s: dict) -> dict[str, str]:
+    """{file name: text}: one sweep, or two when the largest graphs need a machine of their own."""
     base = {**p["base"], **s.get("set", {})}
-    if s["field"] == "dataset":
-        grid = {"dataset": level_datasets(s)}
-    else:
-        base["dataset"], grid = "tag", {s["field"]: s["levels"]}
-    grid["seed"] = s.get("seeds", p["seeds"]["final"])
-    return _sweep(f"tag_{s['name']}", f"{s['title']}: {s['question']}", base, grid, scenario_arms(p, chosen, s),
-                  {**p["actions"], **s.get("actions", {})})
+    if s["field"] != "dataset":
+        base["dataset"] = "tag"
+    arms, note = scenario_arms(p, chosen, s), f"{s['title']}: {s['question']}"
+
+    def one(name, values, variants, actions):
+        grid = {s["field"]: level_datasets({**s, "levels": values}) if s["field"] == "dataset" else values,
+                "seed": s.get("seeds", p["seeds"]["final"])}
+        return _sweep(name, note, base, grid, variants, {**p["actions"], **actions})
+
+    large = s.get("large", [])
+    out = {f"tag_{s['name']}.toml": one(f"tag_{s['name']}", [v for v in s["levels"] if v not in large], arms,
+                                        s.get("actions", {}))}
+    if large:
+        out[f"tag_{s['name']}_large.toml"] = one(f"tag_{s['name']}_large", large,
+                                                 [(n, d) for n, d in arms if n in s["large_arms"]], s["large_actions"])
+    return out
 
 
 def machine_sweeps(p: dict, chosen: dict) -> dict[str, str]:
@@ -232,7 +245,7 @@ def machine_sweeps(p: dict, chosen: dict) -> dict[str, str]:
 
 
 def scenario_files(p: dict, chosen: dict) -> dict[str, str]:
-    return {**{f"tag_{s['name']}.toml": scenario_sweep(p, chosen, s) for s in p["scenario"]},
+    return {**{k: v for s in p["scenario"] for k, v in scenario_sweeps(p, chosen, s).items()},
             **machine_sweeps(p, chosen)}
 
 

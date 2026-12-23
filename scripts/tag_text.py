@@ -1,0 +1,524 @@
+"""The READMEs of artifacts/tag, written from the analyses of scripts/tag_artifacts.py.
+
+Every sentence is a template filled from the comparisons.  "Better" and "worse" are used only for a Holm-adjusted
+p-value below 0.05 (docs/TAG.md, section 6); losses are named like gains.
+"""
+from __future__ import annotations
+
+from collections import Counter
+
+NETWORKS = {"sgc": "SGC", "appnp": "APPNP", "gcn": "GCN", "gcnii": "GCNII"}
+# how a level is written in a table head, and (before, value, after) for a list of levels in a sentence
+LEVEL = {
+    "reference": (lambda v: "reference graph", ("on", lambda v: "the reference graph", "")),
+    "depth": (lambda v: f"{v} layers", ("at", str, "layers")),
+    "noise": (lambda v: f"{100 * v:.0f}%", ("at", lambda v: f"{100 * v:.0f}%", "random edges")),
+    "mixing": (lambda v: f"a0 = {v:g}", ("at a0 =", lambda v: f"{v:g}", "")),
+    "labels": (str, ("with", str, "labels per class")),
+    "text": (lambda v: f"{v:g} words", ("with", lambda v: f"{v:g}", "words per document")),
+    "imbalance": (lambda v: f"{v:g} : 1", ("at", lambda v: f"{v:g} : 1", "")),
+    "communities": (lambda v: f"{v:,.0f} nodes", ("with", lambda v: f"{v:,.0f}", "nodes per community")),
+    "topics": (lambda v: f"{10 * v} topics", ("with", lambda v: str(10 * v), "topics")),
+    "scale": (lambda v: f"{v:,} nodes", ("at", lambda v: f"{v:,}", "nodes")),
+}
+
+
+def say(name: str, levels) -> str:
+    """"at 0%, 20% and 40% random edges"."""
+    levels = list(levels) if isinstance(levels, (list, tuple)) else [levels]
+    before, value, after = LEVEL[name][1]
+    if name == "labels" and levels == [1]:
+        after = "label per class"
+    return " ".join(x for x in (before, listing([value(v) for v in levels]), after) if x)
+
+
+SYNTHETIC = ("*Synthetic data: the documents, classes and edges are invented by "
+             "[nhdp_gnn/tag.py](../../../nhdp_gnn/tag.py). The accuracies are measured on them. How the study was "
+             "planned and which rules were fixed in advance: [docs/TAG.md](../../../docs/TAG.md).*")
+
+
+def signed(x: float, digits: int = 1) -> str:
+    text = f"{x:+.{digits}f}"
+    return ("0.0" if digits == 1 else "0.00") if float(text) == 0 else text.replace("-", "−")
+
+
+def points(row: dict) -> str:
+    """"+3.0 ± 0.4", in bold when the adjusted p-value is below 0.05."""
+    if row["n"] < 2:
+        return f"{signed(row['mean'])} (n = {row['n']})"
+    text = f"{signed(row['mean'])} ± {row['ci95']:.1f}"
+    return f"**{text}**" if row["verdict"] != "no clear difference" else text
+
+
+def table(head: list[str], rows: list[list[str]]) -> list[str]:
+    return ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)] + ["| " + " | ".join(r) + " |" for r in rows]
+
+
+def listing(items: list[str]) -> str:
+    items = list(items)
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
+
+def count_words(n: int, singular: str, plural: str | None = None) -> str:
+    return f"{n:,} {singular if n == 1 else plural or singular + 's'}"
+
+
+# ----------------------------------------------------------------------------- scenarios
+def _gate_sentence(name: str, a: dict) -> str | None:
+    g = a["gate"]
+    if not g:
+        return None
+    if name in ("depth", "labels"):             # the graph is the same at every level
+        r = g[0]
+        verb = "raises" if r["homophily_gated"] > r["homophily"] else "lowers"
+        return (f"**What the gate does to the messages.** Without seeing a label, the published gate {verb} the share of the "
+                f"message weight that stays inside a class from {100 * r['homophily']:.0f}% to "
+                f"{100 * r['homophily_gated']:.0f}%.")
+    ends = [g[0]] if len(g) == 1 else [g[0], g[-1]]
+    parts = [f"from {100 * r['homophily']:.0f}% to {100 * r['homophily_gated']:.0f}% {say(name, r['level'])}" for r in ends]
+    return ("**What the gate does to the messages.** Without seeing a label, the published gate changes the share of "
+            "the message weight that stays inside a class " + listing(parts) + ".")
+
+
+def _gain_sentence(name: str, a: dict) -> str | None:
+    rows = a["gain"]
+    if not rows:
+        return None
+    n = Counter(r["verdict"] for r in rows)
+    top = max(rows, key=lambda r: r["mean"])
+    text = (f"**The gate as a plug-in.** Added to a tuned network (SGC, APPNP, GCN, GCNII), the gate makes it better in "
+            f"{n['better']} of {len(rows)} comparisons, worse in {n['worse']}, and gives no clear difference in "
+            f"{n['no clear difference']}.")
+    if top["verdict"] == "better":
+        text += f" The largest gain is {signed(top['mean'])} points ({NETWORKS[top['network']]} {say(name, top['level'])})."
+    low = min(rows, key=lambda r: r["mean"])
+    if low["verdict"] == "worse":
+        text += f" The largest loss is {signed(low['mean'])} points ({NETWORKS[low['network']]} {say(name, low['level'])})."
+    return text
+
+
+def _versus_sentence(p, name: str, a: dict, who: str, start: str) -> str | None:
+    rows = [r for r in a["versus"] if r["who"] == who]
+    if not rows:
+        return None
+    out = []
+    for verdict, word in (("better", "above"), ("worse", "below")):
+        hit = [r for r in rows if r["verdict"] == verdict]
+        if hit:
+            lo, hi = min(r["mean"] for r in hit), max(r["mean"] for r in hit)
+            size = f"{signed(lo)}" if len(hit) == 1 else f"{signed(lo)} to {signed(hi)}"
+            where = "at every level" if len(hit) == len(rows) and len(rows) > 1 else say(name, [r["level"] for r in hit])
+            out.append(f"{word} the best baseline {where} ({size} points)")
+    open_ = [r for r in rows if r["verdict"] == "no clear difference"]
+    if open_:
+        where = "at any level" if len(open_) == len(rows) and len(rows) > 1 else say(name, [r["level"] for r in open_])
+        out.append(f"{'not clearly different from the best baseline' if not out else 'not clearly different'} {where}")
+    return f"{start} is " + "; ".join(out) + "."
+
+
+def _smoothing_sentences(p, a: dict) -> list[str]:
+    s = a["smoothing"]
+    loss = {r["arm"]: r for r in s["loss"]}
+    out = []
+    pairs = [(NETWORKS[n], loss.get(n), loss.get(f"{n}+gate b=1")) for n in NETWORKS]
+    pairs = [x for x in pairs if x[1] and x[2]]
+    if pairs:
+        out.append(f"**Over-smoothing.** From {s['from']} to {s['to']} layers the accuracy changes by "
+                   + listing([f"{signed(u['mean'])} points in {n} ({signed(g['mean'])} with the published gate)"
+                              for n, u, g in pairs]) + ".")
+    deep = [r for r in s["rescue"] if r["level"] == s["to"]]
+    if deep:
+        out.append(f"At {s['to']} layers the published gate changes the accuracy of "
+                   + listing([f"{NETWORKS[r['network']]} by {signed(r['mean'])} points" + ("" if r["verdict"] != "no clear difference" else " (no clear difference)")
+                              for r in deep]) + ".")
+    if "nhdp-published" in loss:
+        r = loss["nhdp-published"]
+        out.append(f"The published n-HDP-GNN changes by {signed(r['mean'])} points from {s['from']} to {s['to']} layers"
+                   + (", which is no clear difference." if r["verdict"] == "no clear difference" else "."))
+    return out
+
+
+def _accuracy_table(p, name: str, a: dict, label) -> list[str]:
+    show = LEVEL[name][0]
+    cell = {(r["arm"], r["level"]): r for r in a["accuracy"]}
+    top = {x: max(r["mean"] for r in a["accuracy"] if r["level"] == x) for x in a["levels"]}
+    group = {x["name"]: x["group"] for x in p["arm"]}
+    rows = []
+    for g, title in (("design", "*with the n-HDP gate*"), ("baseline", "*without it*")):
+        rows.append([title] + [""] * len(a["levels"]))
+        for arm in a["arms"]:
+            if group.get(arm.replace(" b=1", "") if not arm.endswith(" parts") else arm.split(" ")[0]) != g:
+                continue
+            row = [label(p, arm)]
+            for x in a["levels"]:
+                r = cell.get((arm, x))
+                text = "–" if r is None else f"{r['mean']:.1f} ± {r['ci95']:.1f}"
+                row.append(f"**{text}**" if r is not None and r["mean"] == top[x] else text)
+            rows.append(row)
+    what = "Macro-F1 (every class counts the same)" if a["metric"] == "test_macro_f1" else "Accuracy"
+    n = sorted({r["n"] for r in a["accuracy"]})
+    graphs = f"{n[0]} graphs" if len(n) == 1 else f"{n[0]} to {n[-1]} graphs"
+    return [f"## {what} on the test nodes, in %", "",
+            f"Mean ± 95% interval over {graphs}. Bold: the highest mean of a column.", "",
+            *table(["model"] + [show(x) for x in a["levels"]], rows), ""]
+
+
+def scenario_readme(p, chosen, name: str, a: dict, label, n_runs: int, failures: list) -> str:
+    s = next(x for x in p["scenario"] if x["name"] == name)
+    show = LEVEL[name][0]
+    bullets = [_gate_sentence(name, a)]
+    bullets += _smoothing_sentences(p, a) if "smoothing" in a else []
+    bullets += [_gain_sentence(name, a), _versus_sentence(p, name, a, "best design", "**The best model with the gate**"),
+                _versus_sentence(p, name, a, "nhdp", "**n-HDP-GNN, tuned,**"),
+                _versus_sentence(p, name, a, "nhdp-published", "**n-HDP-GNN as published**")]
+    if "cost" in a:
+        bullets.append(_cost_sentence(a))
+    lines = [f"# {s['title']}", "", f"**{s['question']}**", "", SYNTHETIC, "",
+             f"![{s['title']}: accuracy with and without the n-HDP gate, and what the gate does](figure.png)", "",
+             "## What came out", ""] + [f"- {b}" for b in bullets if b] + [""]
+    lines += _accuracy_table(p, name, a, label)
+    if a["gain"]:
+        cell = {(r["network"], r["level"]): r for r in a["gain"]}
+        lines += ["## What the gate adds to each network, in points", "",
+                  "The network tuned with the gate minus the same network tuned without it, on the same graphs. Mean ± 95% "
+                  "interval; bold: Holm-adjusted p < 0.05 over this table.", "",
+                  *table(["network"] + [show(x) for x in a["levels"]],
+                         [[NETWORKS[n]] + [points(cell[n, x]) if (n, x) in cell else "–" for x in a["levels"]]
+                          for n in NETWORKS]), ""]
+    if a["versus"]:
+        cell = {(r["who"], r["level"]): r for r in a["versus"]}
+        rows = [["best model with the gate"] + [points(cell["best design", x]) for x in a["levels"]],
+                ["*which is*"] + [label(p, cell["best design", x]["arm"]) for x in a["levels"]],
+                ["n-HDP-GNN, tuned"] + [points(cell["nhdp", x]) if ("nhdp", x) in cell else "–" for x in a["levels"]],
+                ["n-HDP-GNN, as published"] + [points(cell["nhdp-published", x]) if ("nhdp-published", x) in cell else "–"
+                                               for x in a["levels"]],
+                ["*compared with*"] + [label(p, cell["best design", x]["baseline"]) for x in a["levels"]]]
+        lines += ["## Against the best baseline, in points", "",
+                  "The best model of a group is picked by its validation accuracy, not by its test accuracy.", "",
+                  *table([""] + [show(x) for x in a["levels"]], rows), ""]
+    if a["gate"]:
+        g = {r["level"]: r for r in a["gate"]}
+        same = name in ("depth", "labels")
+        cols = a["levels"][:1] if same else [x for x in a["levels"] if x in g]
+        rows = [[text] + [f"{g[x][k]:.{d}f}" for x in cols] for text, k, d in (
+            ("edges inside a class, share", "homophily", 2), ("the same share, weighted by the gate", "homophily_gated", 2),
+            ("mean gate of an edge inside a class", "gate_same_class", 2),
+            ("mean gate of an edge between classes", "gate_cross_class", 2),
+            ("chance that the first is larger than the second", "gate_auc", 2),
+            ("atoms that hold 90% of the nodes", "atoms_90", 0))]
+        lines += ["## The gate itself", "",
+                  "The published stage B (64 atoms, full strength) against the planted truth. It uses no label."
+                  + (" The graph is the same at every level." if same else ""), "",
+                  *table([""] + (["all levels"] if same else [show(x) for x in cols]), rows), ""]
+    if "smoothing" in a:
+        lines += _smoothing_tables(p, a, label)
+    if "cost" in a:
+        lines += _cost_table(p, a, label)
+    lines += _files(name, n_runs, failures, extra=[f for f, k in (("gain.csv", a["gain"]), ("versus.csv", a["versus"]),
+                                                                  ("gate.csv", a["gate"])) if k])
+    return "\n".join(lines) + "\n"
+
+
+def _smoothing_tables(p, a, label) -> list[str]:
+    s = a["smoothing"]
+    show = LEVEL["depth"][0]
+    cell = {(r["network"], r["level"]): r for r in s["rescue"]}
+    return ["## Over-smoothing", "",
+            f"Accuracy at {s['to']} layers minus accuracy at {s['from']} layers, in points (bold: adjusted p < 0.05).", "",
+            *table(["model", f"{s['from']} → {s['to']} layers"], [[label(p, r["arm"]), points(r)] for r in
+                                                                  sorted(s["loss"], key=lambda r: -r["mean"])]), "",
+            "The published gate (strength 1) in each network minus the same network without a gate, in points:", "",
+            *table(["network"] + [show(x) for x in a["levels"]],
+                   [[NETWORKS[n]] + [points(cell[n, x]) if (n, x) in cell else "–" for x in a["levels"]] for n in NETWORKS]),
+            ""]
+
+
+def _cost_sentence(a: dict) -> str | None:
+    cell = {(r["arm"], r["level"]): r for r in a["cost"]}
+    lo, hi = min(a["levels"]), max(a["levels"])
+    arm = "nhdp-published"
+    if (arm, lo) not in cell or (arm, hi) not in cell:
+        return None
+    x, y = cell[arm, lo], cell[arm, hi]
+    return (f"**Cost.** From {lo:,} to {hi:,} nodes ({hi / lo:.0f} times as many) an epoch of the published n-HDP-GNN takes "
+            f"{y['epoch_s'] / x['epoch_s']:.0f} times as long ({x['epoch_s']:.2f} s to {y['epoch_s']:.1f} s on one core), "
+            f"stages A and B {y['stages_s'] / x['stages_s']:.0f} times ({x['stages_s']:.0f} s to {y['stages_s']:.0f} s), "
+            f"and the memory grows from {x['peak_rss_mb'] / 1024:.1f} to {y['peak_rss_mb'] / 1024:.1f} GB.")
+
+
+def _cost_table(p, a, label) -> list[str]:
+    show = LEVEL["scale"][0]
+    cell = {(r["arm"], r["level"]): r for r in a["cost"]}
+    arms = [x for x in a["arms"] if any((x, lv) in cell for lv in a["levels"])]
+    out = ["## Time and memory", "", "One core of a GitHub runner. Seconds per training epoch, seconds for the stages before "
+                                     "training (drawing the graph is not counted), and the peak memory of the process.", ""]
+    for title, k, f in (("seconds per epoch", "epoch_s", "{:.2f}"), ("stages A and B, seconds", "stages_s", "{:.0f}"),
+                        ("peak memory, GB", "peak_rss_mb", None)):
+        rows = [[label(p, x)] + ["–" if (x, lv) not in cell else
+                                 (f.format(cell[x, lv][k]) if f else f"{cell[x, lv][k] / 1024:.1f}") for lv in a["levels"]]
+                for x in arms]
+        out += [f"*{title}*", "", *table(["model"] + [show(x) for x in a["levels"]], rows), ""]
+    return out
+
+
+def _files(name: str, n_runs: int, failures: list, extra=()) -> list[str]:
+    out = ["## Files", "", f"- `runs.jsonl.gz`: {count_words(n_runs, 'run')}, one JSON object per line (settings, seeds, "
+                           "scores, timings, the graph's SHA-256, versions, CPU)",
+           "- `accuracy.csv`: every mean, its interval and the single graphs",
+           *[f"- `{f}`: the table above with p-values" for f in extra],
+           "- `graphs.csv`: the graphs of these runs and their SHA-256; `python -m nhdp_gnn.tag <graph> --seed <seed>` "
+           "draws any of them again"]
+    if failures:
+        n = Counter(f["failure"]["reason"] for f in failures)
+        out.append(f"- `failures.jsonl.gz`: {count_words(len(failures), 'run')} without a result ("
+                   + ", ".join(f"{k} {v}" for k, v in sorted(n.items())) + "); they are missing from the means above")
+    return out
+
+
+# ----------------------------------------------------------------------------- the other artifacts
+GRAPH_TEXT = {"tag": "reference graph"}
+
+
+def graph_text(d: str, labels: int = 20) -> str:
+    if d == "tag":
+        return "reference graph" if labels == 20 else f"{labels} label{'s' if labels != 1 else ''} per class"
+    knob, _, v = d.partition("+")[2].partition("=")
+    return {"noise": lambda x: f"{100 * x:.0f}% random edges", "a0": lambda x: f"mixed communities, a0 = {x:g}",
+            "words": lambda x: f"{x:g} words per document", "community_size": lambda x: f"communities of {x:g} nodes",
+            "topics_per_class": lambda x: f"{10 * x:g} topics", "imbalance": lambda x: f"classes {x:g} : 1"}[knob](float(v))
+
+
+def probe_readme(p, a: dict, n_runs: int, failures: list) -> str:
+    gain = {(r["dataset"], r["labels"], r["gate"], r["what"]): r for r in a["gain"]}
+    ref = {w: gain["tag", 20, "n-HDP", w] for w in ("best", "64 steps")}
+    lou = gain["tag", 20, "Louvain", "64 steps"]
+    grid = next(g for g in a["grids"] if (g["dataset"], g["labels"], g["gate"]) == ("tag", 20, "n-HDP"))
+    mine = [r for r in a["gain"] if r["gate"] == "n-HDP"]
+    best, deep = ([r for r in mine if r["what"] == w] for w in ("best", "64 steps"))
+    n_best, n_deep = (Counter(r["verdict"] for r in x) for x in (best, deep))
+    ag = {(r["dataset"], r["labels"], r["other"], r["what"]): r for r in a["against"]}
+    others = [v["name"] for v in p["probe"]["variant"] if v["name"] != "n-HDP"]
+    lines = [f"# {p['probe']['title']}", "", f"**{p['probe']['question']}**", "", SYNTHETIC, "",
+             "Nothing is trained here except a linear classifier on the labelled nodes. The features are propagated 1 to 64 "
+             "times with the article's operator, P_ij = Â_ij · w_ij with w_ij = (1 − b) + b⟨π_i, π_j⟩, so every difference is a "
+             "difference between operators ([nhdp_gnn/tagprobe.py](../../../nhdp_gnn/tagprobe.py)).", "",
+             "![The gate without a network: accuracy over steps and strength](figure.png)", "", "## What came out", "",
+             f"- **After 64 steps** on the reference graph, plain propagation gives {ref['64 steps']['without']:.1f}%, a hard "
+             f"Louvain gate {lou['with']:.1f}% and the n-HDP gate {ref['64 steps']['with']:.1f}% "
+             f"({signed(ref['64 steps']['mean'])} points against no gate).",
+             f"- **Across {len(deep)} graph and label settings** the published gate is better than no gate after 64 steps in "
+             f"{n_deep['better']}, worse in {n_deep['worse']}, not clearly different in {n_deep['no clear difference']}.",
+             f"- **At its best depth.** With strength and number of steps picked on the validation nodes, the gated operator "
+             f"gives {ref['best']['with']:.1f}% on the reference graph and the plain one {ref['best']['without']:.1f}% "
+             f"({signed(ref['best']['mean'])} points). Over all settings the gate is better in {n_best['better']} of "
+             f"{len(best)}, worse in {n_best['worse']}, not clearly different in {n_best['no clear difference']}.",
+             f"- **There is room above.** An operator that keeps exactly the edges inside a class would reach "
+             f"{max(grid['oracle']):.1f}%.", ""]
+    keys = sorted({(r["dataset"], r["labels"]) for r in best}, key=lambda k: _graph_order(p, *k))
+    cell = {(r["dataset"], r["labels"], r["what"]): r for r in mine}
+    lines += ["## The n-HDP gate against no gate", "",
+              "Accuracy in %, difference in points with its 95% interval; bold: Holm-adjusted p < 0.05. *Best*: strength and "
+              "steps picked on the validation nodes. *64 steps*: the published gate, strength 1.", "",
+              *table(["graph", "best, no gate", "best, n-HDP gate", "difference", "64 steps, no gate", "64 steps, n-HDP gate",
+                      "difference"],
+                     [[graph_text(*k)] + [x for w in ("best", "64 steps") for x in (
+                         f"{cell[*k, w]['without']:.1f}", f"{cell[*k, w]['with']:.1f}", points(cell[*k, w]))] for k in keys]), "",
+              "## The n-HDP gate against other gates", "",
+              "Points by which the n-HDP gate is above the other gate, each at its best strength and depth. *HDP* leaves out the "
+              "super-communities, *from DP* starts stage B from the clusters of a plain Dirichlet-process fit.", "",
+              *table(["graph"] + others, [[graph_text(*k)] + [points(ag[*k, o, "best"]) if (*k, o, "best") in ag else "–"
+                                                              for o in others] for k in keys]), "",
+              "The same after 64 steps at full strength:", "",
+              *table(["graph"] + others, [[graph_text(*k)] + [points(ag[*k, o, "64 steps"]) if (*k, o, "64 steps") in ag else "–"
+                                                              for o in others] for k in keys]), ""]
+    lines += ["## Files", "", f"- `runs.jsonl.gz`: {count_words(n_runs, 'run')}, each with the whole grid of 6 strengths and 7 "
+                              "numbers of steps",
+              "- `accuracy.csv`: the mean of every point of the grids", "- `gain.csv`, `against.csv`: the comparisons with p-values",
+              "- `graphs.csv`: the graphs and their SHA-256"]
+    return "\n".join(lines) + "\n"
+
+
+def _graph_order(p, d: str, labels: int):
+    if d == "tag":
+        return (0, labels) if labels == 20 else (2, labels)
+    names = [x["knob"] for x in p["scenario"] if "knob" in x]
+    knob, _, v = d.partition("+")[2].partition("=")
+    return (1, names.index(knob), float(v))
+
+
+def design_readme(p, a: dict, n_runs: int, failures: list) -> str:
+    graphs = p["design"]["graphs"]
+    cell = {(r["variant"], r["dataset"]): r for r in a["against"]}
+    acc = {(r["variant"], r["dataset"]): r for r in a["accuracy"]}
+    bullets = []
+    for d in graphs:
+        rows = [r for r in a["against"] if r["dataset"] == d]
+        up = sorted([r for r in rows if r["verdict"] == "better"], key=lambda r: -r["mean"])
+        down = sorted([r for r in rows if r["verdict"] == "worse"], key=lambda r: r["mean"])
+        where = "On the reference graph" if d == "tag" else f"With {graph_text(d)}"
+        names = lambda x: listing([f"{r['label']} ({signed(r['mean'])})" for r in x])  # noqa: E731
+        bullets.append(f"**{where}** the published design reaches {acc['full', d]['mean']:.1f}%. "
+                       + (f"Better than it: {names(up)}. " if up else "No variant is better. ")
+                       + (f"Worse: {names(down)}." if down else "No variant is worse."))
+    rows = [[v["label"]] + [x for d in graphs for x in (f"{acc[v['name'], d]['mean']:.1f} ± {acc[v['name'], d]['ci95']:.1f}",
+                                                        "" if v["name"] == "full" else points(cell[v["name"], d]))]
+            for v in p["design"]["variant"] if all((v["name"], d) in acc for d in graphs)]
+    lines = [f"# {p['design']['title']}", "", f"**{p['design']['question']}**", "", SYNTHETIC, "",
+             "![Every variant against the published design](figure.png)", "", "## What came out", "",
+             *[f"- {b}" for b in bullets], "", "## Every variant", "",
+             "One change at a time, everything else as published (2 layers, 4 heads, 64 atoms, no tuning). Accuracy in %, "
+             "difference to the published design in points, both with 95% intervals over ten graphs; bold: Holm-adjusted "
+             "p < 0.05.", "",
+             *table(["variant"] + [x for d in graphs for x in (graph_text(d), "difference")], rows), "",
+             "## Files", "", f"- `runs.jsonl.gz`: {count_words(n_runs, 'run')}",
+             "- `accuracy.csv`, `against.csv`: the table above with p-values", "- `graphs.csv`: the graphs and their SHA-256"]
+    return "\n".join(lines) + "\n"
+
+
+def machines_readme(p, a: dict, n_runs: int, failures: list) -> str:
+    rows = {(r["arm"], r["partition"], r["parts"]): r for r in a["rows"]}
+    arms, parts, most = [x["name"] for x in p["machines"]["arms"]], p["machines"]["parts"], max(p["machines"]["parts"])
+    cut = {q: rows[arms[0], q, most]["cut_share"] for q in ("community", "random") if (arms[0], q, most) in rows}
+    pretty = lambda n: tag_name(p, n)  # noqa: E731
+    bullets = []
+    if len(cut) == 2:
+        bullets.append(f"**The split decides.** On {most} machines the community-aware split cuts {100 * cut['community']:.0f}% of "
+                       f"the edges, a random split {100 * cut['random']:.0f}%.")
+    keep = [r for (n, q, k), r in rows.items() if q == "community" and k == most and n.endswith("drop")]
+    if keep:
+        bullets.append(f"**Dropping the cut edges** on {most} machines (community-aware split) changes the accuracy, against one "
+                       "machine, by " + listing([f"{signed(r['vs_one_mean'])} points in {pretty(r['arm']).replace(', cut edges dropped', '')}" for r in keep]) + ".")
+    h, g = rows.get(("gcnii halo", "community", most)), rows.get(("gcnii+gate drop", "community", most))
+    if h and g:
+        bullets.append(f"**Traffic.** GCNII that exchanges the cut edges sends {h['kib_per_step']:,.0f} KiB per machine and step on "
+                       f"{most} machines; GCNII with the gate, which drops them, sends {g['kib_per_step']:,.0f} KiB "
+                       f"({h['kib_per_step'] / g['kib_per_step']:.0f} times less).")
+    d = {(r["arm"], r["parts"]): r for r in a["drop_vs_halo"]}
+    best = [d.get((f"{n}+gate drop", most)) for n in ("gcn", "gcnii")]
+    if all(best):
+        bullets.append(f"**Gate and no exchange against exchange and no gate** on {most} machines: "
+                       + listing([f"{NETWORKS[r['network']]} {signed(r['mean'])} points"
+                                  + (" (no clear difference)" if r["verdict"] == "no clear difference" else "") for r in best]) + ".")
+    lines = [f"# {p['machines']['title']}", "", f"**{p['machines']['question']}**", "", SYNTHETIC, "",
+             "Every run is a real distributed run of 2 to 14 processes on one computer (`nhdp_gnn.distributed`), so accuracy and "
+             "bytes are measured; times are not reported, because the processes share four cores. *drop*: edges between machines "
+             "are not used. *halo*: the states at their ends are exchanged at every layer.", "",
+             "![Accuracy and traffic on 2 to 14 machines](figure.png)", "", "## What came out", "", *[f"- {b}" for b in bullets], "",
+             "## Accuracy in %, graph split by its communities", "",
+             *table(["model"] + [f"{k} machines" for k in parts] + [f"{most} machines, random split"],
+                    [[pretty(n)] + [f"{rows[n, 'community', k]['test']:.1f} ± {rows[n, 'community', k]['ci95']:.1f}"
+                                    if (n, "community", k) in rows else "–" for k in parts]
+                     + [f"{rows[n, 'random', most]['test']:.1f} ± {rows[n, 'random', most]['ci95']:.1f}"
+                        if (n, "random", most) in rows else "–"] for n in arms]), "",
+             "## KiB that a machine sends per training step", "",
+             *table(["model"] + [f"{k} machines" for k in parts],
+                    [[pretty(n)] + [f"{rows[n, 'community', k]['kib_per_step']:,.0f}" if (n, "community", k) in rows else "–"
+                                    for k in parts] for n in arms]), "",
+             "## Files", "", f"- `runs.jsonl.gz`: {count_words(n_runs, 'run')}",
+             "- `accuracy.csv`: accuracy, difference to one machine with p-values, cut edges and bytes",
+             "- `drop_vs_halo.csv`: dropping against exchanging the cut edges, with p-values",
+             "- `graphs.csv`: the graphs and their SHA-256"]
+    return "\n".join(lines) + "\n"
+
+
+def tag_name(p, name: str) -> str:
+    a = next(x for x in p["machines"]["arms"] if x["name"] == name)
+    return next(x["label"] for x in p["arm"] if x["name"] == a["arm"]) + (", cut edges exchanged" if a["cut_edges"] == "halo"
+                                                                          else ", cut edges dropped")
+
+
+def real_readme(p, a: dict, n_runs: int, failures: list) -> str:
+    r = p["real"]
+    cell = {(x["network"], x["strength"], x["dataset"], x["depth"]): x for x in a["gain"]}
+    acc = {(x["arm"], x["dataset"], x["depth"]): x for x in a["accuracy"]}
+    title = {"cora": "Cora", "citeseer": "CiteSeer", "pubmed": "PubMed", "photo": "Photo"}
+    bullets = []
+    for b in r["strengths"]:
+        rows = [x for x in a["gain"] if x["strength"] == b]
+        n = Counter(x["verdict"] for x in rows)
+        bullets.append(f"**Strength {b:g}{' (as published)' if b == 1 else ''}:** better than no gate in {n['better']} of {len(rows)} "
+                       f"comparisons, worse in {n['worse']}, no clear difference in {n['no clear difference']}.")
+        for depth in r["depths"]:
+            v = [x["mean"] for x in rows if x["depth"] == depth]
+            if v:
+                bullets.append(f"  At {depth} layers the mean difference is {signed(sum(v) / len(v))} points "
+                               f"(from {signed(min(v))} to {signed(max(v))}).")
+    lines = [f"# {p['real']['title']}", "", f"**{p['real']['question']}**", "",
+             "*Real data: the four graphs of the article, public Planetoid splits (Photo: 20 labels per class), with the settings of "
+             "[results/table3_semi](../../../results/table3_semi/README.md) and no tuning. Five seeds.*", "",
+             "![The gate in four networks on four real graphs](figure.png)", "", "## What came out", "",
+             *[f"- {b}" if not b.startswith("  ") else f"  - {b.strip()}" for b in bullets], ""]
+    for b in r["strengths"]:
+        lines += [f"## Strength {b:g}{' (the published gate)' if b == 1 else ''}: difference to no gate, in points", "",
+                  "Mean ± 95% interval over the seeds; bold: Holm-adjusted p < 0.05 over both tables.", "",
+                  *table(["graph", "layers"] + [NETWORKS[m] for m in r["models"]],
+                         [[title[d], str(k)] + [points(cell[m, b, d, k]) if (m, b, d, k) in cell else "–" for m in r["models"]]
+                          for d in r["datasets"] for k in r["depths"]]), ""]
+    lines += ["## Accuracy without a gate, in %", "",
+              *table(["graph", "layers"] + [NETWORKS[m] for m in r["models"]],
+                     [[title[d], str(k)] + [f"{acc[m, d, k]['mean']:.1f} ± {acc[m, d, k]['ci95']:.1f}" if (m, d, k) in acc else "–"
+                                            for m in r["models"]] for d in r["datasets"] for k in r["depths"]]), "",
+              "## Files", "", f"- `runs.jsonl.gz`: {count_words(n_runs, 'run')}", "- `accuracy.csv`, `gain.csv`: the tables above "
+                                                                                  "with p-values"]
+    if failures:
+        lines.append(f"- `failures.jsonl.gz`: {count_words(len(failures), 'run')} without a result")
+    return "\n".join(lines) + "\n"
+
+
+def readme(p, chosen, name: str, done: dict) -> str:
+    from tag_artifacts import failures_of, label, runs_of
+
+    args = (len(runs_of(name)), failures_of(name))
+    special = {"probe": probe_readme, "design": design_readme, "machines": machines_readme, "real": real_readme}
+    if name in special:
+        return special[name](p, done[name], *args)
+    return scenario_readme(p, chosen, name, done[name], label, *args)
+
+
+# ----------------------------------------------------------------------------- the index
+def index(p, chosen, done: dict) -> str:
+    from tag_artifacts import failures_of, runs_of, sweeps_of
+
+    names = [n for n in sweeps_of(p) if runs_of(n)]
+    total, failed = sum(len(runs_of(n)) for n in names), sum(len(failures_of(n)) for n in names)
+    graphs = {(r["planted"]["sha256"]) for n in names for r in runs_of(n) if (r.get("planted") or {}).get("sha256")}
+    title = {s["name"]: s["title"] for s in p["scenario"]} | {k: p[k]["title"] for k in ("probe", "design", "machines", "real")}
+    rows = []
+    for n in ["probe"] + [s["name"] for s in p["scenario"]] + ["machines", "design", "real"]:
+        if n not in done:
+            continue
+        a = done[n]
+        gain = a.get("gain", []) if n != "probe" else [r for r in a["gain"] if r["gate"] == "n-HDP" and r["what"] == "best"]
+        c = Counter(r["verdict"] for r in gain)
+        v = [r for r in a.get("versus", []) if r["who"] == "best design"]
+        w = Counter(r["verdict"] for r in v)
+        rows.append([f"[{title[n]}]({n}/README.md)", f"{len(runs_of(n)):,}",
+                     f"{c['better']} / {c['no clear difference']} / {c['worse']}" if gain else "",
+                     f"{w['better']} / {w['no clear difference']} / {w['worse']}" if v else "",
+                     f"{signed(min(r['mean'] for r in v))} to {signed(max(r['mean'] for r in v))}" if len(v) > 1 else
+                     (signed(v[0]["mean"]) if v else "")])
+    g = [r for n, a in done.items() if n in LEVEL for r in a["gain"]]
+    v = [r for n, a in done.items() if n in LEVEL for r in a["versus"] if r["who"] == "best design"]
+    c, w = (Counter(r["verdict"] for r in x) for x in (g, v))
+    lines = ["# Large synthetic text-attributed graphs: the artifacts", "",
+             f"{total:,} runs on {len(graphs):,} different graphs of up to 500,000 synthetic documents. Each folder holds one scenario: "
+             "its runs, tables, comparisons, a figure and a graph to look at.", "",
+             "*The documents and labels are synthetic, the results are measured. [docs/TAG.md](../../docs/TAG.md) says how the graphs are "
+             "drawn, how the study was planned, and which rules were fixed before the runs.*", "",
+             "![All comparisons of the study at a glance](overview.png)", "", "## All scenarios", "",
+             "Counts are *better / no clear difference / worse* (Holm-adjusted p < 0.05 inside each scenario).", "",
+             *table(["scenario", "runs", "the gate added to a tuned network", "best model with the gate against the best without",
+                     "range of that difference, points"], rows), "",
+             f"Over all scenarios with trained networks, adding the gate to a tuned network makes it better in {c['better']} of {len(g)} "
+             f"comparisons and worse in {c['worse']}. The best model with the gate is better than the best model without it in "
+             f"{w['better']} of {len(v)} settings and worse in {w['worse']}.", ""]
+    if failed:
+        lines += [f"{count_words(failed, 'run')} gave no result; the folders list them by reason.", ""]
+    lines += ["## Use a graph", "", "```python", "from nhdp_gnn.tag import generate, load",
+              'g = load("artifacts/tag/noise/tag+noise=0.4-seed0.npz")     # or: generate("tag+noise=0.4", seed=0)',
+              "g.edges, g.y, g.topic, g.community                         # 60,000 edges and the planted truth",
+              "g.text(17)                                                 # the document of node 17",
+              "g.features()                                               # TF-IDF, 20,000 x 500", "```", "",
+              "## Rebuild", "", "```bash", "python scripts/tag_artifacts.py check      # tables and texts are what the records give",
+              "python -m nhdp_gnn.tag --check artifacts/tag/noise/tag+noise=0.4-seed0.npz", "```"]
+    return "\n".join(lines) + "\n"

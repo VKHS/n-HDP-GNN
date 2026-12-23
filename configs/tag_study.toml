@@ -267,9 +267,19 @@ axis = "Nodes"
 reference = 20000
 levels = [50000, 100000, 200000, 500000]
 seeds = [0, 1, 2]
+# Amended before any run of this scenario: a run keeps the messages of all layers for the gradient, 4.5 GB at 100,000
+# nodes for the published design, so 500,000 nodes in one piece exceed a 16 GB machine. The design's own answer is
+# to cut the graph into parts; `parts` adds the published design trained on 8 parts, one after the other.
+parts = {name = "nhdp-published 8 parts", arm = "nhdp-published", num_parts = 8, partition = "community"}
+# The two largest graphs run alone on a machine, with these models only.
+large = [200000, 500000]
+large_arms = ["nhdp-published", "nhdp-published 8 parts", "appnp+gate", "sgc+gate", "appnp", "sgc", "gcn", "mlp"]
 [scenario.actions]
-runs_per_job = 6
+runs_per_job = 8
 workers = 2
+[scenario.large_actions]
+runs_per_job = 3
+workers = 1
 
 # ---------------------------------------------------------------- the design taken apart, on two graphs
 [design]

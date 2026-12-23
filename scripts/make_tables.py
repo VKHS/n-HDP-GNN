@@ -80,7 +80,7 @@ TAG_LAYOUTS = {
     "tag_depth": [_tag(cols="depth")],
     "tag_labels": [_tag(cols="semi_per_class")],
     "tag_imbalance": [_tag("test_macro_f1"), _tag()],
-    "tag_scale": [_tag(), _tag("timings.epoch_s_mean", 1.0), _tag("peak_rss_mb", 1.0)],
+    **{n: [_tag(), _tag("timings.epoch_s_mean", 1.0), _tag("peak_rss_mb", 1.0)] for n in ("tag_scale", "tag_scale_large")},
     **{n: [_tag(v, s, cols="num_parts", by="partition") for v, s in (
         ("test", 100.0), ("systems.bytes_per_step_sent_per_rank", 1 / 1024), ("systems.rho", 1.0))]
        for n in ("tag_machines", "tag_machines_random")},
