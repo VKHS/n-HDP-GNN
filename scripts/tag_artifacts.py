@@ -523,7 +523,7 @@ def store_graphs(p: dict) -> None:
 
 def files(p: dict, chosen: dict) -> dict[str, str]:
     """{path below artifacts/tag: text} of every generated text file."""
-    from tag_text import readme, index
+    from tag_text import calibration_readme, development_readme, index, readme
 
     done = everything(p, chosen)
     out = {}
@@ -536,6 +536,9 @@ def files(p: dict, chosen: dict) -> dict[str, str]:
             out[f"{name}/graphs.csv"] = g
     for name in done:
         out[f"{name}/README.md"] = readme(p, chosen, name, done)
+    for name, text in (("calibration", calibration_readme), ("development", development_readme)):
+        if runs_of(name):
+            out[f"{name}/README.md"] = text(p, runs_of(name))
     out["README.md"] = index(p, chosen, done)
     return out
 

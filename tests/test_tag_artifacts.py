@@ -211,5 +211,6 @@ def test_stored_graphs_belong_to_the_runs(protocol):
 @needs_artifacts
 def test_every_artifact_has_its_figure(protocol):
     for name in ta.sweeps_of(protocol):
-        if (ta.OUT / name / "README.md").exists():
+        assert (ta.OUT / name / "README.md").exists(), name
+        if name not in ("calibration", "development"):      # a table each
             assert (ta.OUT / name / "figure.png").stat().st_size > 20_000, name

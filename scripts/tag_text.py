@@ -567,6 +567,52 @@ def real_readme(p, a: dict, n_runs: int, failures: list) -> str:
     return "\n".join(lines) + "\n"
 
 
+def calibration_readme(p, records) -> str:
+    """The runs that set the difficulty of the reference graph, next to the published values they aim at."""
+    from nhdp_gnn.tag import parse_name
+
+    mean = lambda v: sum(v) / len(v)  # noqa: E731
+    share = {d: parse_name(d).on_topic for d in p["calibration"]["datasets"]}
+    score = {(d, m): mean([100 * r["test"] for r in records if (r["config"]["dataset"], r["config"]["model"]) == (d, m)])
+             for d in share for m in p["calibration"]["models"]}
+    rows = [[f"{100 * v:.0f}%" + (" (chosen)" if d == "tag" else "")] + [f"{score[d, m]:.1f}" for m in ("mlp", "gcn")] for d, v in share.items()]
+    seeds = listing([str(x) for x in p["seeds"]["calibration"]])
+    return "\n".join([
+        "# How difficult the reference graph is", "", "**How strongly must the documents point to their topics, so that the graph is as difficult as the "
+        "citation graphs?**", "", SYNTHETIC, "",
+        f"Two models that do not contain the method were trained on graphs that are used nowhere else (seeds {seeds}): a perceptron on the text "
+        "alone and a 2-layer GCN, with 20 labels per class. The targets are the means over CiteSeer, Cora and PubMed in Table 3 of Kipf and Welling, "
+        "[*Semi-Supervised Classification with Graph Convolutional Networks*](https://arxiv.org/abs/1609.02907) (ICLR 2017).", "",
+        "Test accuracy in %, mean over three graphs:", "",
+        *table(["words that come from the topic", "perceptron", "2-layer GCN"], rows + [["*the three citation graphs*", "57.7", "76.9"]]), "",
+        "## Files", "", f"- `runs.jsonl.gz`: {count_words(len(records), 'run')}", "- `graphs.csv`: the graphs and their SHA-256"]) + "\n"
+
+
+def development_readme(p, records) -> str:
+    """The gates on the two tuning graphs: what was known before the protocol was fixed."""
+    mean = lambda v: sum(v) / len(v)  # noqa: E731
+    rows = []
+    for d in dict.fromkeys(r["config"]["dataset"] for r in records):
+        here = [r for r in records if r["config"]["dataset"] == d]
+        rows.append([graph_text(d), "none", f"{100 * mean([r['planted']['homophily'] for r in here]):.0f}%",
+                     f"{100 * mean([r['probe']['plain']['test'] for r in here]):.1f}", f"{100 * mean([r['probe']['test'][0][-1] for r in here]):.1f}"])
+        for v in p["probe"]["variant"]:
+            x = [r for r in here if r["config"]["tag"] == v["name"]]
+            if x:
+                rows.append([graph_text(d), v["name"], f"{100 * mean([r['planted']['homophily_gated'] for r in x]):.0f}%",
+                             f"{100 * mean([r['probe']['gated']['test'] for r in x]):.1f}", f"{100 * mean([r['probe']['test'][-1][-1] for r in x]):.1f}"])
+    return "\n".join([
+        "# What was known before the protocol was fixed", "", "**Which gates were looked at before the final runs, and on which graphs?**", "", SYNTHETIC, "",
+        f"Two graphs of each kind (seeds {listing([str(x) for x in p['seeds']['tuning']])}) served for development and for the "
+        "[hyper-parameter search](../tuning/README.md); no other comparison uses them. The gates work without a network here, as in "
+        "[probe](../probe/README.md). The cosine gate came later, with the control ([docs/TAG.md](../../../docs/TAG.md), section 5).", "",
+        "Test accuracy in %, mean over two graphs. *Best*: strength and steps picked on the validation nodes. *64 steps*: full strength. *Inside a class*: "
+        "the share of the message weight on edges inside a class.", "",
+        *table(["graph", "gate", "inside a class", "best", "64 steps"], rows), "",
+        "## Files", "", f"- `runs.jsonl.gz`: {count_words(len(records), 'run')}, each with the whole grid of strengths and steps",
+        "- `graphs.csv`: the graphs and their SHA-256"]) + "\n"
+
+
 def readme(p, chosen, name: str, done: dict) -> str:
     from tag_artifacts import failures_of, label, runs_of
 
@@ -595,7 +641,8 @@ def index(p, chosen, done: dict) -> str:
         a = done[n]
         gain = a.get("gain", []) if n != "probe" else [r for r in a["gain"] if r["gate"] == "n-HDP" and r["what"] == "best"]
         c = Counter(r["verdict"] for r in gain)
-        ctl = a.get("control") or ([r for r in a["against"] if r["other"] == "cosine" and r["what"] == "best"] if n == "probe" else [])
+        ctl = {"probe": lambda: [r for r in a["against"] if r["other"] == "cosine" and r["what"] == "best"],
+               "real": lambda: [r for r in a["noise"] if r["pair"] == "gate - cosine"]}.get(n, lambda: a.get("control") or [])()
         t = Counter(r["verdict"] for r in ctl)
         v = [r for r in a.get("versus", []) if r["who"] == "best design"]
         w = Counter(r["verdict"] for r in v)
@@ -621,6 +668,8 @@ def index(p, chosen, done: dict) -> str:
              "scenarios and counts once here.", ""]
     if failed:
         lines += [f"{count_words(failed, 'run')} gave no result; the folders list them by reason.", ""]
+    if early := [n for n in ("calibration", "development") if runs_of(n)]:
+        lines += ["Before the protocol was fixed: " + listing([f"[{n}]({n}/README.md) ({len(runs_of(n))} runs)" for n in early]) + ".", ""]
     lines += ["## Use a graph", "", "```python", "from nhdp_gnn.tag import generate, load",
               'g = load("artifacts/tag/noise/tag+noise=0.4-seed0.npz")     # or: generate("tag+noise=0.4", seed=0)',
               "g.edges, g.y, g.topic, g.community                         # 60,000 edges and the planted truth",
