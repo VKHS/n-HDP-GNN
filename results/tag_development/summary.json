@@ -1,0 +1,43 @@
+{
+  "sweep": "configs/tag_development.toml",
+  "name": "tag_development",
+  "only": {},
+  "overrides": {},
+  "expected": 20,
+  "completed": 10,
+  "failed": 0,
+  "failed_by_reason": {},
+  "missing": 10,
+  "failed_keys": [],
+  "missing_keys": [
+    "9a02672c15fe",
+    "1b5fdfd4dfb2",
+    "e4386c5debb3",
+    "d13e0238f059",
+    "73dea07a4cdb",
+    "d3f374f7ac50",
+    "8f8ac9e67b0f",
+    "e02502dcb5c8",
+    "dcbe6b6a7b31",
+    "a95812afc386"
+  ],
+  "code_commits": [
+    "c7a4e0a78fc653ae705f0b8ec15ecd647fa6e1ae"
+  ],
+  "base": {
+    "model": "probe",
+    "edge_gate": true,
+    "regime": "semi",
+    "louvain_backend": "igraph"
+  },
+  "grid": {
+    "dataset": [
+      "tag",
+      "tag+noise=0.4"
+    ],
+    "seed": [
+      900,
+      901
+    ]
+  }
+}
