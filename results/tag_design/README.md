@@ -1,6 +1,6 @@
 # tag_design
 
-Sweep `configs/tag_design.toml`: 440 runs expected, 192 completed, 0 failed, 248 missing.
+Sweep `configs/tag_design.toml`: 440 runs expected, 208 completed, 0 failed, 232 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
@@ -13,125 +13,125 @@ Code commit(s) of the runs: c7a4e0a78fc653ae705f0b8ec15ecd647fa6e1ae
 | tag | tag | tag+noise=0.4 |
 |---|---|---|
 | atoms-16 | 76.92 ± 1.04 (n=5) | 66.44 ± 1.43 (n=5) |
-| atoms-128 | 76.03 ± 3.16 (n=3) | 64.20 ± 1.91 (n=5) |
-| depth-8 | 78.02 ± 15.63 (n=2) | 67.76 ± 3.11 (n=4) |
+| atoms-128 | 76.78 ± 2.90 (n=4) | 64.20 ± 1.91 (n=5) |
+| depth-8 | 77.55 ± 3.69 (n=3) | 67.10 ± 2.78 (n=5) |
 | depth-8-gate-off | 73.20 ± 5.97 (n=5) | 53.12 ± 8.35 (n=4) |
-| full | 77.12 ± 1.30 (n=5) | 64.31 ± 3.18 (n=4) |
-| gate-0.9 | 79.93 ± 2.57 (n=5) | 66.87 ± 0.68 (n=4) |
-| gate-louvain | 71.93 ± 3.20 (n=4) | 56.36 ± 30.59 (n=2) |
+| full | 76.83 ± 1.23 (n=6) | 64.31 ± 3.18 (n=4) |
+| gate-0.9 | 79.93 ± 2.57 (n=5) | 66.78 ± 0.52 (n=5) |
+| gate-louvain | 71.84 ± 2.18 (n=5) | 57.13 ± 6.84 (n=3) |
 | gate-off | 74.41 ± 4.34 (n=5) | 58.59 ± 3.86 (n=5) |
 | gate-random | 48.79 ± 1.32 (n=6) | 46.50 ± 2.47 (n=5) |
-| gate-top1 | 72.26 ± 4.16 (n=2) | 63.16 ± 3.66 (n=5) |
+| gate-top1 | 71.81 ± 2.10 (n=3) | 63.30 ± 2.79 (n=6) |
 | gate-top8 | 75.56 ± 1.12 (n=5) | 64.39 ± 3.54 (n=5) |
-| gcn-operator | 61.84 ± 5.98 (n=4) | 48.04 ± 5.29 (n=5) |
+| gcn-operator | 62.75 ± 4.76 (n=5) | 48.04 ± 5.29 (n=5) |
 | layer-norm | 76.30 ± 1.16 (n=5) | 65.96 ± 1.19 (n=5) |
-| no-community-level | 75.05 ± 1.25 (n=5) | 63.51 ± 5.27 (n=3) |
+| no-community-level | 75.05 ± 1.25 (n=5) | 63.61 ± 2.77 (n=4) |
 | no-global-level | 76.18 ± 1.28 (n=6) | 65.90 ± 0.86 (n=5) |
-| no-residual | 77.20 ± 1.81 (n=4) | 64.67 ± 3.15 (n=3) |
-| node-level-only | 75.45 ± 1.79 (n=3) | 65.12 ± 2.14 (n=3) |
+| no-residual | 77.20 ± 1.81 (n=4) | 65.22 ± 2.40 (n=4) |
+| node-level-only | 76.00 ± 2.00 (n=4) | 64.93 ± 1.28 (n=4) |
 | node-level-only-gate-off | 74.31 ± 3.07 (n=5) | 58.13 ± 2.24 (n=5) |
 | one-head | 76.47 ± 2.15 (n=4) | 64.94 ± 1.08 (n=6) |
-| start-dp | 75.11 ± 6.34 (n=3) | 66.57 ± 14.77 (n=2) |
+| start-dp | 75.44 ± 3.49 (n=4) | 66.00 ± 3.79 (n=3) |
 | text-smoothed | 75.31 ± 3.34 (n=5) | 62.26 ± 4.12 (n=5) |
 | two-levels | 73.86 ± 1.01 (n=5) | 65.32 ± 1.35 (n=6) |
 
 **Paired comparison with full** -- test
 
-Row minus full, in points, over the seeds both completed: mean difference [95% t-interval], Cohen's d_z, seeds above / equal / below. Then the p-values: paired t-test, Holm-adjusted over the 30 comparisons of this table, and the raw two-sided Wilcoxon signed-rank test. With 4 pairs the smallest possible Wilcoxon p-value is 0.12.
+Row minus full, in points, over the seeds both completed: mean difference [95% t-interval], Cohen's d_z, seeds above / equal / below. Then the p-values: paired t-test, Holm-adjusted over the 33 comparisons of this table, and the raw two-sided Wilcoxon signed-rank test. With 5 pairs the smallest possible Wilcoxon p-value is 0.062.
 
 | tag | tag | tag+noise=0.4 |
 |---|---|---|
-| atoms-16 | -0.63, 0/0/1 ‡ | +3.53, 1/0/0 ‡ |
+| atoms-16 | -0.03 [-7.65, +7.60], d -0.03, 1/0/1 ‡ | +3.53, 1/0/0 ‡ |
 | atoms-128 | -0.86 [-2.93, +1.21], d -3.75, 0/0/2 ‡ | +0.06 [-6.45, +6.58], d +0.09, 1/0/1 ‡ |
-| depth-8 | no pairs | no pairs |
+| depth-8 | -0.55, 0/0/1 ‡ | +0.45, 1/0/0 ‡ |
 | depth-8-gate-off | +0.26 [-56.78, +57.31], d +0.04, 1/0/1 ‡ | -7.48, 0/0/1 ‡ |
 | gate-0.9 | +3.88 [-0.25, +8.01], d +8.43, 2/0/0 ‡ | +3.98 [-7.46, +15.41], d +3.12, 2/0/0 ‡ |
-| gate-louvain | -0.63, 0/0/1 ‡ | no pairs |
-| gate-off | -1.78 [-5.80, +2.24], d -0.70, 1/0/3 ‡ | -6.39 [-6.57, -6.20], d -84.35, 0/0/3 ‡ |
-| gate-random | -29.17 [-31.96, -26.38], d -25.97, 0/0/3 ‡ | -18.65 [-24.36, -12.94], d -8.11, 0/0/3 ‡ |
+| gate-louvain | -3.41 [-9.59, +2.78], d -1.37, 0/0/3 ‡ | -8.35, 0/0/1 ‡ |
+| gate-off | -2.23 [-5.22, +0.76], d -0.92, 1/0/4 ‡ | -6.39 [-6.57, -6.20], d -84.35, 0/0/3 ‡ |
+| gate-random | -27.96 [-32.07, -23.84], d -10.80, 0/0/4 ‡ | -18.65 [-24.36, -12.94], d -8.11, 0/0/3 ‡ |
 | gate-top1 | -4.75 [-7.27, -2.23], d -16.94, 0/0/2 ‡ | -1.24 [-11.25, +8.77], d -1.11, 0/0/2 ‡ |
-| gate-top8 | -1.34 [-4.03, +1.36], d -4.46, 0/0/2 ‡ | +0.93 [+0.61, +1.24], d +26.16, 2/0/0 ‡ |
-| gcn-operator | -18.65 [-37.13, -0.17], d -9.07, 0/0/2 ‡ | -18.93 [-49.37, +11.51], d -5.59, 0/0/2 ‡ |
+| gate-top8 | -0.44 [-4.33, +3.45], d -0.28, 1/0/2 ‡ | +0.93 [+0.61, +1.24], d +26.16, 2/0/0 ‡ |
+| gcn-operator | -15.49 [-29.58, -1.39], d -2.73, 0/0/3 ‡ | -18.93 [-49.37, +11.51], d -5.59, 0/0/2 ‡ |
 | layer-norm | -0.31 [-1.40, +0.79], d -0.70, 1/0/2 ‡ | +1.88 [-5.74, +9.49], d +2.21, 2/0/0 ‡ |
-| no-community-level | -2.06 [-5.40, +1.28], d -5.55, 0/0/2 ‡ | -0.51 [-6.71, +5.68], d -0.74, 0/0/2 ‡ |
-| no-global-level | -1.24 [-16.00, +13.53], d -0.75, 0/0/2 ‡ | +0.80 [-13.50, +15.10], d +0.50, 1/0/1 ‡ |
+| no-community-level | -1.83 [-3.04, -0.61], d -3.74, 0/0/3 ‡ | -0.51 [-6.71, +5.68], d -0.74, 0/0/2 ‡ |
+| no-global-level | -0.95 [-4.09, +2.19], d -0.75, 0/0/3 ‡ | +0.80 [-13.50, +15.10], d +0.50, 1/0/1 ‡ |
 | no-residual | +0.58 [-20.40, +21.55], d +0.25, 1/0/1 ‡ | +1.30, 1/0/0 ‡ |
-| node-level-only | -0.53 [-1.48, +0.43], d -4.96, 0/0/2 ‡ | -1.05, 0/0/1 ‡ |
+| node-level-only | -0.40 [-0.70, -0.10], d -2.14, 0/0/4 ‡ | -0.33 [-9.54, +8.89], d -0.32, 1/0/1 ‡ |
 | node-level-only-gate-off | -0.86 [-3.59, +1.87], d -0.78, 0/0/3 ‡ | -6.05 [-19.73, +7.63], d -3.97, 0/0/2 ‡ |
 | one-head | +0.56 [-0.23, +1.36], d +6.37, 2/0/0 ‡ | +0.60, 1/0/0 ‡ |
-| start-dp | no pairs | no pairs |
-| text-smoothed | +0.25 [-14.36, +14.87], d +0.15, 1/0/1 ‡ | -0.66 [-14.17, +12.84], d -0.44, 1/0/1 ‡ |
+| start-dp | +0.78, 1/0/0 ‡ | no pairs |
+| text-smoothed | -0.52 [-4.88, +3.85], d -0.29, 1/0/2 ‡ | -0.66 [-14.17, +12.84], d -0.44, 1/0/1 ‡ |
 | two-levels | -3.45 [-4.74, -2.16], d -24.08, 0/0/2 ‡ | +1.99 [-23.91, +27.88], d +0.69, 1/0/1 ‡ |
 
 | tag | tag | tag+noise=0.4 |
 |---|---|---|
-| atoms-16 | - / - ‡ | - / - ‡ |
+| atoms-16 | 1 / 1 ‡ | - / - ‡ |
 | atoms-128 | 1 / 0.5 ‡ | 1 / 1 ‡ |
-| depth-8 | no pairs | no pairs |
+| depth-8 | - / - ‡ | - / - ‡ |
 | depth-8-gate-off | 1 / 1 ‡ | - / - ‡ |
 | gate-0.9 | 1 / 0.5 ‡ | 1 / 0.5 ‡ |
-| gate-louvain | - / - ‡ | no pairs |
-| gate-off | 1 / 0.25 ‡ | 0.00141 / 0.25 ‡ |
-| gate-random | 0.0143 / 0.25 ‡ | 0.141 / 0.25 ‡ |
-| gate-top1 | 0.664 / 0.5 ‡ | 1 / 0.5 ‡ |
-| gate-top8 | 1 / 0.5 ‡ | 0.464 / 0.5 ‡ |
-| gcn-operator | 1 / 0.5 ‡ | 1 / 0.5 ‡ |
+| gate-louvain | 1 / 0.25 ‡ | - / - ‡ |
+| gate-off | 1 / 0.125 ‡ | 0.00155 / 0.25 ‡ |
+| gate-random | 0.00695 / 0.125 ‡ | 0.156 / 0.25 ‡ |
+| gate-top1 | 0.69 / 0.5 ‡ | 1 / 0.5 ‡ |
+| gate-top8 | 1 / 0.75 ‡ | 0.516 / 0.5 ‡ |
+| gcn-operator | 1 / 0.25 ‡ | 1 / 0.5 ‡ |
 | layer-norm | 1 / 0.5 ‡ | 1 / 0.5 ‡ |
-| no-community-level | 1 / 0.5 ‡ | 1 / 0.5 ‡ |
-| no-global-level | 1 / 0.5 ‡ | 1 / 1 ‡ |
+| no-community-level | 0.645 / 0.25 ‡ | 1 / 0.5 ‡ |
+| no-global-level | 1 / 0.25 ‡ | 1 / 1 ‡ |
 | no-residual | 1 / 1 ‡ | - / - ‡ |
-| node-level-only | 1 / 0.5 ‡ | - / - ‡ |
+| node-level-only | 0.645 / 0.125 ‡ | 1 / 1 ‡ |
 | node-level-only-gate-off | 1 / 0.25 ‡ | 1 / 0.5 ‡ |
 | one-head | 1 / 0.5 ‡ | - / - ‡ |
-| start-dp | no pairs | no pairs |
-| text-smoothed | 1 / 1 ‡ | 1 / 1 ‡ |
-| two-levels | 0.486 / 0.5 ‡ | 1 / 1 ‡ |
+| start-dp | - / - ‡ | no pairs |
+| text-smoothed | 1 / 0.75 ‡ | 1 / 1 ‡ |
+| two-levels | 0.542 / 0.5 ‡ | 1 / 1 ‡ |
 
 ‡ Seeds left out of the pair because one of the two runs failed or is missing. *Shift*: the mean over the paired seeds minus the mean over all completed seeds, for the row and for full; a large shift means the comparison rests on unrepresentative seeds.
 
 | group | row | column | pairs | seeds only the row has | seeds only the reference has | failed (row; reference) | shift of the row | shift of the reference |
 |---|---|---|---|---|---|---|---|---|
-| - | atoms-16 | tag | 1 | 4 | 4 | -; - | +0.70 | +1.12 |
+| - | atoms-16 | tag | 2 | 3 | 4 | -; - | -0.12 | -0.01 |
 | - | atoms-16 | tag+noise=0.4 | 1 | 4 | 3 | -; - | -0.70 | -2.09 |
-| - | atoms-128 | tag | 2 | 1 | 3 | -; - | +0.67 | +0.44 |
+| - | atoms-128 | tag | 2 | 2 | 4 | -; - | -0.08 | +0.73 |
 | - | atoms-128 | tag+noise=0.4 | 2 | 3 | 2 | -; - | +0.48 | +0.32 |
-| - | depth-8 | tag | 0 | 2 | 5 | -; - | +0.00 | +0.00 |
-| - | depth-8 | tag+noise=0.4 | 0 | 4 | 4 | -; - | +0.00 | +0.00 |
-| - | depth-8-gate-off | tag | 2 | 3 | 3 | -; - | +3.39 | -0.79 |
+| - | depth-8 | tag | 1 | 2 | 5 | -; - | -0.96 | +0.31 |
+| - | depth-8 | tag+noise=0.4 | 1 | 4 | 3 | -; - | -2.62 | -0.28 |
+| - | depth-8-gate-off | tag | 2 | 3 | 4 | -; - | +3.39 | -0.51 |
 | - | depth-8-gate-off | tag+noise=0.4 | 1 | 3 | 3 | -; - | +3.43 | -0.28 |
-| - | gate-0.9 | tag | 2 | 3 | 3 | -; - | +1.64 | +0.57 |
-| - | gate-0.9 | tag+noise=0.4 | 2 | 2 | 2 | -; - | +0.23 | -1.18 |
-| - | gate-louvain | tag | 1 | 3 | 4 | -; - | +2.95 | -1.61 |
-| - | gate-louvain | tag+noise=0.4 | 0 | 2 | 4 | -; - | +0.00 | +0.00 |
-| - | gate-off | tag | 4 | 1 | 1 | -; - | +0.76 | -0.18 |
+| - | gate-0.9 | tag | 2 | 3 | 4 | -; - | +1.64 | +0.86 |
+| - | gate-0.9 | tag+noise=0.4 | 2 | 3 | 2 | -; - | +0.32 | -1.18 |
+| - | gate-louvain | tag | 3 | 2 | 3 | -; - | +0.68 | -0.90 |
+| - | gate-louvain | tag+noise=0.4 | 1 | 2 | 3 | -; - | +1.55 | +2.73 |
+| - | gate-off | tag | 5 | 0 | 1 | -; - | +0.00 | -0.20 |
 | - | gate-off | tag+noise=0.4 | 3 | 2 | 1 | -; - | -0.55 | +0.12 |
-| - | gate-random | tag | 3 | 3 | 2 | -; - | -0.54 | +0.30 |
+| - | gate-random | tag | 4 | 2 | 2 | -; - | +0.17 | +0.08 |
 | - | gate-random | tag+noise=0.4 | 3 | 2 | 1 | -; - | -0.72 | +0.12 |
-| - | gate-top1 | tag | 2 | 0 | 3 | -; - | +0.00 | -0.11 |
-| - | gate-top1 | tag+noise=0.4 | 2 | 3 | 2 | -; - | +1.14 | +1.22 |
-| - | gate-top8 | tag | 2 | 3 | 3 | -; - | +0.11 | -0.11 |
+| - | gate-top1 | tag | 2 | 1 | 4 | -; - | +0.45 | +0.18 |
+| - | gate-top1 | tag+noise=0.4 | 2 | 4 | 2 | -; - | +0.99 | +1.22 |
+| - | gate-top8 | tag | 3 | 2 | 3 | -; - | +0.47 | -0.36 |
 | - | gate-top8 | tag+noise=0.4 | 2 | 3 | 2 | -; - | +2.07 | +1.22 |
-| - | gcn-operator | tag | 2 | 2 | 3 | -; - | -3.14 | +0.23 |
+| - | gcn-operator | tag | 3 | 2 | 3 | -; - | -1.49 | -0.09 |
 | - | gcn-operator | tag+noise=0.4 | 2 | 3 | 2 | -; - | -1.48 | +1.18 |
-| - | layer-norm | tag | 3 | 2 | 2 | -; - | +0.22 | -0.29 |
+| - | layer-norm | tag | 3 | 2 | 3 | -; - | +0.22 | -0.01 |
 | - | layer-norm | tag+noise=0.4 | 2 | 3 | 2 | -; - | -0.10 | -0.32 |
-| - | no-community-level | tag | 2 | 3 | 3 | -; - | +0.91 | +0.91 |
-| - | no-community-level | tag+noise=0.4 | 2 | 1 | 2 | -; - | -0.94 | -1.22 |
-| - | no-global-level | tag | 2 | 4 | 3 | -; - | -0.06 | +0.23 |
+| - | no-community-level | tag | 3 | 2 | 3 | -; - | +0.27 | +0.32 |
+| - | no-community-level | tag+noise=0.4 | 2 | 2 | 2 | -; - | -1.04 | -1.22 |
+| - | no-global-level | tag | 3 | 3 | 3 | -; - | -0.43 | -0.13 |
 | - | no-global-level | tag+noise=0.4 | 2 | 3 | 2 | -; - | +0.40 | +1.18 |
-| - | no-residual | tag | 2 | 2 | 3 | -; - | -0.29 | -0.79 |
-| - | no-residual | tag+noise=0.4 | 1 | 2 | 3 | -; - | +0.66 | -0.28 |
-| - | node-level-only | tag | 2 | 1 | 3 | -; - | +0.22 | -0.92 |
-| - | node-level-only | tag+noise=0.4 | 1 | 2 | 3 | -; - | +0.87 | +2.73 |
-| - | node-level-only-gate-off | tag | 3 | 2 | 2 | -; - | +1.57 | -0.38 |
+| - | no-residual | tag | 2 | 2 | 4 | -; - | -0.29 | -0.51 |
+| - | no-residual | tag+noise=0.4 | 1 | 3 | 3 | -; - | +0.11 | -0.28 |
+| - | node-level-only | tag | 4 | 0 | 2 | -; - | +0.00 | -0.43 |
+| - | node-level-only | tag+noise=0.4 | 2 | 2 | 2 | -; - | +0.24 | +1.18 |
+| - | node-level-only-gate-off | tag | 3 | 2 | 3 | -; - | +1.57 | -0.09 |
 | - | node-level-only-gate-off | tag+noise=0.4 | 2 | 3 | 2 | -; - | +1.31 | +1.18 |
-| - | one-head | tag | 2 | 2 | 3 | -; - | +0.76 | -0.45 |
+| - | one-head | tag | 2 | 2 | 4 | -; - | +0.76 | -0.17 |
 | - | one-head | tag+noise=0.4 | 1 | 5 | 3 | -; - | -0.39 | -0.36 |
-| - | start-dp | tag | 0 | 3 | 5 | -; - | +0.00 | +0.00 |
-| - | start-dp | tag+noise=0.4 | 0 | 2 | 4 | -; - | +0.00 | +0.00 |
-| - | text-smoothed | tag | 2 | 3 | 3 | -; - | +2.50 | +0.44 |
+| - | start-dp | tag | 1 | 3 | 5 | -; - | +0.73 | -1.43 |
+| - | start-dp | tag+noise=0.4 | 0 | 3 | 4 | -; - | +0.00 | +0.00 |
+| - | text-smoothed | tag | 3 | 2 | 3 | -; - | +1.02 | +0.01 |
 | - | text-smoothed | tag+noise=0.4 | 2 | 3 | 2 | -; - | +1.71 | +0.32 |
-| - | two-levels | tag | 2 | 3 | 3 | -; - | +0.25 | +0.44 |
+| - | two-levels | tag | 2 | 3 | 4 | -; - | +0.25 | +0.73 |
 | - | two-levels | tag+noise=0.4 | 2 | 4 | 2 | -; - | +1.30 | +0.32 |
 
 ## test_macro_f1 (macro-F1 in %)
@@ -141,25 +141,25 @@ Row minus full, in points, over the seeds both completed: mean difference [95% t
 | tag | tag | tag+noise=0.4 |
 |---|---|---|
 | atoms-16 | 75.81 ± 1.20 (n=5) | 65.20 ± 1.64 (n=5) |
-| atoms-128 | 75.53 ± 4.75 (n=3) | 62.66 ± 2.05 (n=5) |
-| depth-8 | 76.89 ± 19.14 (n=2) | 66.29 ± 3.12 (n=4) |
+| atoms-128 | 76.00 ± 2.89 (n=4) | 62.66 ± 2.05 (n=5) |
+| depth-8 | 76.50 ± 4.10 (n=3) | 65.81 ± 2.49 (n=5) |
 | depth-8-gate-off | 72.18 ± 6.09 (n=5) | 51.39 ± 8.42 (n=4) |
-| full | 76.24 ± 1.56 (n=5) | 63.32 ± 3.67 (n=4) |
-| gate-0.9 | 79.02 ± 3.18 (n=5) | 65.33 ± 1.22 (n=4) |
-| gate-louvain | 70.42 ± 4.24 (n=4) | 55.36 ± 21.55 (n=2) |
+| full | 75.96 ± 1.38 (n=6) | 63.32 ± 3.67 (n=4) |
+| gate-0.9 | 79.02 ± 3.18 (n=5) | 65.45 ± 0.90 (n=5) |
+| gate-louvain | 70.60 ± 2.91 (n=5) | 56.07 ± 5.21 (n=3) |
 | gate-off | 74.02 ± 4.66 (n=5) | 57.08 ± 3.05 (n=5) |
 | gate-random | 47.92 ± 1.17 (n=6) | 45.42 ± 2.25 (n=5) |
-| gate-top1 | 71.58 ± 5.17 (n=2) | 62.26 ± 3.48 (n=5) |
+| gate-top1 | 70.94 ± 2.92 (n=3) | 62.41 ± 2.66 (n=6) |
 | gate-top8 | 74.68 ± 1.47 (n=5) | 63.46 ± 3.76 (n=5) |
-| gcn-operator | 62.19 ± 6.61 (n=4) | 47.53 ± 3.81 (n=5) |
+| gcn-operator | 63.05 ± 5.06 (n=5) | 47.53 ± 3.81 (n=5) |
 | layer-norm | 74.91 ± 0.99 (n=5) | 64.61 ± 1.02 (n=5) |
-| no-community-level | 73.88 ± 1.20 (n=5) | 62.10 ± 5.76 (n=3) |
+| no-community-level | 73.88 ± 1.20 (n=5) | 62.09 ± 3.01 (n=4) |
 | no-global-level | 75.00 ± 0.87 (n=6) | 64.64 ± 1.13 (n=5) |
-| no-residual | 76.48 ± 1.19 (n=4) | 63.99 ± 3.11 (n=3) |
-| node-level-only | 74.98 ± 2.44 (n=3) | 63.97 ± 2.21 (n=3) |
+| no-residual | 76.48 ± 1.19 (n=4) | 64.30 ± 1.90 (n=4) |
+| node-level-only | 75.28 ± 1.59 (n=4) | 63.93 ± 1.17 (n=4) |
 | node-level-only-gate-off | 73.49 ± 3.07 (n=5) | 56.97 ± 2.07 (n=5) |
 | one-head | 75.56 ± 1.52 (n=4) | 63.66 ± 1.08 (n=6) |
-| start-dp | 73.70 ± 7.20 (n=3) | 65.72 ± 8.45 (n=2) |
+| start-dp | 74.16 ± 4.03 (n=4) | 64.93 ± 3.78 (n=3) |
 | text-smoothed | 74.39 ± 3.76 (n=5) | 61.05 ± 4.63 (n=5) |
 | two-levels | 72.89 ± 1.26 (n=5) | 64.43 ± 1.34 (n=6) |
 
@@ -170,25 +170,25 @@ Row minus full, in points, over the seeds both completed: mean difference [95% t
 | tag | tag | tag+noise=0.4 |
 |---|---|---|
 | atoms-16 | 0.86 ± 0.01 (n=5) | 0.81 ± 0.01 (n=5) |
-| atoms-128 | 0.84 ± 0.02 (n=3) | 0.75 ± 0.01 (n=5) |
-| depth-8 | 0.83 ± 0.12 (n=2) | 0.77 ± 0.02 (n=4) |
+| atoms-128 | 0.84 ± 0.01 (n=4) | 0.75 ± 0.01 (n=5) |
+| depth-8 | 0.84 ± 0.04 (n=3) | 0.77 ± 0.01 (n=5) |
 | depth-8-gate-off | 0.84 ± 0.02 (n=5) | 0.77 ± 0.01 (n=4) |
-| full | 0.86 ± 0.00 (n=5) | 0.77 ± 0.02 (n=4) |
-| gate-0.9 | 0.84 ± 0.02 (n=5) | 0.76 ± 0.01 (n=4) |
-| gate-louvain | 0.59 ± 0.01 (n=4) | 0.66 ± 0.02 (n=2) |
+| full | 0.85 ± 0.01 (n=6) | 0.77 ± 0.02 (n=4) |
+| gate-0.9 | 0.84 ± 0.02 (n=5) | 0.76 ± 0.01 (n=5) |
+| gate-louvain | 0.59 ± 0.01 (n=5) | 0.67 ± 0.01 (n=3) |
 | gate-off | 0.85 ± 0.01 (n=5) | 0.77 ± 0.02 (n=5) |
 | gate-random | 0.50 ± 0.00 (n=6) | 0.50 ± 0.00 (n=5) |
-| gate-top1 | 0.70 ± 0.12 (n=2) | 0.66 ± 0.01 (n=5) |
+| gate-top1 | 0.70 ± 0.02 (n=3) | 0.66 ± 0.01 (n=6) |
 | gate-top8 | 0.84 ± 0.02 (n=5) | 0.77 ± 0.01 (n=5) |
-| gcn-operator | 0.85 ± 0.02 (n=4) | 0.77 ± 0.01 (n=5) |
+| gcn-operator | 0.85 ± 0.01 (n=5) | 0.77 ± 0.01 (n=5) |
 | layer-norm | 0.85 ± 0.01 (n=5) | 0.77 ± 0.01 (n=5) |
-| no-community-level | 0.85 ± 0.01 (n=5) | 0.76 ± 0.03 (n=3) |
+| no-community-level | 0.85 ± 0.01 (n=5) | 0.77 ± 0.01 (n=4) |
 | no-global-level | 0.85 ± 0.01 (n=6) | 0.77 ± 0.01 (n=5) |
-| no-residual | 0.85 ± 0.01 (n=4) | 0.76 ± 0.02 (n=3) |
-| node-level-only | 0.85 ± 0.02 (n=3) | 0.77 ± 0.03 (n=3) |
+| no-residual | 0.85 ± 0.01 (n=4) | 0.77 ± 0.02 (n=4) |
+| node-level-only | 0.85 ± 0.01 (n=4) | 0.77 ± 0.02 (n=4) |
 | node-level-only-gate-off | 0.85 ± 0.01 (n=5) | 0.77 ± 0.01 (n=5) |
 | one-head | 0.85 ± 0.02 (n=4) | 0.77 ± 0.01 (n=6) |
-| start-dp | 0.84 ± 0.05 (n=3) | 0.79 ± 0.05 (n=2) |
+| start-dp | 0.84 ± 0.03 (n=4) | 0.79 ± 0.01 (n=3) |
 | text-smoothed | 0.76 ± 0.01 (n=5) | 0.76 ± 0.02 (n=5) |
 | two-levels | 0.84 ± 0.01 (n=5) | 0.78 ± 0.00 (n=6) |
 
@@ -198,7 +198,6 @@ Not attempted, or stopped by the job's deadline.
 
 | key | dataset | model | tag | depth | seed |
 |---|---|---|---|---|---|
-| 6712810f1e76 | tag | nhdp | gate-louvain | 2 | 0 |
 | 91331d19f4f8 | tag | nhdp | gate-0.9 | 2 | 0 |
 | 0ab9f9abe388 | tag | nhdp | start-dp | 2 | 0 |
 | bc4952610258 | tag | nhdp | atoms-16 | 2 | 0 |
@@ -214,7 +213,6 @@ Not attempted, or stopped by the job's deadline.
 | a787812dc49d | tag | nhdp | gate-random | 2 | 1 |
 | 186c22afb630 | tag | nhdp | gate-top1 | 2 | 1 |
 | 2cbf889e7f85 | tag | nhdp | gate-top8 | 2 | 1 |
-| 13750f2293db | tag | nhdp | start-dp | 2 | 1 |
 | 87391ccd6880 | tag | nhdp | no-community-level | 2 | 1 |
 | 58f41fb00971 | tag | nhdp | node-level-only | 2 | 1 |
 | d15be5dc4cc2 | tag | nhdp | node-level-only-gate-off | 2 | 1 |
@@ -230,7 +228,6 @@ Not attempted, or stopped by the job's deadline.
 | ecb5d9ab159f | tag | nhdp | atoms-16 | 2 | 2 |
 | d0ffab1bdf2f | tag | nhdp | atoms-128 | 2 | 2 |
 | be2ecc30dda8 | tag | nhdp | text-smoothed | 2 | 2 |
-| f094257966bf | tag | nhdp | node-level-only | 2 | 2 |
 | 0566e2c01285 | tag | nhdp | no-residual | 2 | 2 |
 | 95b294c3403f | tag | nhdp | depth-8 | 8 | 2 |
 | 6afe21fc5034 | tag | nhdp | depth-8-gate-off | 8 | 2 |
@@ -246,7 +243,6 @@ Not attempted, or stopped by the job's deadline.
 | 82d8891ae4d6 | tag | nhdp | node-level-only-gate-off | 2 | 3 |
 | 29b9386e2f6c | tag | nhdp | gcn-operator | 2 | 3 |
 | a67922d97d7d | tag | nhdp | one-head | 2 | 3 |
-| 519962e25863 | tag | nhdp | depth-8 | 8 | 3 |
 | 91328f346e19 | tag | nhdp | gate-louvain | 2 | 4 |
 | 7711764adb24 | tag | nhdp | gate-top1 | 2 | 4 |
 | 6948fec8986e | tag | nhdp | gate-top8 | 2 | 4 |
@@ -262,7 +258,6 @@ Not attempted, or stopped by the job's deadline.
 | 404282efb7ba | tag | nhdp | depth-8-gate-off | 8 | 4 |
 | 5062b4772e8e | tag | nhdp | full | 2 | 5 |
 | 524e559db89f | tag | nhdp | gate-off | 2 | 5 |
-| 15e94ef09bfc | tag | nhdp | gate-top1 | 2 | 5 |
 | 33adb030660a | tag | nhdp | start-dp | 2 | 5 |
 | 328268a0af32 | tag | nhdp | atoms-128 | 2 | 5 |
 | 489b9ef2de49 | tag | nhdp | text-smoothed | 2 | 5 |
@@ -278,7 +273,6 @@ Not attempted, or stopped by the job's deadline.
 | 93ad6c4bc124 | tag | nhdp | gate-top8 | 2 | 6 |
 | 82f9776ae4e4 | tag | nhdp | gate-0.9 | 2 | 6 |
 | 8e57cdb45f28 | tag | nhdp | two-levels | 2 | 6 |
-| 2c89de408f62 | tag | nhdp | atoms-128 | 2 | 6 |
 | b99b297cc686 | tag | nhdp | node-level-only | 2 | 6 |
 | efb793ba45b9 | tag | nhdp | gcn-operator | 2 | 6 |
 | 5f0b1a2ad0bb | tag | nhdp | one-head | 2 | 6 |
@@ -294,7 +288,6 @@ Not attempted, or stopped by the job's deadline.
 | ee6138a1e14a | tag | nhdp | text-smoothed | 2 | 7 |
 | b85aaffb8f0b | tag | nhdp | no-community-level | 2 | 7 |
 | 67ad7288d91a | tag | nhdp | no-global-level | 2 | 7 |
-| 8df3f2e689a4 | tag | nhdp | gcn-operator | 2 | 7 |
 | 9d1459cb162d | tag | nhdp | depth-8 | 8 | 7 |
 | 14c1bd2f1cb1 | tag | nhdp | full | 2 | 8 |
 | f54a43a9bbde | tag | nhdp | gate-off | 2 | 8 |
@@ -310,7 +303,6 @@ Not attempted, or stopped by the job's deadline.
 | 0876c9d74d36 | tag | nhdp | one-head | 2 | 8 |
 | 6e1de61c3748 | tag | nhdp | no-residual | 2 | 8 |
 | 1bb6d00a620e | tag | nhdp | layer-norm | 2 | 8 |
-| b8faf01f8784 | tag | nhdp | full | 2 | 9 |
 | 211e6de6046d | tag | nhdp | gate-top1 | 2 | 9 |
 | ea3e4b77ad3c | tag | nhdp | gate-0.9 | 2 | 9 |
 | 9c77dc1b285b | tag | nhdp | two-levels | 2 | 9 |
@@ -326,7 +318,6 @@ Not attempted, or stopped by the job's deadline.
 | 68417ee2116b | tag+noise=0.4 | nhdp | gate-off | 2 | 0 |
 | d8c6184e4ff6 | tag+noise=0.4 | nhdp | gate-louvain | 2 | 0 |
 | 9012134b4b21 | tag+noise=0.4 | nhdp | gate-random | 2 | 0 |
-| 40406cb4c3ec | tag+noise=0.4 | nhdp | gate-0.9 | 2 | 0 |
 | 7731e1294669 | tag+noise=0.4 | nhdp | atoms-128 | 2 | 0 |
 | c8a63c6d3585 | tag+noise=0.4 | nhdp | no-community-level | 2 | 0 |
 | 16b20b5410fd | tag+noise=0.4 | nhdp | no-global-level | 2 | 0 |
@@ -342,7 +333,6 @@ Not attempted, or stopped by the job's deadline.
 | 9ed0f2d81bc0 | tag+noise=0.4 | nhdp | two-levels | 2 | 1 |
 | 62a47ff12f82 | tag+noise=0.4 | nhdp | start-dp | 2 | 1 |
 | 081206e637d7 | tag+noise=0.4 | nhdp | atoms-16 | 2 | 1 |
-| 4ade01bd3470 | tag+noise=0.4 | nhdp | no-community-level | 2 | 1 |
 | 16d8b2d0cf49 | tag+noise=0.4 | nhdp | gcn-operator | 2 | 1 |
 | 47b966f7b6db | tag+noise=0.4 | nhdp | no-residual | 2 | 1 |
 | 39b646cf38e3 | tag+noise=0.4 | nhdp | layer-norm | 2 | 1 |
@@ -358,7 +348,6 @@ Not attempted, or stopped by the job's deadline.
 | 53883fe482df | tag+noise=0.4 | nhdp | no-global-level | 2 | 2 |
 | 685ec2ea7b2f | tag+noise=0.4 | nhdp | node-level-only | 2 | 2 |
 | 37359a958aa1 | tag+noise=0.4 | nhdp | node-level-only-gate-off | 2 | 2 |
-| c79aee667e5f | tag+noise=0.4 | nhdp | no-residual | 2 | 2 |
 | 9432bf1d465c | tag+noise=0.4 | nhdp | full | 2 | 3 |
 | 3009f5506261 | tag+noise=0.4 | nhdp | gate-louvain | 2 | 3 |
 | 4d665eb09f50 | tag+noise=0.4 | nhdp | gate-random | 2 | 3 |
@@ -374,7 +363,6 @@ Not attempted, or stopped by the job's deadline.
 | 0af118e0b5ae | tag+noise=0.4 | nhdp | layer-norm | 2 | 3 |
 | 462c9a658e19 | tag+noise=0.4 | nhdp | depth-8 | 8 | 3 |
 | 5cbf6dfbf28c | tag+noise=0.4 | nhdp | depth-8-gate-off | 8 | 3 |
-| 5b2a9ebdcdd4 | tag+noise=0.4 | nhdp | gate-louvain | 2 | 4 |
 | 8708e6a95f05 | tag+noise=0.4 | nhdp | gate-0.9 | 2 | 4 |
 | 2ff948e742e8 | tag+noise=0.4 | nhdp | start-dp | 2 | 4 |
 | 949be68cd028 | tag+noise=0.4 | nhdp | atoms-16 | 2 | 4 |
@@ -390,7 +378,6 @@ Not attempted, or stopped by the job's deadline.
 | 80d71f3b0566 | tag+noise=0.4 | nhdp | gate-random | 2 | 5 |
 | fb8a09f2d64c | tag+noise=0.4 | nhdp | gate-top1 | 2 | 5 |
 | f5871378c4b0 | tag+noise=0.4 | nhdp | gate-top8 | 2 | 5 |
-| 8695bbf3b311 | tag+noise=0.4 | nhdp | start-dp | 2 | 5 |
 | 34510f1b23ed | tag+noise=0.4 | nhdp | no-community-level | 2 | 5 |
 | e73399fdc30a | tag+noise=0.4 | nhdp | node-level-only | 2 | 5 |
 | 7f6df9061951 | tag+noise=0.4 | nhdp | node-level-only-gate-off | 2 | 5 |
@@ -406,7 +393,6 @@ Not attempted, or stopped by the job's deadline.
 | b8a664b09777 | tag+noise=0.4 | nhdp | atoms-16 | 2 | 6 |
 | 28900e9b2400 | tag+noise=0.4 | nhdp | atoms-128 | 2 | 6 |
 | 5e17083777f5 | tag+noise=0.4 | nhdp | text-smoothed | 2 | 6 |
-| d08d31a1d1c8 | tag+noise=0.4 | nhdp | node-level-only | 2 | 6 |
 | c884c5cc7e71 | tag+noise=0.4 | nhdp | no-residual | 2 | 6 |
 | c5e4d26e9fc4 | tag+noise=0.4 | nhdp | depth-8 | 8 | 6 |
 | 31586c509534 | tag+noise=0.4 | nhdp | depth-8-gate-off | 8 | 6 |
@@ -422,7 +408,6 @@ Not attempted, or stopped by the job's deadline.
 | 80965d538eed | tag+noise=0.4 | nhdp | node-level-only-gate-off | 2 | 7 |
 | e082eae54cef | tag+noise=0.4 | nhdp | gcn-operator | 2 | 7 |
 | 7cbad811ae0b | tag+noise=0.4 | nhdp | one-head | 2 | 7 |
-| 71cc71734f89 | tag+noise=0.4 | nhdp | depth-8 | 8 | 7 |
 | 84df6149fb7d | tag+noise=0.4 | nhdp | gate-louvain | 2 | 8 |
 | 8b9a4c6aa451 | tag+noise=0.4 | nhdp | gate-top1 | 2 | 8 |
 | 9bae90a0bcf1 | tag+noise=0.4 | nhdp | gate-top8 | 2 | 8 |
@@ -438,7 +423,6 @@ Not attempted, or stopped by the job's deadline.
 | 5ea7f873a1c0 | tag+noise=0.4 | nhdp | depth-8-gate-off | 8 | 8 |
 | ff1d7fac39cf | tag+noise=0.4 | nhdp | full | 2 | 9 |
 | 078c7520d1f0 | tag+noise=0.4 | nhdp | gate-off | 2 | 9 |
-| f6c61f09c11d | tag+noise=0.4 | nhdp | gate-top1 | 2 | 9 |
 | bc6ea4b6c3fb | tag+noise=0.4 | nhdp | start-dp | 2 | 9 |
 | 38fd87f14ffe | tag+noise=0.4 | nhdp | atoms-128 | 2 | 9 |
 | 9b73bdfd7b48 | tag+noise=0.4 | nhdp | text-smoothed | 2 | 9 |
