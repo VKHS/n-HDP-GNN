@@ -459,8 +459,8 @@ The 14 desktops talk through one Gigabit Ethernet switch. [docs/NETWORK.md](docs
 a system: what a training step puts on the wire, what the wire adds to every message, what the collectives cost, and
 what the network allows the testbed. Its numbers are of three kinds, and each says which: **counted** from the code
 and the partitions, **emulated** on a copy of the star built on one machine (`scripts/emulate_star.py`: 14 network
-namespaces with the addresses of the plan, on 1 Gbit/s links with Ethernet's framing overhead, one bridge as the
-switch), and **projected** with the latency-bandwidth model. None was measured on the desktops; steps 02-05 of
+namespaces with the addresses of the plan, on 1 Gbit/s links with Ethernet's framing overhead, and one with a bridge as
+the switch), and **projected** with the latency-bandwidth model. None was measured on the desktops; steps 02-05 of
 `scripts/cluster_campaign.sh` measure them there.
 
 ![Bytes per training step between every pair of 14 ranks under three ways of splitting, the busiest port per step on every graph, and the share of the other ranks each rank exchanges halo rows with](docs/images/net_traffic.png)

@@ -135,12 +135,13 @@ def main(argv=None) -> None:
     import torch.distributed as dist
 
     from .netcounters import busy_share, counter_group, cpu_times, delta, interface_for, snapshot
+    from .netmodel import WireLedger
     from .utils import code_version
 
     dist.init_process_group("gloo", timeout=timedelta(minutes=a.timeout_min))
     rank, world = dist.get_rank(), dist.get_world_size()
     torch.set_num_threads(1)
-    iface = interface_for()
+    iface, ledger = interface_for(), WireLedger(rank, world)
     sizes = a.sizes or default_sizes(a.max_bytes)
 
     def max_over_ranks(x: np.ndarray) -> np.ndarray:
@@ -176,6 +177,19 @@ def main(argv=None) -> None:
             return pp, n
         raise ValueError(op)
 
+    def count(op: str, n: int) -> None:
+        """One call of ``op``, entered in the ledger: the bytes this rank must put on the wire for it."""
+        if op == "barrier":
+            ledger.barrier()
+        elif op == "all_to_all":
+            ledger.all_to_all(n)
+        elif op == "all_reduce":
+            ledger.allreduce(4 * max(1, n // 4), 4)
+        elif op == "broadcast":
+            ledger.broadcast(4 * max(1, n // 4))
+        elif rank < 2:                          # pingpong: one message each way between ranks 0 and 1
+            ledger.exchange([4 * max(1, n // 4)], 1)
+
     def timed(fn, k: int) -> np.ndarray:
         out = np.zeros(k)
         for i in range(k):
@@ -203,16 +217,20 @@ def main(argv=None) -> None:
             row = {"bytes": nb, "iters": iters, **summarize(samples)}
             # counters around back-to-back calls
             dist.barrier()
+            ledger.reset()
             c0, cpu0 = snapshot(iface), cpu_times()
             for _ in range(a.counter_calls):
                 fn()
+                count(op, nb)
             dist.barrier()             # a call can return before its bytes have left: wait until every rank has all
+            ledger.barrier()
             c1, cpu1 = snapshot(iface), cpu_times()
             d = delta(c0, c1)
             per = {k: v / a.counter_calls for k, v in d.items() if isinstance(v, (int, float)) and k != "seconds"}
             gathered = [None] * world
             dist.all_gather_object(gathered, {"per_call": per, "seconds": d["seconds"] / a.counter_calls,
-                                              "group": counter_group(), "cpu_busy": busy_share(cpu0, cpu1)})
+                                              "group": counter_group(), "cpu_busy": busy_share(cpu0, cpu1),
+                                              "window": ledger.window(d)})
             if rank == 0:
                 row["wire"] = {
                     "calls": a.counter_calls,
@@ -223,6 +241,8 @@ def main(argv=None) -> None:
                                         ) * a.counter_calls,
                     "timeouts": sum((g["per_call"].get("tcp_timeouts") or 0) for g in gathered) * a.counter_calls,
                     "seconds_per_call_rank0": gathered[0]["seconds"],
+                    # the whole window, per rank: what its calls must write to TCP and what was written and sent
+                    "window": [g["window"] for g in gathered],
                 }
                 row["cpu_busy"] = gathered[0]["cpu_busy"]
                 if op == "all_reduce" and world > 1:

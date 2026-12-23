@@ -32,18 +32,31 @@ bytes each rank sends for it per step; the peak resident memory of every rank; a
 per rank, what its network interface and TCP stack counted during training (evaluations
 included): bytes and packets sent and received, segments retransmitted, retransmission
 timeouts (``systems.wire``, ``nhdp_gnn.netcounters``; ranks that share a machine share
-its counters, which ``ranks_per_counter_group`` tells).
+its counters, which ``ranks_per_counter_group`` tells).  Next to them ``expected`` holds
+what the code itself handed to gloo in the same window, to the byte: the data of every
+message this rank sent and gloo's message headers (``netmodel.WireLedger``); stages A
+and B, up to the end of the n-HDP inference, have a window of their own
+(``stages_per_rank``).  ``parameters`` holds the SHA-256 of the selected model's
+parameters and whether every rank holds the same.
+
+A collective that waits longer than ``--net_timeout_min`` minutes stops its rank with an
+error; without it PyTorch's default applies, 30 minutes.  A rank that dies is noticed at
+once, because its connections close; a cable that is pulled closes nothing and is noticed
+only by this limit.
 The Louvain auxiliary loss is disabled here because community ids are local to
 each part.
 """
 from __future__ import annotations
 
 import copy
+import hashlib
 import os
 import socket
 import sys
 import time
 from dataclasses import asdict, replace
+from datetime import timedelta
+from functools import partial
 from pathlib import Path
 
 import numpy as np
@@ -56,6 +69,7 @@ from .data import load_dataset
 from .halo import HALO_MODELS, attach_halo, build_halo_batch
 from .losses import supervised_loss
 from .netcounters import counter_group, delta, interface_for, snapshot
+from .netmodel import WireLedger
 from .pipeline import build_batches, compute_partition, run_stages
 from .splits import split_for
 from .train import build_model, class_weights, has_batchnorm, part_statistics, score
@@ -63,8 +77,8 @@ from .utils import code_version, environment, peak_rss_mb, save_json, set_seed
 
 
 class CommStats:
-    def __init__(self):
-        self.bytes, self.seconds, self.calls = 0, 0.0, 0
+    def __init__(self, ledger: WireLedger | None = None):
+        self.bytes, self.seconds, self.calls, self.ledger = 0, 0.0, 0, ledger
 
     def reset(self):
         self.bytes, self.seconds, self.calls = 0, 0.0, 0
@@ -76,6 +90,8 @@ def timed_allreduce_hook(state: CommStats, bucket):
     buf = bucket.buffer()
     state.bytes += buf.numel() * buf.element_size()
     state.calls += 1
+    if state.ledger is not None:
+        state.ledger.allreduce(buf.numel() * buf.element_size(), buf.element_size())
     fut = dist.all_reduce(buf.div_(dist.get_world_size()), async_op=True).get_future()
 
     def done(f):
@@ -85,22 +101,61 @@ def timed_allreduce_hook(state: CommStats, bucket):
     return fut.then(done)
 
 
-def np_allreduce(d: dict) -> dict:
+def np_allreduce(d: dict, ledger: WireLedger | None = None) -> dict:
     out = {}
     for k, v in d.items():
         t = torch.as_tensor(np.asarray(v, dtype=np.float64))
         dist.all_reduce(t)
+        if ledger is not None:
+            ledger.allreduce(t.numel() * t.element_size(), t.element_size())
         out[k] = t.numpy()
     return out
 
 
-def _sum(x: float) -> float:
+def _sum(x: float, ledger: WireLedger | None = None) -> float:
     t = torch.tensor([float(x)], dtype=torch.float64)
     dist.all_reduce(t)
+    if ledger is not None:
+        ledger.allreduce(t.numel() * t.element_size(), t.element_size())
     return float(t.item())
 
 
-def _global_score(model, batch, y_full: np.ndarray, mask_full: np.ndarray, multilabel: bool) -> float:
+class WireWindow:
+    """A stretch of a run between two barriers: what this rank's interface and TCP stack counted in it, and, under
+    ``window``, what the rank's own calls must send next to what it wrote into its TCP connections
+    (``WireLedger.window``). At each barrier every rank has everything that was sent before it, so no byte of the
+    stretch is counted outside it."""
+
+    def __init__(self, iface: str | None, ledger: WireLedger):
+        self.iface, self.ledger = iface, ledger
+        dist.barrier()
+        ledger.reset()
+        self.start = snapshot(iface)
+
+    def close(self) -> dict:
+        dist.barrier()
+        self.ledger.barrier()
+        used = delta(self.start, snapshot(self.iface))
+        return {**{k: v for k, v in used.items() if not k.startswith("own_")}, "window": self.ledger.window(used)}
+
+
+def parameters_digest(model) -> str:
+    """SHA-256 of the names and bytes of the parameters: equal exactly when two models hold the same values."""
+    h = hashlib.sha256()
+    for name, p in sorted(model.named_parameters()):
+        h.update(name.encode())
+        h.update(p.detach().cpu().contiguous().numpy().tobytes())
+    return h.hexdigest()
+
+
+def time_limit(cfg: RunConfig) -> dict:
+    """The ``timeout`` argument of a process group. It has to be given to every group: one made without it gets
+    PyTorch's default, not the limit of the group that exists already."""
+    return {"timeout": timedelta(minutes=cfg.net_timeout_min)} if cfg.net_timeout_min > 0 else {}
+
+
+def _global_score(model, batch, y_full: np.ndarray, mask_full: np.ndarray, multilabel: bool,
+                  ledger: WireLedger | None = None) -> float:
     model.eval()
     with torch.no_grad(), part_statistics(model, dist.get_world_size() > 1 and batch.num_nodes > 1):
         logits, _, _ = model(batch)
@@ -109,9 +164,11 @@ def _global_score(model, batch, y_full: np.ndarray, mask_full: np.ndarray, multi
     if not multilabel:
         pred = logits.argmax(1).numpy()
         m = mask_full[ids]
-        correct = _sum(float((pred[m] == y_full[ids][m]).sum()))
-        total = _sum(float(m.sum()))
+        correct = _sum(float((pred[m] == y_full[ids][m]).sum()), ledger)
+        total = _sum(float(m.sum()), ledger)
         return correct / total if total > 0 else float("nan")
+    if ledger is not None:
+        ledger.skip("the gathered logits of a multilabel evaluation")
     gathered = [None] * dist.get_world_size()
     dist.all_gather_object(gathered, (ids, logits.numpy()))
     value = [float("nan")]
@@ -144,14 +201,18 @@ def worker(cfg: RunConfig) -> dict | None:
         dist.barrier()
     split = split_for(cfg, data)
 
+    iface, ledger = interface_for(), WireLedger(rank, world)
+    window = WireWindow(iface, ledger)
     t0 = time.perf_counter()
     parts = torch.zeros(data.num_nodes, dtype=torch.long)
     if rank == 0:
         parts = torch.as_tensor(compute_partition(data, cfg.pipeline()), dtype=torch.long)
     dist.broadcast(parts, src=0)
-    stages = run_stages(data, cfg.pipeline(), cache_dir=None, reduce=np_allreduce, only_part=rank,
-                        parts=parts.numpy())
+    ledger.broadcast(parts.numel() * parts.element_size())
+    stages = run_stages(data, cfg.pipeline(), cache_dir=None, reduce=partial(np_allreduce, ledger=ledger),
+                        only_part=rank, parts=parts.numpy())
     t_stages = time.perf_counter() - t0
+    wire_stages = window.close()
     halo = None
     if cfg.cut_edges == "halo":
         batch, halo = build_halo_batch(data, parts.numpy(), rank, split)
@@ -160,7 +221,8 @@ def worker(cfg: RunConfig) -> dict | None:
 
     model = build_model(cfg, data.x.shape[1], data.num_classes)
     if halo is not None:
-        halo.group = dist.new_group(backend="gloo")     # its own group, apart from the gradient all-reduce
+        halo.group = dist.new_group(backend="gloo", **time_limit(cfg))   # its own group, apart from the gradients'
+        halo.ledger = ledger
         attach_halo(model, halo, cfg.model)
     smallest = torch.tensor([batch.num_nodes], dtype=torch.long)
     dist.all_reduce(smallest, op=dist.ReduceOp.MIN)     # decided on every rank, so all ranks stop together
@@ -169,7 +231,7 @@ def worker(cfg: RunConfig) -> dict | None:
                          "(use --norm layer or fewer workers)")
     ddp = DDP(model, broadcast_buffers=False)           # broadcasts rank 0's initial parameters
     torch.manual_seed(cfg.seed + rank)                  # independent dropout masks per rank
-    comm = CommStats()
+    comm = CommStats(ledger)
     ddp.register_comm_hook(comm, timed_allreduce_hook)
     opt = torch.optim.AdamW(ddp.parameters(), lr=cfg.lr, weight_decay=cfg.weight_decay)
 
@@ -186,8 +248,7 @@ def worker(cfg: RunConfig) -> dict | None:
     best_val, best_epoch, best_state = -np.inf, 0, None
     step_times, comm_times, comm_bytes, curves = [], [], [], []
     halo_bytes, halo_times = [], []
-    iface = interface_for()
-    wire_start = snapshot(iface)
+    window = WireWindow(iface, ledger)
     for epoch in range(1, cfg.epochs + 1):
         ddp.train()
         comm.reset()
@@ -204,6 +265,8 @@ def worker(cfg: RunConfig) -> dict | None:
             loss = logits.sum() * 0.0                   # still joins the gradient all-reduce
         loss.backward()
         opt.step()
+        if epoch == 2:                                  # before this step DDP cut its buckets anew
+            ledger.ddp_rebuild(sum(p.requires_grad for p in ddp.parameters()), comm.calls)
         step_times.append(time.perf_counter() - t_step)
         comm_times.append(comm.seconds)
         comm_bytes.append(comm.bytes)
@@ -211,7 +274,7 @@ def worker(cfg: RunConfig) -> dict | None:
             halo_bytes.append(halo.bytes_sent)
             halo_times.append(halo.seconds)
         if epoch % cfg.eval_every == 0 or epoch == cfg.epochs:
-            val = _global_score(ddp.module, batch, y_np, val_mask, data.multilabel)
+            val = _global_score(ddp.module, batch, y_np, val_mask, data.multilabel, ledger)
             curves.append({"epoch": epoch, "val": val})
             if val > best_val:
                 best_val, best_epoch = val, epoch
@@ -219,7 +282,7 @@ def worker(cfg: RunConfig) -> dict | None:
             elif epoch - best_epoch >= cfg.patience:
                 break
 
-    wire = delta(wire_start, snapshot(iface))
+    wire = window.close()
     if best_state is not None:
         ddp.module.load_state_dict(best_state)
     val = _global_score(ddp.module, batch, y_np, val_mask, data.multilabel)
@@ -241,7 +304,9 @@ def worker(cfg: RunConfig) -> dict | None:
     peaks = [None] * world
     dist.all_gather_object(peaks, peak_rss_mb())                    # every rank's peak resident memory
     wires = [None] * world
-    dist.all_gather_object(wires, {**wire, "group": counter_group()})
+    dist.all_gather_object(wires, {**wire, "group": counter_group(), "stages": wire_stages})
+    digests = [None] * world
+    dist.all_gather_object(digests, parameters_digest(ddp.module))
     if rank != 0:
         return None
     result = {
@@ -251,6 +316,7 @@ def worker(cfg: RunConfig) -> dict | None:
         "propagation_depth": int(getattr(model, "propagation_depth", cfg.depth)),
         "n_params": int(sum(p.numel() for p in model.parameters() if p.requires_grad)),
         "n_train": int(n_train_global),
+        "parameters": {"sha256": digests[0], "equal_on_every_rank": len(set(digests)) == 1},
         "systems": {
             "stages_s": t_stages, "time_per_epoch_s": step_mean,
             "edges_per_s": edges_global * cfg.depth / step_mean if step_mean > 0 else float("nan"),
@@ -264,7 +330,8 @@ def worker(cfg: RunConfig) -> dict | None:
             "peak_rss_mb": {"per_rank": peaks, "max": max(peaks), "sum": float(sum(peaks))},
             "wire": {"interface": iface, "steps": len(step_times),
                      "ranks_per_counter_group": max(sum(1 for v in wires if v["group"] == w["group"]) for w in wires),
-                     "per_rank": [{k: v for k, v in w.items() if k != "group"} for w in wires]},
+                     "per_rank": [{k: v for k, v in w.items() if k not in ("group", "stages")} for w in wires],
+                     "stages_per_rank": [w["stages"] for w in wires]},
         },
         "stages": stages.diagnostics, "curves": curves,
     }
@@ -309,8 +376,9 @@ def leave_process(status: int = 0) -> None:
 
 def _local_entry(rank: int, world: int, port: int, cfg_dict: dict) -> None:
     os.environ.update(MASTER_ADDR="127.0.0.1", MASTER_PORT=str(port))
-    dist.init_process_group("gloo", rank=rank, world_size=world)
-    run_and_leave(config_from_dict(cfg_dict))
+    cfg = config_from_dict(cfg_dict)
+    dist.init_process_group("gloo", rank=rank, world_size=world, **time_limit(cfg))
+    run_and_leave(cfg)
     leave_process()
 
 
@@ -441,7 +509,7 @@ def part_footprint(cfg: RunConfig) -> dict:
 
 def main(argv=None) -> None:
     cfg = parse_args(argv)
-    dist.init_process_group(backend=os.environ.get("NHDP_DIST_BACKEND", "gloo"))
+    dist.init_process_group(backend=os.environ.get("NHDP_DIST_BACKEND", "gloo"), **time_limit(cfg))
     run_and_leave(cfg)
 
 

@@ -1,7 +1,15 @@
-"""The checks of the network smoke test (scripts/net_smoke_check.py) on records written here: they pass on records of
-a working network and fail on records of a broken one, and the report counts them. The smoke test itself needs root
-and runs in the net-smoke workflow (scripts/net_smoke.sh)."""
+"""The network smoke test (scripts/net_smoke.sh) without its network, which needs root and runs in the net-smoke workflow:
+
+- every check of scripts/net_smoke_check.py passes on the record of a working network and fails on the record of a
+  broken one, so that no check is there only for show;
+- the script starts only when everything it needs is there, and says what is missing;
+- the committed run (results/net_smoke), and what the documents say of it.
+"""
 import json
+import os
+import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -10,119 +18,298 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import net_fault  # noqa: E402
 import net_smoke_check as nsc  # noqa: E402
 
+SMOKE = ROOT / "scripts" / "net_smoke.sh"
+CAMPAIGN = ROOT / "scripts" / "emulated_campaign.sh"
+COMMON = ROOT / "scripts" / "net_common.sh"
 LINE = nsc.LINE_MBPS
-MiB4 = 4 << 20
 
 
-def write(out: Path, name: str, rec: dict) -> None:
-    (out / name).parent.mkdir(parents=True, exist_ok=True)
-    (out / name).write_text(json.dumps(rec))
+# --- records of a working network -------------------------------------------------------------------------------------
+def window(expected=1000, written=None, other=0, segments=50, resent=0) -> dict:
+    return {"expected_bytes": expected, "written_bytes": expected if written is None else written,
+            "segments": segments, "interface_packets": segments + other, "resent_segments": resent}
 
 
-def results(out: Path) -> list[tuple[str, str]]:
-    return [(x["check"], x["result"]) for x in map(json.loads, (out / "checks.jsonl").read_text().splitlines())]
+def ping_record(pairs=6, received=20, ms=0.06) -> dict:
+    return {"ping": {"count": 20, "pairs": [{"received": received}] + [{"received": 20}] * (pairs - 1),
+                     "summary": {"median_avg_ms": ms, "min_ms": 0.03}}}
 
 
-def run(out: Path, what: str, **kw) -> int:
-    args = [what, "--out", str(out), "--nodes", str(kw.pop("nodes", 4))]
-    for k, v in kw.items():
-        args += [f"--{k.replace('_', '-')}", str(v)]
-    return nsc.main(args)
+def links_record(rates=(930, 931, 932, 933), congestion="cubic", mss=1448) -> dict:
+    return {"pairs": {"flows": [{"received_bps": r * 1e6, "congestion": congestion, "mss": mss} for r in rates]}}
 
 
-def incast(total: float, shares: list[float], basis="receiver window") -> dict:
-    flows = [{"window_bps": total * s / sum(shares) * 1e6} for s in shares]
-    v = [f["window_bps"] / 1e6 for f in flows]
-    return {"incast": {"senders": len(shares), "start_spread_ms": 3.0, "flows": flows,
-                       "summary": {"basis": basis, "sum_mbps": sum(v), "median_mbps": sorted(v)[len(v) // 2],
+def incast_record(rates=(310, 312, 314), spread=2.0, basis="receiver window") -> dict:
+    v = [float(x) for x in rates]
+    return {"incast": {"omit_s": 1.0, "start_spread_ms": spread, "flows": [{}] * len(v),
+                       "summary": {"basis": basis, "sum_mbps": sum(v), "min_mbps": min(v), "retransmits": 0,
                                    "jain_index": sum(v) ** 2 / (len(v) * sum(x * x for x in v))}}}
 
 
-def netbench(p: int, ratio: dict, a_us=90.0, mbps=930.0, median_s=0.1) -> dict:
-    res = {}
-    for op, per_rank in ratio.items():
-        res[op] = [{"bytes": MiB4, "median_s": median_s, "ci95_s": [median_s * 0.9, median_s * 1.1],
-                    "wire": {"tx_bytes_per_call": [r * MiB4 for r in per_rank]}}]
-    return {"ranks_per_counter_group": 1, "results": res,
-            "fit": {"pingpong": {"asymptotic": {"a_s": a_us * 1e-6, "rate_bytes_per_s": mbps / 8e-6}}}}
+def bench_record(p=2, op="all_reduce", windows=None, us=80.0, mbps=930.0, group=1, size=1024, median_s=0.001) -> dict:
+    return {"world_size": p, "ranks_per_counter_group": group,
+            "results": {op: [{"bytes": size, "median_s": median_s, "wire": {"window": windows or [window()] * p}}]},
+            "fit": {"pingpong": {"asymptotic": {"a_s": us * 1e-6, "rate_bytes_per_s": mbps / 8e-6}}}}
 
 
-def test_incast_passes_when_the_port_is_full_and_shared_and_fails_above_the_line(tmp_path):
-    write(tmp_path, "incast.json", incast(0.99 * LINE, [1, 1.1, 0.9]))
-    assert run(tmp_path, "incast") == 0
-    bad = tmp_path / "bad"
-    bad.mkdir()
-    write(bad, "incast.json", incast(1.2 * LINE, [1, 1, 1]))          # more than the port can carry
-    assert run(bad, "incast") == 1
-    assert ("the receiving port carries no more than its line", "FAIL") in results(bad)
-    unfair = tmp_path / "unfair"
-    unfair.mkdir()
-    write(unfair, "incast.json", incast(0.95 * LINE, [10, 1, 1]))     # one sender takes the port
-    assert run(unfair, "incast") == 1
-    assert ("the senders share the port", "FAIL") in results(unfair)
+def replay_record(drop=()) -> dict:
+    names = [f"cora/{m}-drop" for m in ("gcn", "gat", "gcnii", "nhdp")] + ["stage-b/separate", "stage-b/packed"]
+    names += [f"cora/{m}-halo/{s}" for m in ("gcn", "gat", "gcnii") for s in ("random", "metis", "community")]
+    wire = {"gradient": {"window": [window()] * 4, "tx_bytes_per_rank": [1100] * 4, "payload_per_rank": [1000] * 4}}
+    return {"arms": [{"name": n, "wire": wire} for n in names if n not in drop]}
 
 
-def test_netbench_recognises_gloos_algorithms_from_the_bytes_per_call(tmp_path):
-    p, o = 4, 1.047
-    ok = {"all_reduce": [1.5 * o] * 4, "broadcast": [2 * o, 1 * o, 0.0, 0.0], "all_to_all": [0.75 * o] * 4}
-    write(tmp_path, "netbench-p4.json", netbench(p, ok))
-    assert run(tmp_path, "netbench-pN", nodes=p) == 0
-    wrong = tmp_path / "wrong"
-    wrong.mkdir()                                                     # a tree all-reduce: 2 log2(p) sizes per rank
-    write(wrong, "netbench-p4.json", netbench(p, {**ok, "all_reduce": [4 * o] * 4}))
-    assert run(wrong, "netbench-pN", nodes=p) == 1
-    assert ("all_reduce: bytes on the wire per call, 4 MiB", "FAIL") in results(wrong)
+def training_record(p=4, sha="a" * 64, equal=True, last=None, stages=None, epochs=20) -> dict:
+    config = {"dataset": "synthetic", "model": "gcn", "cut_edges": "halo", "epochs": 20}
+    per = [{"window": window()} for _ in range(p - 1)] + [{"window": last or window()}]
+    return {"config": config, "world_size": p, "epochs_run": epochs, "best_epoch": 20, "val": 0.7, "test": 0.7,
+            "curves": [{"epoch": 20, "val": 0.7}], "parameters": {"sha256": sha, "equal_on_every_rank": equal},
+            "systems": {"wire": {"interface": f"{nsc.PREFIX}e0", "ranks_per_counter_group": 1, "per_rank": per,
+                                 "stages_per_rank": stages or [{"window": window()}] * p}}}
 
 
-def test_training_needs_the_wire_to_carry_at_least_what_the_code_counts(tmp_path):
-    def rec(tx):
-        return {"test": 0.7, "systems": {"cut_edges": "halo", "bytes_per_step_sent_per_rank": 1000.0,
-                                         "halo": {"halo_nodes": 50, "bytes_per_step_sent_total": 400.0},
-                                         "wire": {"interface": "nhdpe0", "steps": 10, "ranks_per_counter_group": 1,
-                                                  "per_rank": [{"tx_bytes": tx, "tcp_retrans_segs": 0}] * 4}}}
-    write(tmp_path, "train-halo/run.json", rec(11000))                # 10 steps x 1000 B, plus headers
-    assert run(tmp_path, "train-halo") == 0
-    short = tmp_path / "short"
-    short.mkdir()
-    write(short, "train-halo/run.json", rec(5000))                    # less on the wire than the code sent
-    assert run(short, "train-halo") == 1
-    assert ("the wire carries at least what the code counts", "FAIL") in results(short)
+def fault_record(fault="kill", struck=True, codes=(1, 1, 1, -9), after=(1.0, 1.2, 1.0, 0.0), kinds=None, back=0.4) -> dict:
+    kinds = kinds or ["connection closed"] * 3 + ["none"]
+    return {"fault": fault, "struck": struck, "action": "struck" if struck else "not struck: the job was not at work",
+            "world": 4, "victim": 3, "victim_link_mb_before_fault": 30.0 if struck else 0.0,
+            "victim_link_mb_per_s_at_fault": 20.0 if struck else 0.0, "exit_codes": list(codes),
+            "stopped_after_fault_s": list(after), "answers_again_after_s": back if fault == "link-down" else None,
+            "errors": {str(i): {"kind": k, "line": "" if k == "none" else f"RuntimeError: [x.cc:1] {k}. This is typically"}
+                       for i, k in enumerate(kinds)}}
 
 
-def test_a_slow_link_must_set_the_pace_of_the_ring(tmp_path):
-    p = 4
-    floor = 2 * (p - 1) / p * MiB4 * (1538 / 1448) * 8 / 100e6
-    write(tmp_path, "netbench-p4.json", netbench(p, {"all_reduce": [1.57] * 4}, median_s=0.06))
-    write(tmp_path, "netbench-p4-slow.json", netbench(p, {"all_reduce": [1.57] * 4}, median_s=1.05 * floor))
-    assert run(tmp_path, "slow-link") == 0
-    fast = tmp_path / "fast"
-    fast.mkdir()                                                      # faster than the slow link allows: not shaped
-    write(fast, "netbench-p4.json", netbench(p, {"all_reduce": [1.57] * 4}, median_s=0.06))
-    write(fast, "netbench-p4-slow.json", netbench(p, {"all_reduce": [1.57] * 4}, median_s=0.3 * floor))
-    assert run(fast, "slow-link") == 1
+CUT = dict(fault="link-down", codes=(1, 1, 1, 1), after=(31.0, 31.0, 31.0, 31.0), kinds=["time limit"] * 4)
 
 
-@pytest.mark.parametrize("codes, after, ok", [([1, 1, 1, -9], 2.0, True), ([1, 0, 1, -9], 2.0, False),
-                                              ([124, 124, 124, 124], 300.0, False), ([1, 1, 1, 1], 31.0, True)])
-def test_a_fault_must_stop_every_other_rank_with_an_error_and_soon(tmp_path, codes, after, ok):
-    write(tmp_path, "killed-rank.json", {"victim": 3, "exit_codes": codes, "seconds_after_fault": after, "errors": {}})
-    assert (run(tmp_path, "killed-rank", fault_limit=60) == 0) is ok
+def check(out: Path, step: str, records: dict, **options) -> dict:
+    """Run the checks of ``step`` on ``records`` (file name -> content); returns {check: result} and tests that the
+    exit status says whether one failed."""
+    out.mkdir(parents=True, exist_ok=True)
+    for name, rec in records.items():
+        (out / name).parent.mkdir(parents=True, exist_ok=True)
+        (out / name).write_text(json.dumps(rec))
+    args = [step, "--out", str(out), "--nodes", str(options.pop("nodes", 4))]
+    for k, v in options.items():
+        args += [f"--{k.replace('_', '-')}", str(v)]
+    status = nsc.main(args)
+    lines = [json.loads(x) for x in (out / "checks.jsonl").read_text().splitlines()]
+    seen = {x["check"]: x["result"] for x in lines if x["step"] == step}
+    assert status == (1 if "FAIL" in seen.values() else 0)
+    return seen
 
 
-def test_a_missing_record_fails_a_missing_netem_skips_and_the_report_counts(tmp_path):
-    assert run(tmp_path, "replay") == 1                               # no record: the step did not work
-    (tmp_path / "delay.skip").write_text("RuntimeError: --delay-us needs the netem qdisc\n")
-    assert run(tmp_path, "delay") == 0
-    write(tmp_path, "meta.json", {"code": "abc1234", "nodes": 4})
-    assert nsc.main(["report", "--out", str(tmp_path)]) == 1
+def failed(seen: dict) -> list[str]:
+    return [k for k, v in seen.items() if v == "FAIL"]
+
+
+# --- each check catches its fault -------------------------------------------------------------------------------------
+PING = {"ping.json": ping_record(), "links.json": links_record()}
+SLOW_S = 2 * 3 * (1 << 20) * 1538 / 1448 * 8 / 100e6           # what a 100 Mbit/s link needs for its share of 4 MiB
+BROKEN = [
+    # step, records of a working network, the same with one thing broken, the check that must catch it
+    ("ping", {"ping.json": ping_record()}, {"ping.json": ping_record(received=19)}, "every pair answers every ping"),
+    ("ping", {"ping.json": ping_record()}, {"ping.json": ping_record(pairs=5)}, "every pair answers every ping"),
+    ("ping", {"ping.json": ping_record()}, {"ping.json": ping_record(ms=1.5)}, "round trip"),
+    ("links", {"links.json": links_record()}, {"links.json": links_record((930, 500, 932, 933))},
+     "every link alone carries 1 Gbit/s Ethernet's goodput"),
+    ("links", {"links.json": links_record()}, {"links.json": links_record((930, 931, 932))},
+     "every link alone carries 1 Gbit/s Ethernet's goodput"),
+    ("links", {"links.json": links_record()}, {"links.json": links_record((930, 931, 932, 960))}, "no link exceeds it"),
+    ("links", {"links.json": links_record()}, {"links.json": links_record(congestion="bbr")},
+     "TCP with CUBIC and 1448 data bytes per packet"),
+    ("incast", {"incast.json": incast_record()}, {"incast.json": incast_record((400, 400, 400))},
+     "the receiving port carries no more than its line"),
+    ("incast", {"incast.json": incast_record()}, {"incast.json": incast_record((200, 200, 200))},
+     "the receiving port stays full"),
+    ("incast", {"incast.json": incast_record()}, {"incast.json": incast_record((480, 450, 5))}, "no sender starves"),
+    ("incast", {"incast.json": incast_record()}, {"incast.json": incast_record(spread=1500)},
+     "every sender sends during the whole count"),
+    ("incast", {"incast.json": incast_record()}, {"incast.json": incast_record(basis="iperf3")},
+     "every sender sends during the whole count"),
+    ("netbench-p2", {**PING, "netbench-p2.json": bench_record()},
+     {**PING, "netbench-p2.json": bench_record(windows=[window(), window(written=1048)])}, "all-reduce: to the byte"),
+    ("netbench-p2", {**PING, "netbench-p2.json": bench_record()},
+     {**PING, "netbench-p2.json": bench_record(windows=[window(), window(other=5)])},
+     "all-reduce: nothing else on the links"),
+    ("netbench-p2", {**PING, "netbench-p2.json": bench_record()}, {**PING, "netbench-p2.json": bench_record(group=2)},
+     "each rank alone on its node"),
+    ("netbench-p2", {**PING, "netbench-p2.json": bench_record()}, {**PING, "netbench-p2.json": bench_record(us=5)},
+     "a small message takes at least half a ping, and less than 2 ms"),
+    ("netbench-p2", {**PING, "netbench-p2.json": bench_record()}, {**PING, "netbench-p2.json": bench_record(mbps=700)},
+     "large messages move at the link's rate"),
+    ("netbench-pN", {"netbench-p4.json": bench_record(4)},
+     {"netbench-p4.json": bench_record(4, windows=[window()] * 3 + [window(written=999)])}, "all-reduce: to the byte"),
+    ("replay", {"replay-p4.json": replay_record()}, {"replay-p4.json": replay_record(drop=["cora/gat-halo/metis"])},
+     "every arm of the communication study replayed"),
+    ("train-halo", {"train-halo/a.json": training_record(), "train-halo-loopback/a.json": training_record()},
+     {"train-halo/a.json": training_record(epochs=7), "train-halo-loopback/a.json": training_record(epochs=7)},
+     "the run trains to its last epoch on every node"),
+    ("train-halo", {"train-halo/a.json": training_record(), "train-halo-loopback/a.json": training_record()},
+     {"train-halo/a.json": training_record(last=window(written=996)), "train-halo-loopback/a.json": training_record()},
+     "all traffic of the run (stages A and B, training, evaluations): to the byte"),
+    ("train-halo", {"train-halo/a.json": training_record(), "train-halo-loopback/a.json": training_record()},
+     {"train-halo/a.json": training_record(stages=[{"window": window(written=1)}] * 4),
+      "train-halo-loopback/a.json": training_record()},
+     "all traffic of the run (stages A and B, training, evaluations): to the byte"),
+    ("train-halo", {"train-halo/a.json": training_record(), "train-halo-loopback/a.json": training_record()},
+     {"train-halo/a.json": training_record(equal=False), "train-halo-loopback/a.json": training_record(equal=False)},
+     "every rank ends with the same model"),
+    ("train-halo", {"train-halo/a.json": training_record(), "train-halo-loopback/a.json": training_record()},
+     {"train-halo/a.json": training_record(), "train-halo-loopback/a.json": training_record(sha="b" * 64)},
+     "the network changes nothing in the result"),
+    ("train-halo", {"train-halo/a.json": training_record(), "train-halo-loopback/a.json": training_record()},
+     {"train-halo/a.json": training_record()}, "the network changes nothing in the result"),
+    ("killed-rank", {"killed-rank.json": fault_record()}, {"killed-rank.json": fault_record(struck=False)},
+     "struck while the training was at work"),
+    ("killed-rank", {"killed-rank.json": fault_record()}, {"killed-rank.json": fault_record(codes=(1, 0, 1, -9))},
+     "every other rank notices and stops with an error"),
+    ("killed-rank", {"killed-rank.json": fault_record()},
+     {"killed-rank.json": fault_record(kinds=["connection closed", "other", "connection closed", "none"])},
+     "every other rank notices and stops with an error"),
+    ("killed-rank", {"killed-rank.json": fault_record()}, {"killed-rank.json": fault_record(after=(1, 31, 1, 0))},
+     "they stop at once"),
+    ("link-down", {"link-down.json": fault_record(**CUT)},
+     {"link-down.json": fault_record(**{**CUT, "kinds": ["connection closed"] * 4})},
+     "every rank notices and stops with an error"),
+    ("link-down", {"link-down.json": fault_record(**CUT)},
+     {"link-down.json": fault_record(**{**CUT, "codes": (1, 1, 1, 124)})}, "every rank notices and stops with an error"),
+    ("link-down", {"link-down.json": fault_record(**CUT)},
+     {"link-down.json": fault_record(**{**CUT, "after": (31, 31, 31, 240)})}, "they stop when the time limit runs out"),
+    ("link-down", {"link-down.json": fault_record(**CUT)},
+     {"link-down.json": fault_record(**{**CUT, "after": (2, 31, 31, 31)})}, "they stop when the time limit runs out"),
+    ("link-down", {"link-down.json": fault_record(**CUT)}, {"link-down.json": fault_record(**CUT, back=None)},
+     "the node is back when its cable is"),
+    ("delay", {"ping.json": ping_record(ms=0.1), "delay.json": ping_record(ms=1.2)},
+     {"ping.json": ping_record(ms=0.1), "delay.json": ping_record(ms=0.6)},
+     "a delay of 250 µs per hop adds four hops to a round trip"),
+]
+
+
+@pytest.mark.parametrize("step, good, bad, caught_by", BROKEN, ids=[f"{b[0]}: {b[3]}" for b in BROKEN])
+def test_a_check_passes_on_a_working_network_and_fails_on_a_broken_one(tmp_path, step, good, bad, caught_by):
+    seen = check(tmp_path / "good", step, good)
+    assert failed(seen) == [] and seen[caught_by] == "PASS"
+    assert failed(check(tmp_path / "bad", step, bad)) == [caught_by]
+
+
+def test_a_slow_link_sets_the_pace_and_no_more(tmp_path, monkeypatch):
+    monkeypatch.setattr(nsc, "shaped", lambda node, dev, mbit: mbit == 1000)     # the links are back: needs a star
+    pace = "one link at 100 Mbit/s sets the pace of the ring all-reduce"
+    for name, factor, wrong in (("good", 1.05, []), ("fast", 0.3, [pace]), ("stalls", 2.0, [pace])):
+        rec = bench_record(4, size=4 << 20, median_s=factor * SLOW_S)
+        assert failed(check(tmp_path / name, "slow-link", {"slow-link.json": rec})) == wrong
+    monkeypatch.setattr(nsc, "shaped", lambda node, dev, mbit: False)
+    rec = bench_record(4, size=4 << 20, median_s=1.05 * SLOW_S)
+    assert failed(check(tmp_path / "left", "slow-link", {"slow-link.json": rec})) == ["the link is back at 1 Gbit/s"]
+
+
+def test_a_job_that_was_not_struck_shows_nothing_about_the_fault(tmp_path):
+    seen = check(tmp_path, "killed-rank", {"killed-rank.json": fault_record(struck=False)}, status=1)
+    assert seen == {"struck while the training was at work": "FAIL"}
+
+
+def test_bytes_that_were_not_counted_are_a_failure_not_a_pass(tmp_path):
+    blind = [window(), {**window(), "written_bytes": None}]
+    seen = check(tmp_path / "a", "netbench-p2", {**PING, "netbench-p2.json": bench_record(windows=blind)})
+    assert failed(seen) == ["all-reduce: to the byte", "all-reduce: nothing else on the links"]
+    uncounted = training_record(last={**window(), "expected_bytes": None})
+    seen = check(tmp_path / "b", "train-halo", {"train-halo/a.json": uncounted, "train-halo-loopback/a.json": training_record()})
+    assert [x for x in failed(seen) if x.endswith("to the byte")]
+
+
+def test_a_step_without_a_record_or_with_a_failed_command_fails_with_the_reason(tmp_path, capsys):
+    log = tmp_path / "step.err"
+    log.write_text("Traceback (most recent call last):\n  ...\nRuntimeError: no route\nsome later note\n")
+    assert check(tmp_path / "a", "replay", {}, log=log) == {"the step runs and leaves its record": "FAIL"}
+    assert "RuntimeError: no route" in capsys.readouterr().out
+    assert failed(check(tmp_path / "b", "ping", {"ping.json": ping_record()}, status=3)) == \
+        ["the step runs and leaves its record"]
+    assert failed(check(tmp_path / "c", "ping", {"ping.json": {"ping": {}}})) == ["the record is complete"]
+
+
+def test_the_replay_asks_for_the_arms_the_study_holds_for_that_many_ranks(tmp_path):
+    halo = [n["name"] for n in replay_record()["arms"] if "halo" in n["name"]]
+    rec = {"replay-p6.json": replay_record(drop=halo)}                # the study counted halos on 2, 4, 8 and 14 ranks
+    assert failed(check(tmp_path, "replay", rec, nodes=6)) == []
+
+
+# --- skips, controls, reports -----------------------------------------------------------------------------------------
+def test_a_kernel_without_netem_skips_the_delay(tmp_path):
+    (tmp_path / "delay.skip").write_text("--delay-us needs the netem qdisc\n")
+    assert list(check(tmp_path, "delay", {}).values()) == ["SKIP"]
+
+
+@pytest.mark.parametrize("name", sorted(nsc.CONTROLS))
+def test_a_control_passes_only_when_the_check_in_question_failed(tmp_path, name):
+    step, wanted, _ = nsc.CONTROLS[name]
+    for case, results, ok in (("caught", ["FAIL"], True), ("missed", ["PASS"], False), ("did-not-run", [], False)):
+        folder = tmp_path / case / "controls" / name
+        folder.mkdir(parents=True)
+        lines = [{"step": step, "check": "another check", "result": "FAIL", "value": 0}]
+        lines += [{"step": step, "check": wanted, "result": r, "value": 1} for r in results]
+        (folder / "checks.jsonl").write_text("".join(json.dumps(x) + "\n" for x in lines))
+        assert (failed(check(tmp_path / case, name, {})) == []) is ok
+
+
+def test_every_control_names_a_check_that_exists():
+    source = (ROOT / "scripts" / "net_smoke_check.py").read_text()
+    for step, wanted, _ in nsc.CONTROLS.values():
+        assert step in nsc.STEPS
+        assert wanted in source or wanted.split(": ", 1)[1] in source, wanted
+
+
+def test_the_report_counts_only_verdicts_as_checks(tmp_path):
+    check(tmp_path, "ping", {"ping.json": ping_record(), "meta.json": {"code": "abc1234", "nodes": 4}})
+    check(tmp_path, "incast", {"incast.json": incast_record()})
+    assert nsc.main(["report", "--out", str(tmp_path)]) == 0
     rep = json.loads((tmp_path / "report.json").read_text())
-    assert rep["counts"] == {"PASS": 0, "FAIL": 1, "SKIP": 1}
-    md = (tmp_path / "report.md").read_text()
-    assert "**0 passed, 1 failed, 1 skipped.**" in md and "| delay |" in md
+    assert rep["counts"] == {"PASS": 6, "FAIL": 0, "SKIP": 0, "INFO": 2}
+    assert "**6 checks: 6 passed, 0 failed.** 0 skipped; 2 values reported" in (tmp_path / "report.md").read_text()
+    check(tmp_path, "links", {"links.json": links_record((1, 1, 1, 1))})
+    assert nsc.main(["report", "--out", str(tmp_path)]) == 1
+    assert "- **links**, every link alone carries" in (tmp_path / "report.md").read_text()
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    assert nsc.main(["report", "--out", str(empty)]) == 1             # nothing checked is no success
 
 
+def test_repeated_runs_give_the_passes_and_the_range_of_every_check(tmp_path):
+    for k, ms in enumerate((0.05, 0.07, 1.4), start=1):
+        check(tmp_path / f"run{k}", "ping", {"ping.json": ping_record(ms=ms)})
+        nsc.main(["report", "--out", str(tmp_path / f"run{k}")])
+    assert nsc.main(["repeat", "--out", str(tmp_path)]) == 1
+    text = (tmp_path / "repeat.md").read_text()
+    assert "# Network smoke test, 3 runs" in text and "| ping | round trip | 2 of 3 | 0.05 to 1.4 |" in text
+    assert "| ping | every pair answers every ping | 3 of 3 |" in text
+
+
+# --- the fault injector -----------------------------------------------------------------------------------------------
+@pytest.mark.parametrize("line, kind", [
+    ("[rank0]: RuntimeError: [unbound_buffer.cc:78] Timed out waiting 30000ms for recv operation to complete", "time limit"),
+    ("[rank1]: RuntimeError: [pair.cc:545] Read error [192.168.100.13]:678: No route to host.", "TCP gave up"),
+    ("[rank1]: RuntimeError: [pair.cc:545] Read error [192.168.100.13]:678: Connection timed out.", "TCP gave up"),
+    ("[rank2]: RuntimeError: [pair.cc:545] Read error [192.168.100.14]:5: Connection reset by peer.", "connection closed"),
+    ("[rank2]: RuntimeError: Connection closed by peer [192.168.100.14]:1", "connection closed"),
+    ("ModuleNotFoundError: No module named 'torch'", "other"),
+    ("a line that names no exception", "none")])
+def test_the_kind_of_a_ranks_last_error(tmp_path, line, kind):
+    log = tmp_path / "rank.err"
+    log.write_text(f"ValueError: an earlier one\n{line}\n" if kind != "none" else line + "\n")
+    assert net_fault.error_of(log)["kind"] == kind
+    assert net_fault.error_of(tmp_path / "missing")["kind"] == "no log"
+
+
+def test_what_a_rank_said_is_quoted_without_gloos_file_names():
+    line = ("[rank0]: RuntimeError: Got the following error when running the callback: RuntimeError: "
+            "[/build/gloo/transport/tcp/pair.cc:545] Read error [192.168.100.14]:16: Connection reset by peer. This is "
+            "typically caused by a remote worker hanging")
+    assert nsc.gist(line) == "Read error [192.168.100.14]:16: Connection reset by peer"
+
+
+# --- the emulator and the script --------------------------------------------------------------------------------------
 def test_the_emulators_link_command_takes_down_or_up_not_both():
     import emulate_star
 
@@ -131,27 +318,107 @@ def test_the_emulators_link_command_takes_down_or_up_not_both():
     assert e.value.code == 2
 
 
-def test_the_committed_smoke_run_and_what_the_documents_say_of_it():
-    rep = json.loads((ROOT / "results" / "net_smoke" / "report.json").read_text())
-    assert rep["meta"]["code_dirty"] is False and rep["meta"]["nodes"] == 4
-    assert rep["counts"] == {"PASS": 45, "FAIL": 0, "SKIP": 1}
-    skipped = [c for c in rep["checks"] if c["result"] == "SKIP"]
-    assert [c["step"] for c in skipped] == ["delay"] and "netem" in skipped[0]["value"]
-    by = {(c["step"], c["check"]): c["value"] for c in rep["checks"]}
-    links = by[("links", "every link alone carries traffic")]
-    slow = by[("slow-link", "one link at 100 Mbit/s sets the pace of the ring all-reduce")]
-    fast = by[("slow-link", "slower than with every link at 1 Gbit/s")]
-    killed = by[("killed-rank", "they stop soon after the fault")]
-    down = by[("link-down", "they stop soon after the fault")]
-    halo = by[("train-halo", "the wire carries at least what the code counts")]
-    nhdp = by[("train-nhdp", "the wire carries at least what the code counts")]
-    text = " ".join((ROOT / "results" / "net_smoke" / "README.md").read_text().split())
-    for quote in (f"each link alone {min(links):.0f} to {max(links):.0f} Mbit/s",
-                  f"took {slow['one_100mbit_ms']:.0f} ms, against the {slow['its_bytes_at_100mbit_ms']:.0f} ms",
-                  f"and {fast['1gbit_ms']:.0f} ms with every link at 1 Gbit/s",
-                  f"stops the others within {killed:.1f} s", f"{down:.0f} s after the fault",
-                  f"{halo['ratio']:.3f} times the bytes the code counted", f"{nhdp['ratio']:.3f} times for n-HDP-GNN",
-                  "45 checks passed, none failed, one was skipped"):
-        assert quote in text, quote
-    page = " ".join((ROOT / "docs" / "NETWORK.md").read_text().split())
-    assert "45 checks passed and one was skipped" in page and f"{down:.0f} s after the fault" in page
+def test_a_second_star_gets_names_of_its_own():
+    code = "import sys; sys.path.insert(0, 'scripts'); import emulate_star as e; print(e.ns(3), e.inner(3), e.outer(3), e.SWITCH, e.BRIDGE)"
+    out = subprocess.run([sys.executable, "-c", code], cwd=ROOT, env={**os.environ, "NHDP_STAR": "abc"}, text=True,
+                         capture_output=True)
+    assert out.stdout.split() == ["abcn3", "abce3", "abcv3", "abcsw", "abcbr"]
+    bad = subprocess.run([sys.executable, "-c", code], cwd=ROOT, env={**os.environ, "NHDP_STAR": "a;b"}, text=True,
+                         capture_output=True)
+    assert bad.returncode == 1 and "NHDP_STAR must be" in bad.stderr
+
+
+def smoke(tmp_path: Path, script: Path = SMOKE, **env) -> subprocess.CompletedProcess:
+    """The script with ``env``, which must stop it before it asks for root or builds anything."""
+    base = {k: v for k, v in os.environ.items() if k not in ("NODES", "RUNS", "ONLY", "OUT", "LOGS", "OUTPUTS", "PYTHON")}
+    dirs = {"OUT": str(tmp_path / "out"), "LOGS": str(tmp_path / "logs"), "OUTPUTS": str(tmp_path / "zips")}
+    return subprocess.run(["bash", str(script)], env={**base, **dirs, **env}, capture_output=True, text=True, timeout=120)
+
+
+def common(commands: str, **env) -> str:
+    """What ``commands`` print after scripts/net_common.sh was sourced as the two scripts source it."""
+    r = subprocess.run(["bash", "-uo", "pipefail", "-c", f'TITLE=T REPO="$PWD" SELF="$PWD/scripts/x.sh"; source "{COMMON}"; '
+                        + commands], cwd=ROOT, env={**os.environ, **env}, capture_output=True, text=True, timeout=120)
+    assert r.returncode == 0, r.stderr
+    return r.stdout.strip()
+
+
+linux = pytest.mark.skipif(sys.platform != "linux", reason="the script needs Linux")
+
+
+@linux
+@pytest.mark.parametrize("env, says", [({"NODES": "2"}, "NODES must be 3 or more"), ({"NODES": "x"}, "NODES must be"),
+                                       ({"RUNS": "0"}, "RUNS must be 1 or more"),
+                                       ({"NHDP_STAR": "Not/ok"}, "NHDP_STAR must be 1 to 8 lower-case letters")])
+def test_the_script_refuses_nonsense(tmp_path, env, says):
+    r = smoke(tmp_path, **env)
+    assert r.returncode == 2 and says in r.stderr and list(tmp_path.iterdir()) == []
+
+
+@linux
+@pytest.mark.parametrize("script, title", [(SMOKE, "The network smoke test"), (CAMPAIGN, "The emulated campaign")])
+def test_the_scripts_say_which_python_lacks_what_and_build_nothing(tmp_path, script, title):
+    bare = tmp_path / "python"
+    bare.write_text("#!/bin/sh\necho 'lacks torch (ModuleNotFoundError: No module named torch)' >&2\nexit 1\n")
+    bare.chmod(0o755)
+    r = smoke(tmp_path, script, PYTHON=str(bare))
+    assert r.returncode == 2 and f"{title} did not start." in r.stderr
+    assert "No Python that can run this repository was found" in r.stderr
+    assert f"{bare} lacks torch" in r.stderr and "Activate the environment" in r.stderr
+    assert not (tmp_path / "out").exists()
+
+
+@linux
+def test_a_machine_without_the_memory_for_the_ranks_is_told_so(tmp_path):
+    r = smoke(tmp_path, NODES="100000", PYTHON="/bin/false")
+    assert r.returncode == 2 and "100000 ranks need about 50000000 MB of free memory" in r.stderr
+    assert "MB of free memory" not in smoke(tmp_path, NODES="100000", ONLY="ping", PYTHON="/bin/false").stderr
+
+
+@linux
+def test_numbers_have_a_point_whatever_the_language_of_the_machine():
+    # a Swedish or German locale prints 0,5, which no program here can read back
+    assert common('awk "BEGIN {print 30 / 60}"; printf "%.1f\\n" 0.5', LC_ALL="sv_SE.UTF-8", LC_NUMERIC="sv_SE.UTF-8") \
+        .split() == ["0.5", "0.5"]
+
+
+@linux
+def test_options_in_front_of_sudo_reach_the_script_and_its_own_win():
+    # what the sudo process still has of the calling shell, against what was given to the script itself
+    assert common('unset NODES ONLY; USER_ENV=(NODES=6 RUNS=2 "ONLY=a b" OTHER=x); RUNS=1; caller_options NODES RUNS ONLY; '
+                  'echo "$NODES/$RUNS/$ONLY/${OTHER:-not taken}"') == "6/1/a b/not taken"
+
+
+@linux
+def test_the_python_that_can_run_the_repository_is_found_and_named():
+    pytest.importorskip("torch_geometric")
+    out = common('find_python; echo "$PYTHON"; echo "$META"', PYTHON=sys.executable).splitlines()
+    assert Path(out[0]).exists() and os.path.samefile(out[0], sys.executable)
+    meta = json.loads(out[1])
+    assert {"code", "python", "torch", "pyg", "kernel"} <= set(meta) and "interpreter" not in meta
+    assert str(Path(sys.executable).parent) not in out[1]              # no path of the machine in a record
+
+
+@linux
+def test_the_script_does_not_delete_a_folder_it_did_not_make(tmp_path):
+    thesis = tmp_path / "out" / "thesis.tex"
+    thesis.parent.mkdir()
+    thesis.write_text("four years\n")
+    r = smoke(tmp_path, PYTHON="/bin/false")                          # stops here in any case
+    assert r.returncode == 2 and "was not made by this script" in r.stderr and thesis.read_text() == "four years\n"
+
+
+@linux
+def test_the_script_is_valid_and_its_steps_are_the_checkers():
+    assert subprocess.run(["bash", "-n", str(SMOKE)]).returncode == 0
+    text = SMOKE.read_text()
+    listed = " ".join(re.findall(r'^STEPS\+?="([^"]*)"', text, flags=re.M)).split()
+    assert listed == list(nsc.STEPS)
+    for step in nsc.STEPS:
+        assert re.search(rf"^\s*(?:if ! )?(?:step|control) {step}\b", text, flags=re.M), step
+    for script in (SMOKE, CAMPAIGN):
+        assert "source scripts/net_common.sh" in script.read_text()
+        assert "python3 " not in re.sub(r"^#.*$|#.*$", "", script.read_text(), flags=re.M)   # root's python3 has no torch
+        if shutil.which("shellcheck"):
+            r = subprocess.run(["shellcheck", "-x", "-S", "warning", str(script)], cwd=ROOT, capture_output=True, text=True)
+            assert r.returncode == 0, r.stdout

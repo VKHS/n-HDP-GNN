@@ -5,9 +5,12 @@ import importlib.util
 import os
 import sys
 import types
+from dataclasses import asdict
 from pathlib import Path
 
 import pytest
+
+from nhdp_gnn.config import RunConfig
 
 HAS_TORCH = importlib.util.find_spec("torch") is not None and importlib.util.find_spec("torch_geometric") is not None
 pytestmark = pytest.mark.skipif(not HAS_TORCH, reason="needs PyTorch and PyTorch Geometric")
@@ -24,7 +27,6 @@ def calls(monkeypatch):
         barrier=lambda: record.append("barrier"),
         destroy_process_group=lambda: record.append("destroy"))
     monkeypatch.setattr(distributed, "dist", fake_dist)
-    monkeypatch.setattr(distributed, "config_from_dict", lambda d: d)
     monkeypatch.setattr(os, "_exit", lambda status: record.append(("exit", status)))
     return record
 
@@ -73,9 +75,10 @@ def test_a_spawned_rank_ends_its_process_after_leaving_the_group(calls, monkeypa
     monkeypatch.setattr(distributed, "worker", lambda cfg: calls.append(("work", cfg)))
     monkeypatch.setattr(sys, "stdout", types.SimpleNamespace(flush=lambda: calls.append("flush")))
     monkeypatch.setattr(sys, "stderr", types.SimpleNamespace(flush=lambda: calls.append("flush")))
-    distributed._local_entry(1, 2, 29500, {"seed": 0})
+    cfg = RunConfig(seed=5)
+    distributed._local_entry(1, 2, 29500, asdict(cfg))
     assert os.environ["MASTER_ADDR"] == "127.0.0.1" and os.environ["MASTER_PORT"] == "29500"
-    assert calls == ["init", ("work", {"seed": 0}), "barrier", "destroy", "flush", "flush", ("exit", 0)]
+    assert calls == ["init", ("work", cfg), "barrier", "destroy", "flush", "flush", ("exit", 0)]
 
 
 def test_a_spawned_rank_that_fails_does_not_end_the_process_so_that_the_failure_is_reported(calls, monkeypatch):
@@ -86,7 +89,7 @@ def test_a_spawned_rank_that_fails_does_not_end_the_process_so_that_the_failure_
 
     monkeypatch.setattr(distributed, "worker", fails)
     with pytest.raises(RuntimeError, match="out of memory"):
-        distributed._local_entry(0, 2, 29500, {})
+        distributed._local_entry(0, 2, 29500, asdict(RunConfig()))
     assert calls == ["init", "destroy"]               # no exit: the exception must reach multiprocessing's error report
 
 

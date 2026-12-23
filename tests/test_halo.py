@@ -221,3 +221,30 @@ def test_the_part_footprint_measures_the_largest_part_in_one_process(tmp_path, m
     assert rss["start"] <= rss["after_load"] <= rss["after_stages"] <= rss["after_batch"] <= rss["after_training"]
     assert (tmp_path / "cache" / "parts_synthetic_bfs_4_0.npy").exists()       # computed once, in a child process
     assert json.loads((tmp_path / "runs" / f"{res['key']}.json").read_text())["footprint"] == f
+
+
+@needs_torch
+def test_a_time_limit_reaches_every_process_group_of_a_run(tmp_path):
+    # a group made without a limit gets PyTorch's default of 30 minutes, whatever limit the first group has
+    code = """
+import sys
+from dataclasses import asdict
+import torch.distributed as dist
+from nhdp_gnn import distributed
+from nhdp_gnn.config import parse_args
+for name in ("init_process_group", "new_group"):
+    def spy(*a, _real=getattr(dist, name), _name=name, **k):
+        print("GROUP", _name, k.get("timeout"), flush=True)
+        return _real(*a, **k)
+    setattr(dist, name, spy)
+distributed._local_entry(0, 1, int(sys.argv[1]), asdict(parse_args(sys.argv[2:])))
+"""
+    run = ["--dataset", "synthetic", "--num_parts", "1", "--model", "gcn", "--cut_edges", "halo", "--norm", "layer",
+           "--epochs", "1", "--threads", "1", "--diagnostics", "false", "--layer_profile", "false", "--save_curves",
+           "false", "--out_dir", str(tmp_path)]
+    for option, limit in ((["--net_timeout_min", "0.5"], "0:00:30"), ([], "None")):
+        r = subprocess.run([sys.executable, "-W", "ignore", "-c", code, str(_free_port()), *run, *option],
+                           cwd=ROOT, capture_output=True, text=True, timeout=300)
+        assert r.returncode == 0, r.stderr[-2000:]
+        groups = [line.split()[1:] for line in r.stdout.splitlines() if line.startswith("GROUP")]
+        assert groups == [["init_process_group", limit], ["new_group", limit]]

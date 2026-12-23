@@ -104,6 +104,7 @@ def replay(a) -> None:
 
     from .halo import HaloPlan, _exchange
     from .netcounters import busy_share, counter_group, cpu_times, delta, interface_for, snapshot
+    from .netmodel import WireLedger
     from .utils import code_version
 
     dist.init_process_group("gloo", timeout=timedelta(minutes=30))
@@ -113,7 +114,11 @@ def replay(a) -> None:
         raise SystemExit(f"the plan is for {plan['world']} ranks, this group has {world}")
     torch.set_num_threads(1)
     group = dist.new_group(backend="gloo")           # the halo's own group, as in nhdp_gnn.distributed
-    iface = interface_for()
+    iface, ledger = interface_for(), WireLedger(rank, world)
+
+    def all_reduce(b) -> None:
+        dist.all_reduce(b)
+        ledger.allreduce(b.numel() * b.element_size(), b.element_size())
 
     def max_over_ranks(x) -> np.ndarray:
         t = torch.as_tensor(np.asarray(x, dtype=np.float64))
@@ -127,7 +132,7 @@ def replay(a) -> None:
         if rows is not None and arm.get("exchanges", 0) > 0 and world > 1:
             s = np.asarray(rows, dtype=np.int64)
             width = int(arm["width"])
-            hp = HaloPlan(rank=rank, n_owned=0, n_halo=0, group=group)
+            hp = HaloPlan(rank=rank, n_owned=0, n_halo=0, group=group, ledger=ledger)
             fwd_out = {q: torch.zeros(int(s[rank, q]), width) for q in range(world) if q != rank and s[rank, q]}
             fwd_in = {q: (int(s[q, rank]), width) for q in range(world) if q != rank and s[q, rank]}
             bwd_out = {q: torch.zeros(int(s[q, rank]), width) for q in range(world) if q != rank and s[q, rank]}
@@ -145,7 +150,7 @@ def replay(a) -> None:
 
             def grad():
                 for b in bufs:
-                    dist.all_reduce(b)
+                    all_reduce(b)
             phases.append(("gradient", grad))
             payload["gradient"] = sum(2.0 * (world - 1) / world * int(b) for b in arm["buckets"]) if world > 1 else 0.0
         if arm.get("allreduces_f64"):
@@ -153,7 +158,7 @@ def replay(a) -> None:
 
             def stage_b():
                 for b in bufs:
-                    dist.all_reduce(b)
+                    all_reduce(b)
             phases.append(("stage_b", stage_b))
             payload["stage_b"] = sum(2.0 * (world - 1) / world * int(n) for n in arm["allreduces_f64"]) \
                 if world > 1 else 0.0
@@ -180,16 +185,19 @@ def replay(a) -> None:
         wire = {}
         for j, (name, fn) in enumerate(phases):
             dist.barrier()
+            ledger.reset()
             c0, cpu0 = snapshot(iface), cpu_times()
             for _ in range(a.counter_steps):
                 fn()
             dist.barrier()             # a send can return before its bytes have left: wait until every rank has all
+            ledger.barrier()
             c1, cpu1 = snapshot(iface), cpu_times()
             d = delta(c0, c1)
             wire[name] = {"tx_bytes": d.get("tx_bytes", 0) / a.counter_steps,
                           "tx_packets": d.get("tx_packets", 0) / a.counter_steps,
                           "retrans_segs": d.get("tcp_retrans_segs", 0), "timeouts": d.get("tcp_timeouts", 0),
-                          "cpu_busy": busy_share(cpu0, cpu1), "payload": payload.get(name, 0.0)}
+                          "cpu_busy": busy_share(cpu0, cpu1), "payload": payload.get(name, 0.0),
+                          "window": ledger.window(d)}
         gathered = [None] * world
         dist.all_gather_object(gathered, wire)
         if rank == 0:
@@ -202,7 +210,9 @@ def replay(a) -> None:
                                   "payload_per_rank": [g[name]["payload"] for g in gathered],
                                   "retrans_segs": int(sum(g[name]["retrans_segs"] for g in gathered)),
                                   "timeouts": int(sum(g[name]["timeouts"] for g in gathered)),
-                                  "cpu_busy_rank0": gathered[0][name]["cpu_busy"]}
+                                  "cpu_busy_rank0": gathered[0][name]["cpu_busy"],
+                                  # the whole window of counter_steps steps, per rank
+                                  "window": [g[name]["window"] for g in gathered]}
                            for name, _ in phases}
             out_arms.append(rec)
     groups = [None] * world

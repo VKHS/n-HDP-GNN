@@ -86,9 +86,11 @@ class RunConfig:
     threads: int = 0
     device: str = "cpu"
     tag: str = ""
+    net_timeout_min: float = 0.0        # distributed runs: minutes a collective may wait before the rank stops with an
+    #                                     error, e.g. after a cable was pulled (0: PyTorch's default, 30 minutes)
 
     _NOT_IN_KEY = ("root", "out_dir", "cache_dir", "save_embeddings", "save_predictions", "checkpoint_seeds",
-                   "save_curves", "threads", "device", "tag", "max_train_minutes")
+                   "save_curves", "threads", "device", "tag", "max_train_minutes", "net_timeout_min")
     # fields added after results were published: hashed only when they differ from these values, so that the keys of
     # every earlier configuration, and of the runs recorded under them, stay as they were
     _KEY_IF_NOT = {"cut_edges": "drop", "split_seed": -1}

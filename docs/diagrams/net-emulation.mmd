@@ -13,10 +13,10 @@ sends through tbf: 1 Gbit/s, +24 B per frame`"):::node
 its own network stack: nhdpe‹i›,
 192.168.100.‹11 + i› (nhdp-w‹i + 1›)
 sends through tbf: 1 Gbit/s, +24 B per frame`"):::node
-    BR("`**bridge nhdpbr · the switch**
-on every port towards a node a tbf of
-1 Gbit/s, +24 B per frame, and a queue
-of 1000 frames, where incast waits`"):::sw
+    BR("`**namespace nhdpsw · the switch**
+the bridge nhdpbr; on every port towards
+a node a tbf of 1 Gbit/s, +24 B per frame,
+and a queue of 1000 frames, where incast waits`"):::sw
     A0 <-->|veth pair| BR
     AK <-->|veth pair| BR
   end

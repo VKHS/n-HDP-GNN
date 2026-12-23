@@ -1,10 +1,11 @@
 name: net-smoke
 
-# The network smoke test (scripts/net_smoke.sh) on a GitHub runner: an emulated copy of the testbed's star in network
-# namespaces (scripts/emulate_star.py), and on it ping, every link, incast, the collectives, the traffic replay of the
-# communication study, distributed training with a halo and with n-HDP-GNN, one slow link, a killed rank and a pulled
-# cable. Every check's value and criterion is in the run summary and in the artifact "net-smoke"; the criteria catch
-# what does not work, not differences in speed between machines (docs/NETWORK.md, "Smoke test").
+# The network smoke test (scripts/net_smoke.sh) on GitHub runners, exactly as docs/NETWORK.md, "The smoke test", tells a
+# user to run it: a fresh clone, the README's install, one command. Nothing is prepared for it: the script itself
+# fetches Cora, finds the Python and asks for root. The runner's firewall drops every forwarded frame, as Docker sets it
+# on many machines, because the emulated star must not depend on it. The test runs three times in a row, so that a check
+# that passes only sometimes shows up: the run summary holds how often every check passed and the range it found, and the
+# artifact "net-smoke-<system>" the records and logs of every run.
 #
 # It runs on pushes to main that change the networking code, and by hand (Actions tab -> "net-smoke" -> "Run workflow").
 
@@ -24,6 +25,9 @@ on:
       nodes:
         description: "emulated nodes (and ranks)"
         default: "4"
+      runs:
+        description: "how many times"
+        default: "3"
 
 permissions:
   contents: read
@@ -34,59 +38,61 @@ concurrency:
 
 jobs:
   net-smoke:
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - system: ubuntu-latest
+            command: ./scripts/net_smoke.sh
+          - system: ubuntu-24.04
+            command: sudo ./scripts/net_smoke.sh
+    name: net-smoke (${{ matrix.system }})
+    runs-on: ${{ matrix.system }}
+    timeout-minutes: 60
     env:
-      OMP_NUM_THREADS: "1"
-      OPENBLAS_NUM_THREADS: "1"
-      MKL_NUM_THREADS: "1"
+      NODES: ${{ inputs.nodes || '4' }}
+      RUNS: ${{ inputs.runs || '3' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
-      - name: Install
+      - name: Install (README, "Install")
         run: |
           sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq iperf3 ethtool iproute2 iputils-ping
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq iproute2 ethtool iperf3 iputils-ping
+          python -m venv .venv && . .venv/bin/activate
           python -m pip install --upgrade pip
           pip install "torch<2.16" --index-url https://download.pytorch.org/whl/cpu   # 2.16 removed torch.jit.script, which torch_geometric 2.8 calls on import
           pip install torch_geometric
           pip install -e .
-          python -c "import torch, torch_geometric; print('torch', torch.__version__, 'pyg', torch_geometric.__version__)"
-      - uses: actions/cache@v4
-        with:
-          path: data
-          key: datasets-v1-${{ hashFiles('nhdp_gnn/data.py') }}
-          restore-keys: datasets-v1-
-      - name: Machine
+      - name: Machine, with a firewall that drops every forwarded frame
         run: |
           lscpu | grep -E 'Model name|^CPU\(s\)|Vendor'
           uname -r
-          echo "bridge-nf-call-iptables: $(cat /proc/sys/net/bridge/bridge-nf-call-iptables 2>/dev/null || echo absent)"
-          sudo iptables -S FORWARD | head -3 || true
-      - name: Let frames between the emulated nodes through the runner's firewall
-        # Where br_netfilter is loaded (Docker loads it), frames between the emulated nodes pass the FORWARD chain,
-        # whose policy Docker sets to DROP: one rule accepts those on the emulated switch, and only those
-        run: sudo iptables -I FORWARD -i nhdpbr -o nhdpbr -j ACCEPT || true
-      - name: Cora
-        run: python -c "from nhdp_gnn.data import load_dataset; d = load_dataset('cora', root='data'); print(d)"
+          sudo modprobe br_netfilter || true
+          sudo iptables -P FORWARD DROP
+          sudo iptables -S FORWARD | head -3
+          echo "bridged frames pass iptables: $(cat /proc/sys/net/bridge/bridge-nf-call-iptables 2>/dev/null || echo 'no, br_netfilter is not loaded')"
       - name: Network smoke test
-        env:
-          NODES: ${{ inputs.nodes || '4' }}
         run: |
-          sudo git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          sudo -E env "PATH=$PATH" PYTHON="$(command -v python)" NODES="$NODES" ./scripts/net_smoke.sh
+          . .venv/bin/activate
+          ${{ matrix.command }}
+      - name: Everything belongs to the user, and nothing of the star is left
+        if: always()
+        run: |
+          test -z "$(find . -path ./.git -prune -o ! -user "$(id -un)" -print | head -5 | tee /dev/stderr)"
+          test -z "$(sudo ip netns list | grep nhdp | tee /dev/stderr)"
       - name: Report in the run summary
         if: always()
         run: |
-          if [ -f runs/net/smoke/report.md ]; then cat runs/net/smoke/report.md >> "$GITHUB_STEP_SUMMARY"
-          else echo "The network smoke test wrote no report." >> "$GITHUB_STEP_SUMMARY"; fi
+          cat runs/net/smoke/repeat.md runs/net/smoke/report.md 2> /dev/null >> "$GITHUB_STEP_SUMMARY" \
+            || [ -s "$GITHUB_STEP_SUMMARY" ] || echo "The network smoke test wrote no report." >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: net-smoke
+          name: net-smoke-${{ matrix.system }}
           path: |
             outputs/net_smoke/minimal.zip
             outputs/net_smoke/full.zip

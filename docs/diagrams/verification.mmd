@@ -35,15 +35,18 @@ measured value of every check`"):::out
 
   subgraph RN["Network smoke test  ·  does every networking part work, on an emulated copy of the star"]
     direction LR
-    NS("`**scripts/net_smoke.sh**  ·  as root
-the emulated star, ping, every link, incast, the collectives,
-the study's traffic replayed, training with a halo and with
-n-HDP-GNN, a slow link, a killed rank, a pulled cable`"):::chk
+    NS("`**scripts/net_smoke.sh**
+the emulated star, ping, every link, incast, every byte of the
+collectives and of training, the same weights as without the
+network, a slow link, a killed rank, a pulled cable, and
+broken networks that the checks must catch`"):::chk
     NW("`**net-smoke.yml**
 main when the networking code
-changes, by hand`"):::gh
-    EN2("`run summary and artifact net-smoke:
-the report, minimal.zip, full.zip`"):::out
+changes, by hand; two systems,
+three runs each`"):::gh
+    EN2("`run summary and artifacts net-smoke-*:
+every check's passes and range,
+minimal.zip, full.zip`"):::out
     NS --> NW --> EN2
   end
 

@@ -8,20 +8,27 @@ protocol overhead (TCP/IP and Ethernet headers, acknowledgements) and the traffi
 does not count, such as barriers. Several ranks on one machine (a rehearsal on one host, ``LAUNCHER=local``) share
 the counters of its interface: ``counter_group`` tells which ranks do.
 
+A snapshot also holds what this process alone sent through the interface: the kernel keeps a record of every TCP
+connection (``TCP_INFO``), and ``own_tcp`` adds up those of the connections this process holds. ``own_written_bytes``
+counts every byte the process wrote once, whatever was lost, sent again or overtaken on the way, so it can be compared
+with the bytes that the code's own calls must send exactly (``nhdp_gnn.netmodel.WireLedger``), also over loopback.
+
     from nhdp_gnn.netcounters import interface_for, snapshot, delta
     iface = interface_for()                  # GLOO_SOCKET_IFNAME, else the interface that reaches MASTER_ADDR
     before = snapshot(iface)
     ...                                      # the work
     used = delta(before, snapshot(iface))    # {"tx_bytes": ..., "tcp_retrans_segs": ..., "seconds": ...}
 
-Only Linux exposes these files (``/sys/class/net/<iface>/statistics``, ``/proc/net/snmp``, ``/proc/net/netstat``);
-elsewhere every value is missing and ``snapshot`` returns the time alone.
+Only Linux exposes these files (``/proc/net/dev``, ``/sys/class/net/<iface>/statistics``, ``/proc/net/snmp``,
+``/proc/net/netstat``, ``/proc/self/fd``); elsewhere every value is missing and ``snapshot`` returns the time alone.
+Bytes and packets come from one line of ``/proc/net/dev``, which the kernel writes from one reading of the interface.
 """
 from __future__ import annotations
 
 import hashlib
 import os
 import socket
+import stat
 import struct
 import time
 from pathlib import Path
@@ -34,6 +41,10 @@ TCP_FIELDS = {("snmp", "Tcp", "OutSegs"): "tcp_out_segs", ("snmp", "Tcp", "InSeg
               ("netstat", "TcpExt", "TCPTimeouts"): "tcp_timeouts",
               ("netstat", "TcpExt", "TCPSpuriousRTOs"): "tcp_spurious_rtos",
               ("netstat", "TcpExt", "TCPDSACKRecv"): "tcp_dsack_recv"}
+# offset and type of a field of the kernel's struct tcp_info (linux/tcp.h: fields are only ever added at its end; these
+# are all there since Linux 4.19)
+TCP_INFO_FIELDS = {"resent_segments": (100, "I"), "segments": (136, "I"), "unsent": (144, "I"), "sent": (200, "Q"),
+                   "resent": (208, "Q")}
 
 
 def _ipv4_of(name: str) -> str | None:
@@ -89,6 +100,65 @@ def _proc_table(path: str) -> dict:
     return out
 
 
+def _dev_line(iface: str) -> dict:
+    """Bytes and packets, received and sent, of ``iface`` from its line in ``/proc/net/dev``."""
+    try:
+        text = Path("/proc/net/dev").read_text()
+    except OSError:
+        return {}
+    for line in text.splitlines():
+        name, colon, rest = line.partition(":")
+        v = rest.split()
+        if colon and name.strip() == iface and len(v) >= 16:
+            return {"rx_bytes": int(v[0]), "rx_packets": int(v[1]), "tx_bytes": int(v[8]), "tx_packets": int(v[9])}
+    return {}
+
+
+def own_tcp(address: str | None) -> dict:
+    """What this process has sent through its TCP connections from ``address`` since each was opened:
+    ``own_written_bytes``, the data it wrote into them, every byte once; ``own_resent_bytes`` and
+    ``own_resent_segments``; ``own_segments``, all segments, with retransmissions and pure acknowledgements; and
+    ``own_connections``, how many there are. Empty where the kernel does not tell."""
+    out = dict.fromkeys(("own_connections", "own_written_bytes", "own_resent_bytes", "own_resent_segments",
+                         "own_segments"), 0)
+    try:
+        names = os.listdir("/proc/self/fd") if address and hasattr(socket, "TCP_INFO") else None
+    except OSError:
+        names = None
+    if names is None:
+        return {}
+    for name in names:
+        try:
+            if not stat.S_ISSOCK(os.fstat(int(name)).st_mode):
+                continue
+            copy = os.dup(int(name))
+        except OSError:                                            # closed since the list was read
+            continue
+        try:
+            s = socket.socket(fileno=copy)
+        except OSError:
+            os.close(copy)
+            continue
+        with s:
+            try:
+                if s.family not in (socket.AF_INET, socket.AF_INET6) or s.type != socket.SOCK_STREAM \
+                        or s.getsockname()[0].removeprefix("::ffff:") != address:
+                    continue
+                s.getpeername()                                    # raises for a listening socket, which sends nothing
+                info = s.getsockopt(socket.IPPROTO_TCP, socket.TCP_INFO, 256)
+            except OSError:
+                continue
+        if len(info) < 216:
+            return {}
+        v = {k: struct.unpack_from(t, info, at)[0] for k, (at, t) in TCP_INFO_FIELDS.items()}
+        out["own_connections"] += 1
+        out["own_written_bytes"] += v["sent"] - v["resent"] + v["unsent"]
+        out["own_resent_bytes"] += v["resent"]
+        out["own_resent_segments"] += v["resent_segments"]
+        out["own_segments"] += v["segments"]
+    return out
+
+
 def snapshot(iface: str | None) -> dict:
     """The interface's counters and the machine's TCP counters now, with ``time.perf_counter()``."""
     snap: dict = {"time": time.perf_counter(), "interface": iface}
@@ -99,6 +169,8 @@ def snapshot(iface: str | None) -> dict:
                 snap[f] = int((base / f).read_text())
             except (OSError, ValueError):
                 pass
+        snap.update(_dev_line(iface))
+        snap.update(own_tcp(_ipv4_of(iface)))                      # right after the interface, so that the two agree
     tables = {"snmp": _proc_table("/proc/net/snmp"), "netstat": _proc_table("/proc/net/netstat")}
     for (fname, sec, key), name in TCP_FIELDS.items():
         v = tables[fname].get((sec, key))

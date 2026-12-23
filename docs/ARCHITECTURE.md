@@ -83,11 +83,11 @@ Read each row from left to right: the check, the GitHub Actions workflow that ru
   floors in its checks are sanity bounds well below what the graph gives, so they catch a broken pipeline and say
   nothing about accuracy; the measured value of every check is in its report.
 - **The network smoke test** (`scripts/net_smoke.sh`, [NETWORK.md](NETWORK.md#9-the-smoke-test)) builds an emulated
-  copy of the testbed's star on one machine, as root, and checks every networking part end to end: the shapers, ping,
-  every link, incast, gloo's algorithms from the bytes per call, the communication study's traffic replayed, training
-  with a halo and with n-HDP-GNN across the emulated nodes, a slow link, a killed rank and a pulled cable. The
-  `net-smoke` workflow runs it on a GitHub runner when the networking code changes. Its criteria catch what does not
-  work, not differences in speed between machines.
+  copy of the testbed's star on one machine and checks every networking part on it end to end: every link, incast,
+  every byte that gloo's collectives, the communication study's traffic and two training runs put on the wire, the
+  trained weights against a run without the network, bit for bit, a slow link, a killed rank and a pulled cable. Then
+  it breaks the network on purpose, and the checks must notice. The `net-smoke` workflow runs the same command from a
+  fresh clone on two systems, three times each, when the networking code changes.
 - **The demo** (`examples/demo.py`, [examples/README.md](../examples/README.md)) shows what each stage computes on one
   planted graph, against the known truth. The copy in `examples/output/` comes from a run of the `demo` workflow,
   never from another machine; `tests/test_committed_outputs.py` checks that it records a run of that workflow on a

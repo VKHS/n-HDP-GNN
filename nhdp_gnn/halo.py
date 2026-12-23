@@ -40,6 +40,7 @@ class HaloPlan:
     send: dict = field(default_factory=dict)          # peer -> local indices of owned rows that peer needs
     recv: dict = field(default_factory=dict)          # peer -> (start, stop) of the halo rows owned by that peer
     group: object = None
+    ledger: object = None                             # netmodel.WireLedger that counts the exchanges, if any
     bytes_sent: int = 0
     seconds: float = 0.0
     calls: int = 0
@@ -133,10 +134,14 @@ def _exchange(plan: HaloPlan, outgoing: dict, incoming_shapes: dict, dtype) -> d
     for q, shape in incoming_shapes.items():
         received[q] = torch.empty(shape, dtype=dtype)
         ops.append(dist.irecv(received[q], src=q, group=plan.group))
+    sizes = []
     for q, tensor in outgoing.items():
         tensor = tensor.contiguous()
         ops.append(dist.isend(tensor, dst=q, group=plan.group))
-        plan.bytes_sent += tensor.numel() * tensor.element_size()
+        sizes.append(tensor.numel() * tensor.element_size())
+    plan.bytes_sent += sum(sizes)
+    if plan.ledger is not None:
+        plan.ledger.exchange(sizes, len(incoming_shapes))
     for op in ops:
         op.wait()
     plan.seconds += time.perf_counter() - t0

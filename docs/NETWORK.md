@@ -230,16 +230,17 @@ measures the pattern on it.
 
 ## 6. The emulated star
 
-![The emulated star: one network namespace per node, a veth pair to a bridge, token-bucket shapers at 1 Gbit/s on both ends](diagrams/net-emulation.svg)
+![The emulated star: one network namespace per node and one for the switch, a veth pair from each node to the switch's bridge, token-bucket shapers at 1 Gbit/s on both ends](diagrams/net-emulation.svg)
 
 `scripts/emulate_star.py` builds, on one Linux machine with root, the testbed's network in the manner of Mininet
-(Lantz et al. 2010): one network namespace per node with its own TCP/IP stack, a veth pair from each to one Linux
-bridge, and a token-bucket shaper at 1 Gbit/s on both ends of every pair, with a size table that adds the 24 byte
+(Lantz et al. 2010): one network namespace per node with its own TCP/IP stack, one more for the switch, which is a
+Linux bridge, a veth pair from every node to it, and a token-bucket shaper at 1 Gbit/s on both ends of every pair, with a size table that adds the 24 byte
 times of preamble, check sequence and gap to every packet, so that a full frame costs 1538 byte times as on a
 cable. The shaper on the bridge's side is the switch's output port and its queue (1000 frames unless set). The
 nodes get the plan's addresses, `192.168.100.11` to `.24`. Segmentation offloads are off, so that the shapers see
 wire-sized packets, and receive packet steering keeps each TCP connection on one processor, without which the
-emulator reorders packets and TCP resends them. The nodes run CUBIC, Ubuntu's default congestion control.
+emulator reorders packets and TCP resends them. The nodes run CUBIC, Ubuntu's default congestion control. Nothing of
+the star is in the machine's own network, so no firewall or network manager of the machine reaches it.
 `scripts/emulated_campaign.sh` runs every measurement of this page in one file, with logs in `logs/emulated/` and two
 zip files in `outputs/emulated/`.
 
@@ -299,7 +300,7 @@ python scripts/make_net_figures.py --emulated results/cluster_campaign/net --out
 
 ```bash
 python scripts/net_traffic.py --out results/net_traffic           # counted traffic, checked against every run
-sudo ./scripts/emulated_campaign.sh                                # every emulated measurement (about 20 minutes)
+./scripts/emulated_campaign.sh                                     # every emulated measurement (about 20 minutes; asks for sudo)
 python scripts/make_net_figures.py --out docs/images               # the figures
 python scripts/net_numbers.py                                      # every number this page quotes (--markdown: its tables)
 pytest tests/test_network_tools.py tests/test_network_results.py   # the tools, and the numbers against the records

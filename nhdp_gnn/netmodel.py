@@ -18,6 +18,14 @@ few nanoseconds per byte on a CPU, against 8.5 ns per byte on the wire). The rin
 default (``gloo/allreduce.cc``: an unspecified algorithm is the ring), sends 2(p-1)/p of the buffer from every rank,
 the least that some process of any all-reduce algorithm must send (Patarasuk & Yuan 2009), in 2(p-1) steps.
 
+To the byte. gloo's TCP transport sends three 48-byte protocol headers per message (its "send ready" and the header in
+front of the data from the sender, its "receive ready" from the receiver; ``gloo/transport/tcp/pair.h``), and its
+algorithms fix which messages each rank sends. ``gloo_ring_allreduce``, ``gloo_broadcast``, ``gloo_all_to_all`` and
+``gloo_barrier`` follow ``gloo/allreduce.cc`` (``ring``), ``broadcast.cc``, ``alltoall.cc`` and ``barrier.cc``;
+``WireLedger`` adds them up for a program. What a process then really wrote into its TCP connections is in the
+kernel's record of each (``netcounters.own_tcp``), and the two are equal, byte for byte (docs/NETWORK.md, "The smoke
+test"; ``tests/test_wire_ledger.py`` over loopback).
+
 Traffic of a step. In a data-parallel training step DistributedDataParallel all-reduces the gradients, one ring
 all-reduce per bucket; gloo's ring sends from rank r to rank r-1 (``sendRank = (size + rank - 1) % size``). With a
 halo (``nhdp_gnn.halo``) every rank also sends, before each message-passing layer after the first, the rows of its
@@ -79,6 +87,126 @@ def goodput_bps(rate_bps: float = 1e9, mtu: int = 1500, timestamps: bool = True)
 def beta_wire(rate_bps: float = 1e9, mtu: int = 1500, timestamps: bool = True) -> float:
     """Seconds per byte of data on a saturated link (8.497 ns on 1 GbE at the defaults)."""
     return 8.0 / goodput_bps(rate_bps, mtu, timestamps)
+
+
+# --- what gloo sends, to the byte -------------------------------------------------------------------------------------
+GLOO_HEADER = 48                # one protocol header of gloo's TCP transport
+GLOO_MAX_SEGMENT = 1 << 20      # an all-reduce's largest segment
+
+
+def gloo_header_bytes(sent: int, received: int) -> int:
+    """gloo's protocol headers that a rank sends for the messages it sends and receives."""
+    return GLOO_HEADER * (2 * sent + received)
+
+
+def _round_up(x: int, m: int) -> int:
+    return (x + m - 1) // m * m
+
+
+def gloo_ring_allreduce(nbytes: int, elem: int, p: int, rank: int) -> tuple[int, int, int]:
+    """(data bytes sent, messages sent, messages received) of ``rank`` in gloo's ring all-reduce of ``nbytes`` bytes of
+    ``elem``-byte elements. The buffer is cut into p chunks of at least two segments each, no segment above 1 MiB; the
+    last chunks can be short or empty, and an empty segment is not sent. In the reduce-scatter a rank passes on every
+    chunk but its own, in the all-gather every chunk but its neighbour's."""
+    if p < 2 or nbytes <= 0:
+        return 0, 0, 0
+    largest = elem * max(1, GLOO_MAX_SEGMENT // elem)
+    n_seg = _round_up(max(-(-nbytes // largest), 2 * p), p)
+    seg = _round_up(-(-nbytes // n_seg), elem)
+    per_chunk = n_seg // p
+    lengths = [max(0, min(seg, nbytes - i * seg)) for i in range(n_seg)]
+    data = [sum(lengths[c * per_chunk:(c + 1) * per_chunk]) for c in range(p)]
+    count = [sum(1 for x in lengths[c * per_chunk:(c + 1) * per_chunk] if x) for c in range(p)]
+
+    def passes_on(r: int, what: list[int]) -> int:
+        return 2 * sum(what) - what[r] - what[(r - 1) % p]
+
+    return passes_on(rank, data), passes_on(rank, count), passes_on((rank + 1) % p, count)
+
+
+def gloo_broadcast(nbytes: int, p: int, rank: int, root: int = 0) -> tuple[int, int, int]:
+    """(data bytes sent, messages sent, messages received) of ``rank`` in gloo's binomial-tree broadcast."""
+    if p < 2:
+        return 0, 0, 0
+    v, dim = (rank - root) % p, _lg(p)
+    mask, sent, received = (1 << dim) - 1, 0, 0
+    for i in range(dim):
+        mask ^= 1 << i
+        if v & mask or (v ^ (1 << i)) >= p:
+            continue
+        if v & (1 << i):
+            received += 1
+        else:
+            sent += 1
+    return sent * nbytes, sent, received
+
+
+def gloo_all_to_all(nbytes: int, p: int) -> tuple[int, int, int]:
+    """The same for an all-to-all in which every rank holds ``nbytes`` bytes, 1/p of them for each rank."""
+    return (p - 1) * (nbytes // p), p - 1, p - 1
+
+
+def gloo_barrier(p: int) -> tuple[int, int, int]:
+    """The same for gloo's dissemination barrier: ceil(lg p) empty messages each way."""
+    return 0, _lg(p), _lg(p)
+
+
+class WireLedger:
+    """What one rank's calls to gloo must write into its TCP connections, call by call: ``payload`` (the data of the
+    messages it sends) and ``headers`` (gloo's protocol headers), in bytes. ``uncounted`` names calls that the ledger
+    cannot count (collectives of pickled objects)."""
+
+    def __init__(self, rank: int, world: int):
+        self.rank, self.world = rank, world
+        self.reset()
+
+    def reset(self) -> None:
+        self.payload, self.headers, self.calls, self.uncounted = 0, 0, {}, []
+
+    def _add(self, kind: str, data: int, sent: int, received: int) -> None:
+        self.payload += int(data)
+        self.headers += gloo_header_bytes(sent, received)
+        self.calls[kind] = self.calls.get(kind, 0) + 1
+
+    def allreduce(self, nbytes: int, elem: int) -> None:
+        self._add("all_reduce", *gloo_ring_allreduce(int(nbytes), int(elem), self.world, self.rank))
+
+    def broadcast(self, nbytes: int, root: int = 0) -> None:
+        self._add("broadcast", *gloo_broadcast(int(nbytes), self.world, self.rank, root))
+
+    def all_to_all(self, nbytes: int) -> None:
+        self._add("all_to_all", *gloo_all_to_all(int(nbytes), self.world))
+
+    def barrier(self) -> None:
+        self._add("barrier", *gloo_barrier(self.world))
+
+    def exchange(self, sent_bytes: list[int], received: int) -> None:
+        """Point-to-point messages: one of ``sent_bytes[i]`` bytes to each of some ranks, ``received`` from others."""
+        self._add("exchange", sum(sent_bytes), len(sent_bytes), received)
+
+    def ddp_rebuild(self, tensors: int, buckets: int) -> None:
+        """What DistributedDataParallel sends by itself, once, before its second step: it cuts its gradient buckets
+        anew, in the order in which the first backward pass finished the ``tensors`` gradients, and rank 0 broadcasts
+        that order and the sizes of the ``buckets`` as 32-bit integers (``Reducer::sync_bucket_indices`` in
+        ``torch/csrc/distributed/c10d/reducer.cpp``)."""
+        self.broadcast(4 * (tensors + 1))
+        self.broadcast(4 * buckets)
+
+    def skip(self, what: str) -> None:
+        if what not in self.uncounted:
+            self.uncounted.append(what)
+
+    def window(self, used: dict) -> dict:
+        """The ledger since its last ``reset`` next to what was counted meanwhile (``used``, from
+        ``netcounters.delta``): ``expected_bytes``, what this rank's calls must write (None after a call that the
+        ledger cannot count); ``written_bytes``, what the process wrote into its TCP connections, which must be equal;
+        the segments of these connections, and the packets and bytes that the interface sent, which on a node of its
+        own are the same segments."""
+        return {"expected_bytes": None if self.uncounted else self.payload + self.headers,
+                "written_bytes": used.get("own_written_bytes"), "gloo_header_bytes": self.headers,
+                "calls": dict(self.calls), "uncounted": list(self.uncounted),
+                "segments": used.get("own_segments"), "resent_segments": used.get("own_resent_segments"),
+                "interface_packets": used.get("tx_packets"), "interface_bytes": used.get("tx_bytes")}
 
 
 # --- collectives (seconds) -------------------------------------------------------------------------------------------

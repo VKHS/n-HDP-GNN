@@ -111,8 +111,11 @@ class Nodes:
         return self.hosts[i]
 
     def argv(self, i: int, cmd: str) -> list[str]:
+        cmd = f"export LC_ALL=C; {cmd}"             # numbers with a point and English messages, whatever the node's locale
         if self.emulated:
-            return ["ip", "netns", "exec", f"nhdpn{i}", "sh", "-c", cmd]
+            from emulate_star import in_ns
+
+            return in_ns(i, ["sh", "-c", cmd])
         return ["ssh", *self.ssh_opts, self.hosts[i], cmd]
 
     def run(self, i: int, cmd: str, timeout: float = 120) -> subprocess.CompletedProcess:
@@ -125,7 +128,8 @@ class Nodes:
 
 
 def _pidfile(node: int, port: int) -> str:
-    return f"/tmp/nhdp-iperf3-n{node}-{port}.pid"      # the node in the name: emulated nodes share one /tmp
+    star = os.environ.get("NHDP_STAR") or "nhdp"      # the star and the node in the name: emulated nodes share one /tmp
+    return f"/tmp/{star}-iperf3-n{node}-{port}.pid"
 
 
 def start_servers(nodes: Nodes, node: int, ports: list[int]) -> None:
@@ -160,7 +164,9 @@ import json, re, subprocess, sys, time
 t1, t2 = float(sys.argv[1]), float(sys.argv[2])
 ports = {int(p) for p in sys.argv[3].split(",")}
 def snap():
+    before = time.time()
     out = subprocess.run(["ss", "-Htin", "state", "established"], capture_output=True, text=True).stdout
+    read_at = (before + time.time()) / 2
     got, port = {}, None
     for line in out.splitlines():
         if line[:1] not in (" ", "\t"):
@@ -173,9 +179,9 @@ def snap():
             m = re.search(r"bytes_received:(\d+)", line)
             if m:
                 got[port] = got.get(port, 0) + int(m.group(1))
-    return got
-time.sleep(max(0.0, t1 - time.time())); a = snap(); s1 = time.time()
-time.sleep(max(0.0, t2 - time.time())); b = snap(); s2 = time.time()
+    return got, read_at
+time.sleep(max(0.0, t1 - time.time())); a, s1 = snap()
+time.sleep(max(0.0, t2 - time.time())); b, s2 = snap()
 print(json.dumps({"t1": s1, "t2": s2, "bytes": {str(p): b.get(p, 0) - a.get(p, 0) for p in sorted(ports)}}))
 """
 
