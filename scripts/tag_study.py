@@ -8,7 +8,7 @@ artifacts (docs/TAG.md).
 
 ``plan`` writes the sweeps that do not depend on the hyper-parameter search: the calibration of the reference graph
 (``tag_calibration``), the search itself, the gate on its own (``tag_development``, ``tag_probe``,
-``tag_probe_labels``), the published design taken apart (``tag_design``) and the real graphs (``tag_real``).  ``select`` takes, for every arm, the trial with the highest validation accuracy averaged over the
+``tag_probe_labels``), the published design taken apart (``tag_design``) and the real graphs (``tag_real*``).  ``select`` takes, for every arm, the trial with the highest validation accuracy averaged over the
 tuning graphs (ties: the lower number), writes the choice to ``configs/tag_chosen.json`` and from it the sweeps of the
 scenarios.  The test accuracy plays no part in the choice, and no tuning graph is used again.
 """
@@ -30,7 +30,7 @@ from tune import _table, _toml_value  # noqa: E402
 
 PROTOCOL = ROOT / "configs" / "tag_study.toml"
 CHOSEN = ROOT / "configs" / "tag_chosen.json"
-SETTINGS = ("model", "edge_gate")                # what an arm sets besides its knobs and its depth
+SETTINGS = ("model", "edge_gate", "assign")      # what an arm sets besides its knobs and its depth
 GATED_NETWORKS = ("appnp+gate", "gcnii+gate", "sgc+gate", "gcn+gate")
 
 
@@ -151,6 +151,22 @@ def plan(p: dict) -> dict[str, str]:
         {"dataset": r["datasets"], "seed": r["probe"]["seeds"]},
         [(v["name"], {k: x for k, x in v.items() if k != "name"}) for v in r["probe"]["variant"]],
         {k: v for k, v in actions.items() if k != "pip"}, "nhdp_gnn.tagprobe:run")
+    noisy = [f"{d}+noise={x:g}" for d in r["datasets"] for x in r["noise"]["shares"]]
+    gates = {v["name"]: {k: x for k, x in v.items() if k != "name"} for v in r["probe"]["variant"]}
+    files["tag_real_noise_probe.toml"] = _sweep(
+        "tag_real_noise_probe", "Real documents, noisy edges: the gate on its own.",
+        {"model": "probe", "edge_gate": True, "regime": "semi"},
+        {"dataset": noisy, "seed": r["noise"]["probe_seeds"]}, [(g, gates[g]) for g in r["noise"]["probe_gates"]],
+        {k: v for k, v in actions.items() if k != "pip"}, "nhdp_gnn.tagprobe:run")
+    b = {"edge_gate": True, "gate_strength": float(r["noise"]["strength"])}
+    files["tag_real_noise.toml"] = _sweep(
+        "tag_real_noise", "Real documents, noisy edges: four networks without a gate, with the n-HDP gate and with the control.",
+        {"regime": "semi", "hidden": 64, "epochs": 500, "patience": 100, "diagnostics": False, "layer_profile": False,
+         "save_curves": False, "depth": r["noise"]["depth"]},
+        {"dataset": noisy, "seed": r["noise"]["seeds"]},
+        [(f"{m}{suffix}", {"model": m, **extra}) for m in r["models"] for suffix, extra in
+         (("", {}), ("+gate", b), ("+cosine", {**b, "assign": "cosine"}))],
+        {k: v for k, v in actions.items() if k != "pip"})
     return files
 
 
@@ -199,8 +215,9 @@ def arm_settings(p: dict, chosen: dict, name: str) -> dict:
 
 
 def scenario_arms(p: dict, chosen: dict, s: dict) -> list[tuple[str, dict]]:
+    # an arm whose search has not run yet is left out until ``select`` has chosen its settings
     out = [(a["name"], arm_settings(p, chosen, a["name"])) for a in p["arm"]
-           if "only" not in a or s["name"] in a["only"]]
+           if ("only" not in a or s["name"] in a["only"]) and (not a.get("knobs") or a["name"] in chosen)]
     if s.get("full_strength"):                   # where the search chose strength 1, the arm itself is this one
         out += [(f"{n} b=1", {**d, "gate_strength": 1.0}) for n, d in list(out)
                 if n in GATED_NETWORKS and d["gate_strength"] != 1.0]

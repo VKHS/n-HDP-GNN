@@ -71,14 +71,17 @@ def planted_report(edge_index: np.ndarray, y: np.ndarray, topic: np.ndarray | No
     out = {"homophily": float(same.mean())}
     if R is None:
         return out
-    g = np.einsum("ek,ek->e", R[src], R[dst]) if gate is None else np.asarray(gate)
-    lab = R.argmax(1)
-    size = np.sort(np.bincount(lab))[::-1]
+    g = np.clip(np.einsum("ek,ek->e", R[src], R[dst]), 0.0, 1.0) if gate is None else np.asarray(gate)
     out.update({
         "homophily_gated": float(g[same].sum() / max(g.sum(), 1e-12)), "gate_mean": float(g.mean()),
         "gate_same_class": float(g[same].mean()) if same.any() else float("nan"),
         "gate_cross_class": float(g[~same].mean()) if (~same).any() else float("nan"),
-        "gate_auc": _auc(g, same),
+        "gate_auc": _auc(g, same)})
+    if (R < 0).any():                                    # the cosine control: directions, not clusters
+        return out
+    lab = R.argmax(1)
+    size = np.sort(np.bincount(lab))[::-1]
+    out.update({
         "atoms": int((size > 0).sum()), "atoms_90": int(np.searchsorted(np.cumsum(size), 0.9 * lab.size) + 1),
         "nmi_class": float(normalized_mutual_info_score(y, lab)), "purity_class": partition_purity(lab, np.asarray(y))})
     if topic is not None:

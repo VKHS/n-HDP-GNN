@@ -103,6 +103,43 @@ def test_gate_strength_runs_from_no_gate_to_the_published_gate():
         _batch(gate_strength=1.5)
 
 
+def test_cosine_control():
+    """The control gate: cosine similarity of the features that stage B clusters, no communities, no clusters."""
+    pytest.importorskip("torch")
+    pytest.importorskip("torch_geometric")
+    from nhdp_gnn.nhdp import reduce_features
+    from nhdp_gnn.train import build_model
+
+    cfg, d, stages, b = _batch(model="gcn", edge_gate=True, assign="cosine")
+    Z = reduce_features(np.asarray(d.x, dtype=np.float64), cfg.feature_dim, seed=cfg.seed)
+    Z /= np.linalg.norm(Z, axis=1, keepdims=True)
+    e = b.edge_index.numpy()
+    assert np.allclose(b.edge_weight.numpy(), np.clip((Z[e[0]] * Z[e[1]]).sum(1), 0, 1), atol=1e-5)
+    assert not cfg.pipeline().communities and stages.diagnostics["louvain_levels"] == 0
+    report = planted_report(d.edge_index, d.y, d.topic, stages.R)
+    assert report["gate_auc"] > 0.55 and "atoms" not in report
+    with pytest.raises(ValueError, match="no clusters"):
+        build_model(RunConfig(model="nhdp", assign="cosine"), 10, 3)
+
+
+def test_real_graph_with_random_edges(monkeypatch):
+    from nhdp_gnn import data as D
+
+    rng = np.random.default_rng(0)
+    x, y = rng.random((300, 8)).astype(np.float32), rng.integers(3, size=300)
+    ei = D.undirected(rng.integers(300, size=(2, 600)), 300)
+    monkeypatch.setattr(D, "read_planetoid", lambda root, name: (x, y, ei, (y == 0, y == 1, y == 2)))
+    clean, noisy, again, other = (load_dataset(n, seed=s) for n, s in (("cora", 0), ("cora+noise=0.4", 0), ("cora+noise=0.4", 0),
+                                                                       ("cora+noise=0.4", 1)))
+    key = lambda g: set(map(tuple, g.edge_index.T.tolist()))  # noqa: E731
+    assert key(clean) < key(noisy) == key(again) != key(other) and noisy.name == "cora+noise=0.4"
+    assert 1 - len(key(clean)) / len(key(noisy)) == pytest.approx(0.4, abs=0.002)
+    assert (noisy.edge_index[0] != noisy.edge_index[1]).all() and noisy.public_split is not None
+    for bad in ("cora+words=3", "synthetic+noise=0.1"):
+        with pytest.raises(ValueError, match="one knob"):
+            load_dataset(bad)
+
+
 def test_mlp_sees_no_edge_and_sgc_keeps_its_features():
     torch = pytest.importorskip("torch")
     pytest.importorskip("torch_geometric")
@@ -259,7 +296,8 @@ def test_scenarios_from_a_choice(protocol):
             base = c.tag.split(" ")[0]
             if base == "nhdp-published" and "machines" not in name:
                 assert (c.gate_strength, c.nhdp_init, c.heads, c.topk, c.lr) == (1.0, "kmeans", 4, 4, 0.005)
-            assert c.edge_gate == base.endswith("+gate"), (name, c.tag)
+            assert c.edge_gate == base.endswith(("+gate", "+cosine")), (name, c.tag)
+            assert (c.assign == "cosine") == base.endswith("+cosine")
     depth = select(expand(tomllib.loads(files["tag_depth.toml"])))
     assert {c.depth for c in depth} == {2, 4, 8, 16, 32} and "mlp" not in {c.tag for c in depth}
     assert {c.gate_strength for c in depth if c.tag.endswith("b=1")} == {1.0}

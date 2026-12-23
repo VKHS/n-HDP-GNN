@@ -93,6 +93,13 @@ settings it shares with the others, each depth of 2, 4, 8 and 16 six times. The 
 accuracy is kept for all scenarios; nothing is tuned again when the graph changes. The test accuracy plays no part.
 `configs/tag_study.toml` holds the whole protocol, and `scripts/tag_study.py` writes every sweep from it.
 
+**A control, added later.** After the scenario sweeps had been started, and before any of their results were looked at, the
+study got one more competitor: the same four networks with the simplest gate that needs no labels, the cosine similarity of
+the 32 text features that stage B clusters. It answers the question whether the Bayesian model is needed at all. On the two
+development graphs it came close to the n-HDP gate at the best depth (better with 40% random edges, worse on the reference
+graph) and clearly below it after 64 steps. These networks do not use the n-HDP gate, so they count as baselines and make
+"the best baseline" stricter.
+
 ## 6. Questions and rules fixed in advance
 
 Every level has ten graphs (seeds 0 to 9; three for `scale`, five for `machines`), which were not drawn before the
@@ -113,7 +120,7 @@ graphs.
 | Q2 | Does it stop over-smoothing? | accuracy from 2 to 32 layers (networks) and to 64 steps (probe), published gate against none |
 | Q3 | Does it improve established networks? | each of SGC, APPNP, GCN, GCNII: tuned with the gate minus tuned without, at every level |
 | Q4 | Does the design beat the best baseline? | best design minus best baseline at every level, both picked by validation accuracy |
-| Q5 | Is the Bayesian gate better than a simpler one? | n-HDP against a hard Louvain gate, a random gate and a two-level HDP |
+| Q5 | Is the Bayesian gate better than a simpler one? | n-HDP against a cosine gate (the control), a hard Louvain gate, a random gate and a two-level HDP |
 | Q6 | Which part of the published network should change? | the 22 variants against the published design |
 | Q7 | What does it cost to split the graph over machines? | accuracy against one machine; bytes per step against exchanging the cut edges |
 | Q8 | Does it scale? | accuracy, seconds per epoch and memory up to 500,000 nodes |
@@ -122,5 +129,7 @@ graphs.
 
 Running. Each scenario gets a folder in `artifacts/tag/` with its data, every run, the tables and a figure.
 
-The last check leaves the synthetic world: `configs/tag_real.toml` puts the same gate into the same four networks on
-Cora, CiteSeer, PubMed and Photo.
+The last check leaves the synthetic world. `configs/tag_real.toml` puts the same gate into the same four networks on Cora,
+CiteSeer, PubMed and Photo, `configs/tag_real_probe.toml` looks at the gate alone there with eleven settings of stage B
+(exploratory), and `configs/tag_real_noise.toml` asks whether the gate helps real documents when 20% to 60% of the edges are
+random.

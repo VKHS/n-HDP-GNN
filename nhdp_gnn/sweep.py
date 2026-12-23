@@ -434,7 +434,7 @@ def main(argv=None) -> None:
         from .tag import is_tag
 
         # synthetic graphs are drawn by the runs themselves: nothing to download
-        for name, root in sorted({(c.dataset, c.root) for c in cfgs
+        for name, root in sorted({(c.dataset.split("+")[0], c.root) for c in cfgs
                                   if c.dataset != "synthetic" and not is_tag(c.dataset)}):
             t = time.perf_counter()
             data = load_dataset(name, root)

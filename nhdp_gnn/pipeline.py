@@ -37,7 +37,7 @@ class PipelineConfig:
     partition: str = "auto"            # auto | metis | community | bfs | random
     louvain_resolution: float = 1.0
     louvain_backend: str = "auto"      # auto | networkx | igraph
-    assign: str = "nhdp"               # nhdp | louvain | random | none
+    assign: str = "nhdp"               # nhdp | louvain | random | cosine | none
     gate: bool = True                  # responsibility gate on node-level propagation
     topk: int = 4
     feature_dim: int = 32              # SVD dimension of the n-HDP likelihood
@@ -132,7 +132,7 @@ def run_stages(data, cfg: PipelineConfig, cache_dir: str | None = "cache", reduc
 
     sel = np.ones(N, dtype=bool) if only_part is None else parts == only_part
     sub_parts = np.where(sel, parts, -1)
-    if not cfg.communities and cfg.assign == "none":
+    if not cfg.communities and cfg.assign in ("none", "cosine"):
         # one community per part keeps the invariant "communities never cross parts"
         nc = NestedCommunities(parts.copy(), np.arange(int(parts.max()) + 1), 0)
     else:
@@ -184,11 +184,24 @@ def run_stages(data, cfg: PipelineConfig, cache_dir: str | None = "cache", reduc
         R = np.zeros((N, lab.max() + 1))
         R[np.arange(N), lab] = 1.0
         R[~sel] = 0.0
+    elif cfg.assign == "cosine":
+        # a control without any clustering: rows of unit length whose inner product is the cosine similarity of the
+        # features that the n-HDP sees (gate_weights cuts negative similarities at 0).  Not an assignment to clusters
+        Z = reduce_features(_smooth(data, cfg.feature_hops), cfg.feature_dim, seed=rng_seed)
+        R = Z / np.maximum(np.linalg.norm(Z, axis=1, keepdims=True), 1e-12)
+        R[~sel] = 0.0
     elif cfg.assign != "none":
         raise ValueError(f"unknown assign mode {cfg.assign!r}")
     diag["time_stage_b_s"] = time.perf_counter() - t_b
 
-    if R is not None:
+    clusters = cfg.assign != "cosine"
+    if R is not None and not clusters:
+        R = R.astype(np.float32)
+        diag["rho"] = cross_partition_ratio(ei, parts)
+        if only_part is None:
+            g = gate_weights(ei, R)
+            diag.update({"rho_gated": cross_partition_ratio(ei, parts, g), "gate_mean": float(g.mean()) if g.size else float("nan")})
+    elif R is not None:
         # The model has no parameter that depends on the number of columns, so each
         # rank may keep its own set of used atoms.
         R = R[:, R[sel].sum(0) > 0].astype(np.float32)
@@ -206,7 +219,7 @@ def run_stages(data, cfg: PipelineConfig, cache_dir: str | None = "cache", reduc
     if not data.multilabel and nc.levels > 0:
         y = np.asarray(data.y)
         diag["louvain_purity"] = partition_purity(nc.super_of[nc.community][sel], y[sel])
-        if R is not None:
+        if R is not None and clusters:
             diag["assign_purity"] = partition_purity(R[sel].argmax(1), y[sel])
 
     out = StageOutput(parts, nc.community, nc.super_of, R, diag)

@@ -47,6 +47,9 @@ def build_model(cfg: RunConfig, in_dim: int, out_dim: int, aux_classes: int = 0)
     if cfg.model == "nhdp":
         from .model import NHDPGNN
 
+        if cfg.assign == "cosine":
+            raise ValueError("assign='cosine' gives no clusters; use it with edge_gate in a baseline")
+
         use_s = cfg.assign != "none"
         return NHDPGNN(in_dim, cfg.hidden, out_dim, cfg.depth, cfg.heads, cfg.dropout, cfg.attn_dropout,
                        cfg.node_op, cfg.community and use_s, cfg.global_attn and use_s, cfg.residual, cfg.alpha,

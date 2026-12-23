@@ -218,10 +218,27 @@ def _ogb_compat():
             os.environ[env_key] = old_env
 
 
+def add_random_edges(edge_index: np.ndarray, num_nodes: int, share: float, seed: int) -> np.ndarray:
+    """All edges of the graph and as many new random ones that these make up ``share`` of the result."""
+    if not 0.0 <= share < 1.0:
+        raise ValueError(f"noise must lie in [0, 1), not {share}")
+    m = edge_index.shape[1] // 2
+    extra = int(round(m * share / (1.0 - share)))
+    have = set((edge_index[0] * np.int64(num_nodes) + edge_index[1]).tolist())
+    rng, new = np.random.default_rng([int(seed), 7]), []
+    while len(new) < extra:
+        for a, b in rng.integers(num_nodes, size=(extra - len(new), 2)).tolist():
+            if a != b and a * num_nodes + b not in have:
+                have.update((a * num_nodes + b, b * num_nodes + a))
+                new.append((a, b))
+    return undirected(np.concatenate([edge_index, np.array(new, dtype=np.int64).reshape(-1, 2).T], axis=1), num_nodes)
+
+
 def load_dataset(name: str, root: str = "data", synthetic: dict | None = None, seed: int = 0) -> GraphData:
-    """``seed`` draws the synthetic text-attributed graphs (names ``tag``, ``tag+noise=0.4``, ..., see tag.py), so
-    that every seed of a sweep is another graph; ``synthetic = {"seed": s}`` fixes the graph instead.  The other
-    datasets do not depend on it."""
+    """``seed`` draws the synthetic text-attributed graphs (names ``tag``, ``tag+noise=0.4``, ..., see tag.py), so that
+    every seed of a sweep is another graph; ``synthetic = {"seed": s}`` fixes the graph instead.  It also draws the
+    random edges of a real graph with noise: ``cora+noise=0.4`` is Cora with so many random edges added that they
+    make up 40% of all edges.  Nothing else depends on it."""
     if is_tag(name):
         extra = dict(synthetic or {})
         g = generate(name, int(extra.pop("seed", seed)))
@@ -230,6 +247,14 @@ def load_dataset(name: str, root: str = "data", synthetic: dict | None = None, s
         return GraphData(name, g.features(), g.y, g.edge_index(), g.spec.classes, community=g.community,
                          topic=g.topic, sha256=g.sha256())
     name = name.lower()
+    if "+" in name:
+        base, _, knob = name.partition("+")
+        key, _, value = knob.partition("=")
+        if key != "noise" or base == "synthetic":
+            raise ValueError(f"{name!r}: a real graph takes one knob, <graph>+noise=<share of random edges>")
+        g = load_dataset(base, root)
+        g.name, g.edge_index = name, add_random_edges(g.edge_index, g.num_nodes, float(value), seed)
+        return g
     if name == "synthetic":
         from .synthetic import hierarchical_sbm
 

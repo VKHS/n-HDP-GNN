@@ -1,0 +1,30 @@
+# Real documents, noisy edges: the gate on its own.
+# Written by `python scripts/tag_study.py` from configs/tag_study.toml. Do not edit.
+name = "tag_real_noise_probe"
+runner = "nhdp_gnn.tagprobe:run"
+
+[base]
+model = "probe"
+edge_gate = true
+regime = "semi"
+
+[grid]
+dataset = ["cora+noise=0.2", "cora+noise=0.4", "cora+noise=0.6", "citeseer+noise=0.2", "citeseer+noise=0.4", "citeseer+noise=0.6", "pubmed+noise=0.2", "pubmed+noise=0.4", "pubmed+noise=0.6", "photo+noise=0.2", "photo+noise=0.4", "photo+noise=0.6"]
+seed = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+[[variant]]
+name = "n-HDP"
+
+[[variant]]
+name = "cosine"
+assign = "cosine"
+
+[[variant]]
+name = "Louvain"
+assign = "louvain"
+
+[actions]
+runs_per_job = 32
+max_parallel = 18
+memory_gb = 13
+run_minutes = 150

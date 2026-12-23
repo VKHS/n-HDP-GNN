@@ -11,6 +11,11 @@
   (`edge_gate = true`); a leaky gate (`gate_strength`, 1 as published); stage B started from a DP fit
   (`nhdp_init = "dp"`); a perceptron on the features alone (`mlp`); the gate without a trained network
   (`nhdp_gnn/tagprobe.py`). All are off by default, and the keys of all earlier runs are unchanged.
+- The gate as a plug-in for any graph neural network (`nhdp_gnn/plugin.py`): `NHDPGate` is a transform for PyTorch
+  Geometric that adds `edge_weight` without looking at a label, `edge_weights` does the same for numpy arrays and torch
+  tensors, and `NHDPGate.separation` tells from the training labels whether the gate suits a graph.
+- A control for it: `assign = "cosine"` weights the edges by the cosine similarity of the features that stage B clusters.
+  Real graphs with planted noise: `cora+noise=0.4` is Cora with random edges added until they make up 40% of all edges.
 - SGC keeps its propagated features after the first pass instead of propagating them again in every epoch: the same
   numbers, a much shorter epoch (the times of SGC in earlier results include the repeated propagation).
 - The testbed's network, studied (`docs/NETWORK.md`, a README section): the stack and the TCP connections of a run;

@@ -31,7 +31,9 @@ train.py, distributed.py`"):::torch
 sweep.py, report.py, artifacts.py, tagprobe.py`"):::free
     NM("`**Network measurement**  ·  torch inside the functions
 netbench.py, netreplay.py`"):::free
-    TR ~~~ EX ~~~ NM
+    PG("`**Plug-in**  ·  torch-free
+plugin.py: the gate for any GNN`"):::free
+    TR ~~~ EX ~~~ PG ~~~ NM
   end
 
   subgraph L3["3  ·  Run configuration and saved outputs  ·  torch-free"]

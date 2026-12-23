@@ -26,8 +26,8 @@
       "svg_sha256": "8c95cd82e899e7821649fcdad916a08f1d3218330747e8e33ba6eb6c32e20006"
     },
     "modules": {
-      "source_sha256": "d08b535888771c04017c37ca038f07be5f92524482c4f4408bac2c4866594bed",
-      "svg_sha256": "5e04c527b542cf5c3715ea40a805482eaeae2d0af410cd5d903635198b9314b8"
+      "source_sha256": "318a47e5aebf3e6cbdb1f079bcb42dfe4d59548717a60bd31d8acfdacc152823",
+      "svg_sha256": "f66eaf395faad37eb8d04f4e1bc61af757d6ac8977a1a2f78c20e5bf5f5e5d6c"
     },
     "net-connections": {
       "source_sha256": "791407f2b69c73e980bb604a3bbed5bff81bced3031fc493d27442b656e3dea1",

@@ -60,7 +60,7 @@ class RunConfig:
     louvain_resolution: float = 1.0
     louvain_backend: str = "auto"
     cut_edges: str = "drop"             # distributed runs: drop the cut edges | halo (exchange boundary states)
-    assign: str = "nhdp"                # nhdp | louvain | random | none
+    assign: str = "nhdp"                # nhdp | louvain | random | cosine (a control for edge_gate) | none
     gate: bool = True
     edge_gate: bool = False             # baselines: propagate over the article's operator P_ij = A_ij <pi_i, pi_j>
     gate_strength: float = 1.0          # b in the edge weight (1 - b) + b <pi_i, pi_j>: 1 as published, 0 no gate
@@ -114,7 +114,7 @@ class RunConfig:
             num_parts=self.num_parts, partition=self.partition, louvain_resolution=self.louvain_resolution,
             louvain_backend=self.louvain_backend, assign=self.assign if self.uses_stages else "none",
             gate=self.gate, topk=self.topk, feature_dim=self.feature_dim, feature_hops=self.feature_hops,
-            communities=self.uses_stages, seed=self.seed, init=self.nhdp_init,
+            communities=self.uses_stages and self.assign != "cosine", seed=self.seed, init=self.nhdp_init,
             nhdp=NHDPConfig(K=self.nhdp_K, T1=self.nhdp_T1, T2=self.nhdp_T2, levels=self.nhdp_levels,
                             gamma=self.nhdp_gamma, alpha1=self.nhdp_alpha1, alpha0=self.nhdp_alpha0,
                             max_iter=self.nhdp_max_iter, seed=self.seed))

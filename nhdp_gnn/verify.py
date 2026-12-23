@@ -143,7 +143,7 @@ class _Datasets:
         from .tag import is_tag
 
         # a synthetic text-attributed graph is another one for every seed, the other datasets do not depend on it
-        k = (cfg.dataset, json.dumps(cfg.synthetic, sort_keys=True), cfg.seed if is_tag(cfg.dataset) else 0)
+        k = (cfg.dataset, json.dumps(cfg.synthetic, sort_keys=True), cfg.seed if "+" in cfg.dataset or is_tag(cfg.dataset) else 0)
         if k not in self.cache:
             self.cache[k] = load_dataset(cfg.dataset, self.root, cfg.synthetic, cfg.seed)
         return self.cache[k]

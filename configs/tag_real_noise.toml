@@ -1,0 +1,91 @@
+# Real documents, noisy edges: four networks without a gate, with the n-HDP gate and with the control.
+# Written by `python scripts/tag_study.py` from configs/tag_study.toml. Do not edit.
+name = "tag_real_noise"
+
+[base]
+regime = "semi"
+hidden = 64
+epochs = 500
+patience = 100
+diagnostics = false
+layer_profile = false
+save_curves = false
+depth = 2
+
+[grid]
+dataset = ["cora+noise=0.2", "cora+noise=0.4", "cora+noise=0.6", "citeseer+noise=0.2", "citeseer+noise=0.4", "citeseer+noise=0.6", "pubmed+noise=0.2", "pubmed+noise=0.4", "pubmed+noise=0.6", "photo+noise=0.2", "photo+noise=0.4", "photo+noise=0.6"]
+seed = [0, 1, 2, 3, 4]
+
+[[variant]]
+name = "sgc"
+model = "sgc"
+
+[[variant]]
+name = "sgc+gate"
+model = "sgc"
+edge_gate = true
+gate_strength = 0.8
+
+[[variant]]
+name = "sgc+cosine"
+model = "sgc"
+edge_gate = true
+gate_strength = 0.8
+assign = "cosine"
+
+[[variant]]
+name = "appnp"
+model = "appnp"
+
+[[variant]]
+name = "appnp+gate"
+model = "appnp"
+edge_gate = true
+gate_strength = 0.8
+
+[[variant]]
+name = "appnp+cosine"
+model = "appnp"
+edge_gate = true
+gate_strength = 0.8
+assign = "cosine"
+
+[[variant]]
+name = "gcn"
+model = "gcn"
+
+[[variant]]
+name = "gcn+gate"
+model = "gcn"
+edge_gate = true
+gate_strength = 0.8
+
+[[variant]]
+name = "gcn+cosine"
+model = "gcn"
+edge_gate = true
+gate_strength = 0.8
+assign = "cosine"
+
+[[variant]]
+name = "gcnii"
+model = "gcnii"
+
+[[variant]]
+name = "gcnii+gate"
+model = "gcnii"
+edge_gate = true
+gate_strength = 0.8
+
+[[variant]]
+name = "gcnii+cosine"
+model = "gcnii"
+edge_gate = true
+gate_strength = 0.8
+assign = "cosine"
+
+[actions]
+runs_per_job = 32
+max_parallel = 18
+memory_gb = 13
+run_minutes = 150

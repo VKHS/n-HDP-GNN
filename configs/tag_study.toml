@@ -107,6 +107,45 @@ model = "gcn"
 edge_gate = true
 knobs = ["lr", "weight_decay", "dropout", "gate_strength"]
 
+# A control added after the scenario sweeps had been started and before any of their results were looked at: the same
+# four networks with the simplest label-free gate, the cosine similarity of the 32 features that stage B clusters.
+# They do not use the n-HDP gate, so they count as baselines and make "the best baseline" stricter.
+[[arm]]
+name = "appnp+cosine"
+label = "APPNP + cosine gate"
+group = "baseline"
+model = "appnp"
+edge_gate = true
+assign = "cosine"
+knobs = ["lr", "weight_decay", "dropout", "alpha", "gate_strength"]
+
+[[arm]]
+name = "gcnii+cosine"
+label = "GCNII + cosine gate"
+group = "baseline"
+model = "gcnii"
+edge_gate = true
+assign = "cosine"
+knobs = ["lr", "weight_decay", "dropout", "alpha", "theta", "gate_strength"]
+
+[[arm]]
+name = "sgc+cosine"
+label = "SGC + cosine gate"
+group = "baseline"
+model = "sgc"
+edge_gate = true
+assign = "cosine"
+knobs = ["lr", "weight_decay", "gate_strength"]
+
+[[arm]]
+name = "gcn+cosine"
+label = "GCN + cosine gate"
+group = "baseline"
+model = "gcn"
+edge_gate = true
+assign = "cosine"
+knobs = ["lr", "weight_decay", "dropout", "gate_strength"]
+
 [[arm]]
 name = "appnp"
 label = "APPNP"
@@ -394,6 +433,9 @@ nhdp_levels = 2
 name = "n-HDP from DP"
 nhdp_init = "dp"
 [[probe.variant]]
+name = "cosine"                      # the control, see the arms
+assign = "cosine"
+[[probe.variant]]
 name = "Louvain"
 assign = "louvain"
 [[probe.variant]]
@@ -446,6 +488,9 @@ nhdp_levels = 2
 name = "n-HDP from DP"
 nhdp_init = "dp"
 [[real.probe.variant]]
+name = "cosine"
+assign = "cosine"
+[[real.probe.variant]]
 name = "Louvain"
 assign = "louvain"
 [[real.probe.variant]]
@@ -467,3 +512,13 @@ feature_hops = 4
 name = "text smoothed 2 with 16 atoms"
 feature_hops = 2
 nhdp_K = 16
+
+# Real documents, noisy edges: random edges added to the four graphs until they make up this share of all edges.
+# The gate runs at strength 0.8, the default of the plug-in (nhdp_gnn/plugin.py), without any tuning.
+[real.noise]
+shares = [0.2, 0.4, 0.6]
+strength = 0.8
+depth = 2
+seeds = [0, 1, 2, 3, 4]
+probe_seeds = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+probe_gates = ["n-HDP", "cosine", "Louvain"]

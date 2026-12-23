@@ -74,7 +74,7 @@ TAG_LAYOUTS = {
     "tag_calibration": [dict(rows="model", cols="dataset", by="", value="test", scale=100.0)],
     "tag_tuning": [_tag("val")],
     **{n: [_tag(v, s) for v, s in _PROBE] for n in ("tag_development", "tag_probe")},
-    "tag_real_probe": [_tag(v.replace("planted.", "by_class."), s) for v, s in _PROBE],
+    **{n: [_tag(v.replace("planted.", "by_class."), s) for v, s in _PROBE] for n in ("tag_real_probe", "tag_real_noise_probe")},
     "tag_probe_labels": [_tag(v, s, cols="semi_per_class") for v, s in _PROBE[:2]],
     "tag_design": [_tag(reference="full"), _tag("test_macro_f1"), _tag("planted.gate_auc", 1.0)],
     "tag_real": [_tag(cols="depth", by="dataset")],

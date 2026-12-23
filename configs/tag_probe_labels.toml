@@ -26,6 +26,10 @@ name = "n-HDP from DP"
 nhdp_init = "dp"
 
 [[variant]]
+name = "cosine"
+assign = "cosine"
+
+[[variant]]
 name = "Louvain"
 assign = "louvain"
 

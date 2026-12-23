@@ -1,4 +1,4 @@
-# The hyper-parameter search: 24 trials for each of 13 arms on 2 tuning graphs.
+# The hyper-parameter search: 24 trials for each of 17 arms on 2 tuning graphs.
 # Written by `python scripts/tag_study.py` from configs/tag_study.toml. Do not edit.
 name = "tag_tuning"
 
@@ -1450,6 +1450,1110 @@ gate_strength = 0.5
 name = "gcn+gate trial 24"
 model = "gcn"
 edge_gate = true
+depth = 16
+lr = 0.003373
+weight_decay = 3.284e-06
+dropout = 0.06528
+gate_strength = 0.5
+
+[[variant]]
+name = "appnp+cosine trial 01"
+model = "appnp"
+edge_gate = true
+assign = "cosine"
+depth = 2
+lr = 0.02001
+weight_decay = 8.666e-05
+dropout = 0.1351
+alpha = 0.1265
+gate_strength = 1.0
+
+[[variant]]
+name = "appnp+cosine trial 02"
+model = "appnp"
+edge_gate = true
+assign = "cosine"
+depth = 4
+lr = 0.007074
+weight_decay = 0.001052
+dropout = 0.7164
+alpha = 0.4196
+gate_strength = 0.5
+
+[[variant]]
+name = "appnp+cosine trial 03"
+model = "appnp"
+edge_gate = true
+assign = "cosine"
+depth = 8
+lr = 0.002206
+weight_decay = 1.471e-06
+dropout = 0.2772
+alpha = 0.08511
+gate_strength = 0.8
+
+[[variant]]
+name = "appnp+cosine trial 04"
+model = "appnp"
+edge_gate = true
+assign = "cosine"
+depth = 16
+lr = 0.003906
+weight_decay = 9.948e-06
+dropout = 0.1939
+alpha = 0.2875
+gate_strength = 0.5
+
+[[variant]]
+name = "appnp+cosine trial 05"
+model = "appnp"
+edge_gate = true
+assign = "cosine"
+depth = 2
+lr = 0.0179
+weight_decay = 0.007232
+dropout = 0.3426
+alpha = 0.4939
+gate_strength = 0.9
+
+[[variant]]
+name = "appnp+cosine trial 06"
+model = "appnp"
+edge_gate = true
+assign = "cosine"
+depth = 4
+lr = 0.001526
+weight_decay = 0.0005621
+dropout = 0.1426
+alpha = 0.4316
+gate_strength = 0.8
+
+[[variant]]
+name = "appnp+cosine trial 07"
+model = "appnp"
+edge_gate = true
+assign = "cosine"
+depth = 8
+lr = 0.01922
+weight_decay = 0.006787
+dropout = 0.03625
+alpha = 0.3374
+gate_strength = 0.8
+
+[[variant]]
+name = "appnp+cosine trial 08"
+model = "appnp"
+edge_gate = true
+assign = "cosine"
+depth = 16
+lr = 0.016
+weight_decay = 2.27e-06
+dropout = 0.7914
+alpha = 0.4328
+gate_strength = 0.9
+
+[[variant]]
+name = "appnp+cosine trial 09"
+model = "appnp"
+edge_gate = true
+assign = "cosine"
+depth = 2
+lr = 0.002593
+weight_decay = 1.417e-06
+dropout = 0.3041
+alpha = 0.3097
+gate_strength = 1.0
+
+[[variant]]
+name = "appnp+cosine trial 10"
+model = "appnp"
+edge_gate = true
+assign = "cosine"
+depth = 4
+lr = 0.004281
+weight_decay = 0.0006883
+dropout = 0.6079
+alpha = 0.378
+gate_strength = 0.9
+
+[[variant]]
+name = "appnp+cosine trial 11"
+model = "appnp"
+edge_gate = true
+assign = "cosine"
+depth = 8
+lr = 0.004461
+weight_decay = 0.007931
+dropout = 0.2834
+alpha = 0.375
+gate_strength = 0.9
+
+[[variant]]
+name = "appnp+cosine trial 12"
+model = "appnp"
+edge_gate = true
+assign = "cosine"
+depth = 16
+lr = 0.01046
+weight_decay = 8.993e-05
+dropout = 0.6097
+alpha = 0.4336
+gate_strength = 0.8
+
+[[variant]]
+name = "appnp+cosine trial 13"
+model = "appnp"
+edge_gate = true
+assign = "cosine"
+depth = 2
+lr = 0.001307
+weight_decay = 3.785e-05
+dropout = 0.5813
+alpha = 0.2432
+gate_strength = 0.8
+
+[[variant]]
+name = "appnp+cosine trial 14"
+model = "appnp"
+edge_gate = true
+assign = "cosine"
+depth = 4
+lr = 0.0123
+weight_decay = 0.005402
+dropout = 0.0369
+alpha = 0.07097
+gate_strength = 0.95
+
+[[variant]]
+name = "appnp+cosine trial 15"
+model = "appnp"
+edge_gate = true
+assign = "cosine"
+depth = 8
+lr = 0.02862
+weight_decay = 0.0007467
+dropout = 0.4448
+alpha = 0.1475
+gate_strength = 1.0
+
+[[variant]]
+name = "appnp+cosine trial 16"
+model = "appnp"
+edge_gate = true
+assign = "cosine"
+depth = 16
+lr = 0.01031
+weight_decay = 0.004565
+dropout = 0.7586
+alpha = 0.279
+gate_strength = 0.8
+
+[[variant]]
+name = "appnp+cosine trial 17"
+model = "appnp"
+edge_gate = true
+assign = "cosine"
+depth = 2
+lr = 0.00164
+weight_decay = 0.0002531
+dropout = 0.2948
+alpha = 0.3773
+gate_strength = 0.8
+
+[[variant]]
+name = "appnp+cosine trial 18"
+model = "appnp"
+edge_gate = true
+assign = "cosine"
+depth = 4
+lr = 0.001428
+weight_decay = 1.383e-05
+dropout = 0.3421
+alpha = 0.3439
+gate_strength = 1.0
+
+[[variant]]
+name = "appnp+cosine trial 19"
+model = "appnp"
+edge_gate = true
+assign = "cosine"
+depth = 8
+lr = 0.003083
+weight_decay = 3.499e-05
+dropout = 0.7103
+alpha = 0.2421
+gate_strength = 0.5
+
+[[variant]]
+name = "appnp+cosine trial 20"
+model = "appnp"
+edge_gate = true
+assign = "cosine"
+depth = 16
+lr = 0.02307
+weight_decay = 0.00077
+dropout = 0.2204
+alpha = 0.4438
+gate_strength = 0.9
+
+[[variant]]
+name = "appnp+cosine trial 21"
+model = "appnp"
+edge_gate = true
+assign = "cosine"
+depth = 2
+lr = 0.001617
+weight_decay = 2.383e-05
+dropout = 0.7474
+alpha = 0.2815
+gate_strength = 0.8
+
+[[variant]]
+name = "appnp+cosine trial 22"
+model = "appnp"
+edge_gate = true
+assign = "cosine"
+depth = 4
+lr = 0.02186
+weight_decay = 0.009763
+dropout = 0.5043
+alpha = 0.4803
+gate_strength = 0.95
+
+[[variant]]
+name = "appnp+cosine trial 23"
+model = "appnp"
+edge_gate = true
+assign = "cosine"
+depth = 8
+lr = 0.003308
+weight_decay = 4.92e-05
+dropout = 0.5308
+alpha = 0.07024
+gate_strength = 0.5
+
+[[variant]]
+name = "appnp+cosine trial 24"
+model = "appnp"
+edge_gate = true
+assign = "cosine"
+depth = 16
+lr = 0.003373
+weight_decay = 3.284e-06
+dropout = 0.06528
+alpha = 0.4626
+gate_strength = 0.5
+
+[[variant]]
+name = "gcnii+cosine trial 01"
+model = "gcnii"
+edge_gate = true
+assign = "cosine"
+depth = 2
+lr = 0.02001
+weight_decay = 8.666e-05
+dropout = 0.1351
+alpha = 0.1265
+theta = 0.5028
+gate_strength = 1.0
+
+[[variant]]
+name = "gcnii+cosine trial 02"
+model = "gcnii"
+edge_gate = true
+assign = "cosine"
+depth = 4
+lr = 0.007074
+weight_decay = 0.001052
+dropout = 0.7164
+alpha = 0.4196
+theta = 0.4
+gate_strength = 0.5
+
+[[variant]]
+name = "gcnii+cosine trial 03"
+model = "gcnii"
+edge_gate = true
+assign = "cosine"
+depth = 8
+lr = 0.002206
+weight_decay = 1.471e-06
+dropout = 0.2772
+alpha = 0.08511
+theta = 0.5254
+gate_strength = 0.8
+
+[[variant]]
+name = "gcnii+cosine trial 04"
+model = "gcnii"
+edge_gate = true
+assign = "cosine"
+depth = 16
+lr = 0.003906
+weight_decay = 9.948e-06
+dropout = 0.1939
+alpha = 0.2875
+theta = 0.3304
+gate_strength = 0.5
+
+[[variant]]
+name = "gcnii+cosine trial 05"
+model = "gcnii"
+edge_gate = true
+assign = "cosine"
+depth = 2
+lr = 0.0179
+weight_decay = 0.007232
+dropout = 0.3426
+alpha = 0.4939
+theta = 1.361
+gate_strength = 0.9
+
+[[variant]]
+name = "gcnii+cosine trial 06"
+model = "gcnii"
+edge_gate = true
+assign = "cosine"
+depth = 4
+lr = 0.001526
+weight_decay = 0.0005621
+dropout = 0.1426
+alpha = 0.4316
+theta = 0.7149
+gate_strength = 0.8
+
+[[variant]]
+name = "gcnii+cosine trial 07"
+model = "gcnii"
+edge_gate = true
+assign = "cosine"
+depth = 8
+lr = 0.01922
+weight_decay = 0.006787
+dropout = 0.03625
+alpha = 0.3374
+theta = 0.3929
+gate_strength = 0.8
+
+[[variant]]
+name = "gcnii+cosine trial 08"
+model = "gcnii"
+edge_gate = true
+assign = "cosine"
+depth = 16
+lr = 0.016
+weight_decay = 2.27e-06
+dropout = 0.7914
+alpha = 0.4328
+theta = 1.165
+gate_strength = 0.9
+
+[[variant]]
+name = "gcnii+cosine trial 09"
+model = "gcnii"
+edge_gate = true
+assign = "cosine"
+depth = 2
+lr = 0.002593
+weight_decay = 1.417e-06
+dropout = 0.3041
+alpha = 0.3097
+theta = 0.803
+gate_strength = 1.0
+
+[[variant]]
+name = "gcnii+cosine trial 10"
+model = "gcnii"
+edge_gate = true
+assign = "cosine"
+depth = 4
+lr = 0.004281
+weight_decay = 0.0006883
+dropout = 0.6079
+alpha = 0.378
+theta = 0.435
+gate_strength = 0.9
+
+[[variant]]
+name = "gcnii+cosine trial 11"
+model = "gcnii"
+edge_gate = true
+assign = "cosine"
+depth = 8
+lr = 0.004461
+weight_decay = 0.007931
+dropout = 0.2834
+alpha = 0.375
+theta = 0.4259
+gate_strength = 0.9
+
+[[variant]]
+name = "gcnii+cosine trial 12"
+model = "gcnii"
+edge_gate = true
+assign = "cosine"
+depth = 16
+lr = 0.01046
+weight_decay = 8.993e-05
+dropout = 0.6097
+alpha = 0.4336
+theta = 0.5523
+gate_strength = 0.8
+
+[[variant]]
+name = "gcnii+cosine trial 13"
+model = "gcnii"
+edge_gate = true
+assign = "cosine"
+depth = 2
+lr = 0.001307
+weight_decay = 3.785e-05
+dropout = 0.5813
+alpha = 0.2432
+theta = 0.5239
+gate_strength = 0.8
+
+[[variant]]
+name = "gcnii+cosine trial 14"
+model = "gcnii"
+edge_gate = true
+assign = "cosine"
+depth = 4
+lr = 0.0123
+weight_decay = 0.005402
+dropout = 0.0369
+alpha = 0.07097
+theta = 0.8628
+gate_strength = 0.95
+
+[[variant]]
+name = "gcnii+cosine trial 15"
+model = "gcnii"
+edge_gate = true
+assign = "cosine"
+depth = 8
+lr = 0.02862
+weight_decay = 0.0007467
+dropout = 0.4448
+alpha = 0.1475
+theta = 0.5565
+gate_strength = 1.0
+
+[[variant]]
+name = "gcnii+cosine trial 16"
+model = "gcnii"
+edge_gate = true
+assign = "cosine"
+depth = 16
+lr = 0.01031
+weight_decay = 0.004565
+dropout = 0.7586
+alpha = 0.279
+theta = 0.7254
+gate_strength = 0.8
+
+[[variant]]
+name = "gcnii+cosine trial 17"
+model = "gcnii"
+edge_gate = true
+assign = "cosine"
+depth = 2
+lr = 0.00164
+weight_decay = 0.0002531
+dropout = 0.2948
+alpha = 0.3773
+theta = 0.4302
+gate_strength = 0.8
+
+[[variant]]
+name = "gcnii+cosine trial 18"
+model = "gcnii"
+edge_gate = true
+assign = "cosine"
+depth = 4
+lr = 0.001428
+weight_decay = 1.383e-05
+dropout = 0.3421
+alpha = 0.3439
+theta = 1.128
+gate_strength = 1.0
+
+[[variant]]
+name = "gcnii+cosine trial 19"
+model = "gcnii"
+edge_gate = true
+assign = "cosine"
+depth = 8
+lr = 0.003083
+weight_decay = 3.499e-05
+dropout = 0.7103
+alpha = 0.2421
+theta = 0.865
+gate_strength = 0.5
+
+[[variant]]
+name = "gcnii+cosine trial 20"
+model = "gcnii"
+edge_gate = true
+assign = "cosine"
+depth = 16
+lr = 0.02307
+weight_decay = 0.00077
+dropout = 0.2204
+alpha = 0.4438
+theta = 1.071
+gate_strength = 0.9
+
+[[variant]]
+name = "gcnii+cosine trial 21"
+model = "gcnii"
+edge_gate = true
+assign = "cosine"
+depth = 2
+lr = 0.001617
+weight_decay = 2.383e-05
+dropout = 0.7474
+alpha = 0.2815
+theta = 1.091
+gate_strength = 0.8
+
+[[variant]]
+name = "gcnii+cosine trial 22"
+model = "gcnii"
+edge_gate = true
+assign = "cosine"
+depth = 4
+lr = 0.02186
+weight_decay = 0.009763
+dropout = 0.5043
+alpha = 0.4803
+theta = 1.244
+gate_strength = 0.95
+
+[[variant]]
+name = "gcnii+cosine trial 23"
+model = "gcnii"
+edge_gate = true
+assign = "cosine"
+depth = 8
+lr = 0.003308
+weight_decay = 4.92e-05
+dropout = 0.5308
+alpha = 0.07024
+theta = 1.183
+gate_strength = 0.5
+
+[[variant]]
+name = "gcnii+cosine trial 24"
+model = "gcnii"
+edge_gate = true
+assign = "cosine"
+depth = 16
+lr = 0.003373
+weight_decay = 3.284e-06
+dropout = 0.06528
+alpha = 0.4626
+theta = 1.06
+gate_strength = 0.5
+
+[[variant]]
+name = "sgc+cosine trial 01"
+model = "sgc"
+edge_gate = true
+assign = "cosine"
+depth = 2
+lr = 0.02001
+weight_decay = 8.666e-05
+gate_strength = 1.0
+
+[[variant]]
+name = "sgc+cosine trial 02"
+model = "sgc"
+edge_gate = true
+assign = "cosine"
+depth = 4
+lr = 0.007074
+weight_decay = 0.001052
+gate_strength = 0.5
+
+[[variant]]
+name = "sgc+cosine trial 03"
+model = "sgc"
+edge_gate = true
+assign = "cosine"
+depth = 8
+lr = 0.002206
+weight_decay = 1.471e-06
+gate_strength = 0.8
+
+[[variant]]
+name = "sgc+cosine trial 04"
+model = "sgc"
+edge_gate = true
+assign = "cosine"
+depth = 16
+lr = 0.003906
+weight_decay = 9.948e-06
+gate_strength = 0.5
+
+[[variant]]
+name = "sgc+cosine trial 05"
+model = "sgc"
+edge_gate = true
+assign = "cosine"
+depth = 2
+lr = 0.0179
+weight_decay = 0.007232
+gate_strength = 0.9
+
+[[variant]]
+name = "sgc+cosine trial 06"
+model = "sgc"
+edge_gate = true
+assign = "cosine"
+depth = 4
+lr = 0.001526
+weight_decay = 0.0005621
+gate_strength = 0.8
+
+[[variant]]
+name = "sgc+cosine trial 07"
+model = "sgc"
+edge_gate = true
+assign = "cosine"
+depth = 8
+lr = 0.01922
+weight_decay = 0.006787
+gate_strength = 0.8
+
+[[variant]]
+name = "sgc+cosine trial 08"
+model = "sgc"
+edge_gate = true
+assign = "cosine"
+depth = 16
+lr = 0.016
+weight_decay = 2.27e-06
+gate_strength = 0.9
+
+[[variant]]
+name = "sgc+cosine trial 09"
+model = "sgc"
+edge_gate = true
+assign = "cosine"
+depth = 2
+lr = 0.002593
+weight_decay = 1.417e-06
+gate_strength = 1.0
+
+[[variant]]
+name = "sgc+cosine trial 10"
+model = "sgc"
+edge_gate = true
+assign = "cosine"
+depth = 4
+lr = 0.004281
+weight_decay = 0.0006883
+gate_strength = 0.9
+
+[[variant]]
+name = "sgc+cosine trial 11"
+model = "sgc"
+edge_gate = true
+assign = "cosine"
+depth = 8
+lr = 0.004461
+weight_decay = 0.007931
+gate_strength = 0.9
+
+[[variant]]
+name = "sgc+cosine trial 12"
+model = "sgc"
+edge_gate = true
+assign = "cosine"
+depth = 16
+lr = 0.01046
+weight_decay = 8.993e-05
+gate_strength = 0.8
+
+[[variant]]
+name = "sgc+cosine trial 13"
+model = "sgc"
+edge_gate = true
+assign = "cosine"
+depth = 2
+lr = 0.001307
+weight_decay = 3.785e-05
+gate_strength = 0.8
+
+[[variant]]
+name = "sgc+cosine trial 14"
+model = "sgc"
+edge_gate = true
+assign = "cosine"
+depth = 4
+lr = 0.0123
+weight_decay = 0.005402
+gate_strength = 0.95
+
+[[variant]]
+name = "sgc+cosine trial 15"
+model = "sgc"
+edge_gate = true
+assign = "cosine"
+depth = 8
+lr = 0.02862
+weight_decay = 0.0007467
+gate_strength = 1.0
+
+[[variant]]
+name = "sgc+cosine trial 16"
+model = "sgc"
+edge_gate = true
+assign = "cosine"
+depth = 16
+lr = 0.01031
+weight_decay = 0.004565
+gate_strength = 0.8
+
+[[variant]]
+name = "sgc+cosine trial 17"
+model = "sgc"
+edge_gate = true
+assign = "cosine"
+depth = 2
+lr = 0.00164
+weight_decay = 0.0002531
+gate_strength = 0.8
+
+[[variant]]
+name = "sgc+cosine trial 18"
+model = "sgc"
+edge_gate = true
+assign = "cosine"
+depth = 4
+lr = 0.001428
+weight_decay = 1.383e-05
+gate_strength = 1.0
+
+[[variant]]
+name = "sgc+cosine trial 19"
+model = "sgc"
+edge_gate = true
+assign = "cosine"
+depth = 8
+lr = 0.003083
+weight_decay = 3.499e-05
+gate_strength = 0.5
+
+[[variant]]
+name = "sgc+cosine trial 20"
+model = "sgc"
+edge_gate = true
+assign = "cosine"
+depth = 16
+lr = 0.02307
+weight_decay = 0.00077
+gate_strength = 0.9
+
+[[variant]]
+name = "sgc+cosine trial 21"
+model = "sgc"
+edge_gate = true
+assign = "cosine"
+depth = 2
+lr = 0.001617
+weight_decay = 2.383e-05
+gate_strength = 0.8
+
+[[variant]]
+name = "sgc+cosine trial 22"
+model = "sgc"
+edge_gate = true
+assign = "cosine"
+depth = 4
+lr = 0.02186
+weight_decay = 0.009763
+gate_strength = 0.95
+
+[[variant]]
+name = "sgc+cosine trial 23"
+model = "sgc"
+edge_gate = true
+assign = "cosine"
+depth = 8
+lr = 0.003308
+weight_decay = 4.92e-05
+gate_strength = 0.5
+
+[[variant]]
+name = "sgc+cosine trial 24"
+model = "sgc"
+edge_gate = true
+assign = "cosine"
+depth = 16
+lr = 0.003373
+weight_decay = 3.284e-06
+gate_strength = 0.5
+
+[[variant]]
+name = "gcn+cosine trial 01"
+model = "gcn"
+edge_gate = true
+assign = "cosine"
+depth = 2
+lr = 0.02001
+weight_decay = 8.666e-05
+dropout = 0.1351
+gate_strength = 1.0
+
+[[variant]]
+name = "gcn+cosine trial 02"
+model = "gcn"
+edge_gate = true
+assign = "cosine"
+depth = 4
+lr = 0.007074
+weight_decay = 0.001052
+dropout = 0.7164
+gate_strength = 0.5
+
+[[variant]]
+name = "gcn+cosine trial 03"
+model = "gcn"
+edge_gate = true
+assign = "cosine"
+depth = 8
+lr = 0.002206
+weight_decay = 1.471e-06
+dropout = 0.2772
+gate_strength = 0.8
+
+[[variant]]
+name = "gcn+cosine trial 04"
+model = "gcn"
+edge_gate = true
+assign = "cosine"
+depth = 16
+lr = 0.003906
+weight_decay = 9.948e-06
+dropout = 0.1939
+gate_strength = 0.5
+
+[[variant]]
+name = "gcn+cosine trial 05"
+model = "gcn"
+edge_gate = true
+assign = "cosine"
+depth = 2
+lr = 0.0179
+weight_decay = 0.007232
+dropout = 0.3426
+gate_strength = 0.9
+
+[[variant]]
+name = "gcn+cosine trial 06"
+model = "gcn"
+edge_gate = true
+assign = "cosine"
+depth = 4
+lr = 0.001526
+weight_decay = 0.0005621
+dropout = 0.1426
+gate_strength = 0.8
+
+[[variant]]
+name = "gcn+cosine trial 07"
+model = "gcn"
+edge_gate = true
+assign = "cosine"
+depth = 8
+lr = 0.01922
+weight_decay = 0.006787
+dropout = 0.03625
+gate_strength = 0.8
+
+[[variant]]
+name = "gcn+cosine trial 08"
+model = "gcn"
+edge_gate = true
+assign = "cosine"
+depth = 16
+lr = 0.016
+weight_decay = 2.27e-06
+dropout = 0.7914
+gate_strength = 0.9
+
+[[variant]]
+name = "gcn+cosine trial 09"
+model = "gcn"
+edge_gate = true
+assign = "cosine"
+depth = 2
+lr = 0.002593
+weight_decay = 1.417e-06
+dropout = 0.3041
+gate_strength = 1.0
+
+[[variant]]
+name = "gcn+cosine trial 10"
+model = "gcn"
+edge_gate = true
+assign = "cosine"
+depth = 4
+lr = 0.004281
+weight_decay = 0.0006883
+dropout = 0.6079
+gate_strength = 0.9
+
+[[variant]]
+name = "gcn+cosine trial 11"
+model = "gcn"
+edge_gate = true
+assign = "cosine"
+depth = 8
+lr = 0.004461
+weight_decay = 0.007931
+dropout = 0.2834
+gate_strength = 0.9
+
+[[variant]]
+name = "gcn+cosine trial 12"
+model = "gcn"
+edge_gate = true
+assign = "cosine"
+depth = 16
+lr = 0.01046
+weight_decay = 8.993e-05
+dropout = 0.6097
+gate_strength = 0.8
+
+[[variant]]
+name = "gcn+cosine trial 13"
+model = "gcn"
+edge_gate = true
+assign = "cosine"
+depth = 2
+lr = 0.001307
+weight_decay = 3.785e-05
+dropout = 0.5813
+gate_strength = 0.8
+
+[[variant]]
+name = "gcn+cosine trial 14"
+model = "gcn"
+edge_gate = true
+assign = "cosine"
+depth = 4
+lr = 0.0123
+weight_decay = 0.005402
+dropout = 0.0369
+gate_strength = 0.95
+
+[[variant]]
+name = "gcn+cosine trial 15"
+model = "gcn"
+edge_gate = true
+assign = "cosine"
+depth = 8
+lr = 0.02862
+weight_decay = 0.0007467
+dropout = 0.4448
+gate_strength = 1.0
+
+[[variant]]
+name = "gcn+cosine trial 16"
+model = "gcn"
+edge_gate = true
+assign = "cosine"
+depth = 16
+lr = 0.01031
+weight_decay = 0.004565
+dropout = 0.7586
+gate_strength = 0.8
+
+[[variant]]
+name = "gcn+cosine trial 17"
+model = "gcn"
+edge_gate = true
+assign = "cosine"
+depth = 2
+lr = 0.00164
+weight_decay = 0.0002531
+dropout = 0.2948
+gate_strength = 0.8
+
+[[variant]]
+name = "gcn+cosine trial 18"
+model = "gcn"
+edge_gate = true
+assign = "cosine"
+depth = 4
+lr = 0.001428
+weight_decay = 1.383e-05
+dropout = 0.3421
+gate_strength = 1.0
+
+[[variant]]
+name = "gcn+cosine trial 19"
+model = "gcn"
+edge_gate = true
+assign = "cosine"
+depth = 8
+lr = 0.003083
+weight_decay = 3.499e-05
+dropout = 0.7103
+gate_strength = 0.5
+
+[[variant]]
+name = "gcn+cosine trial 20"
+model = "gcn"
+edge_gate = true
+assign = "cosine"
+depth = 16
+lr = 0.02307
+weight_decay = 0.00077
+dropout = 0.2204
+gate_strength = 0.9
+
+[[variant]]
+name = "gcn+cosine trial 21"
+model = "gcn"
+edge_gate = true
+assign = "cosine"
+depth = 2
+lr = 0.001617
+weight_decay = 2.383e-05
+dropout = 0.7474
+gate_strength = 0.8
+
+[[variant]]
+name = "gcn+cosine trial 22"
+model = "gcn"
+edge_gate = true
+assign = "cosine"
+depth = 4
+lr = 0.02186
+weight_decay = 0.009763
+dropout = 0.5043
+gate_strength = 0.95
+
+[[variant]]
+name = "gcn+cosine trial 23"
+model = "gcn"
+edge_gate = true
+assign = "cosine"
+depth = 8
+lr = 0.003308
+weight_decay = 4.92e-05
+dropout = 0.5308
+gate_strength = 0.5
+
+[[variant]]
+name = "gcn+cosine trial 24"
+model = "gcn"
+edge_gate = true
+assign = "cosine"
 depth = 16
 lr = 0.003373
 weight_decay = 3.284e-06
