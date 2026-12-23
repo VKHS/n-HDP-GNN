@@ -316,11 +316,13 @@ parts = {name = "nhdp-published 8 parts", arm = "nhdp-published", num_parts = 8,
 large = [200000, 500000]
 large_arms = ["nhdp-published", "nhdp-published 8 parts", "appnp+gate", "sgc+gate", "appnp", "sgc", "gcn", "mlp"]
 [scenario.actions]
-runs_per_job = 8
+runs_per_job = 4                     # up to two hours for the deepest networks on 100,000 nodes
 workers = 2
+run_minutes = 325
 [scenario.large_actions]
-runs_per_job = 3
+runs_per_job = 1                     # up to four hours for the published network on 500,000 nodes
 workers = 1
+run_minutes = 325
 
 # ---------------------------------------------------------------- the design taken apart, on two graphs
 [design]

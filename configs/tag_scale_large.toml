@@ -81,8 +81,8 @@ partition = "community"
 
 [actions]
 pip = "igraph"
-runs_per_job = 3
+runs_per_job = 1
 max_parallel = 18
 memory_gb = 13
-run_minutes = 150
+run_minutes = 325
 workers = 1
