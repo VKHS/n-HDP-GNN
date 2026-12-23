@@ -53,6 +53,51 @@ STEPS = ("star", "ping", "links", "incast", "netbench-p2", "netbench-pN", "repla
          "control-stray-traffic", "control-dead-job", "teardown")
 
 
+# What a failure most likely means and what to do about it: (step, beginning of the check, hint), the first that fits
+HINTS = [
+    ("", "the step runs", "The step's own program failed; its log has the reason."),
+    ("", "the record is complete", "The step's own program failed half-way; its log has the reason."),
+    ("star", "", "This machine could not build the emulated network. It needs Linux with network namespaces, veth and "
+                 "the tbf qdisc; in a container it needs the container's privileged mode."),
+    ("ping", "", "Packets between the machine's own network namespaces were lost or late: the machine is very busy, or a "
+                 "security program filters new network namespaces."),
+    ("links", "TCP with CUBIC", "The kernel used other TCP settings than Ubuntu's defaults; see tcp in star.json."),
+    ("links", "no link exceeds", "The shaper does not hold 1 Gbit/s: a defect of the emulator on this kernel."),
+    ("links", "", "This machine did not carry 1 Gbit/s on one link: too slow or too busy. Close other programs and run it "
+                  "again: ONLY=links ./scripts/net_smoke.sh"),
+    ("incast", "", "As for a slow link: close other programs and run it again: ONLY=incast ./scripts/net_smoke.sh. If the "
+                   "port carried more than its line, the shaper does not hold the rate."),
+    ("netbench-p2", "a small message", "The processors were late: close other programs and run it again."),
+    ("netbench-p2", "large messages", "The processors were late: close other programs and run it again."),
+    ("", "each rank alone", "Ranks shared a network namespace: a defect of the launcher (scripts/emulate_star.py run)."),
+    ("", "every arm", "The replay left out a part of the study: see results/net_traffic and nhdp_gnn/netreplay.py."),
+    ("slow-link", "one link at", "Faster than possible: the slow link was not shaped. Slower: the machine was busy."),
+    ("slow-link", "the link is back", "The link was left at 100 Mbit/s: a defect of scripts/emulate_star.py link."),
+    ("train-", "the run trains", "The training stopped early; the ranks' logs have the reason."),
+    ("train-", "every rank ends", "The ranks' models drifted apart: a defect, or a processor that computes differently on "
+                                  "different cores."),
+    ("train-", "the network changes", "The same training gave another result without the emulated network: a defect, or a "
+                                      "library that does not compute the same twice on this machine."),
+    ("train-", "bytes per step", "The code sends other bytes than the communication study counted."),
+    ("killed-rank", "", "The ranks' logs show what each of them did after the fault."),
+    ("link-down", "", "The ranks' logs show what each of them did after the fault."),
+    ("delay", "", "The kernel's timers were late, or netem did not delay the packets: run it again."),
+    ("control-", "", "The test itself is at fault: a check passed on a network that was broken on purpose."),
+    ("teardown", "", "Something of the star is left: sudo NHDP_STAR=nhdps python3 scripts/emulate_star.py down"),
+]
+BYTE_HINTS = {": to the byte": "A rank sent something that nhdp_gnn/netmodel.py does not count: a PyTorch whose gloo works "
+                               "in another way, or a defect.",
+              ": nothing else on the links": "Another program sent packets through an emulated node, or a rank sent them "
+                                             "outside its own connections."}
+
+
+def hint(step: str, check: str) -> str:
+    for end, text in BYTE_HINTS.items():
+        if check.endswith(end):
+            return text
+    return next((h for s, c, h in HINTS if step.startswith(s) and check.startswith(c)), "")
+
+
 class Checks:
     def __init__(self, out: Path, step: str):
         self.out, self.step, self.failed = out, step, 0
@@ -65,6 +110,8 @@ class Checks:
         with open(self.out / "checks.jsonl", "a") as f:
             f.write(json.dumps(line, default=str) + "\n")
         print(f"{result} {self.step}: {check}: {show(value)} ({criterion})")
+        if result == "FAIL":
+            print(f"     what it means: {hint(self.step, check)}")
         return result == "PASS"
 
     def skip(self, check: str, why: str, criterion: str) -> None:
@@ -435,8 +482,11 @@ def report(out: Path) -> int:
           f"{meta.get('torch', '?')}, PyTorch Geometric {meta.get('pyg', '?')}.", "", headline(n), ""]
     bad = [x for x in lines if x["result"] == "FAIL"]
     if bad:
-        md += ["Failed:", "", *(f"- **{x['step']}**, {x['check']}: {cell(x['value'])} (must be: {x['criterion']})"
-                                for x in bad), ""]
+        md += ["Failed:", ""]
+        for x in bad:
+            md += [f"- **{x['step']}**, {x['check']}: {cell(x['value'])} (must be: {x['criterion']})",
+                   f"  {hint(x['step'], x['check'])}"]
+        md += [""]
     table = ["| Step | Check | Result | Found | Criterion |", "|---|---|---|---|---|"]
     table += [f"| {x['step']} | {cell(x['check'])} | {x['result']} | {cell(x['value'])} | {cell(x['criterion'])} |"
               for x in lines]

@@ -255,6 +255,18 @@ def test_a_control_passes_only_when_the_check_in_question_failed(tmp_path, name)
         assert (failed(seen) == []) is ok and len(seen) == 1 and "FAIL" not in next(iter(seen))
 
 
+def test_every_failure_says_what_it_means(tmp_path, capsys):
+    for step in nsc.STEPS:
+        assert nsc.hint(step, "the step runs and leaves its record"), step
+    for step, _, _, caught_by in BROKEN:
+        assert nsc.hint(step, caught_by), (step, caught_by)
+    assert "nhdp_gnn/netmodel.py does not count" in nsc.hint("replay", "gradients, halos and stage B: to the byte")
+    check(tmp_path, "links", {"links.json": links_record((1, 1, 1, 1))})
+    assert "what it means: This machine did not carry 1 Gbit/s on one link" in capsys.readouterr().out
+    nsc.main(["report", "--out", str(tmp_path)])
+    assert "  This machine did not carry 1 Gbit/s on one link" in (tmp_path / "report.md").read_text()
+
+
 def test_every_control_names_a_check_that_exists():
     source = (ROOT / "scripts" / "net_smoke_check.py").read_text()
     for step, wanted, _ in nsc.CONTROLS.values():

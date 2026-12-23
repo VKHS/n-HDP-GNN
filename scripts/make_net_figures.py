@@ -692,21 +692,23 @@ def fig_smoke(repeat: dict, default: dict):
     rows = [(f"a rank is killed\n({len(killed)} ranks)", killed, "#0072B2"),
             (f"a cable is pulled,\nlimit 30 s ({len(pulled)} ranks)", pulled, "#D55E00"),
             (f"a cable is pulled, no\nlimit set ({len(after)} ranks)", after, "#D55E00")]
-    for x, name in ((30, "limit of\nthe test"), (TCP_GIVES_UP_S, "TCP\ngives up"), (1800, "PyTorch's\ndefault")):
+    for x, name, side in ((30, "limit of\nthe test", "right"), (TCP_GIVES_UP_S, "TCP\ngives up", "right"),
+                          (1800, "PyTorch's\ndefault", "left")):
         ax.axvline(x, color=MUTED, lw=0.8, ls="--", zorder=1)
-        ax.text(x / 1.06, -0.72, name, fontsize=7.5, color=MUTED, ha="right", va="center", linespacing=1.0)
+        ax.text(x / 1.07 if side == "right" else x * 1.07, -0.72, name, fontsize=7.5, color=MUTED, ha=side, va="center",
+                linespacing=1.0)
     for i, (_, v, colour) in enumerate(rows):
         ax.scatter(v, i + (rng.random(len(v)) - 0.5) * (0.4 if len(v) > 3 else 0.0), s=14, color=colour, alpha=0.75,
                    lw=0, zorder=3)
     ax.set_xscale("log")
-    ax.set_xlim(0.3, 2600)
-    ax.set_xticks([1, 10, 60, 600, 1800], ["1 s", "10 s", "1 min", "10 min", "30 min"])
+    ax.set_xlim(0.03, 9000)
+    ax.set_xticks([0.1, 1, 10, 60, 300, 1800], ["0.1 s", "1 s", "10 s", "1 min", "5 min", "30 min"])
     ax.minorticks_off()
     ax.set_yticks(range(3), [r[0] for r in rows], fontsize=7.5)
     ax.set_ylim(2.5, -1.1)
     ax.tick_params(axis="y", length=0)
     ax.set_xlabel("time from the fault until a rank has stopped")
-    ax.set_title("a dead rank is noticed at once, a dead cable only by a clock", fontsize=8.5)
+    ax.set_title("a killed rank shows at once, a pulled cable only by a clock", fontsize=8.5)
     letter(ax, "b")
     return fig
 
