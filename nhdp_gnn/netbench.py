@@ -50,6 +50,8 @@ from pathlib import Path
 
 import numpy as np
 
+from .utils import run_program
+
 OPS = ("pingpong", "all_reduce", "broadcast", "all_to_all", "barrier")
 
 
@@ -271,10 +273,7 @@ def main(argv=None) -> None:
         os.replace(tmp, a.out)
     dist.barrier()
     dist.destroy_process_group()
-    sys.stdout.flush()
-    sys.stderr.flush()
-    os._exit(0)          # see nhdp_gnn.distributed.leave_process: gloo's threads can abort a normal shutdown
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    run_program(main, sys.argv[1:])

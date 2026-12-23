@@ -3,7 +3,10 @@
 import ast
 import importlib.util
 import os
+import socket
+import subprocess
 import sys
+import time
 import types
 from dataclasses import asdict
 from pathlib import Path
@@ -93,10 +96,70 @@ def test_a_spawned_rank_that_fails_does_not_end_the_process_so_that_the_failure_
     assert calls == ["init", "destroy"]               # no exit: the exception must reach multiprocessing's error report
 
 
-def test_python_m_nhdp_gnn_distributed_ends_its_process_after_main():
-    source = (Path(__file__).resolve().parents[1] / "nhdp_gnn" / "distributed.py").read_text(encoding="utf-8")
+@pytest.mark.parametrize("module", ["distributed", "netbench", "netreplay"])
+def test_a_rank_started_as_a_program_ends_with_run_program(module):
+    source = (Path(__file__).resolve().parents[1] / "nhdp_gnn" / f"{module}.py").read_text(encoding="utf-8")
     tree = ast.parse(source)
     guard = next(node for node in tree.body if isinstance(node, ast.If) and isinstance(node.test, ast.Compare)
                  and getattr(node.test.left, "id", None) == "__name__")
     calls = [stmt.value.func.id for stmt in guard.body if isinstance(stmt, ast.Expr) and isinstance(stmt.value, ast.Call)]
-    assert calls == ["main", "leave_process"]
+    assert calls == ["run_program"]
+
+
+def test_a_program_that_fails_prints_its_traceback_and_ends_with_status_1(monkeypatch, capsys):
+    from nhdp_gnn import utils
+
+    class Left(BaseException):                       # stands in for os._exit, which does not return
+        pass
+
+    def leave(status):
+        raise Left(status)
+
+    monkeypatch.setattr(os, "_exit", leave)
+    with pytest.raises(Left) as e:
+        utils.run_program(lambda argv: None, [])
+    assert e.value.args == (0,)
+
+    def fails(argv):
+        raise RuntimeError(f"Connection closed by peer, {argv}")
+
+    with pytest.raises(Left) as e:
+        utils.run_program(fails, ["x"])
+    assert e.value.args == (1,) and "RuntimeError: Connection closed by peer, ['x']" in capsys.readouterr().err
+    with pytest.raises(SystemExit):                  # a wrong option: argparse's own way out is left alone
+        utils.run_program(lambda argv: sys.exit(2), [])
+
+
+@pytest.mark.skipif(sys.platform != "linux", reason="reads the loopback interface's counters")
+def test_when_a_rank_is_killed_the_others_say_so_and_end_with_status_1(tmp_path):
+    from nhdp_gnn.netcounters import snapshot
+
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        port = s.getsockname()[1]
+    world, ranks = 3, []
+    command = [sys.executable, "-W", "ignore", "-m", "nhdp_gnn.distributed", "--dataset", "synthetic", "--num_parts",
+               str(world), "--model", "gcn", "--cut_edges", "halo", "--partition", "random", "--norm", "layer",
+               "--threads", "1", "--epochs", "1000000", "--eval_every", "1000", "--patience", "1000000",
+               "--diagnostics", "false", "--layer_profile", "false", "--save_curves", "false", "--net_timeout_min", "2",
+               "--out_dir", str(tmp_path / "run")]
+    start = snapshot("lo")["tx_bytes"]
+    for r in range(world):
+        env = {**os.environ, "MASTER_ADDR": "127.0.0.1", "MASTER_PORT": str(port), "RANK": str(r), "LOCAL_RANK": "0",
+               "WORLD_SIZE": str(world), "GLOO_SOCKET_IFNAME": "lo", "OMP_NUM_THREADS": "1"}
+        with open(tmp_path / f"rank{r}.err", "w") as err:
+            ranks.append(subprocess.Popen(command, cwd=Path(__file__).resolve().parents[1], env=env, stderr=err,
+                                          stdout=subprocess.DEVNULL))
+    try:
+        deadline = time.time() + 120
+        while snapshot("lo")["tx_bytes"] - start < 10e6:                    # the training is at work
+            assert time.time() < deadline and all(p.poll() is None for p in ranks), (tmp_path / "rank0.err").read_text()
+            time.sleep(0.05)
+        ranks[-1].kill()
+        assert [p.wait(timeout=60) for p in ranks] == [1, 1, -9]
+    finally:
+        for p in ranks:
+            p.kill()
+    for r in range(world - 1):
+        text = (tmp_path / f"rank{r}.err").read_text()
+        assert "Connection closed by peer" in text or "Connection reset by peer" in text or "Broken pipe" in text, text

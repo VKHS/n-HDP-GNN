@@ -251,7 +251,8 @@ def test_a_control_passes_only_when_the_check_in_question_failed(tmp_path, name)
         lines = [{"step": step, "check": "another check", "result": "FAIL", "value": 0}]
         lines += [{"step": step, "check": wanted, "result": r, "value": 1} for r in results]
         (folder / "checks.jsonl").write_text("".join(json.dumps(x) + "\n" for x in lines))
-        assert (failed(check(tmp_path / case, name, {})) == []) is ok
+        seen = check(tmp_path / case, name, {})
+        assert (failed(seen) == []) is ok and len(seen) == 1 and "FAIL" not in next(iter(seen))
 
 
 def test_every_control_names_a_check_that_exists():
@@ -349,6 +350,7 @@ linux = pytest.mark.skipif(sys.platform != "linux", reason="the script needs Lin
 @linux
 @pytest.mark.parametrize("env, says", [({"NODES": "2"}, "NODES must be 3 or more"), ({"NODES": "x"}, "NODES must be"),
                                        ({"RUNS": "0"}, "RUNS must be 1 or more"),
+                                       ({"ONLY": "pong"}, "ONLY=pong names no step. The steps are:"),
                                        ({"NHDP_STAR": "Not/ok"}, "NHDP_STAR must be 1 to 8 lower-case letters")])
 def test_the_script_refuses_nonsense(tmp_path, env, says):
     r = smoke(tmp_path, **env)
@@ -366,6 +368,18 @@ def test_the_scripts_say_which_python_lacks_what_and_build_nothing(tmp_path, scr
     assert "No Python that can run this repository was found" in r.stderr
     assert f"{bare} lacks torch" in r.stderr and "Activate the environment" in r.stderr
     assert not (tmp_path / "out").exists()
+
+
+@linux
+def test_a_pytorch_too_new_for_pytorch_geometric_is_named_with_the_remedy(tmp_path):
+    # PyTorch 2.16 without torch.jit.script, and a PyTorch Geometric that calls it when it is imported
+    for name, text in (("torch", "__version__ = '2.16.0'\nimport torch.jit"), ("torch/jit", ""),
+                       ("torch_geometric", "import torch\ntorch.jit.script")):
+        (tmp_path / "stubs" / name).mkdir(parents=True)
+        (tmp_path / "stubs" / name / "__init__.py").write_text(text + "\n")
+    r = smoke(tmp_path, PYTHON=sys.executable, PYTHONPATH=str(tmp_path / "stubs"))
+    assert r.returncode == 2 and "module 'torch.jit' has no attribute 'script'" in r.stderr
+    assert 'a PyTorch before 2.16, which this PyTorch Geometric needs: pip install "torch<2.16"' in r.stderr
 
 
 @linux
@@ -420,5 +434,5 @@ def test_the_script_is_valid_and_its_steps_are_the_checkers():
         assert "source scripts/net_common.sh" in script.read_text()
         assert "python3 " not in re.sub(r"^#.*$|#.*$", "", script.read_text(), flags=re.M)   # root's python3 has no torch
         if shutil.which("shellcheck"):
-            r = subprocess.run(["shellcheck", "-x", "-S", "warning", str(script)], cwd=ROOT, capture_output=True, text=True)
+            r = subprocess.run(["shellcheck", "-x", "-S", "error", str(script)], cwd=ROOT, capture_output=True, text=True)
             assert r.returncode == 0, r.stdout

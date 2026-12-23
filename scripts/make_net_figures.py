@@ -3,8 +3,8 @@
 
     python scripts/make_net_figures.py --out docs/images
 
-Inputs: results/net_traffic/traffic.json (scripts/net_traffic.py), results/net_emulated/ (scripts/emulated_campaign.sh)
-and results/comm_reference/runs.jsonl.gz (one-process step times). Every figure says in its caption, in
+Inputs: results/net_traffic/traffic.json (scripts/net_traffic.py), results/net_emulated/ (scripts/emulated_campaign.sh),
+results/net_smoke/ (scripts/net_smoke.sh) and results/comm_reference/runs.jsonl.gz (one-process step times). Every figure says in its caption, in
 docs/NETWORK.md, which of its values are exact counts, which were measured on the emulated star and which are
 projections of the latency-bandwidth model.
 
@@ -19,6 +19,8 @@ net_ceiling.png     the speed-up that the network alone allows: one-process step
                     step (projection)
 net_stageb.png      stage B's five all-reduces per iteration against one packed all-reduce: model, emulated pair, bytes
 net_emulator.png    what the emulated star can and cannot stand for: link calibration, all links at once, incast
+net_smoke.png       repeated runs of the network smoke test: the rates it found against the range it allows, and how
+                    long every rank took to stop after a rank was killed or a cable pulled
 """
 from __future__ import annotations
 
@@ -645,8 +647,72 @@ def fig_emulator(calib: dict, matrix14: dict | None, incast: dict):
     return fig
 
 
+# --- 8. the smoke test -----------------------------------------------------------------------------------------------
+TCP_GIVES_UP_S = 924.6       # 15 retransmissions, each after twice the wait, from 0.2 s up to 120 s (tcp_retries2)
+
+
+def smoke_values(repeat: dict, step: str, check: str) -> list:
+    """The value of one check of the smoke test in every run (``repeat.json`` of scripts/net_smoke_check.py)."""
+    return next(c["values"] for c in repeat["checks"] if c["step"] == step and c["check"] == check)
+
+
+def fig_smoke(repeat: dict, default: dict):
+    """``repeat``: repeat.json of several runs; ``default``: the record of scripts/net_fault.py for a pulled cable with
+    PyTorch's default time limit."""
+    import matplotlib.pyplot as plt
+
+    rng = np.random.default_rng(3)
+    fig = plt.figure(figsize=(7.2, 2.75), constrained_layout=True)
+    gs = fig.add_gridspec(1, 2, width_ratios=[1.0, 1.35])
+    ax = fig.add_subplot(gs[0])
+    links = [x for v in smoke_values(repeat, "links", "every link alone carries 1 Gbit/s Ethernet's goodput") for x in v]
+    port = smoke_values(repeat, "incast", "the receiving port stays full")
+    pair = [v["ping_pong_mbps"] for v in smoke_values(repeat, "netbench-p2", "large messages move at the link's rate")]
+    rows = [(f"one iperf3 flow\non each link ({len(links)})", links), (f"port of the incast\nreceiver ({len(port)})", port),
+            (f"large messages of\ntwo ranks ({len(pair)})", pair)]
+    low, high = 0.95 * LINE_MBPS, 1.002 * LINE_MBPS
+    ax.axvspan(low, high, color="#e6f1ea", lw=0, zorder=0)
+    ax.axvline(LINE_MBPS, color=MUTED, lw=0.8, ls="--", zorder=1)
+    for i, (_, v) in enumerate(rows):
+        ax.scatter(v, i + (rng.random(len(v)) - 0.5) * 0.4, s=12, color="#0072B2", alpha=0.75, lw=0, zorder=3)
+    ax.text(low + 1, -0.62, "allowed", fontsize=7.5, color="#3b7a57", va="center")
+    ax.text(LINE_MBPS - 1, -0.62, f"ideal {LINE_MBPS:.1f}", fontsize=7.5, color=MUTED, va="center", ha="right")
+    ax.set_yticks(range(3), [r[0] for r in rows], fontsize=7.5)
+    ax.set_ylim(2.5, -0.9)
+    ax.tick_params(axis="y", length=0)
+    ax.set_xlim(low - 6, high + 5)
+    ax.set_xlabel("Mbit/s")
+    ax.set_title(f"{repeat['runs']} runs: always at the link's rate", fontsize=8.5)
+    letter(ax, "a")
+
+    ax = fig.add_subplot(gs[1])
+    killed = [x for v in smoke_values(repeat, "killed-rank", "they stop at once") for x in v]
+    pulled = [x for v in smoke_values(repeat, "link-down", "they stop when the time limit runs out") for x in v]
+    after = default["stopped_after_fault_s"]
+    rows = [(f"a rank is killed\n({len(killed)} ranks)", killed, "#0072B2"),
+            (f"a cable is pulled,\nlimit 30 s ({len(pulled)} ranks)", pulled, "#D55E00"),
+            (f"a cable is pulled, no\nlimit set ({len(after)} ranks)", after, "#D55E00")]
+    for x, name in ((30, "limit of\nthe test"), (TCP_GIVES_UP_S, "TCP\ngives up"), (1800, "PyTorch's\ndefault")):
+        ax.axvline(x, color=MUTED, lw=0.8, ls="--", zorder=1)
+        ax.text(x / 1.06, -0.72, name, fontsize=7.5, color=MUTED, ha="right", va="center", linespacing=1.0)
+    for i, (_, v, colour) in enumerate(rows):
+        ax.scatter(v, i + (rng.random(len(v)) - 0.5) * (0.4 if len(v) > 3 else 0.0), s=14, color=colour, alpha=0.75,
+                   lw=0, zorder=3)
+    ax.set_xscale("log")
+    ax.set_xlim(0.3, 2600)
+    ax.set_xticks([1, 10, 60, 600, 1800], ["1 s", "10 s", "1 min", "10 min", "30 min"])
+    ax.minorticks_off()
+    ax.set_yticks(range(3), [r[0] for r in rows], fontsize=7.5)
+    ax.set_ylim(2.5, -1.1)
+    ax.tick_params(axis="y", length=0)
+    ax.set_xlabel("time from the fault until a rank has stopped")
+    ax.set_title("a dead rank is noticed at once, a dead cable only by a clock", fontsize=8.5)
+    letter(ax, "b")
+    return fig
+
+
 # --- main ------------------------------------------------------------------------------------------------------------
-def build(traffic_dir: Path, emulated: Path, reference: Path) -> dict:
+def build(traffic_dir: Path, emulated: Path, reference: Path, smoke: Path | None = None) -> dict:
     """Every figure that its inputs allow, as {name: Figure}."""
     style()
     traffic = jload(traffic_dir / "traffic.json")
@@ -677,6 +743,9 @@ def build(traffic_dir: Path, emulated: Path, reference: Path) -> dict:
         figs["net_stageb"] = fig_stageb(replays, alpha)
     if calib and incast:
         figs["net_emulator"] = fig_emulator(calib, matrix14, incast)
+    repeat, default = (jload(smoke / f) for f in ("repeat.json", "link-down-default.json")) if smoke else (None, None)
+    if repeat and default:
+        figs["net_smoke"] = fig_smoke(repeat, default)
     return figs
 
 
@@ -685,6 +754,7 @@ def main(argv=None) -> int:
     ap.add_argument("--traffic", type=Path, default=ROOT / "results" / "net_traffic")
     ap.add_argument("--emulated", type=Path, default=ROOT / "results" / "net_emulated")
     ap.add_argument("--reference", type=Path, default=ROOT / "results" / "comm_reference")
+    ap.add_argument("--smoke", type=Path, default=ROOT / "results" / "net_smoke")
     ap.add_argument("--out", type=Path, default=ROOT / "docs" / "images")
     a = ap.parse_args(argv)
     import matplotlib
@@ -693,7 +763,7 @@ def main(argv=None) -> int:
     import matplotlib.pyplot as plt
 
     a.out.mkdir(parents=True, exist_ok=True)
-    figs = build(a.traffic, a.emulated, a.reference)
+    figs = build(a.traffic, a.emulated, a.reference, a.smoke)
     for name, fig in figs.items():
         path = a.out / f"{name}.png"
         fig.savefig(path)

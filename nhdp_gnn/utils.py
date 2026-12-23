@@ -7,6 +7,7 @@ import json
 import os
 import random
 import subprocess
+import sys
 import time
 from contextlib import contextmanager
 from pathlib import Path
@@ -189,6 +190,42 @@ def cannot_finish(elapsed_s: float, fastest_epoch_s: float, epoch: int, best_epo
         return False
     remaining = max(0, min(best_epoch + patience, max_epochs) - epoch)
     return elapsed_s + remaining * fastest_epoch_s > limit_s
+
+
+def leave_process(status: int = 0) -> None:
+    """End this process at once, without shutting the interpreter down, after flushing the standard streams.
+
+    A process that returns normally from a distributed run aborts now and then at its very end ("terminate called
+    without an active exception", SIGABRT), after the result is written.  Cause, from the core files of such processes:
+    the worker threads of the gloo process group are still alive after ``destroy_process_group()``.  The one that has
+    just finished a collective releases the tensors of that work, and for a tensor that Python has already dropped this
+    needs the GIL.  If the main thread has begun to shut the interpreter down by then, Python ends the thread inside a
+    destructor that must not throw, and the C++ runtime calls ``std::terminate``.  ``os._exit`` skips the interpreter
+    shutdown and with it the race.  It also skips ``atexit`` handlers and finalizers; the package registers none, and
+    the result is written before the barrier.  Measured with ``scripts/check_distributed_exit.py`` (CHANGELOG): 4 ranks,
+    400 runs of each way of leaving; 15 aborts without the barrier, 3 with it, none with it and ``os._exit``.
+    """
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(status)
+
+
+def run_program(main, argv) -> None:
+    """Run ``main(argv)`` as the whole of this process, one rank of a distributed run, and end it with
+    ``leave_process``, whether ``main`` returns (status 0) or raises (the traceback, then status 1).
+
+    A rank raises when another rank has died. If its interpreter then shuts down in the normal way, gloo can throw once
+    more for a connection to the dead rank, where nothing catches it ("terminate called after throwing an instance of
+    'gloo::IoException'"), and the process aborts with SIGABRT instead of ending with status 1.  Measured with the
+    killed-rank step of the network smoke test, 4 ranks: of the ranks that survived, 6 of 123 aborted in 41 kills when
+    the interpreter shut down, and none of 180 in 60 kills with this function.
+    """
+    try:
+        main(argv)
+    except Exception:
+        sys.excepthook(*sys.exc_info())                 # PyTorch's own, which names the rank in front of every line
+        leave_process(1)
+    leave_process()
 
 
 def peak_rss_mb() -> float:

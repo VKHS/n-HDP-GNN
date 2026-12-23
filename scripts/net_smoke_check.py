@@ -397,8 +397,9 @@ def check_control(c: Checks, a) -> None:
     found = hit[-1]["value"] if hit else "the check did not run"
     if isinstance(found, dict) and "other_traffic" in found:
         found = {"other_traffic": found["other_traffic"][:1]}
-    c.add(f"{broken}: the check of {step} must fail", bool(hit) and hit[-1]["result"] == "FAIL",
-          {"it_says": hit[-1]["result"] if hit else None, "found": found}, f"FAIL of \u201c{check}\u201d")
+    noticed = bool(hit) and hit[-1]["result"] == "FAIL"
+    c.add(f"{broken}: noticed", noticed, {"noticed": noticed, "found": found},
+          f"the check \u201c{check}\u201d of {step} must not pass on this network")
 
 
 def check_teardown(c: Checks, a) -> None:

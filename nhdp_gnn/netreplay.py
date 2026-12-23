@@ -34,6 +34,8 @@ from pathlib import Path
 
 import numpy as np
 
+from .utils import run_program
+
 
 def make_plan(traffic_path: str, world: int, seed: int = 0, datasets=None, partitions=None, models=None,
               stage_b: tuple[int, int] = (64, 32)) -> dict:
@@ -228,10 +230,7 @@ def replay(a) -> None:
         os.replace(tmp, a.out)
     dist.barrier()
     dist.destroy_process_group()
-    sys.stdout.flush()
-    sys.stderr.flush()
-    os._exit(0)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    run_program(main, sys.argv[1:])

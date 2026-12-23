@@ -52,11 +52,14 @@ caller_options "${OPTIONS[@]}"
 NODES=${NODES:-4} RUNS=${RUNS:-1} ONLY=${ONLY:-} DELAY_US=${DELAY_US:-250}
 OUT=${OUT:-runs/net/smoke} LOGS=${LOGS:-logs/net_smoke} OUTPUTS=${OUTPUTS-outputs/net_smoke}
 export NHDP_STAR=${NHDP_STAR:-nhdps}
+STEPS="star ping links incast netbench-p2 netbench-pN replay train-halo train-nhdp slow-link killed-rank link-down delay"
+STEPS+=" control-half-rate control-pulled-cable control-stray-traffic control-dead-job teardown"
 MB_PER_RANK=500                                                 # a training rank on Cora: PyTorch and the graph
 
 # --- everything it needs, before anything is built -------------------------------------------------------------------
 [[ $NODES =~ ^[0-9]+$ ]] && (( NODES >= 3 )) || stop "NODES must be 3 or more, not '$NODES'."
 [[ $RUNS =~ ^[0-9]+$ ]] && (( RUNS >= 1 )) || stop "RUNS must be 1 or more, not '$RUNS'."
+[[ " $STEPS " == *"$ONLY"* ]] || stop "ONLY=$ONLY names no step. The steps are:" "$STEPS"
 [[ $NHDP_STAR =~ ^[a-z]{1,8}$ ]] || stop "NHDP_STAR must be 1 to 8 lower-case letters, not '$NHDP_STAR'."
 find_programs ip tc ss ethtool iperf3 ping setpriv
 find_python
@@ -135,11 +138,18 @@ exec > >(tee "$LOGS/net_smoke.out" >&3); TEE_OUT=$!
 exec 2> >(tee "$LOGS/net_smoke.err" >&4); TEE_ERR=$!
 say() { printf '%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*"; }
 STAR=("${tool[@]}" scripts/emulate_star.py --state "$OUT/star.json")
+family() { local p; for p in $(pgrep -P "$1"); do family "$p"; done; echo "$1"; }      # a process and all it started
 CHILD=''      # the running step: started in the background and waited for, so that a signal is answered at once
 clean_up() {  # also when interrupted: no star, no process and no file of root is left
   trap '' INT TERM HUP
   "${STAR[@]}" down > /dev/null 2>&1
-  for (( i = 0; i < 100; i++ )); do [[ -n $CHILD ]] && kill -0 "$CHILD" 2> /dev/null || break; sleep 0.1; done
+  if [[ -n $CHILD ]]; then                                      # what still runs outside the star, such as a loopback run
+    for sig in TERM KILL; do
+      mapfile -t left < <(family "$CHILD")
+      kill -"$sig" "${left[@]}" 2> /dev/null
+      for (( i = 0; i < 20; i++ )); do kill -0 "${left[@]}" 2> /dev/null || break; sleep 0.1; done
+    done
+  fi
   rm -f /tmp/"$NHDP_STAR"-iperf3-*.pid
   own "$OUT"; own "$LOGS"
 }
@@ -147,15 +157,12 @@ trap clean_up EXIT
 trap 'exit 130' INT TERM HUP
 trap : PIPE                                                     # a closed terminal must not end it before clean_up
 
-STEPS="star ping links incast netbench-p2 netbench-pN replay train-halo train-nhdp slow-link killed-rank link-down delay"
-STEPS+=" control-half-rate control-pulled-cable control-stray-traffic control-dead-job teardown"
 wanted() {    # wanted STEP: is STEP to run? The star always; with ONLY, the steps it names and those they need
   [[ -z $ONLY || $1 == *"$ONLY"* || $1 == star || $1 == teardown ]] && return 0
   [[ $1 == ping && ( netbench-p2 == *"$ONLY"* || delay == *"$ONLY"* ) ]] && return 0
   [[ $1 == links && netbench-p2 == *"$ONLY"* ]]
 }
-for s in $STEPS dataset delay-star; do rm -f "$LOGS/$s.out" "$LOGS/$s.err" "$LOGS/$s-set.out"; done     # of earlier runs
-[[ -z $ONLY || " $STEPS " == *"$ONLY"* ]] || { say "ONLY=$ONLY names no step; the steps are: $STEPS"; exit 2; }
+for s in $STEPS dataset; do rm -f "$LOGS/$s.out" "$LOGS/$s.err" "$LOGS/$s-set.out"; done     # of earlier runs
 
 check() {     # check NAME DIR STATUS OPTIONS...: the checks of step NAME on the records in DIR
   local name=$1 dir=$2 status=$3; shift 3
@@ -284,13 +291,14 @@ control control-dead-job killed-rank "${tool[@]}" scripts/net_fault.py --state "
   --out "$OUT/controls/control-dead-job/killed-rank.json" -- "$PYTHON" -c 'raise RuntimeError("this job never starts")'
 
 if wanted delay; then
-  if ! "${STAR[@]}" up --replace --nodes 2 --congestion cubic --delay-us "$DELAY_US" \
-      > "$LOGS/delay-star.out" 2> "$LOGS/delay-star.err"; then
-    tail -1 "$LOGS/delay-star.err" > "$OUT/delay.skip"
-  fi
   delayed() {
-    [[ -e $OUT/delay.skip ]] || "${tool[@]}" scripts/net_matrix.py --emulated 2 --tests ping --ping-count 20 \
-      --ping-interval 0.05 --label "smoke test, $DELAY_US us per hop" --out "$OUT/delay.json"
+    if ! "${STAR[@]}" up --replace --nodes 2 --congestion cubic --delay-us "$DELAY_US"; then
+      grep -q "needs the netem qdisc" "$LOGS/delay.err" || return 1            # any other reason is a failure
+      echo "this kernel has no netem qdisc (Ubuntu: linux-modules-extra-$(uname -r))" > "$OUT/delay.skip"
+      return 0
+    fi
+    "${tool[@]}" scripts/net_matrix.py --emulated 2 --tests ping --ping-count 20 --ping-interval 0.05 \
+      --label "smoke test, $DELAY_US us per hop" --out "$OUT/delay.json"
   }
   step delay delayed
 fi
