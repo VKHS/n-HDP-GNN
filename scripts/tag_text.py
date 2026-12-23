@@ -37,6 +37,15 @@ SYNTHETIC = ("*Synthetic data: the documents, classes and edges are invented by 
              "planned and which rules were fixed in advance: [docs/TAG.md](../../../docs/TAG.md).*")
 
 
+CAPTION = {
+    "panels": "*Means over the graphs with 95% intervals. A clear difference (adjusted p below 0.05) has a filled marker in **g** and a coloured "
+              "one in **h**, blue for better and orange for worse; open and grey markers are no clear difference.*",
+    "reference": "*Large dots: means with 95% intervals; small dots: the single graphs. In **c**, blue is clearly better (adjusted p below 0.05), "
+                 "orange clearly worse, grey no clear difference.*",
+    "scale": "*Means over the graphs with 95% intervals. In **c**, blue is clearly better (adjusted p below 0.05), orange clearly worse, grey no "
+             "clear difference. Time and memory are measured on GitHub's machines, one core per run.*"}
+
+
 def signed(x: float, digits: int = 1) -> str:
     text = f"{x:+.{digits}f}"
     return ("0.0" if digits == 1 else "0.00") if float(text) == 0 else text.replace("-", "−")
@@ -188,7 +197,7 @@ def scenario_readme(p, chosen, name: str, a: dict, label, n_runs: int, failures:
         bullets.append(_cost_sentence(a))
     lines = [f"# {s['title']}", "", f"**{s['question']}**", "", SYNTHETIC, "",
              f"![{s['title']}: accuracy with and without the n-HDP gate, and what the gate does](figure.png)", "",
-             "## What came out", ""] + [f"- {b}" for b in bullets if b] + [""]
+             CAPTION.get(name, CAPTION["panels"]), "", "## What came out", ""] + [f"- {b}" for b in bullets if b] + [""]
     lines += _accuracy_table(p, name, a, label)
     if a["gain"]:
         cell = {(r["network"], r["level"]): r for r in a["gain"]}

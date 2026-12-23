@@ -141,14 +141,16 @@ def fig_scenario(p: dict, a: dict, s: dict):
         rows = sorted((r for r in a["gain"] if r["network"] == n), key=lambda r: r["level"])
         if rows:
             ax.plot([r["level"] for r in rows], [r["mean"] for r in rows], "-", color=NETWORK_COLOUR[n], lw=1.3, zorder=2)
+            ax.plot([], [], "-o", color=NETWORK_COLOUR[n], ms=3.8, lw=1.3, label=NETWORKS[n])
             for r in rows:
                 ax.errorbar(r["level"], r["mean"], yerr=r["ci95"], fmt="o", ms=3.8, lw=1, color=NETWORK_COLOUR[n], zorder=3,
-                            mfc=NETWORK_COLOUR[n] if r["verdict"] != "no clear difference" else "white",
-                            label=NETWORKS[n] if r is rows[0] else None)
+                            mfc=NETWORK_COLOUR[n] if r["verdict"] != "no clear difference" else "white")
     ax.set_title("The gate adds")
     ax.set_ylabel("Points", labelpad=1)
     axis_x(ax, s, lv)
-    ax.legend(loc="best", handlelength=1.2, borderaxespad=0.2, fontsize=6.6, ncols=2, columnspacing=0.8)
+    lo, hi = ax.get_ylim()
+    ax.set_ylim(lo, hi + 0.24 * (hi - lo))              # a band of its own for the legend
+    ax.legend(loc="upper left", handlelength=1.2, borderaxespad=0.2, fontsize=6.6, ncols=2, columnspacing=0.8)
     letter(ax, "g")
 
     ax = fig.add_subplot(grid[1, 3])
@@ -548,8 +550,9 @@ def strips(ax, rows_of, title: str, xlabel: str) -> None:
         names.append(name)
         rows = sorted(rows, key=lambda r: r["mean"])
         off = np.linspace(-0.26, 0.26, len(rows)) if len(rows) > 1 else [0.0]
+        many = len(rows) > 12                    # white rims would cover the neighbours
         for r, dy in zip(rows, off):
-            ax.plot(r["mean"], y + dy, "o", ms=4, color=VERDICT[r["verdict"]], mec="white", mew=0.45, zorder=3)
+            ax.plot(r["mean"], y + dy, "o", ms=3.4 if many else 4, color=VERDICT[r["verdict"]], mec="white", mew=0.12 if many else 0.45, zorder=3)
     ax.axvline(0, color=INK, lw=0.8, zorder=1)
     ax.set_yticks(places, names, fontsize=7.4)
     ax.set_ylim(-0.6, len(rows_of) - 0.4)
