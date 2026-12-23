@@ -1,2 +1,3 @@
 tag,dataset,mean,ci95,n,seeds,failed
+sgc,tag+nodes=200000,7558.73828125,nan,1,"{""0"": 7558.73828125}",
 sgc+gate,tag+nodes=200000,7703.4765625,nan,1,"{""1"": 7703.4765625}",

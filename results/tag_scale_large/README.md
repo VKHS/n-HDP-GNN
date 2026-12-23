@@ -1,6 +1,6 @@
 # tag_scale_large
 
-Sweep `configs/tag_scale_large.toml`: 48 runs expected, 1 completed, 0 failed, 47 missing.
+Sweep `configs/tag_scale_large.toml`: 48 runs expected, 2 completed, 0 failed, 46 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
@@ -12,6 +12,7 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc
 
 | tag | tag+nodes=200000 |
 |---|---|
+| sgc | 82.12 (n=1) |
 | sgc+gate | 86.24 (n=1) |
 
 ## timings.epoch_s_mean (seconds per training epoch (one thread))
@@ -20,6 +21,7 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc
 
 | tag | tag+nodes=200000 |
 |---|---|
+| sgc | 0.18 (n=1) |
 | sgc+gate | 0.11 (n=1) |
 
 ## peak_rss_mb (peak resident memory of the run's process in MB)
@@ -28,6 +30,7 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc
 
 | tag | tag+nodes=200000 |
 |---|---|
+| sgc | 7558.74 (n=1) |
 | sgc+gate | 7703.48 (n=1) |
 
 ## Missing runs
@@ -40,7 +43,6 @@ Not attempted, or stopped by the job's deadline.
 | 46c93e6a319b | tag+nodes=200000 | appnp | appnp+gate | 8 | 0 |
 | 351ff190c27f | tag+nodes=200000 | sgc | sgc+gate | 4 | 0 |
 | ab41803e3a84 | tag+nodes=200000 | appnp | appnp | 8 | 0 |
-| 32450a3d0087 | tag+nodes=200000 | sgc | sgc | 2 | 0 |
 | f024a1aa852f | tag+nodes=200000 | gcn | gcn | 2 | 0 |
 | 84b31bd5031f | tag+nodes=200000 | mlp | mlp | 2 | 0 |
 | 186a5f095ee0 | tag+nodes=200000 | nhdp | nhdp-published 8 parts | 2 | 0 |
