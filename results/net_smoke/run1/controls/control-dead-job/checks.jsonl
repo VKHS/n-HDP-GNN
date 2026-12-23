@@ -1,0 +1,1 @@
+{"time": "2026-12-23T11:36:57Z", "step": "killed-rank", "check": "struck while the training was at work", "result": "FAIL", "value": {"action": "not struck: the job was not at work", "link_carried_mb": 0.0, "mb_per_s_at_the_fault": 0.0}, "criterion": "the struck node's link carried traffic during the second before the fault"}

@@ -448,3 +448,112 @@ def test_the_script_is_valid_and_its_steps_are_the_checkers():
         if shutil.which("shellcheck"):
             r = subprocess.run(["shellcheck", "-x", "-S", "error", str(script)], cwd=ROOT, capture_output=True, text=True)
             assert r.returncode == 0, r.stdout
+
+
+# --- the committed runs, and what the documents say of them -----------------------------------------------------------
+STORED = ROOT / "results" / "net_smoke"
+WORDS = {1: "one", 2: "two", 5: "five", 6: "six", 10: "ten"}
+
+
+def squeezed(path: Path) -> str:
+    return " ".join(path.read_text(encoding="utf-8").split())
+
+
+@pytest.fixture(scope="module")
+def runs():
+    rep = json.loads((STORED / "repeat.json").read_text())
+    return rep, {(c["step"], c["check"]): c["values"] for c in rep["checks"]}
+
+
+def test_every_committed_run_passed_every_check_at_one_clean_commit(runs):
+    rep, _ = runs
+    assert rep["runs"] == 10 and {m["code"] for m in rep["meta"]} == {rep["meta"][0]["code"]}
+    assert all(m["code_dirty"] is False and m["nodes"] == 4 for m in rep["meta"])
+    assert all(c == {"PASS": 55, "FAIL": 0, "SKIP": 1, "INFO": 7} for c in rep["counts"])
+    for c in rep["checks"]:
+        assert len(c["results"]) == len(c["values"]) == 10 and len(set(c["results"])) == 1, c["check"]
+        assert nsc.hint(c["step"], c["check"]) or c["results"][0] in ("INFO", "SKIP"), c["check"]
+    first = json.loads((STORED / "run1" / "report.json").read_text())
+    assert first["counts"] == rep["counts"][0] and [c["value"] for c in first["checks"]] == [c["values"][0] for c in rep["checks"]]
+    assert "no netem qdisc" in (STORED / "run1" / "delay.skip").read_text()
+
+
+def test_the_documents_quote_the_committed_runs(runs):
+    rep, v = runs
+    n, page, readme = rep["runs"], squeezed(ROOT / "docs" / "NETWORK.md"), squeezed(STORED / "README.md")
+
+    def of(step, start):
+        return next(x for (s, c), x in v.items() if s == step and c.startswith(start))
+
+    def flat(xs):
+        return [y for x in xs for y in x]
+
+    links, port = flat(of("links", "every link alone")), of("incast", "the receiving port stays full")
+    least, ping = of("incast", "no sender starves"), of("ping", "round trip")
+    pair = [x["ping_pong_mbps"] for x in of("netbench-p2", "large messages")]
+    slow = [x["measured_ms"] for x in of("slow-link", "one link at 100")]
+    floor = of("slow-link", "one link at 100")[0]["least_possible_ms"]
+    exact = [x for (_, c), xs in v.items() if c.endswith(": to the byte") for x in xs]
+    other = [x for (_, c), xs in v.items() if c.endswith(": nothing else on the links") for x in xs]
+    windows, gb = sum(x["windows"] for x in exact), sum(x["megabytes"] for x in exact) / 1e3
+    resent = sum(x["resent_segments"] for x in other)
+    assert all(x["bytes_off"] == 0 and "not_counted" not in x for x in exact)
+    killed = flat(of("killed-rank", "they stop at once"))
+    pulled = flat(of("link-down", "they stop when the time limit runs out"))
+    for quote in (f"{min(links):.0f} to {max(links):.0f} Mbit/s ({len(links)} flows) | {0.95 * LINE:.0f} to {1.002 * LINE:.0f} Mbit/s",
+                  f"{min(port):.0f} to {max(port):.0f} Mbit/s | {0.95 * LINE:.0f} to {1.005 * LINE:.0f} Mbit/s",
+                  f"{min(least):.0f} to {max(least):.0f} Mbit/s | at least {0.1 * LINE / 3:.0f} Mbit/s",
+                  f"{1e3 * min(ping):.0f} to {1e3 * max(ping):.0f} µs | below 1000 µs",
+                  f"{min(pair):.0f} to {max(pair):.0f} Mbit/s | at least 90% of one flow",
+                  f"{min(slow):.0f} to {max(slow):.0f} ms | {0.98 * floor:.0f} to {1.3 * floor:.0f} ms",
+                  f"bytes off the count, {windows} windows, {gb:.1f} GB | **0**", f"**0 of {2 * n}**",
+                  f"TCP sent {resent:,} segments again", f"a check that fails in more than {100 * (1 - 0.05 ** (1 / n)):.0f}% of runs",
+                  f"after {min(killed):.2f} to {max(killed):.2f} s", f"after {min(pulled):.1f} to {max(pulled):.1f} s",
+                  f"{WORDS[n]} runs in a row passed all {rep['counts'][0]['PASS']} checks"):
+        assert quote in page, quote
+    total = sum(c["PASS"] for c in rep["counts"])
+    for quote in (f"at code `{rep['meta'][0]['code']}`", f"**{total} of {total} checks passed",
+                  f"In {windows} windows ({windows // n} per run, {gb:.1f} GB in all)",
+                  f"at most {max(x['largest_difference_packets'] for x in other)} packets more or fewer",
+                  f"TCP sent {resent:,} segments again", f"on a link: {min(links):.0f} to {max(links):.0f} Mbit/s",
+                  f"into one port: {min(port):.0f} to {max(port):.0f} Mbit/s", f"after {min(killed):.2f} to {max(killed):.2f} s",
+                  f"after {min(pulled):.1f} to {max(pulled):.1f} s", f"in all {2 * n} trainings"):
+        assert quote in readme, quote
+
+
+def test_the_default_time_limit_as_measured():
+    recs = [json.loads(p.read_text()) for p in sorted(STORED.glob("link-down-default-*.json"))]
+    assert len(recs) == 2 and all(r["struck"] and r["exit_codes"] == [1, 1, 1] for r in recs)
+    assert all("--net_timeout_min" not in r["command"] for r in recs)
+    ends = [(r["errors"][str(i)]["kind"], r["stopped_after_fault_s"][i]) for r in recs for i in range(r["world"])]
+    tcp, limit = ([t for k, t in ends if k == kind] for kind in ("TCP gave up", "time limit"))
+    assert len(tcp) + len(limit) == len(ends) and min(tcp) >= 924.6 and all(1800 <= t < 1802 for t in limit)
+    page, readme = squeezed(ROOT / "docs" / "NETWORK.md"), squeezed(STORED / "README.md")
+    assert (f"{WORDS[len(tcp)]} of {WORDS[len(ends)]} ranks after {min(tcp) / 60:.1f} to {max(tcp) / 60:.1f} min; "
+            f"{WORDS[len(limit)]} after {limit[0] / 60:.1f} min") in page
+    assert (f"{WORDS[len(tcp)]} of {WORDS[len(ends)]} ranks stopped after {min(tcp) / 60:.1f} to {max(tcp) / 60:.1f} "
+            "minutes") in readme
+
+
+def test_how_ranks_ended_after_101_kills():
+    from math import comb
+
+    rec = json.loads((STORED / "killed-ranks.json").read_text())
+    before, after = rec["interpreter_shuts_down"], rec["run_program"]
+    for x in (before, after):
+        ends = [c for k in x["every_kill"] for c in k["exit_codes"]]
+        assert len(x["every_kill"]) == x["kills"] and len(ends) == x["surviving_ranks"] == 3 * x["kills"]
+        assert (ends.count(1), ends.count(-6)) == (x["ended_with_status_1"], x["aborted"]) and set(ends) <= {1, -6}
+        assert all(e == "connection closed" for k in x["every_kill"] for e in k["errors"])
+    a, n, b, m = before["aborted"], before["surviving_ranks"], after["aborted"], after["surviving_ranks"]
+    p = sum(comb(m, i) * comb(n, a + b - i) for i in range(b + 1)) / comb(n + m, a + b)       # one-sided Fisher test
+    for path in (STORED / "README.md", ROOT / "CHANGELOG.md", ROOT / "nhdp_gnn" / "utils.py"):
+        assert f"{a} of {n}" in squeezed(path) and f"none of {m}" in squeezed(path), path
+    assert f"{before['kills']} further kills {a} of {n} surviving ranks" in squeezed(STORED / "README.md")
+    assert f"in {after['kills']} kills none of {m} did (one-sided Fisher test, p = {p:.3f}" in squeezed(STORED / "README.md")
+
+
+def test_no_record_holds_a_path_of_the_machine():
+    for path in STORED.rglob("*"):
+        if path.is_file():
+            assert not re.search(r"/home/|/root\b|/tmp/|/usr/", path.read_text(encoding="utf-8")), path

@@ -1,0 +1,1739 @@
+{
+ "what": "scripts/net_fault.py --fault kill, again and again: n-HDP-GNN trains on 4 emulated nodes, rank 3 gets SIGKILL, and every_kill holds, for ranks 0, 1 and 2, the exit code (1: the traceback and status 1; -6: aborted, SIGABRT), the seconds from the kill until the rank had stopped, and the kind of its last error",
+ "machine": "2 processors, Linux 6.18.44, Python 3.12.3, torch 2.15.0",
+ "interpreter_shuts_down": {
+  "code": "6a6d583",
+  "kills": 41,
+  "surviving_ranks": 123,
+  "ended_with_status_1": 117,
+  "aborted": 6,
+  "every_kill": [
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     1.82,
+     3.0,
+     1.76
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     1.74,
+     2.93,
+     1.76
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     1.98,
+     3.07,
+     1.84
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     -6,
+     1,
+     -6
+    ],
+    "stopped_after_s": [
+     0.08,
+     1.21,
+     0.06
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     2.37,
+     3.49,
+     2.41
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     1.08,
+     2.17,
+     1.08
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     1.16,
+     2.31,
+     1.16
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     -6,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.08,
+     2.25,
+     1.13
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     1.19,
+     2.28,
+     1.17
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     1.21,
+     2.31,
+     1.17
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     1.74,
+     2.89,
+     1.94
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     1.19,
+     2.34,
+     1.19
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     1.73,
+     2.78,
+     1.67
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     -6
+    ],
+    "stopped_after_s": [
+     1.09,
+     1.13,
+     0.09
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     2.42,
+     3.49,
+     2.42
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     1.19,
+     2.32,
+     1.19
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     1.17,
+     2.29,
+     1.17
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     1.16,
+     2.21,
+     1.16
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     1.21,
+     2.36,
+     1.21
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     1.15,
+     2.26,
+     1.15
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     1.7,
+     2.91,
+     1.72
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     -6
+    ],
+    "stopped_after_s": [
+     1.16,
+     1.22,
+     0.07
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     1.2,
+     2.26,
+     1.2
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     1.75,
+     2.9,
+     1.79
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     1.13,
+     2.3,
+     1.13
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     1.16,
+     2.22,
+     1.13
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     1.71,
+     2.86,
+     1.69
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     1.14,
+     2.29,
+     1.16
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     1.16,
+     2.27,
+     1.13
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     1.13,
+     2.24,
+     1.13
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     1.8,
+     2.72,
+     1.57
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     1.12,
+     2.31,
+     1.14
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     1.2,
+     2.4,
+     1.2
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     1.2,
+     2.33,
+     1.2
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     1.21,
+     2.44,
+     1.21
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     -6,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.07,
+     2.34,
+     1.16
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     1.77,
+     2.92,
+     1.79
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     1.17,
+     2.3,
+     1.15
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     1.68,
+     2.87,
+     1.76
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     1.14,
+     2.29,
+     1.16
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     1.69,
+     2.8,
+     1.63
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   }
+  ]
+ },
+ "run_program": {
+  "code": "ff8419a",
+  "kills": 60,
+  "surviving_ranks": 180,
+  "ended_with_status_1": 180,
+  "aborted": 0,
+  "every_kill": [
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.08,
+     0.1,
+     0.08
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.08,
+     0.1,
+     0.08
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.09,
+     0.11,
+     0.09
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.07,
+     0.09,
+     0.05
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.08,
+     0.1,
+     0.08
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.06,
+     0.1,
+     0.06
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.07,
+     0.09,
+     0.07
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.06,
+     0.1,
+     0.06
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.06,
+     0.08,
+     0.06
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.05,
+     0.09,
+     0.05
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.05,
+     0.09,
+     0.05
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.08,
+     0.1,
+     0.08
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.06,
+     0.1,
+     0.06
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.06,
+     0.1,
+     0.06
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.06,
+     0.08,
+     0.06
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.09,
+     0.11,
+     0.09
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.07,
+     0.09,
+     0.07
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.07,
+     0.09,
+     0.07
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.08,
+     0.1,
+     0.08
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.06,
+     0.08,
+     0.06
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.07,
+     0.09,
+     0.07
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.07,
+     0.09,
+     0.07
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.1,
+     0.14,
+     0.1
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.06,
+     0.08,
+     0.06
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.08,
+     0.1,
+     0.08
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.07,
+     0.11,
+     0.07
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.11,
+     0.13,
+     0.11
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.1,
+     0.12,
+     0.08
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.08,
+     0.12,
+     0.08
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.06,
+     0.1,
+     0.06
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.06,
+     0.1,
+     0.06
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.09,
+     0.13,
+     0.09
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.07,
+     0.09,
+     0.07
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.1,
+     0.12,
+     0.1
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.1,
+     0.14,
+     0.1
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.06,
+     0.08,
+     0.06
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.07,
+     0.09,
+     0.07
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.05,
+     0.07,
+     0.05
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.09,
+     0.11,
+     0.09
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.07,
+     0.11,
+     0.07
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.06,
+     0.08,
+     0.06
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.08,
+     0.1,
+     0.08
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.07,
+     0.09,
+     0.07
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.06,
+     0.1,
+     0.06
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.06,
+     0.08,
+     0.06
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.07,
+     0.09,
+     0.07
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.08,
+     0.1,
+     0.08
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.09,
+     0.11,
+     0.09
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.08,
+     0.1,
+     0.08
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.11,
+     0.13,
+     0.11
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.1,
+     0.12,
+     0.1
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.07,
+     0.09,
+     0.07
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.08,
+     0.1,
+     0.06
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.08,
+     0.1,
+     0.08
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.08,
+     0.1,
+     0.08
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.06,
+     0.08,
+     0.06
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.07,
+     0.09,
+     0.07
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.07,
+     0.09,
+     0.07
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.07,
+     0.09,
+     0.07
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   },
+   {
+    "exit_codes": [
+     1,
+     1,
+     1
+    ],
+    "stopped_after_s": [
+     0.06,
+     0.08,
+     0.06
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed"
+    ]
+   }
+  ]
+ }
+}

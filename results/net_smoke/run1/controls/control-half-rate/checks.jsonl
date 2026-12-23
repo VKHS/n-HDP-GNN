@@ -1,0 +1,3 @@
+{"time": "2026-12-23T11:36:34Z", "step": "links", "check": "every link alone carries 1 Gbit/s Ethernet's goodput", "result": "FAIL", "value": [469.9, 477.4, 925.4, 929.6], "criterion": "4 links, each at least 95% of 941.5 Mbit/s"}
+{"time": "2026-12-23T11:36:34Z", "step": "links", "check": "no link exceeds it", "result": "PASS", "value": 929.6, "criterion": "at most 941.5 Mbit/s (+0.2% for the clock): the shaper holds the rate"}
+{"time": "2026-12-23T11:36:34Z", "step": "links", "check": "TCP with CUBIC and 1448 data bytes per packet", "result": "PASS", "value": {"congestion_control": ["cubic"], "data_per_packet": ["1448"]}, "criterion": "Ubuntu's defaults on Ethernet"}

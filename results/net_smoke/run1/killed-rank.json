@@ -1,0 +1,80 @@
+{
+ "tool": "scripts/net_fault.py",
+ "fault": "kill",
+ "victim": 3,
+ "world": 4,
+ "struck": true,
+ "action": "killed 1 process(es) of node 3",
+ "seconds_until_fault": 13.21,
+ "victim_link_mb_before_fault": 28.96,
+ "victim_link_mb_per_s_at_fault": 17.721,
+ "command": [
+  "python3",
+  "-m",
+  "nhdp_gnn.distributed",
+  "--dataset",
+  "cora",
+  "--num_parts",
+  "4",
+  "--partition",
+  "random",
+  "--norm",
+  "layer",
+  "--threads",
+  "1",
+  "--diagnostics",
+  "false",
+  "--layer_profile",
+  "false",
+  "--save_curves",
+  "false",
+  "--epochs",
+  "1000000",
+  "--eval_every",
+  "1000",
+  "--patience",
+  "1000000",
+  "--net_timeout_min",
+  "0.5",
+  "--out_dir",
+  "runs/net/series/run1/ranks/killed-rank",
+  "--model",
+  "nhdp",
+  "--cut_edges",
+  "drop",
+  "--nhdp_max_iter",
+  "20"
+ ],
+ "exit_codes": [
+  1,
+  1,
+  1,
+  -9
+ ],
+ "stopped_after_fault_s": [
+  0.23,
+  0.25,
+  0.23,
+  0.06
+ ],
+ "errors": {
+  "0": {
+   "kind": "connection closed",
+   "line": "[rank0]: RuntimeError: Got the following error when running the callback: RuntimeError: [/__w/pytorch/pytorch/third_party/gloo/gloo/transport/tcp/pair.cc:545] Read error [192.168.100.14]:30381: Connection reset by peer. This is typically ca"
+  },
+  "1": {
+   "kind": "connection closed",
+   "line": "[rank1]: RuntimeError: Got the following error when running the callback: RuntimeError: [/__w/pytorch/pytorch/third_party/gloo/gloo/transport/tcp/pair.cc:561] Connection closed by peer [192.168.100.13]:9878. This is typically caused by a re"
+  },
+  "2": {
+   "kind": "connection closed",
+   "line": "[rank2]: RuntimeError: Got the following error when running the callback: RuntimeError: [/__w/pytorch/pytorch/third_party/gloo/gloo/transport/tcp/pair.cc:545] Read error [192.168.100.14]:14048: Connection reset by peer. This is typically ca"
+  },
+  "3": {
+   "kind": "none",
+   "line": ""
+  }
+ },
+ "limit_s": 240.0,
+ "answers_again_after_s": null
+}

@@ -1,0 +1,70 @@
+{
+ "tool": "scripts/net_fault.py",
+ "fault": "link-down",
+ "victim": 2,
+ "world": 3,
+ "struck": true,
+ "action": "link of node 2 down",
+ "seconds_until_fault": 58.18,
+ "victim_link_mb_before_fault": 31.75,
+ "victim_link_mb_per_s_at_fault": 9.685,
+ "command": [
+  "python",
+  "-m",
+  "nhdp_gnn.distributed",
+  "--dataset",
+  "cora",
+  "--num_parts",
+  "3",
+  "--partition",
+  "random",
+  "--norm",
+  "layer",
+  "--threads",
+  "1",
+  "--diagnostics",
+  "false",
+  "--layer_profile",
+  "false",
+  "--save_curves",
+  "false",
+  "--model",
+  "gcn",
+  "--cut_edges",
+  "halo",
+  "--epochs",
+  "1000000",
+  "--eval_every",
+  "1000",
+  "--patience",
+  "1000000",
+  "--out_dir",
+  "runs/net/limit/train"
+ ],
+ "exit_codes": [
+  1,
+  1,
+  1
+ ],
+ "stopped_after_fault_s": [
+  933.29,
+  959.98,
+  927.82
+ ],
+ "errors": {
+  "0": {
+   "kind": "TCP gave up",
+   "line": "[rank0]: RuntimeError: [/__w/pytorch/pytorch/third_party/gloo/gloo/transport/tcp/pair.cc:545] Read error [192.168.100.13]:53417: No route to host. This is typically caused by a remote worker hanging or bugs in the application. Check the log"
+  },
+  "1": {
+   "kind": "TCP gave up",
+   "line": "[rank1]: RuntimeError: [/__w/pytorch/pytorch/third_party/gloo/gloo/transport/tcp/pair.cc:545] Read error [192.168.100.13]:51947: No route to host. This is typically caused by a remote worker hanging or bugs in the application. Check the log"
+  },
+  "2": {
+   "kind": "TCP gave up",
+   "line": "[rank2]: RuntimeError: [/__w/pytorch/pytorch/third_party/gloo/gloo/transport/tcp/pair.cc:545] Read error [192.168.100.11]:50586: No route to host. This is typically caused by a remote worker hanging or bugs in the application. Check the log"
+  }
+ },
+ "limit_s": 2700.0,
+ "answers_again_after_s": 0.4
+}

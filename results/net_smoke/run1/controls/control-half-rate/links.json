@@ -1,0 +1,81 @@
+{
+ "tool": "scripts/net_matrix.py",
+ "label": "smoke test",
+ "nodes": 4,
+ "mode": "emulated",
+ "started": "2026-12-23T11:36:28Z",
+ "launcher": {
+  "python": "3.12.3",
+  "system": "Linux"
+ },
+ "code_commit": "7a5f35dc67d94b6ed56bf482bf0ce1054591f348",
+ "code_dirty": false,
+ "node0": {
+  "iperf3_and_kernel": [
+   "iperf 3.16 (cJSON 1.7.15)",
+   "6.18.44-fc-v5705"
+  ]
+ },
+ "pairs": {
+  "seconds": 1.0,
+  "order": "ring",
+  "flows": [
+   {
+    "from": 0,
+    "to": 1,
+    "received_bps": 469902281.0106558,
+    "sent_bps": 473093629.735867,
+    "received_bytes": 59113472,
+    "seconds": 1.006396,
+    "retransmits": 0,
+    "mss": 1448,
+    "congestion": "cubic",
+    "error": null
+   },
+   {
+    "from": 1,
+    "to": 2,
+    "received_bps": 477403716.6217855,
+    "sent_bps": 484958688.3189142,
+    "received_bytes": 59899904,
+    "seconds": 1.003761,
+    "retransmits": 0,
+    "mss": 1448,
+    "congestion": "cubic",
+    "error": null
+   },
+   {
+    "from": 2,
+    "to": 3,
+    "received_bps": 925364173.4183525,
+    "sent_bps": 943769793.4045912,
+    "received_bytes": 117440512,
+    "seconds": 1.015302,
+    "retransmits": 0,
+    "mss": 1448,
+    "congestion": "cubic",
+    "error": null
+   },
+   {
+    "from": 3,
+    "to": 0,
+    "received_bps": 929563680.322364,
+    "sent_bps": 955839661.3350906,
+    "received_bytes": 116785152,
+    "seconds": 1.005075,
+    "retransmits": 0,
+    "mss": 1448,
+    "congestion": "cubic",
+    "error": null
+   }
+  ],
+  "summary": {
+   "n": 4,
+   "min_mbps": 469.9022810106558,
+   "median_mbps": 925.3641734183525,
+   "max_mbps": 929.563680322364,
+   "sum_mbps": 2802.233851373158
+  }
+ },
+ "seconds": 6.119772911071777
+}

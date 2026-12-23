@@ -656,8 +656,8 @@ def smoke_values(repeat: dict, step: str, check: str) -> list:
     return next(c["values"] for c in repeat["checks"] if c["step"] == step and c["check"] == check)
 
 
-def fig_smoke(repeat: dict, default: dict):
-    """``repeat``: repeat.json of several runs; ``default``: the record of scripts/net_fault.py for a pulled cable with
+def fig_smoke(repeat: dict, defaults: list[dict]):
+    """``repeat``: repeat.json of several runs; ``defaults``: records of scripts/net_fault.py for a pulled cable with
     PyTorch's default time limit."""
     import matplotlib.pyplot as plt
 
@@ -688,7 +688,7 @@ def fig_smoke(repeat: dict, default: dict):
     ax = fig.add_subplot(gs[1])
     killed = [x for v in smoke_values(repeat, "killed-rank", "they stop at once") for x in v]
     pulled = [x for v in smoke_values(repeat, "link-down", "they stop when the time limit runs out") for x in v]
-    after = default["stopped_after_fault_s"]
+    after = [x for d in defaults for x in d["stopped_after_fault_s"]]
     rows = [(f"a rank is killed\n({len(killed)} ranks)", killed, "#0072B2"),
             (f"a cable is pulled,\nlimit 30 s ({len(pulled)} ranks)", pulled, "#D55E00"),
             (f"a cable is pulled, no\nlimit set ({len(after)} ranks)", after, "#D55E00")]
@@ -698,8 +698,7 @@ def fig_smoke(repeat: dict, default: dict):
         ax.text(x / 1.07 if side == "right" else x * 1.07, -0.72, name, fontsize=7.5, color=MUTED, ha=side, va="center",
                 linespacing=1.0)
     for i, (_, v, colour) in enumerate(rows):
-        ax.scatter(v, i + (rng.random(len(v)) - 0.5) * (0.4 if len(v) > 3 else 0.0), s=14, color=colour, alpha=0.75,
-                   lw=0, zorder=3)
+        ax.scatter(v, i + (rng.random(len(v)) - 0.5) * 0.4, s=14, color=colour, alpha=0.75, lw=0, zorder=3)
     ax.set_xscale("log")
     ax.set_xlim(0.03, 9000)
     ax.set_xticks([0.1, 1, 10, 60, 300, 1800], ["0.1 s", "1 s", "10 s", "1 min", "5 min", "30 min"])
@@ -745,9 +744,10 @@ def build(traffic_dir: Path, emulated: Path, reference: Path, smoke: Path | None
         figs["net_stageb"] = fig_stageb(replays, alpha)
     if calib and incast:
         figs["net_emulator"] = fig_emulator(calib, matrix14, incast)
-    repeat, default = (jload(smoke / f) for f in ("repeat.json", "link-down-default.json")) if smoke else (None, None)
-    if repeat and default:
-        figs["net_smoke"] = fig_smoke(repeat, default)
+    repeat = jload(smoke / "repeat.json") if smoke else None
+    defaults = [jload(p) for p in sorted(smoke.glob("link-down-default-*.json"))] if smoke else []
+    if repeat and defaults:
+        figs["net_smoke"] = fig_smoke(repeat, defaults)
     return figs
 
 

@@ -303,10 +303,11 @@ def test_the_network_figures_are_drawn_from_the_records():
 
     import make_net_figures as mnf
 
-    figs = mnf.build(ROOT / "results" / "net_traffic", EMULATED, ROOT / "results" / "comm_reference")
+    figs = mnf.build(ROOT / "results" / "net_traffic", EMULATED, ROOT / "results" / "comm_reference",
+                     ROOT / "results" / "net_smoke")
     try:
         assert sorted(figs) == sorted(["net_wire", "net_traffic", "net_ceiling", "net_collectives", "net_bytes",
-                                       "net_stageb", "net_emulator"])
+                                       "net_stageb", "net_emulator", "net_smoke"])
         page = text("network")
         for name in figs:
             assert (ROOT / "docs" / "images" / f"{name}.png").is_file()

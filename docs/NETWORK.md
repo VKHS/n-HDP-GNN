@@ -312,43 +312,104 @@ README's network section from them.
 
 ## 9. The smoke test
 
-`scripts/net_smoke.sh` answers, in about three minutes, whether every networking part of the repository works end to
-end. It builds the emulated star (4 nodes; `NODES` sets another number), runs each step below on it, and
-`scripts/net_smoke_check.py` checks the step's records against what a working stack must give:
-
-| Step | Checked |
-|---|---|
-| star | one network namespace per node, the plan's addresses, a 1 Gbit/s token bucket with 24 bytes per frame on both ends of every link, offloads off |
-| ping, links | every pair answers within 1 ms; every link alone carries 80% to 101% of 941.5 Mbit/s |
-| incast | counted by the receiver over one window: never more than the line, the port kept busy, Jain's fairness index at least 0.8 |
-| netbench-p2, netbench-pN | gloo's algorithms from the bytes per call: a ring all-reduce, a binomial-tree broadcast, a pairwise all-to-all |
-| replay | every arm of the communication study on Cora: 1.00 to 1.35 wire bytes per byte of payload |
-| train-halo, train-nhdp | `nhdp_gnn.distributed` across the emulated nodes, GCN with a halo and n-HDP-GNN: the run finishes, and every rank's interface carried at least the bytes the code counted |
-| slow-link | one link at 100 Mbit/s: the ring all-reduce takes at least 90% of the time that link needs for its share of the bytes |
-| killed-rank, link-down | a rank killed, a cable pulled during an all-reduce (`scripts/net_fault.py`): every other rank stops with an error within 60 s |
-| delay | a fixed delay per hop adds four hops to a round trip (needs the kernel's netem qdisc; skipped without it) |
-| teardown | nothing of the star is left |
-
-The criteria catch what does not work, not differences in speed between machines. On the machine of this page 45
-checks passed and one was skipped, the delay, for want of netem ([results/net_smoke](../results/net_smoke/README.md));
-on a GitHub runner all 46 passed. The `net-smoke` workflow runs it there whenever the networking code changes.
-
-The two faults end differently. A killed rank's kernel closes its connections, and the other ranks stop within about
-a second with "Connection reset by peer" or "Connection closed by peer". A pulled cable closes nothing: the packets
-are lost, and the other ranks stop only when gloo's time limit runs out, 31 s after the fault with the 30 s that the
-smoke test sets. `nhdp_gnn.distributed` sets no limit of its own, so PyTorch's default applies, 30 minutes, and
-`scripts/cluster_campaign.sh` sets none by default either (`STEP_TIMEOUT`, minutes): on the testbed, a cable pulled
-during a run holds every rank for 30 minutes before the run fails.
-
 ```bash
-sudo ./scripts/net_smoke.sh                       # tail -f logs/net_smoke/net_smoke.out; zips in outputs/net_smoke/
-sudo NODES=6 ONLY=incast ./scripts/net_smoke.sh   # one step, on 6 nodes
+sudo apt install iproute2 ethtool iperf3 iputils-ping      # once
+source .venv/bin/activate                                  # the environment of the README's "Install"
+./scripts/net_smoke.sh                                     # about four minutes; asks for the sudo password
 ```
 
-It needs root, `iproute2`, `ethtool`, `iperf3` and `ping` (Ubuntu: `apt install iproute2 ethtool iperf3
-iputils-ping`). Where Docker runs, frames between the emulated nodes can pass the machine's firewall, whose forward
-policy Docker sets to drop: `scripts/emulate_star.py up` says so when it applies, and one rule that accepts the
-emulated switch's own frames, `iptables -I FORWARD -i nhdpbr -o nhdpbr -j ACCEPT`, lets them through.
+One question: does every networking part of the repository work, end to end, on this machine? The script builds the
+emulated star with 4 nodes, runs the steps below on it, and `scripts/net_smoke_check.py` compares what each step left
+behind with what a working network, emulator and code must give. Only what needs root runs as root; the programs under
+test run as you, in the Python of your shell, and every file belongs to you. Before it builds anything the script
+checks that all it needs is there; otherwise it says what is missing and stops. Nothing of the machine's own network
+is changed, and a firewall on the machine, such as Docker's, does not reach the star. Without a connection to download
+Cora the training steps use a planted graph.
+
+Each check prints one line, with the value found and the criterion: `PASS` or `FAIL` is a verdict; `SKIP` means that
+this machine cannot run the check, and says why; `INFO` is a value without a verdict. Only verdicts are counted as
+checks.
+
+| Step | What must hold |
+|---|---|
+| `star` | a namespace for every node and one for the switch, the plan's addresses, 1 Gbit/s with 24 bytes per frame on both ends of every link, offloads off, nothing in the machine's own network |
+| `ping` | every pair answers every ping, in less than 1 ms (median) |
+| `links` | every link alone carries at least 95% of the 941.5 Mbit/s of section 3, and no more than that |
+| `incast` | 3 nodes send to one, counted by the receiver over one window: the port stays full, never above its line, and no sender starves |
+| `netbench-p2`, `netbench-pN` | ping-pong, all-reduce, broadcast and all-to-all from 8 B to 4 MiB: **every byte accounted for**; between two nodes also the start-up time against ping and the rate against iperf3 |
+| `replay` | every arm of the communication study on Cora, and stage B: every byte accounted for |
+| `train-halo`, `train-nhdp` | GCN with a halo and n-HDP-GNN, 20 epochs across the nodes: every byte accounted for; the bytes per step of section 2; the same weights, validation curve and scores, bit for bit, as over the machine's loopback interface |
+| `slow-link` | one link at 100 Mbit/s: a 4 MiB all-reduce takes the time that link needs for its share of the bytes, and at most 30% more |
+| `killed-rank` | a rank is killed while n-HDP-GNN trains: every other rank stops with an error within 10 s |
+| `link-down` | a cable is pulled while GCN with a halo trains: every rank stops with an error when gloo's time limit runs out |
+| `delay` | a fixed delay per hop adds four hops to a round trip (needs the kernel's netem qdisc) |
+| `control-*` | four networks broken on purpose: the checks must notice |
+| `teardown` | nothing of the star is left |
+
+**Every byte accounted for.** This check has no tolerance. The kernel keeps a record of every TCP connection, and from
+it each rank reads how many bytes it has written, each byte once, whatever was lost or sent again
+(`nhdp_gnn.netcounters.own_tcp`). How many it must write follows from its own calls, gloo's algorithms and gloo's
+48-byte headers (`nhdp_gnn.netmodel.WireLedger`). The two are equal to the last byte. The packets that left the
+interface are compared with the segments of the same connections, so the traffic of anything else would show. This
+found traffic that no line of the repository asks for: before its second step, DistributedDataParallel cuts its
+gradient buckets anew and makes two small broadcasts, in which rank 0 tells the others the new order of the gradients
+(1,248 bytes in all for n-HDP-GNN on 4 ranks). `tests/test_wire_ledger.py` makes the same comparison over loopback,
+without root.
+
+**Checks that can fail.** A check that always passes shows nothing. In the four `control-*` steps the network is broken
+on purpose: a link at half its rate, a pulled cable, another program's traffic on a link, a job that dies before it
+starts. The check in question must report a failure, or the smoke test fails.
+
+**When a rank or a cable fails.** The other ranks must stop with an error, and how soon they do depends on what failed:
+
+| What fails | gloo's time limit | When the other ranks stop | What they report |
+|---|---|---|---|
+| a rank is killed | any | after 0.06 to 0.25 s | "Connection reset by peer", "Connection closed by peer" |
+| a cable is pulled | 30 s, set by the test | after 30.0 to 30.2 s | "Timed out waiting 30000ms" |
+| a cable is pulled | none set, so PyTorch's 30 minutes | five of six ranks after 15.5 to 16.0 min; one after 30.0 min | "No route to host"; "Timed out waiting 1800000ms" |
+
+A killed rank's kernel closes its connections, and its peers learn it at once. A pulled cable closes nothing: the packets
+are lost, and only a clock can tell. Two clocks run. TCP gives up on data that nobody acknowledges after sending it 15
+times again (`net.ipv4.tcp_retries2`), 924.6 s after the first try on a link as fast as this one, so a rank that was
+sending to the dead node stops after about a quarter of an hour. A rank that only waits for the dead node's data stops
+when gloo's time limit runs out. `nhdp_gnn.distributed --net_timeout_min` sets that limit for both process groups of a
+run. It must be longer than the longest computation between two collectives, such as the partitioning on rank 0, for
+which all other ranks wait; the default is therefore PyTorch's.
+
+![The rates found in 10 runs of the smoke test against the range it allows (a); the time from a fault until every rank had stopped (b)](images/net_smoke.png)
+
+*Emulated, 10 runs in a row and two runs with PyTorch's default time limit. (a) Goodput of one iperf3 flow on each link, of
+the incast receiver's port, and of large messages between two ranks (the ping-pong's fitted rate). Green: what the
+checks allow. (b) Every point is one rank; dashed: the limit the test sets, the time after which TCP gives up, and
+PyTorch's default limit.*
+
+**How stable the checks are.** On the machine of this page (two processors, Linux 6.18) ten runs in a row passed all
+55 checks every time; one step was skipped, the delay, because this kernel has no netem. Found and allowed:
+
+| Value | Found in 10 runs | Allowed |
+|---|---|---|
+| one flow alone on a link | 917 to 940 Mbit/s (40 flows) | 894 to 943 Mbit/s |
+| the port of the incast receiver | 938 to 941 Mbit/s | 894 to 946 Mbit/s |
+| the slowest of the 3 incast senders | 298 to 313 Mbit/s | at least 31 Mbit/s |
+| round trip, median of the 6 pairs | 77 to 117 µs | below 1000 µs |
+| large messages between two ranks | 917 to 935 Mbit/s | at least 90% of one flow |
+| 4 MiB all-reduce with one link at 100 Mbit/s | 548 to 551 ms | 524 to 695 ms |
+| bytes off the count, 590 windows, 8.6 GB | **0** | 0 |
+| trained weights that differ from the run without the network | **0 of 20** | 0 |
+
+TCP sent 222 segments again in these windows, which changes no count. Ten passes in a row exclude, with 95%
+confidence, a check that fails in more than 26% of runs, not a rarer one. An earlier series had found such a case,
+in the repository's own code: a rank whose peer was killed sometimes aborted instead of ending with status 1. It is
+mended ([results/net_smoke](../results/net_smoke/README.md)).
+
+```bash
+RUNS=5 ./scripts/net_smoke.sh                # five times: how often did every check pass, and in what range
+NODES=6 ./scripts/net_smoke.sh               # six nodes; each needs 0.5 GB of free memory
+ONLY=incast ./scripts/net_smoke.sh           # one step, with those it needs
+tail -f logs/net_smoke/net_smoke.out         # follow it from another terminal
+```
+
+The report is `runs/net/smoke/report.md`; `outputs/net_smoke/minimal.zip` holds the records, `full.zip` also every log.
 
 <details>
 <summary>References of this page</summary>

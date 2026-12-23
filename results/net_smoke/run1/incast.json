@@ -1,0 +1,90 @@
+{
+ "tool": "scripts/net_matrix.py",
+ "label": "smoke test",
+ "nodes": 4,
+ "mode": "emulated",
+ "started": "2026-12-23T11:33:46Z",
+ "launcher": {
+  "python": "3.12.3",
+  "system": "Linux"
+ },
+ "code_commit": "7a5f35dc67d94b6ed56bf482bf0ce1054591f348",
+ "code_dirty": false,
+ "node0": {
+  "iperf3_and_kernel": [
+   "iperf 3.16 (cJSON 1.7.15)",
+   "6.18.44-fc-v5705"
+  ]
+ },
+ "incast": {
+  "seconds": 4.0,
+  "omit_s": 1,
+  "receiver": 0,
+  "senders": 3,
+  "start_spread_ms": 0.9601116180419922,
+  "flows": [
+   {
+    "from": 1,
+    "to": 0,
+    "port": 5301,
+    "start_offset_ms": 1.116037368774414,
+    "received_bps": 311991437.289327,
+    "sent_bps": 312089526.43562347,
+    "received_bytes": 156237824,
+    "seconds": 4.006208,
+    "retransmits": 0,
+    "mss": 1448,
+    "congestion": "cubic",
+    "error": null,
+    "window_bytes": 152018280,
+    "window_s": 3.899622917175293,
+    "window_bps": 311862522.5643407
+   },
+   {
+    "from": 2,
+    "to": 0,
+    "port": 5302,
+    "start_offset_ms": 0.15592575073242188,
+    "received_bps": 311909937.653179,
+    "sent_bps": 311927341.5946972,
+    "received_bytes": 156106752,
+    "seconds": 4.003893,
+    "retransmits": 0,
+    "mss": 1448,
+    "congestion": "cubic",
+    "error": null,
+    "window_bytes": 152006696,
+    "window_s": 3.899622917175293,
+    "window_bps": 311838758.2153336
+   },
+   {
+    "from": 3,
+    "to": 0,
+    "port": 5303,
+    "start_offset_ms": 0.17905235290527344,
+    "received_bps": 315909284.87759036,
+    "sent_bps": 316899613.7895866,
+    "received_bytes": 158072832,
+    "seconds": 4.002993,
+    "retransmits": 0,
+    "mss": 1448,
+    "congestion": "cubic",
+    "error": null,
+    "window_bytes": 154074440,
+    "window_s": 3.899622917175293,
+    "window_bps": 316080694.5131083
+   }
+  ],
+  "summary": {
+   "basis": "receiver window",
+   "n": 3,
+   "min_mbps": 311.8387582153336,
+   "median_mbps": 311.86252256434074,
+   "max_mbps": 316.0806945131083,
+   "sum_mbps": 939.7819752927826,
+   "jain_index": 0.9999594808520481,
+   "retransmits": 0
+  }
+ },
+ "seconds": 6.850220680236816
+}

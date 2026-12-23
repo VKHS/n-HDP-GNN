@@ -18,13 +18,32 @@
   `tests/test_network_results.py` checks the documents against it) and three diagrams. The cluster campaign gains
   steps 02-05 (the matrix, the collectives and the replay on the testbed, and a slowed link with `netem`), and every
   distributed run records what each rank's interface and TCP stack counted during training (`systems.wire`).
-- A network smoke test (`scripts/net_smoke.sh`, `scripts/net_smoke_check.py`, the `net-smoke` workflow): every
-  networking part end to end on the emulated star, from the shapers to distributed training with a halo and with
-  n-HDP-GNN, a slow link, a killed rank and a pulled cable (`scripts/net_fault.py`); 45 of its 46 checks passed on
-  the machine of the network study (no netem there for the 46th) and all 46 on a GitHub runner (`results/net_smoke/`).
-  `scripts/emulate_star.py link` slows one node's link or pulls its cable; `run --timeout` now limits the whole run.
-  `tests/conftest.py` names the installed versions in the test report and stops the session with the reason when
-  the installed PyTorch cannot import PyTorch Geometric.
+- A network smoke test (`./scripts/net_smoke.sh`, `scripts/net_smoke_check.py`, the `net-smoke` workflow,
+  `results/net_smoke/`): every networking part end to end on the emulated star, from the shapers to distributed
+  training with a halo and with n-HDP-GNN, a slow link, a killed rank and a pulled cable (`scripts/net_fault.py`), and
+  four networks broken on purpose that its checks must catch. It starts as an ordinary user and asks for sudo, finds the
+  Python in which the repository is installed, which sudo hides, says what is missing before it builds anything, needs
+  no dataset, and gives every file back to the user. `scripts/emulated_campaign.sh` starts the same way
+  (`scripts/net_common.sh`).
+- Every byte of a distributed run accounted for, without a tolerance: `nhdp_gnn.netcounters.own_tcp` reads from the
+  kernel what a process wrote into its own TCP connections, `nhdp_gnn.netmodel.WireLedger` works out what gloo's
+  algorithms make of its calls, and the two are equal in every window of `nhdp_gnn.netbench`, `nhdp_gnn.netreplay` and
+  `nhdp_gnn.distributed` (`systems.wire.per_rank[].window`; `tests/test_wire_ledger.py`). It includes two broadcasts that
+  DistributedDataParallel makes by itself before its second step. A distributed run also records a hash of the trained
+  parameters and whether it is the same on every rank (`parameters`).
+- A rank of `nhdp_gnn.distributed`, `nhdp_gnn.netbench` or `nhdp_gnn.netreplay` that fails, for example because another
+  rank has died, prints its traceback and ends with status 1 (`utils.run_program`). Before, one in twenty aborted
+  instead (SIGABRT), because gloo threw once more while the interpreter shut down: 6 of 123 ranks before, none of 180
+  after.
+- `nhdp_gnn.distributed --net_timeout_min` sets the time limit of both process groups of a run; the default is
+  PyTorch's 30 minutes, as before. Measured with it: after a cable is pulled, ranks with data under way stop when TCP
+  gives up, after about 15 minutes, and a rank that only waits stops after 30.
+- `scripts/emulate_star.py`: the switch has a network namespace of its own, so that a firewall of the machine, such as
+  Docker's, no longer drops the star's frames; IPv6 is off in it; `--congestion` works for an algorithm that the machine
+  does not allow as a default; `link` slows one node's link or pulls its cable; `run --user` runs the ranks as a user and
+  `run --timeout` limits the whole run; a second star can stand beside the first (`NHDP_STAR`).
+- `tests/conftest.py` names the installed versions in the test report and stops the session with the reason when the
+  installed PyTorch cannot import PyTorch Geometric.
 - PyTorch below 2.16 in every workflow, the install instructions and the `gnn` extra: PyTorch 2.16 removed
   `torch.jit.script`, which PyTorch Geometric 2.8.1 calls when it is imported, so every workflow that installed the
   newest PyTorch failed at its first import of PyTorch Geometric.

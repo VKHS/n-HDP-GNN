@@ -496,11 +496,12 @@ The emulated star stands for the testbed in what it counts (bytes, packets, conn
 the times of one link between two nodes; with 14 ranks on its two processors its times are the processors', so
 [docs/NETWORK.md](docs/NETWORK.md#6-the-emulated-star) quotes none beyond two ranks.
 
-`sudo ./scripts/net_smoke.sh` checks every networking part end to end on the emulated star in about three minutes:
-the links, incast, gloo's collectives, the study's traffic replayed, training with a halo and with n-HDP-GNN across
-the emulated nodes, a slow link, a killed rank and a pulled cable
-([docs/NETWORK.md](docs/NETWORK.md#9-the-smoke-test), [results/net_smoke](results/net_smoke/README.md)); the
-`net-smoke` workflow runs it on GitHub whenever the networking code changes.
+`./scripts/net_smoke.sh` checks every networking part end to end on the emulated star in about four minutes: the
+links, incast, every byte that gloo's collectives, the study's traffic and two training runs put on the wire, the
+trained weights against a run without the network, bit for bit, a slow link, a killed rank and a pulled cable, and four
+networks broken on purpose that the checks must catch ([docs/NETWORK.md](docs/NETWORK.md#9-the-smoke-test),
+[results/net_smoke](results/net_smoke/README.md)). The `net-smoke` workflow runs the same command on GitHub whenever the
+networking code changes.
 
 ## Install
 

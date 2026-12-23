@@ -1,0 +1,2 @@
+{"time": "2026-12-23T11:36:52Z", "step": "ping", "check": "every pair answers every ping", "result": "FAIL", "value": {"pairs": 3, "of": 6, "pings_each": 2}, "criterion": "all pairs, no loss"}
+{"time": "2026-12-23T11:36:52Z", "step": "ping", "check": "round trip", "result": "PASS", "value": 0.067, "criterion": "median over the pairs below 1 ms"}

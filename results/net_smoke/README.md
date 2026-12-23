@@ -1,47 +1,47 @@
 # net_smoke
 
-The network smoke test (`scripts/net_smoke.sh`, [docs/NETWORK.md](../../docs/NETWORK.md#9-the-smoke-test)) on
-2026-12-21 at code `6c6d9f4`, on the machine the network study was emulated on: 4 emulated nodes, two processors,
-Linux 6.18.44, torch 2.15.0. **45 checks passed, none failed, one was skipped**: this kernel has no netem qdisc, so
-the fixed delay per hop could not be built. `report.md` lists every check with the value found and its criterion;
-`report.json` and `checks.jsonl` hold the same; the other files are the records the checks read.
+The network smoke test (`./scripts/net_smoke.sh`, [docs/NETWORK.md](../../docs/NETWORK.md#9-the-smoke-test)): 10 complete
+runs on 2026-12-23 at code `7a5f35d`, one after another, started as an ordinary user, on the machine the network study was
+emulated on: 4 emulated nodes, two processors, Linux 6.18.44, Python 3.12, torch 2.15.0, PyTorch Geometric 2.8.1.
+**550 of 550 checks passed, 55 in every run.** One step was skipped in every run, the delay: this kernel has no netem qdisc.
 
-| File | Step |
+| File | Content |
 |---|---|
-| `meta.json`, `star.json` | the machine and the code; the emulated star's settings |
-| `ping.json`, `links.json`, `incast.json` | `scripts/net_matrix.py`: every pair, every link alone, 3 senders into one port |
-| `netbench-p2.json`, `netbench-p4.json` | `nhdp_gnn.netbench` at 2 and 4 ranks |
-| `replay-p4.json` | `nhdp_gnn.netreplay`: every arm of the communication study on Cora at 4 ranks |
-| `train-halo/`, `train-nhdp/` | `nhdp_gnn.distributed` across the 4 emulated nodes: GCN with a halo, n-HDP-GNN with the cut edges dropped (6 epochs each) |
-| `netbench-p4-slow.json` | the all-reduce with node 1's link at 100 Mbit/s |
-| `killed-rank.json`, `killed-rank/` | rank 3 killed during an all-reduce: how the ranks ended, and their logs |
-| `link-down.json`, `link-down/` | node 3's cable pulled during an all-reduce: how the ranks ended, and their logs |
-| `delay.skip` | why the delay step was skipped |
+| `repeat.md` | every check: how often it passed and the range of the values it found |
+| `repeat.json` | the same with the value of every single run |
+| `run1/` | the first run in full: `report.md` and `report.json` (every check, the value found, the criterion), `checks.jsonl`, and the records that the checks read |
+| `link-down-default-1.json`, `-2.json` | a cable pulled while GCN with a halo trains on 3 ranks, with PyTorch's default time limit (`scripts/net_fault.py`) |
+| `killed-ranks.json` | 101 more kills of a rank: how every surviving rank ended, before and after the change below |
 
-In the rank logs the paths of the Python installation read `<python environment>` and those of the repository are
-relative.
+The records in `run1/`: `meta.json` and `star.json`, the machine, the code and the emulated star's settings; `ping.json`,
+`links.json` and `incast.json` (`scripts/net_matrix.py`); `netbench-p2.json` and `netbench-p4.json` (`nhdp_gnn.netbench`);
+`replay-p4.json` (`nhdp_gnn.netreplay`); `train-halo/` and `train-nhdp/`, the training across the emulated nodes, and beside
+them `-loopback/`, the same training without the emulated network; `slow-link.json`; `killed-rank.json` and
+`link-down.json`; `controls/`, the records of the networks that were broken on purpose; `delay.skip`, why the delay was
+skipped.
 
-**What it showed.**
+**What the runs show.**
 
-- Every networking part works on the emulated star: the shapers hold 1 Gbit/s Ethernet (each link alone 926 to
-  934 Mbit/s), incast keeps the receiving port full (934 Mbit/s, Jain's fairness index 1.00), gloo's all-reduce,
-  broadcast and all-to-all send the bytes of a ring, a binomial tree and pairwise exchanges, and the replayed
-  gradients and halos cost at most 1.10 wire bytes per byte of payload.
-- Training across the emulated nodes: the interfaces carried 1.151 times the bytes the code counted for GCN with a
-  halo and 1.058 times for n-HDP-GNN; the rest is headers, acknowledgements and the evaluations' traffic.
-- One link at 100 Mbit/s sets the pace of the whole ring: the 4 MiB all-reduce took 574 ms, against the 535 ms that
-  link needs for its share of the bytes, and 99 ms with every link at 1 Gbit/s.
-- A killed rank stops the others within 1.1 s: its kernel closes its connections and they read "Connection reset"
-  or "Connection closed by peer". A pulled cable closes nothing: the others stop only when gloo's time limit runs
-  out, 31 s after the fault with the 30 s limit the smoke test sets. `nhdp_gnn.distributed` sets no limit of its own,
-  so PyTorch's default applies: a run whose cable is pulled waits 30 minutes before it fails.
+- **Every byte is accounted for.** In 590 windows (59 per run, 8.6 GB in all) every rank wrote exactly the bytes that
+  gloo's algorithms make of its calls: not one byte off. The interfaces sent the segments of these connections and at
+  most 2 packets more or fewer. TCP sent 222 segments again, which changes no count.
+- **The network changes nothing in the result.** GCN with a halo and n-HDP-GNN end with the same weights, validation
+  curve and scores, bit for bit, across the emulated nodes and over loopback, in all 20 trainings.
+- **The links hold their rate.** One flow alone on a link: 917 to 940 Mbit/s, against 941.5 for an ideal link; three
+  senders into one port: 938 to 941 Mbit/s.
+- **A killed rank is noticed at once**, after 0.06 to 0.25 s, **a pulled cable only by a clock**: after 30.0 to 30.2 s with
+  the 30 s that the test sets. With PyTorch's default, five of six ranks stopped after 15.5 to 16.0 minutes, when TCP gave
+  up on data that nobody acknowledged, and one, which only waited, after 30.0 minutes.
+- **The checks can fail.** On each of the four networks that were broken on purpose, in every run, the check in
+  question reported it.
 
-**On a GitHub runner.** The `net-smoke` workflow ran the same test at the same code on four AMD EPYC 7763 processors
-(Linux 7.0.0-1024-azure), whose kernel has netem: [run 50837976214](https://github.com/VKHS/n-HDP-GNN/actions/runs/50837976214),
-46 checks passed. Its links carried 941.2 to 941.5 Mbit/s, the ideal 941.5 to within 0.03%, and a delay of 250 µs
-per hop added 1.14 ms to a round trip, against the 1.00 ms of four hops. Its report and zip files are in the run's
-artifact `net-smoke`.
+**What an earlier series found.** In the third of its runs a rank whose peer had been killed printed the right error and
+then aborted (SIGABRT) instead of ending with status 1, because gloo threw once more while the interpreter shut down. In
+41 further kills 6 of 123 surviving ranks did so. The programs now leave without that shutdown
+(`nhdp_gnn.utils.run_program`), and in 60 kills none of 180 did (one-sided Fisher test, p = 0.004; `killed-ranks.json`).
+The series above ran with this change.
 
 ```bash
-sudo ./scripts/net_smoke.sh        # about 3 minutes; tail -f logs/net_smoke/net_smoke.out
+./scripts/net_smoke.sh               # about four minutes; asks for the sudo password
+RUNS=10 ./scripts/net_smoke.sh       # ten runs: writes repeat.md and repeat.json
 ```

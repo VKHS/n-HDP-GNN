@@ -1,0 +1,43 @@
+{
+ "tool": "scripts/net_fault.py",
+ "fault": "kill",
+ "victim": 1,
+ "world": 4,
+ "struck": false,
+ "action": "not struck: the job was not at work",
+ "seconds_until_fault": null,
+ "victim_link_mb_before_fault": 0.0,
+ "victim_link_mb_per_s_at_fault": 0.0,
+ "command": [
+  "python3",
+  "-c",
+  "raise RuntimeError(\"this job never starts\")"
+ ],
+ "exit_codes": [
+  1,
+  1,
+  1,
+  1
+ ],
+ "stopped_after_fault_s": null,
+ "errors": {
+  "0": {
+   "kind": "other",
+   "line": "RuntimeError: this job never starts"
+  },
+  "1": {
+   "kind": "other",
+   "line": "RuntimeError: this job never starts"
+  },
+  "2": {
+   "kind": "other",
+   "line": "RuntimeError: this job never starts"
+  },
+  "3": {
+   "kind": "other",
+   "line": "RuntimeError: this job never starts"
+  }
+ },
+ "limit_s": 300.0,
+ "answers_again_after_s": null
+}

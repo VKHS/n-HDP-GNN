@@ -1,0 +1,87 @@
+{
+ "tool": "scripts/net_matrix.py",
+ "label": "smoke test",
+ "nodes": 4,
+ "mode": "emulated",
+ "started": "2026-12-23T11:36:35Z",
+ "launcher": {
+  "python": "3.12.3",
+  "system": "Linux"
+ },
+ "code_commit": "7a5f35dc67d94b6ed56bf482bf0ce1054591f348",
+ "code_dirty": false,
+ "node0": {
+  "iperf3_and_kernel": [
+   "iperf 3.16 (cJSON 1.7.15)",
+   "6.18.44-fc-v5705"
+  ]
+ },
+ "ping": {
+  "count": 2,
+  "interval_s": 0.2,
+  "pairs": [
+   {
+    "from": 0,
+    "to": 1,
+    "transmitted": 2,
+    "received": 0,
+    "loss_pct": 100.0
+   },
+   {
+    "from": 0,
+    "to": 2,
+    "transmitted": 2,
+    "received": 2,
+    "loss_pct": 0.0,
+    "min_ms": 0.047,
+    "avg_ms": 0.067,
+    "max_ms": 0.088,
+    "mdev_ms": 0.02
+   },
+   {
+    "from": 0,
+    "to": 3,
+    "transmitted": 2,
+    "received": 2,
+    "loss_pct": 0.0,
+    "min_ms": 0.053,
+    "avg_ms": 0.056,
+    "max_ms": 0.06,
+    "mdev_ms": 0.003
+   },
+   {
+    "from": 1,
+    "to": 2,
+    "transmitted": 2,
+    "received": 0,
+    "loss_pct": 100.0
+   },
+   {
+    "from": 1,
+    "to": 3,
+    "transmitted": 2,
+    "received": 0,
+    "loss_pct": 100.0
+   },
+   {
+    "from": 2,
+    "to": 3,
+    "transmitted": 2,
+    "received": 2,
+    "loss_pct": 0.0,
+    "min_ms": 0.14,
+    "avg_ms": 0.169,
+    "max_ms": 0.199,
+    "mdev_ms": 0.029
+   }
+  ],
+  "summary": {
+   "pairs": 6,
+   "median_avg_ms": 0.067,
+   "min_ms": 0.047,
+   "max_avg_ms": 0.169,
+   "lossy_pairs": 3
+  }
+ },
+ "seconds": 16.974552392959595
+}

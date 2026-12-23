@@ -1,0 +1,1075 @@
+{
+ "tool": "nhdp_gnn.netbench",
+ "label": "smoke test",
+ "world_size": 2,
+ "backend": "gloo",
+ "interface": "nhdpse0",
+ "counter_groups": [
+  "9633c6bf897e",
+  "b6307aba1791"
+ ],
+ "ranks_per_counter_group": 1,
+ "settings": {
+  "ops": [
+   "pingpong",
+   "all_reduce",
+   "broadcast"
+  ],
+  "sizes": [
+   8,
+   1024,
+   65536,
+   1048576,
+   4194304
+  ],
+  "budget_s": 0.1,
+  "min_iters": 10,
+  "max_iters": 400,
+  "warmup": 3,
+  "counter_calls": 5,
+  "dtype": "float32",
+  "threads": 1
+ },
+ "torch": "2.15.0+cu132",
+ "code_commit": "7a5f35dc67d94b6ed56bf482bf0ce1054591f348",
+ "code_dirty": false,
+ "seconds": 6.185152053833008,
+ "results": {
+  "pingpong": [
+   {
+    "bytes": 8,
+    "iters": 122,
+    "n": 122,
+    "median_s": 0.0001073465000018814,
+    "q1_s": 8.156374999401805e-05,
+    "q3_s": 0.00016044924999647492,
+    "min_s": 5.075900000406364e-05,
+    "mean_s": 0.00028700641393477027,
+    "ci95_s": [
+     9.952550001912641e-05,
+     0.00012045449997799551
+    ],
+    "wire": {
+     "calls": 5,
+     "tx_bytes_per_call": [
+      484.4,
+      484.4
+     ],
+     "rx_bytes_per_call": [
+      484.4,
+      484.4
+     ],
+     "tx_packets_per_call": [
+      4.6,
+      4.6
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "seconds_per_call_rank0": 0.0004982416000075318,
+     "window": [
+      {
+       "expected_bytes": 904,
+       "written_bytes": 904,
+       "gloo_header_bytes": 864,
+       "calls": {
+        "exchange": 5,
+        "barrier": 1
+       },
+       "uncounted": [],
+       "segments": 23,
+       "resent_segments": 0,
+       "interface_packets": 23,
+       "interface_bytes": 2422
+      },
+      {
+       "expected_bytes": 904,
+       "written_bytes": 904,
+       "gloo_header_bytes": 864,
+       "calls": {
+        "exchange": 5,
+        "barrier": 1
+       },
+       "uncounted": [],
+       "segments": 23,
+       "resent_segments": 0,
+       "interface_packets": 23,
+       "interface_bytes": 2422
+      }
+     ]
+    },
+    "cpu_busy": 1.0
+   },
+   {
+    "bytes": 1024,
+    "iters": 400,
+    "n": 400,
+    "median_s": 9.38087499946505e-05,
+    "q1_s": 7.395887499939136e-05,
+    "q3_s": 0.00019675950000674902,
+    "min_s": 4.967300000657815e-05,
+    "mean_s": 0.00037411218874929377,
+    "ci95_s": [
+     8.999899998229921e-05,
+     0.00010085200000276018
+    ],
+    "wire": {
+     "calls": 5,
+     "tx_bytes_per_call": [
+      1513.6,
+      1513.6
+     ],
+     "rx_bytes_per_call": [
+      1477.6,
+      1604.8
+     ],
+     "tx_packets_per_call": [
+      4.8,
+      4.8
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "seconds_per_call_rank0": 0.0006812125999999807,
+     "window": [
+      {
+       "expected_bytes": 5984,
+       "written_bytes": 5984,
+       "gloo_header_bytes": 864,
+       "calls": {
+        "exchange": 5,
+        "barrier": 1
+       },
+       "uncounted": [],
+       "segments": 24,
+       "resent_segments": 0,
+       "interface_packets": 24,
+       "interface_bytes": 7568
+      },
+      {
+       "expected_bytes": 5984,
+       "written_bytes": 5984,
+       "gloo_header_bytes": 864,
+       "calls": {
+        "exchange": 5,
+        "barrier": 1
+       },
+       "uncounted": [],
+       "segments": 24,
+       "resent_segments": 0,
+       "interface_packets": 24,
+       "interface_bytes": 7568
+      }
+     ]
+    },
+    "cpu_busy": null
+   },
+   {
+    "bytes": 65536,
+    "iters": 319,
+    "n": 319,
+    "median_s": 0.0003641920000063692,
+    "q1_s": 0.00033640050000371957,
+    "q3_s": 0.00041378475000897197,
+    "min_s": 0.00028582400000232155,
+    "mean_s": 0.00046537947335503456,
+    "ci95_s": [
+     0.0003568415000074765,
+     0.00037152950000063356
+    ],
+    "wire": {
+     "calls": 5,
+     "tx_bytes_per_call": [
+      69140.8,
+      69035.2
+     ],
+     "rx_bytes_per_call": [
+      69035.2,
+      69140.8
+     ],
+     "tx_packets_per_call": [
+      52.0,
+      50.4
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "seconds_per_call_rank0": 0.0015594057999919642,
+     "window": [
+      {
+       "expected_bytes": 328544,
+       "written_bytes": 328544,
+       "gloo_header_bytes": 864,
+       "calls": {
+        "exchange": 5,
+        "barrier": 1
+       },
+       "uncounted": [],
+       "segments": 260,
+       "resent_segments": 0,
+       "interface_packets": 260,
+       "interface_bytes": 345704
+      },
+      {
+       "expected_bytes": 328544,
+       "written_bytes": 328544,
+       "gloo_header_bytes": 864,
+       "calls": {
+        "exchange": 5,
+        "barrier": 1
+       },
+       "uncounted": [],
+       "segments": 252,
+       "resent_segments": 0,
+       "interface_packets": 252,
+       "interface_bytes": 345176
+      }
+     ]
+    },
+    "cpu_busy": 0.0
+   },
+   {
+    "bytes": 1048576,
+    "iters": 12,
+    "n": 12,
+    "median_s": 0.008818301749997204,
+    "q1_s": 0.008784688124990225,
+    "q3_s": 0.009127360124985273,
+    "min_s": 0.00871542149999982,
+    "mean_s": 0.009104788999998448,
+    "ci95_s": [
+     0.008746507500006828,
+     0.009622158500008027
+    ],
+    "wire": {
+     "calls": 5,
+     "tx_bytes_per_call": [
+      1097641.6,
+      1100426.8
+     ],
+     "rx_bytes_per_call": [
+      1100426.8,
+      1097618.8
+     ],
+     "tx_packets_per_call": [
+      740.8,
+      783.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "seconds_per_call_rank0": 0.018296771200004967,
+     "window": [
+      {
+       "expected_bytes": 5243744,
+       "written_bytes": 5243744,
+       "gloo_header_bytes": 864,
+       "calls": {
+        "exchange": 5,
+        "barrier": 1
+       },
+       "uncounted": [],
+       "segments": 3704,
+       "resent_segments": 0,
+       "interface_packets": 3704,
+       "interface_bytes": 5488208
+      },
+      {
+       "expected_bytes": 5243744,
+       "written_bytes": 5243744,
+       "gloo_header_bytes": 864,
+       "calls": {
+        "exchange": 5,
+        "barrier": 1
+       },
+       "uncounted": [],
+       "segments": 3915,
+       "resent_segments": 0,
+       "interface_packets": 3915,
+       "interface_bytes": 5502134
+      }
+     ]
+    },
+    "cpu_busy": 0.7222222222222222
+   },
+   {
+    "bytes": 4194304,
+    "iters": 10,
+    "n": 10,
+    "median_s": 0.035767643499980295,
+    "q1_s": 0.03567049274999334,
+    "q3_s": 0.036008187875012254,
+    "min_s": 0.03561503600002425,
+    "mean_s": 0.03588705649999611,
+    "ci95_s": [
+     0.03561503600002425,
+     0.03651548249999337
+    ],
+    "wire": {
+     "calls": 5,
+     "tx_bytes_per_call": [
+      4393242.4,
+      4393664.8
+     ],
+     "rx_bytes_per_call": [
+      4393664.8,
+      4393242.4
+     ],
+     "tx_packets_per_call": [
+      3011.6,
+      3018.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "seconds_per_call_rank0": 0.0725337245999981,
+     "window": [
+      {
+       "expected_bytes": 20972384,
+       "written_bytes": 20972384,
+       "gloo_header_bytes": 864,
+       "calls": {
+        "exchange": 5,
+        "barrier": 1
+       },
+       "uncounted": [],
+       "segments": 15058,
+       "resent_segments": 0,
+       "interface_packets": 15058,
+       "interface_bytes": 21966212
+      },
+      {
+       "expected_bytes": 20972384,
+       "written_bytes": 20972384,
+       "gloo_header_bytes": 864,
+       "calls": {
+        "exchange": 5,
+        "barrier": 1
+       },
+       "uncounted": [],
+       "segments": 15090,
+       "resent_segments": 0,
+       "interface_packets": 15090,
+       "interface_bytes": 21968324
+      }
+     ]
+    },
+    "cpu_busy": 0.7611940298507462
+   }
+  ],
+  "all_reduce": [
+   {
+    "bytes": 8,
+    "iters": 240,
+    "n": 240,
+    "median_s": 0.0003098890000217125,
+    "q1_s": 0.00024919174998672133,
+    "q3_s": 0.0003717774999785206,
+    "min_s": 0.00013248599998405552,
+    "mean_s": 0.0004476670500001963,
+    "ci95_s": [
+     0.00028096900001628455,
+     0.0003261039999529203
+    ],
+    "wire": {
+     "calls": 5,
+     "tx_bytes_per_call": [
+      892.4,
+      879.2
+     ],
+     "rx_bytes_per_call": [
+      879.2,
+      892.4
+     ],
+     "tx_packets_per_call": [
+      8.6,
+      8.4
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "seconds_per_call_rank0": 0.0004337601999964136,
+     "window": [
+      {
+       "expected_bytes": 1624,
+       "written_bytes": 1624,
+       "gloo_header_bytes": 1584,
+       "calls": {
+        "all_reduce": 5,
+        "barrier": 1
+       },
+       "uncounted": [],
+       "segments": 43,
+       "resent_segments": 0,
+       "interface_packets": 43,
+       "interface_bytes": 4462
+      },
+      {
+       "expected_bytes": 1624,
+       "written_bytes": 1624,
+       "gloo_header_bytes": 1584,
+       "calls": {
+        "all_reduce": 5,
+        "barrier": 1
+       },
+       "uncounted": [],
+       "segments": 42,
+       "resent_segments": 0,
+       "interface_packets": 42,
+       "interface_bytes": 4396
+      }
+     ]
+    },
+    "cpu_busy": 1.0,
+    "busbw_bytes_per_s": 25815.69529553962
+   },
+   {
+    "bytes": 1024,
+    "iters": 205,
+    "n": 205,
+    "median_s": 0.0003724979999901734,
+    "q1_s": 0.0003027129999964018,
+    "q3_s": 0.00047734200001059435,
+    "min_s": 0.00017355200003521531,
+    "mean_s": 0.0005535869902437631,
+    "ci95_s": [
+     0.0003531199999997625,
+     0.000391618000037397
+    ],
+    "wire": {
+     "calls": 5,
+     "tx_bytes_per_call": [
+      2473.6,
+      2526.4
+     ],
+     "rx_bytes_per_call": [
+      2526.4,
+      2473.6
+     ],
+     "tx_packets_per_call": [
+      12.8,
+      13.6
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "seconds_per_call_rank0": 0.0011353136000025188,
+     "window": [
+      {
+       "expected_bytes": 8144,
+       "written_bytes": 8144,
+       "gloo_header_bytes": 3024,
+       "calls": {
+        "all_reduce": 5,
+        "barrier": 1
+       },
+       "uncounted": [],
+       "segments": 64,
+       "resent_segments": 0,
+       "interface_packets": 64,
+       "interface_bytes": 12368
+      },
+      {
+       "expected_bytes": 8144,
+       "written_bytes": 8144,
+       "gloo_header_bytes": 3024,
+       "calls": {
+        "all_reduce": 5,
+        "barrier": 1
+       },
+       "uncounted": [],
+       "segments": 68,
+       "resent_segments": 0,
+       "interface_packets": 68,
+       "interface_bytes": 12632
+      }
+     ]
+    },
+    "cpu_busy": 1.0,
+    "busbw_bytes_per_s": 2749008.04843788
+   },
+   {
+    "bytes": 65536,
+    "iters": 178,
+    "n": 178,
+    "median_s": 0.0006150749999846994,
+    "q1_s": 0.0004926219999958903,
+    "q3_s": 0.001509501999990448,
+    "min_s": 0.00035147100004451204,
+    "mean_s": 0.0012073267752824766,
+    "ci95_s": [
+     0.0005530310000381178,
+     0.0007426320000263331
+    ],
+    "wire": {
+     "calls": 5,
+     "tx_bytes_per_call": [
+      70127.2,
+      70048.0
+     ],
+     "rx_bytes_per_call": [
+      70048.0,
+      70127.2
+     ],
+     "tx_packets_per_call": [
+      60.4,
+      59.2
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "seconds_per_call_rank0": 0.0007987638000031439,
+     "window": [
+      {
+       "expected_bytes": 330704,
+       "written_bytes": 330704,
+       "gloo_header_bytes": 3024,
+       "calls": {
+        "all_reduce": 5,
+        "barrier": 1
+       },
+       "uncounted": [],
+       "segments": 302,
+       "resent_segments": 0,
+       "interface_packets": 302,
+       "interface_bytes": 350636
+      },
+      {
+       "expected_bytes": 330704,
+       "written_bytes": 330704,
+       "gloo_header_bytes": 3024,
+       "calls": {
+        "all_reduce": 5,
+        "barrier": 1
+       },
+       "uncounted": [],
+       "segments": 296,
+       "resent_segments": 0,
+       "interface_packets": 296,
+       "interface_bytes": 350240
+      }
+     ]
+    },
+    "cpu_busy": 0.0,
+    "busbw_bytes_per_s": 106549607.77406052
+   },
+   {
+    "bytes": 1048576,
+    "iters": 10,
+    "n": 10,
+    "median_s": 0.01336078299999599,
+    "q1_s": 0.011902763749972678,
+    "q3_s": 0.01379666799999768,
+    "min_s": 0.01084392199999229,
+    "mean_s": 0.013130960399996639,
+    "ci95_s": [
+     0.01084392199999229,
+     0.015604328999984318
+    ],
+    "wire": {
+     "calls": 5,
+     "tx_bytes_per_call": [
+      1098324.4,
+      1097994.4
+     ],
+     "rx_bytes_per_call": [
+      1097994.4,
+      1098324.4
+     ],
+     "tx_packets_per_call": [
+      744.6,
+      739.6
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "seconds_per_call_rank0": 0.013997468600007324,
+     "window": [
+      {
+       "expected_bytes": 5245904,
+       "written_bytes": 5245904,
+       "gloo_header_bytes": 3024,
+       "calls": {
+        "all_reduce": 5,
+        "barrier": 1
+       },
+       "uncounted": [],
+       "segments": 3723,
+       "resent_segments": 0,
+       "interface_packets": 3723,
+       "interface_bytes": 5491622
+      },
+      {
+       "expected_bytes": 5245904,
+       "written_bytes": 5245904,
+       "gloo_header_bytes": 3024,
+       "calls": {
+        "all_reduce": 5,
+        "barrier": 1
+       },
+       "uncounted": [],
+       "segments": 3698,
+       "resent_segments": 0,
+       "interface_packets": 3698,
+       "interface_bytes": 5489972
+      }
+     ]
+    },
+    "cpu_busy": 0.8461538461538461,
+    "busbw_bytes_per_s": 78481627.91060334
+   },
+   {
+    "bytes": 4194304,
+    "iters": 10,
+    "n": 10,
+    "median_s": 0.04349489800000583,
+    "q1_s": 0.042258794249988796,
+    "q3_s": 0.04816763574997651,
+    "min_s": 0.041865252999969016,
+    "mean_s": 0.0453265622999993,
+    "ci95_s": [
+     0.041865252999969016,
+     0.05354384000003165
+    ],
+    "wire": {
+     "calls": 5,
+     "tx_bytes_per_call": [
+      4388896.0,
+      4387813.6
+     ],
+     "rx_bytes_per_call": [
+      4387800.4,
+      4388974.0
+     ],
+     "tx_packets_per_call": [
+      2939.2,
+      2922.8
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "seconds_per_call_rank0": 0.0489668341999959,
+     "window": [
+      {
+       "expected_bytes": 20974544,
+       "written_bytes": 20974544,
+       "gloo_header_bytes": 3024,
+       "calls": {
+        "all_reduce": 5,
+        "barrier": 1
+       },
+       "uncounted": [],
+       "segments": 14696,
+       "resent_segments": 0,
+       "interface_packets": 14696,
+       "interface_bytes": 21944480
+      },
+      {
+       "expected_bytes": 20974544,
+       "written_bytes": 20974544,
+       "gloo_header_bytes": 3024,
+       "calls": {
+        "all_reduce": 5,
+        "barrier": 1
+       },
+       "uncounted": [],
+       "segments": 14614,
+       "resent_segments": 0,
+       "interface_packets": 14614,
+       "interface_bytes": 21939068
+      }
+     ]
+    },
+    "cpu_busy": 0.8936170212765957,
+    "busbw_bytes_per_s": 96432091.874303
+   }
+  ],
+  "broadcast": [
+   {
+    "bytes": 8,
+    "iters": 373,
+    "n": 373,
+    "median_s": 0.0001343039999710527,
+    "q1_s": 0.00010099700000409939,
+    "q3_s": 0.00017486199999439123,
+    "min_s": 4.533800000672272e-05,
+    "mean_s": 0.00023356810723941266,
+    "ci95_s": [
+     0.00012714299998606293,
+     0.00014283000001569235
+    ],
+    "wire": {
+     "calls": 5,
+     "tx_bytes_per_call": [
+      304.4,
+      222.0
+     ],
+     "rx_bytes_per_call": [
+      235.2,
+      281.6
+     ],
+     "tx_packets_per_call": [
+      2.6,
+      2.2
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "seconds_per_call_rank0": 0.0005951108000090243,
+     "window": [
+      {
+       "expected_bytes": 664,
+       "written_bytes": 664,
+       "gloo_header_bytes": 624,
+       "calls": {
+        "broadcast": 5,
+        "barrier": 1
+       },
+       "uncounted": [],
+       "segments": 13,
+       "resent_segments": 0,
+       "interface_packets": 13,
+       "interface_bytes": 1522
+      },
+      {
+       "expected_bytes": 384,
+       "written_bytes": 384,
+       "gloo_header_bytes": 384,
+       "calls": {
+        "broadcast": 5,
+        "barrier": 1
+       },
+       "uncounted": [],
+       "segments": 11,
+       "resent_segments": 0,
+       "interface_packets": 11,
+       "interface_bytes": 1110
+      }
+     ]
+    },
+    "cpu_busy": 1.0
+   },
+   {
+    "bytes": 1024,
+    "iters": 400,
+    "n": 400,
+    "median_s": 0.0001513250000186872,
+    "q1_s": 0.00011016374999428535,
+    "q3_s": 0.00019921025001679027,
+    "min_s": 5.407000003287976e-05,
+    "mean_s": 0.00027794319999912886,
+    "ci95_s": [
+     0.0001433710000355859,
+     0.0001574819999632382
+    ],
+    "wire": {
+     "calls": 5,
+     "tx_bytes_per_call": [
+      1320.4,
+      248.4
+     ],
+     "rx_bytes_per_call": [
+      248.4,
+      1320.4
+     ],
+     "tx_packets_per_call": [
+      2.6,
+      2.6
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "seconds_per_call_rank0": 0.0003997026000092774,
+     "window": [
+      {
+       "expected_bytes": 5744,
+       "written_bytes": 5744,
+       "gloo_header_bytes": 624,
+       "calls": {
+        "broadcast": 5,
+        "barrier": 1
+       },
+       "uncounted": [],
+       "segments": 13,
+       "resent_segments": 0,
+       "interface_packets": 13,
+       "interface_bytes": 6602
+      },
+      {
+       "expected_bytes": 384,
+       "written_bytes": 384,
+       "gloo_header_bytes": 384,
+       "calls": {
+        "broadcast": 5,
+        "barrier": 1
+       },
+       "uncounted": [],
+       "segments": 13,
+       "resent_segments": 0,
+       "interface_packets": 13,
+       "interface_bytes": 1242
+      }
+     ]
+    },
+    "cpu_busy": null
+   },
+   {
+    "bytes": 65536,
+    "iters": 190,
+    "n": 190,
+    "median_s": 0.0004611139999894931,
+    "q1_s": 0.00042022825000742614,
+    "q3_s": 0.0005666604999987612,
+    "min_s": 0.0003067240000405036,
+    "mean_s": 0.0006602319210547815,
+    "ci95_s": [
+     0.00044914200003631777,
+     0.0004880920000118749
+    ],
+    "wire": {
+     "calls": 5,
+     "tx_bytes_per_call": [
+      68802.4,
+      340.8
+     ],
+     "rx_bytes_per_call": [
+      318.0,
+      68802.4
+     ],
+     "tx_packets_per_call": [
+      47.6,
+      4.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "seconds_per_call_rank0": 0.00118794520000165,
+     "window": [
+      {
+       "expected_bytes": 328304,
+       "written_bytes": 328304,
+       "gloo_header_bytes": 624,
+       "calls": {
+        "broadcast": 5,
+        "barrier": 1
+       },
+       "uncounted": [],
+       "segments": 238,
+       "resent_segments": 0,
+       "interface_packets": 238,
+       "interface_bytes": 344012
+      },
+      {
+       "expected_bytes": 384,
+       "written_bytes": 384,
+       "gloo_header_bytes": 384,
+       "calls": {
+        "broadcast": 5,
+        "barrier": 1
+       },
+       "uncounted": [],
+       "segments": 20,
+       "resent_segments": 0,
+       "interface_packets": 20,
+       "interface_bytes": 1704
+      }
+     ]
+    },
+    "cpu_busy": 0.0
+   },
+   {
+    "bytes": 1048576,
+    "iters": 12,
+    "n": 12,
+    "median_s": 0.00903416500003118,
+    "q1_s": 0.008887635749971423,
+    "q3_s": 0.009144731999967348,
+    "min_s": 0.008786917999998423,
+    "mean_s": 0.009061979499989548,
+    "ci95_s": [
+     0.008810473999972146,
+     0.009205002999976841
+    ],
+    "wire": {
+     "calls": 5,
+     "tx_bytes_per_call": [
+      1096643.2,
+      3442.8
+     ],
+     "rx_bytes_per_call": [
+      3442.8,
+      1096643.2
+     ],
+     "tx_packets_per_call": [
+      726.4,
+      51.0
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "seconds_per_call_rank0": 0.009203667999997833,
+     "window": [
+      {
+       "expected_bytes": 5243504,
+       "written_bytes": 5243504,
+       "gloo_header_bytes": 624,
+       "calls": {
+        "broadcast": 5,
+        "barrier": 1
+       },
+       "uncounted": [],
+       "segments": 3632,
+       "resent_segments": 0,
+       "interface_packets": 3632,
+       "interface_bytes": 5483216
+      },
+      {
+       "expected_bytes": 384,
+       "written_bytes": 384,
+       "gloo_header_bytes": 384,
+       "calls": {
+        "broadcast": 5,
+        "barrier": 1
+       },
+       "uncounted": [],
+       "segments": 255,
+       "resent_segments": 0,
+       "interface_packets": 255,
+       "interface_bytes": 17214
+      }
+     ]
+    },
+    "cpu_busy": 0.6666666666666666
+   },
+   {
+    "bytes": 4194304,
+    "iters": 10,
+    "n": 10,
+    "median_s": 0.03606299550000358,
+    "q1_s": 0.03593517974998406,
+    "q3_s": 0.036486079249982595,
+    "min_s": 0.03576986799998849,
+    "mean_s": 0.03626395489999936,
+    "ci95_s": [
+     0.03576986799998849,
+     0.03723030200001176
+    ],
+    "wire": {
+     "calls": 5,
+     "tx_bytes_per_call": [
+      4385670.4,
+      5977.2
+     ],
+     "rx_bytes_per_call": [
+      6055.2,
+      4385657.2
+     ],
+     "tx_packets_per_call": [
+      2897.6,
+      89.4
+     ],
+     "retrans_segs": 0,
+     "timeouts": 0,
+     "seconds_per_call_rank0": 0.03663066560000061,
+     "window": [
+      {
+       "expected_bytes": 20972144,
+       "written_bytes": 20972144,
+       "gloo_header_bytes": 624,
+       "calls": {
+        "broadcast": 5,
+        "barrier": 1
+       },
+       "uncounted": [],
+       "segments": 14488,
+       "resent_segments": 0,
+       "interface_packets": 14488,
+       "interface_bytes": 21928352
+      },
+      {
+       "expected_bytes": 384,
+       "written_bytes": 384,
+       "gloo_header_bytes": 384,
+       "calls": {
+        "broadcast": 5,
+        "barrier": 1
+       },
+       "uncounted": [],
+       "segments": 447,
+       "resent_segments": 0,
+       "interface_packets": 447,
+       "interface_bytes": 29886
+      }
+     ]
+    },
+    "cpu_busy": 0.7272727272727273
+   }
+  ]
+ },
+ "fit": {
+  "pingpong": {
+   "a_s": 9.145048093834916e-05,
+   "b_s_per_byte": 6.12156953011613e-09,
+   "rate_bytes_per_s": 163356798.46162418,
+   "rms_relative_residual": 0.24272676891090686,
+   "sizes": [
+    8,
+    1024,
+    65536,
+    1048576,
+    4194304
+   ],
+   "asymptotic": {
+    "a_s": 0.00010057762499826595,
+    "b_s_per_byte": 8.566965023671183e-09,
+    "rate_bytes_per_s": 116727452.16502263,
+    "small_sizes": [
+     8,
+     1024
+    ],
+    "large_sizes": [
+     1048576,
+     4194304
+    ]
+   }
+  },
+  "all_reduce": {
+   "a_s": 0.00029747355758744695,
+   "b_s_per_byte": 8.504442608786951e-09,
+   "rate_bytes_per_s": 117585601.54980423,
+   "rms_relative_residual": 0.2495773544343295,
+   "sizes": [
+    8,
+    1024,
+    65536,
+    1048576,
+    4194304
+   ],
+   "asymptotic": {
+    "a_s": 0.00034119350000594295,
+    "b_s_per_byte": 9.579377174380574e-09,
+    "rate_bytes_per_s": 104390920.39036061,
+    "small_sizes": [
+     8,
+     1024
+    ],
+    "large_sizes": [
+     1048576,
+     4194304
+    ]
+   }
+  },
+  "broadcast": {
+   "a_s": 0.00013255041670672048,
+   "b_s_per_byte": 7.0348221159960586e-09,
+   "rate_bytes_per_s": 142150005.14741662,
+   "rms_relative_residual": 0.17249317855950716,
+   "sizes": [
+    8,
+    1024,
+    65536,
+    1048576,
+    4194304
+   ],
+   "asymptotic": {
+    "a_s": 0.00014281449999486995,
+    "b_s_per_byte": 8.592233816773863e-09,
+    "rate_bytes_per_s": 116384169.85904036,
+    "small_sizes": [
+     8,
+     1024
+    ],
+    "large_sizes": [
+     1048576,
+     4194304
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,475 @@
+{
+  "key": "9db478d98086-ddp4",
+  "config": {
+    "dataset": "cora",
+    "root": "data",
+    "regime": "semi",
+    "seed": 0,
+    "split_seed": -1,
+    "semi_per_class": 20,
+    "semi_ratio": 0.2,
+    "scarce_ratio": 0.05,
+    "synthetic": {},
+    "model": "gcn",
+    "depth": 2,
+    "hidden": 64,
+    "heads": 4,
+    "dropout": 0.5,
+    "attn_dropout": 0.2,
+    "node_op": "gat",
+    "community": true,
+    "global_attn": true,
+    "residual": "res",
+    "alpha": 0.1,
+    "theta": 0.5,
+    "norm": "layer",
+    "lr": 0.005,
+    "weight_decay": 0.0005,
+    "epochs": 20,
+    "patience": 1000,
+    "eval_every": 5,
+    "max_train_minutes": 0.0,
+    "loss": "ce",
+    "focal_gamma": 2.0,
+    "class_weights": false,
+    "aux_weight": 0.0,
+    "num_parts": 4,
+    "partition": "random",
+    "louvain_resolution": 1.0,
+    "louvain_backend": "auto",
+    "cut_edges": "halo",
+    "assign": "nhdp",
+    "gate": true,
+    "topk": 4,
+    "feature_dim": 32,
+    "feature_hops": 0,
+    "nhdp_K": 64,
+    "nhdp_T1": 16,
+    "nhdp_T2": 8,
+    "nhdp_levels": 3,
+    "nhdp_gamma": 1.0,
+    "nhdp_alpha1": 1.0,
+    "nhdp_alpha0": 1.0,
+    "nhdp_max_iter": 100,
+    "out_dir": "runs/net/series/run1/train-halo-loopback",
+    "cache_dir": "cache",
+    "save_embeddings": false,
+    "save_predictions": false,
+    "checkpoint_seeds": 0,
+    "save_curves": false,
+    "diagnostics": false,
+    "layer_profile": false,
+    "madgap_sources": 1000,
+    "threads": 1,
+    "device": "cpu",
+    "tag": "",
+    "net_timeout_min": 0.0
+  },
+  "metric": "acc",
+  "world_size": 4,
+  "code_commit": "7a5f35dc67d94b6ed56bf482bf0ce1054591f348",
+  "code_dirty": false,
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+    "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpu_simd": [
+      "amx_bf16",
+      "amx_tile",
+      "avx",
+      "avx2",
+      "avx512_bf16",
+      "avx512_vnni",
+      "avx512bw",
+      "avx512dq",
+      "avx512f",
+      "avx512vl",
+      "fma",
+      "sse4_2"
+    ],
+    "cpu_count": 2,
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.10.0",
+      "networkx": "3.7",
+      "torch": "2.15.0",
+      "torch_geometric": "2.8.1"
+    },
+    "numpy_simd": [
+      "AVX512_ICL",
+      "AVX512_SPR",
+      "X86_V3",
+      "X86_V4"
+    ],
+    "blas": [
+      {
+        "internal_api": "openblas",
+        "version": "0.3.34.237.2",
+        "architecture": "SkylakeX",
+        "threading_layer": "pthreads",
+        "num_threads": 1
+      },
+      {
+        "internal_api": "openmp",
+        "num_threads": 1
+      },
+      {
+        "internal_api": "openblas",
+        "version": "0.3.31.dev",
+        "architecture": "SkylakeX",
+        "threading_layer": "pthreads",
+        "num_threads": 1
+      },
+      {
+        "internal_api": "openmp",
+        "num_threads": 1
+      }
+    ],
+    "variables": {
+      "OMP_NUM_THREADS": "1"
+    }
+  },
+  "val": 0.708,
+  "test": 0.733,
+  "best_epoch": 20,
+  "epochs_run": 20,
+  "propagation_depth": 2,
+  "n_params": 92231,
+  "n_train": 140,
+  "parameters": {
+    "sha256": "63c6ba921263b5982b48c60c58e74ea789537d378b45c92622e9442193de69d3",
+    "equal_on_every_rank": true
+  },
+  "systems": {
+    "stages_s": 0.02490485600003467,
+    "time_per_epoch_s": 0.12306264035526444,
+    "edges_per_s": 215565.01569783821,
+    "allreduce_s_per_step": 0.006319712289476043,
+    "comms_share": 0.05135362179156832,
+    "bytes_per_step_payload": 368924.0,
+    "bytes_per_step_wire": 553386.0,
+    "rho": 0.7434634331186055,
+    "edge_reduction": null,
+    "cut_edges": "halo",
+    "halo": {
+      "boundary_rows": 4642,
+      "halo_nodes": 4642,
+      "bytes_per_step_sent_total": 2376704.0,
+      "bytes_per_step_sent_mean": 594176.0,
+      "s_per_step": 0.01761642190789521,
+      "exchanges_per_step": 1
+    },
+    "bytes_per_step_sent_per_rank": 1147562.0,
+    "peak_rss_mb": {
+      "per_rank": [
+        813.71875,
+        812.40625,
+        811.76171875,
+        812.52734375
+      ],
+      "max": 813.71875,
+      "sum": 3250.4140625
+    },
+    "wire": {
+      "interface": "lo",
+      "steps": 20,
+      "ranks_per_counter_group": 4,
+      "per_rank": [
+        {
+          "interface": "lo",
+          "seconds": 2.59755549099998,
+          "tx_bytes": 97264428,
+          "rx_bytes": 97264428,
+          "tx_packets": 6922,
+          "rx_packets": 6922,
+          "tx_dropped": 0,
+          "rx_dropped": 0,
+          "tx_errors": 0,
+          "rx_errors": 0,
+          "tcp_out_segs": 6928,
+          "tcp_in_segs": 6923,
+          "tcp_retrans_segs": 4,
+          "tcp_timeouts": 0,
+          "tcp_spurious_rtos": 0,
+          "tcp_dsack_recv": 4,
+          "window": {
+            "expected_bytes": 23986752,
+            "written_bytes": 23986752,
+            "gloo_header_bytes": 55392,
+            "calls": {
+              "exchange": 44,
+              "all_reduce": 28,
+              "broadcast": 2,
+              "barrier": 1
+            },
+            "uncounted": [],
+            "segments": 1721,
+            "resent_segments": 3,
+            "interface_packets": 6922,
+            "interface_bytes": 97264428
+          }
+        },
+        {
+          "interface": "lo",
+          "seconds": 2.594174974999987,
+          "tx_bytes": 97264428,
+          "rx_bytes": 97264428,
+          "tx_packets": 6922,
+          "rx_packets": 6922,
+          "tx_dropped": 0,
+          "rx_dropped": 0,
+          "tx_errors": 0,
+          "rx_errors": 0,
+          "tcp_out_segs": 6925,
+          "tcp_in_segs": 6921,
+          "tcp_retrans_segs": 4,
+          "tcp_timeouts": 0,
+          "tcp_spurious_rtos": 0,
+          "tcp_dsack_recv": 4,
+          "window": {
+            "expected_bytes": 24266488,
+            "written_bytes": 24266488,
+            "gloo_header_bytes": 55680,
+            "calls": {
+              "exchange": 44,
+              "all_reduce": 28,
+              "broadcast": 2,
+              "barrier": 1
+            },
+            "uncounted": [],
+            "segments": 1723,
+            "resent_segments": 0,
+            "interface_packets": 6922,
+            "interface_bytes": 97264428
+          }
+        },
+        {
+          "interface": "lo",
+          "seconds": 2.598365040000033,
+          "tx_bytes": 97264276,
+          "rx_bytes": 97264276,
+          "tx_packets": 6920,
+          "rx_packets": 6920,
+          "tx_dropped": 0,
+          "rx_dropped": 0,
+          "tx_errors": 0,
+          "rx_errors": 0,
+          "tcp_out_segs": 6928,
+          "tcp_in_segs": 6923,
+          "tcp_retrans_segs": 4,
+          "tcp_timeouts": 0,
+          "tcp_spurious_rtos": 0,
+          "tcp_dsack_recv": 4,
+          "window": {
+            "expected_bytes": 23738720,
+            "written_bytes": 23738720,
+            "gloo_header_bytes": 56256,
+            "calls": {
+              "exchange": 44,
+              "all_reduce": 28,
+              "broadcast": 2,
+              "barrier": 1
+            },
+            "uncounted": [],
+            "segments": 1718,
+            "resent_segments": 1,
+            "interface_packets": 6920,
+            "interface_bytes": 97264276
+          }
+        },
+        {
+          "interface": "lo",
+          "seconds": 2.5990937599999597,
+          "tx_bytes": 97264428,
+          "rx_bytes": 97264428,
+          "tx_packets": 6922,
+          "rx_packets": 6922,
+          "tx_dropped": 0,
+          "rx_dropped": 0,
+          "tx_errors": 0,
+          "rx_errors": 0,
+          "tcp_out_segs": 6928,
+          "tcp_in_segs": 6923,
+          "tcp_retrans_segs": 4,
+          "tcp_timeouts": 0,
+          "tcp_spurious_rtos": 0,
+          "tcp_dsack_recv": 4,
+          "window": {
+            "expected_bytes": 24790064,
+            "written_bytes": 24790064,
+            "gloo_header_bytes": 55872,
+            "calls": {
+              "exchange": 44,
+              "all_reduce": 28,
+              "broadcast": 2,
+              "barrier": 1
+            },
+            "uncounted": [],
+            "segments": 1767,
+            "resent_segments": 0,
+            "interface_packets": 6922,
+            "interface_bytes": 97264428
+          }
+        }
+      ],
+      "stages_per_rank": [
+        {
+          "interface": "lo",
+          "seconds": 0.030898067999999057,
+          "tx_bytes": 68460,
+          "rx_bytes": 68460,
+          "tx_packets": 39,
+          "rx_packets": 39,
+          "tx_dropped": 0,
+          "rx_dropped": 0,
+          "tx_errors": 0,
+          "rx_errors": 0,
+          "tcp_out_segs": 39,
+          "tcp_in_segs": 39,
+          "tcp_retrans_segs": 0,
+          "tcp_timeouts": 0,
+          "tcp_spurious_rtos": 0,
+          "tcp_dsack_recv": 0,
+          "window": {
+            "expected_bytes": 43808,
+            "written_bytes": 43808,
+            "gloo_header_bytes": 480,
+            "calls": {
+              "broadcast": 1,
+              "barrier": 1
+            },
+            "uncounted": [],
+            "segments": 10,
+            "resent_segments": 0,
+            "interface_packets": 39,
+            "interface_bytes": 68460
+          }
+        },
+        {
+          "interface": "lo",
+          "seconds": 0.03205924999997478,
+          "tx_bytes": 69064,
+          "rx_bytes": 69064,
+          "tx_packets": 46,
+          "rx_packets": 46,
+          "tx_dropped": 0,
+          "rx_dropped": 0,
+          "tx_errors": 0,
+          "rx_errors": 0,
+          "tcp_out_segs": 46,
+          "tcp_in_segs": 46,
+          "tcp_retrans_segs": 0,
+          "tcp_timeouts": 0,
+          "tcp_spurious_rtos": 0,
+          "tcp_dsack_recv": 0,
+          "window": {
+            "expected_bytes": 22096,
+            "written_bytes": 22096,
+            "gloo_header_bytes": 432,
+            "calls": {
+              "broadcast": 1,
+              "barrier": 1
+            },
+            "uncounted": [],
+            "segments": 12,
+            "resent_segments": 0,
+            "interface_packets": 46,
+            "interface_bytes": 69064
+          }
+        },
+        {
+          "interface": "lo",
+          "seconds": 0.03187484800002949,
+          "tx_bytes": 68560,
+          "rx_bytes": 68560,
+          "tx_packets": 40,
+          "rx_packets": 40,
+          "tx_dropped": 0,
+          "rx_dropped": 0,
+          "tx_errors": 0,
+          "rx_errors": 0,
+          "tcp_out_segs": 40,
+          "tcp_in_segs": 40,
+          "tcp_retrans_segs": 0,
+          "tcp_timeouts": 0,
+          "tcp_spurious_rtos": 0,
+          "tcp_dsack_recv": 0,
+          "window": {
+            "expected_bytes": 336,
+            "written_bytes": 336,
+            "gloo_header_bytes": 336,
+            "calls": {
+              "broadcast": 1,
+              "barrier": 1
+            },
+            "uncounted": [],
+            "segments": 10,
+            "resent_segments": 0,
+            "interface_packets": 40,
+            "interface_bytes": 68560
+          }
+        },
+        {
+          "interface": "lo",
+          "seconds": 0.0321533240000349,
+          "tx_bytes": 69064,
+          "rx_bytes": 69064,
+          "tx_packets": 46,
+          "rx_packets": 46,
+          "tx_dropped": 0,
+          "rx_dropped": 0,
+          "tx_errors": 0,
+          "rx_errors": 0,
+          "tcp_out_segs": 46,
+          "tcp_in_segs": 46,
+          "tcp_retrans_segs": 0,
+          "tcp_timeouts": 0,
+          "tcp_spurious_rtos": 0,
+          "tcp_dsack_recv": 0,
+          "window": {
+            "expected_bytes": 336,
+            "written_bytes": 336,
+            "gloo_header_bytes": 336,
+            "calls": {
+              "broadcast": 1,
+              "barrier": 1
+            },
+            "uncounted": [],
+            "segments": 11,
+            "resent_segments": 0,
+            "interface_packets": 46,
+            "interface_bytes": 69064
+          }
+        }
+      ]
+    }
+  },
+  "stages": {
+    "num_parts": 4,
+    "louvain_levels": 0,
+    "num_communities": 4,
+    "num_super_communities": 4,
+    "time_stage_a_s": 7.306700001663557e-05,
+    "time_stage_b_s": 1.3979999948787736e-06,
+    "rho": 0.7434634331186055
+  },
+  "curves": [
+    {
+      "epoch": 5,
+      "val": 0.566
+    },
+    {
+      "epoch": 10,
+      "val": 0.622
+    },
+    {
+      "epoch": 15,
+      "val": 0.67
+    },
+    {
+      "epoch": 20,
+      "val": 0.708
+    }
+  ]
+}

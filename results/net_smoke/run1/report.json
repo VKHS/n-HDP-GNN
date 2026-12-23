@@ -1,0 +1,753 @@
+{
+ "meta": {
+  "started": "2026-12-23 11:33 UTC",
+  "code": "7a5f35d",
+  "code_dirty": false,
+  "cpus": 2,
+  "kernel": "6.18.44-fc-v5705",
+  "python": "3.12.3",
+  "torch": "2.15.0+cu132",
+  "pyg": "2.8.1",
+  "nodes": 4
+ },
+ "counts": {
+  "PASS": 55,
+  "FAIL": 0,
+  "SKIP": 1,
+  "INFO": 7
+ },
+ "checks": [
+  {
+   "time": "2026-12-23T11:33:25Z",
+   "step": "star",
+   "check": "one network namespace per node and one for the switch",
+   "result": "PASS",
+   "value": {
+    "nodes": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "switch": true
+   },
+   "criterion": "nodes 0 to 3, the switch"
+  },
+  {
+   "time": "2026-12-23T11:33:25Z",
+   "step": "star",
+   "check": "nothing of the star in the machine's own network",
+   "result": "PASS",
+   "value": "no interface",
+   "criterion": "every interface of the star is inside its own namespaces"
+  },
+  {
+   "time": "2026-12-23T11:33:25Z",
+   "step": "star",
+   "check": "addresses of the plan",
+   "result": "PASS",
+   "value": [
+    "192.168.100.11/24",
+    "192.168.100.12/24",
+    "192.168.100.13/24",
+    "192.168.100.14/24"
+   ],
+   "criterion": "node i at 192.168.100.(11+i)/24"
+  },
+  {
+   "time": "2026-12-23T11:33:25Z",
+   "step": "star",
+   "check": "both directions of every link shaped to 1 Gbit/s Ethernet",
+   "result": "PASS",
+   "value": "8 of 8",
+   "criterion": "token bucket at 1 Gbit/s, 24 bytes of framing added to every frame"
+  },
+  {
+   "time": "2026-12-23T11:33:25Z",
+   "step": "star",
+   "check": "segmentation and receive offloads off on every link",
+   "result": "PASS",
+   "value": "24 of 24 settings",
+   "criterion": "one packet in the counters is one packet on the wire"
+  },
+  {
+   "time": "2026-12-23T11:33:25Z",
+   "step": "star",
+   "check": "every link connected to the switch",
+   "result": "PASS",
+   "value": 4,
+   "criterion": "4 ports up"
+  },
+  {
+   "time": "2026-12-23T11:33:32Z",
+   "step": "ping",
+   "check": "every pair answers every ping",
+   "result": "PASS",
+   "value": {
+    "pairs": 6,
+    "of": 6,
+    "pings_each": 20
+   },
+   "criterion": "all pairs, no loss"
+  },
+  {
+   "time": "2026-12-23T11:33:32Z",
+   "step": "ping",
+   "check": "round trip",
+   "result": "PASS",
+   "value": 0.091,
+   "criterion": "median over the pairs below 1 ms"
+  },
+  {
+   "time": "2026-12-23T11:33:46Z",
+   "step": "links",
+   "check": "every link alone carries 1 Gbit/s Ethernet's goodput",
+   "result": "PASS",
+   "value": [
+    923.7,
+    938.8,
+    933.2,
+    935.6
+   ],
+   "criterion": "4 links, each at least 95% of 941.5 Mbit/s"
+  },
+  {
+   "time": "2026-12-23T11:33:46Z",
+   "step": "links",
+   "check": "no link exceeds it",
+   "result": "PASS",
+   "value": 938.8,
+   "criterion": "at most 941.5 Mbit/s (+0.2% for the clock): the shaper holds the rate"
+  },
+  {
+   "time": "2026-12-23T11:33:46Z",
+   "step": "links",
+   "check": "TCP with CUBIC and 1448 data bytes per packet",
+   "result": "PASS",
+   "value": {
+    "congestion_control": [
+     "cubic"
+    ],
+    "data_per_packet": [
+     "1448"
+    ]
+   },
+   "criterion": "Ubuntu's defaults on Ethernet"
+  },
+  {
+   "time": "2026-12-23T11:33:53Z",
+   "step": "incast",
+   "check": "every sender sends during the whole count",
+   "result": "PASS",
+   "value": {
+    "senders": 3,
+    "counted_by": "receiver window",
+    "started_within_ms": 0.9601116180419922
+   },
+   "criterion": "3 senders, counted by the receiver, all started within the 1 s that are left out"
+  },
+  {
+   "time": "2026-12-23T11:33:53Z",
+   "step": "incast",
+   "check": "the receiving port carries no more than its line",
+   "result": "PASS",
+   "value": 939.7819752927826,
+   "criterion": "at most 941.5 Mbit/s (+0.5% for the moments of the two readings)"
+  },
+  {
+   "time": "2026-12-23T11:33:53Z",
+   "step": "incast",
+   "check": "the receiving port stays full",
+   "result": "PASS",
+   "value": 939.7819752927826,
+   "criterion": "at least 95% of 941.5 Mbit/s"
+  },
+  {
+   "time": "2026-12-23T11:33:53Z",
+   "step": "incast",
+   "check": "no sender starves",
+   "result": "PASS",
+   "value": 311.8387582153336,
+   "criterion": "every sender gets at least a tenth of its fair share of 313.8 Mbit/s"
+  },
+  {
+   "time": "2026-12-23T11:33:53Z",
+   "step": "incast",
+   "check": "how evenly the senders share the port (Jain's index)",
+   "result": "INFO",
+   "value": 0.9999594808520481,
+   "criterion": "reported, not judged: within a few seconds TCP flows need not share evenly"
+  },
+  {
+   "time": "2026-12-23T11:33:53Z",
+   "step": "incast",
+   "check": "segments the senders resent",
+   "result": "INFO",
+   "value": 0,
+   "criterion": "reported, not judged"
+  },
+  {
+   "time": "2026-12-23T11:34:01Z",
+   "step": "netbench-p2",
+   "check": "each rank alone on its node",
+   "result": "PASS",
+   "value": 1,
+   "criterion": "one rank per set of counters"
+  },
+  {
+   "time": "2026-12-23T11:34:01Z",
+   "step": "netbench-p2",
+   "check": "pingpong, all-reduce, broadcast: to the byte",
+   "result": "PASS",
+   "value": {
+    "windows": 15,
+    "megabytes": 132.777,
+    "bytes_off": 0
+   },
+   "criterion": "every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls"
+  },
+  {
+   "time": "2026-12-23T11:34:01Z",
+   "step": "netbench-p2",
+   "check": "pingpong, all-reduce, broadcast: nothing else on the links",
+   "result": "PASS",
+   "value": {
+    "largest_difference_packets": 0,
+    "resent_segments": 0
+   },
+   "criterion": "packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings)"
+  },
+  {
+   "time": "2026-12-23T11:34:01Z",
+   "step": "netbench-p2",
+   "check": "a small message takes at least half a ping, and less than 2 ms",
+   "result": "PASS",
+   "value": {
+    "message_us": 100.57762499826595,
+    "half_the_shortest_ping_us": 21.0
+   },
+   "criterion": "start-up of the ping-pong, one way"
+  },
+  {
+   "time": "2026-12-23T11:34:01Z",
+   "step": "netbench-p2",
+   "check": "large messages move at the link's rate",
+   "result": "PASS",
+   "value": {
+    "ping_pong_mbps": 933.819617320181,
+    "slowest_link_mbps": 923.6720008981545
+   },
+   "criterion": "at least 90% of what one connection reached alone, at most 941.5 Mbit/s (+1% for the fit)"
+  },
+  {
+   "time": "2026-12-23T11:34:13Z",
+   "step": "netbench-pN",
+   "check": "each rank alone on its node",
+   "result": "PASS",
+   "value": 1,
+   "criterion": "one rank per set of counters"
+  },
+  {
+   "time": "2026-12-23T11:34:13Z",
+   "step": "netbench-pN",
+   "check": "all-reduce, broadcast, all-to-all: to the byte",
+   "result": "PASS",
+   "value": {
+    "windows": 15,
+    "megabytes": 318.785,
+    "bytes_off": 0
+   },
+   "criterion": "every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls"
+  },
+  {
+   "time": "2026-12-23T11:34:13Z",
+   "step": "netbench-pN",
+   "check": "all-reduce, broadcast, all-to-all: nothing else on the links",
+   "result": "PASS",
+   "value": {
+    "largest_difference_packets": 2,
+    "resent_segments": 8
+   },
+   "criterion": "packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings)"
+  },
+  {
+   "time": "2026-12-23T11:34:18Z",
+   "step": "replay",
+   "check": "every arm of the communication study replayed",
+   "result": "PASS",
+   "value": {
+    "arms": 15,
+    "missing": []
+   },
+   "criterion": "the 15 arms that results/net_traffic holds for Cora on 4 ranks and for stage B"
+  },
+  {
+   "time": "2026-12-23T11:34:18Z",
+   "step": "replay",
+   "check": "gradients, halos and stage B: to the byte",
+   "result": "PASS",
+   "value": {
+    "windows": 24,
+    "megabytes": 119.32,
+    "bytes_off": 0
+   },
+   "criterion": "every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls"
+  },
+  {
+   "time": "2026-12-23T11:34:18Z",
+   "step": "replay",
+   "check": "gradients, halos and stage B: nothing else on the links",
+   "result": "PASS",
+   "value": {
+    "largest_difference_packets": 2,
+    "resent_segments": 0
+   },
+   "criterion": "packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings)"
+  },
+  {
+   "time": "2026-12-23T11:34:18Z",
+   "step": "replay",
+   "check": "stage B: wire bytes per byte of data, five all-reduces or one packed",
+   "result": "INFO",
+   "value": {
+    "separate": 1.427,
+    "packed": 1.135
+   },
+   "criterion": "reported, not judged"
+  },
+  {
+   "time": "2026-12-23T11:34:45Z",
+   "step": "train-halo",
+   "check": "the run trains to its last epoch on every node",
+   "result": "PASS",
+   "value": {
+    "epochs": 20,
+    "ranks": 4,
+    "interface": "nhdpse0"
+   },
+   "criterion": "20 epochs, 4 ranks, each on its own emulated node"
+  },
+  {
+   "time": "2026-12-23T11:34:45Z",
+   "step": "train-halo",
+   "check": "all traffic of the run (stages A and B, training, evaluations): to the byte",
+   "result": "PASS",
+   "value": {
+    "windows": 2,
+    "megabytes": 96.849,
+    "bytes_off": 0
+   },
+   "criterion": "every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls"
+  },
+  {
+   "time": "2026-12-23T11:34:45Z",
+   "step": "train-halo",
+   "check": "all traffic of the run (stages A and B, training, evaluations): nothing else on the links",
+   "result": "PASS",
+   "value": {
+    "largest_difference_packets": 1,
+    "resent_segments": 3
+   },
+   "criterion": "packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings)"
+  },
+  {
+   "time": "2026-12-23T11:34:45Z",
+   "step": "train-halo",
+   "check": "every rank ends with the same model",
+   "result": "PASS",
+   "value": true,
+   "criterion": "SHA-256 of the parameters equal on every rank"
+  },
+  {
+   "time": "2026-12-23T11:34:45Z",
+   "step": "train-halo",
+   "check": "the network changes nothing in the result",
+   "result": "PASS",
+   "value": {
+    "parameters_sha256": "63c6ba921263",
+    "over_loopback": "63c6ba921263",
+    "equal": {
+     "parameters": true,
+     "curves": true,
+     "val": true,
+     "test": true,
+     "best_epoch": true
+    }
+   },
+   "criterion": "weights, validation curve and scores equal, bit for bit, to the run over loopback"
+  },
+  {
+   "time": "2026-12-23T11:34:45Z",
+   "step": "train-halo",
+   "check": "bytes per step as counted for the study",
+   "result": "PASS",
+   "value": {
+    "run": {
+     "gradient": 368924,
+     "halo": 2376704
+    },
+    "study": {
+     "gradient": 368924,
+     "halo": 2376704
+    }
+   },
+   "criterion": "equal to results/net_traffic"
+  },
+  {
+   "time": "2026-12-23T11:34:45Z",
+   "step": "train-halo",
+   "check": "test score after these few epochs",
+   "result": "INFO",
+   "value": 0.733,
+   "criterion": "reported, not judged"
+  },
+  {
+   "time": "2026-12-23T11:35:17Z",
+   "step": "train-nhdp",
+   "check": "the run trains to its last epoch on every node",
+   "result": "PASS",
+   "value": {
+    "epochs": 20,
+    "ranks": 4,
+    "interface": "nhdpse0"
+   },
+   "criterion": "20 epochs, 4 ranks, each on its own emulated node"
+  },
+  {
+   "time": "2026-12-23T11:35:17Z",
+   "step": "train-nhdp",
+   "check": "all traffic of the run (stages A and B, training, evaluations): to the byte",
+   "result": "PASS",
+   "value": {
+    "windows": 2,
+    "megabytes": 61.762,
+    "bytes_off": 0
+   },
+   "criterion": "every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls"
+  },
+  {
+   "time": "2026-12-23T11:35:17Z",
+   "step": "train-nhdp",
+   "check": "all traffic of the run (stages A and B, training, evaluations): nothing else on the links",
+   "result": "PASS",
+   "value": {
+    "largest_difference_packets": 0,
+    "resent_segments": 4
+   },
+   "criterion": "packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings)"
+  },
+  {
+   "time": "2026-12-23T11:35:17Z",
+   "step": "train-nhdp",
+   "check": "every rank ends with the same model",
+   "result": "PASS",
+   "value": true,
+   "criterion": "SHA-256 of the parameters equal on every rank"
+  },
+  {
+   "time": "2026-12-23T11:35:17Z",
+   "step": "train-nhdp",
+   "check": "the network changes nothing in the result",
+   "result": "PASS",
+   "value": {
+    "parameters_sha256": "35c694ef3ec5",
+    "over_loopback": "35c694ef3ec5",
+    "equal": {
+     "parameters": true,
+     "curves": true,
+     "val": true,
+     "test": true,
+     "best_epoch": true
+    }
+   },
+   "criterion": "weights, validation curve and scores equal, bit for bit, to the run over loopback"
+  },
+  {
+   "time": "2026-12-23T11:35:17Z",
+   "step": "train-nhdp",
+   "check": "bytes per step as counted for the study",
+   "result": "PASS",
+   "value": {
+    "run": {
+     "gradient": 472348
+    },
+    "study": {
+     "gradient": 472348
+    }
+   },
+   "criterion": "equal to results/net_traffic"
+  },
+  {
+   "time": "2026-12-23T11:35:17Z",
+   "step": "train-nhdp",
+   "check": "test score after these few epochs",
+   "result": "INFO",
+   "value": 0.403,
+   "criterion": "reported, not judged"
+  },
+  {
+   "time": "2026-12-23T11:35:31Z",
+   "step": "slow-link",
+   "check": "one link at 100 Mbit/s sets the pace of the ring all-reduce",
+   "result": "PASS",
+   "value": {
+    "measured_ms": 550.0851175000037,
+    "least_possible_ms": 534.6004800000001
+   },
+   "criterion": "between 98% and 130% of the time that link needs for its share of the 4 MiB"
+  },
+  {
+   "time": "2026-12-23T11:35:31Z",
+   "step": "slow-link",
+   "check": "all-reduce over the slow link: to the byte",
+   "result": "PASS",
+   "value": {
+    "windows": 1,
+    "megabytes": 125.865,
+    "bytes_off": 0
+   },
+   "criterion": "every rank wrote exactly what gloo's algorithms, with gloo's headers, make of its calls"
+  },
+  {
+   "time": "2026-12-23T11:35:31Z",
+   "step": "slow-link",
+   "check": "all-reduce over the slow link: nothing else on the links",
+   "result": "PASS",
+   "value": {
+    "largest_difference_packets": 0,
+    "resent_segments": 0
+   },
+   "criterion": "packets each interface sent = its rank's own TCP segments, within 4 per peer (address resolution, acknowledgements between the two readings)"
+  },
+  {
+   "time": "2026-12-23T11:35:31Z",
+   "step": "slow-link",
+   "check": "the link is back at 1 Gbit/s",
+   "result": "PASS",
+   "value": [
+    true,
+    true
+   ],
+   "criterion": "both directions"
+  },
+  {
+   "time": "2026-12-23T11:35:45Z",
+   "step": "killed-rank",
+   "check": "struck while the training was at work",
+   "result": "PASS",
+   "value": {
+    "action": "killed 1 process(es) of node 3",
+    "link_carried_mb": 28.96,
+    "mb_per_s_at_the_fault": 17.721
+   },
+   "criterion": "the struck node's link carried traffic during the second before the fault"
+  },
+  {
+   "time": "2026-12-23T11:35:45Z",
+   "step": "killed-rank",
+   "check": "every other rank notices and stops with an error",
+   "result": "PASS",
+   "value": {
+    "exit_codes": [
+     1,
+     1,
+     1,
+     -9
+    ],
+    "errors": [
+     "connection closed",
+     "connection closed",
+     "connection closed",
+     "none"
+    ]
+   },
+   "criterion": "exit code 1 with a closed connection; the killed rank -9"
+  },
+  {
+   "time": "2026-12-23T11:35:45Z",
+   "step": "killed-rank",
+   "check": "they stop at once",
+   "result": "PASS",
+   "value": [
+    0.23,
+    0.25,
+    0.23
+   ],
+   "criterion": "within 10 s of the fault"
+  },
+  {
+   "time": "2026-12-23T11:35:45Z",
+   "step": "killed-rank",
+   "check": "the words each rank stopped with, as it should",
+   "result": "INFO",
+   "value": {
+    "rank 0": "Read error [192.168.100.14]:30381: Connection reset by peer",
+    "rank 1": "Connection closed by peer [192.168.100.13]:9878",
+    "rank 2": "Read error [192.168.100.14]:14048: Connection reset by peer",
+    "rank 3": "none, it was killed"
+   },
+   "criterion": "reported, not judged"
+  },
+  {
+   "time": "2026-12-23T11:36:28Z",
+   "step": "link-down",
+   "check": "struck while the training was at work",
+   "result": "PASS",
+   "value": {
+    "action": "link of node 3 down",
+    "link_carried_mb": 27.76,
+    "mb_per_s_at_the_fault": 17.091
+   },
+   "criterion": "the struck node's link carried traffic during the second before the fault"
+  },
+  {
+   "time": "2026-12-23T11:36:28Z",
+   "step": "link-down",
+   "check": "every rank notices and stops with an error",
+   "result": "PASS",
+   "value": {
+    "exit_codes": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "errors": [
+     "time limit",
+     "time limit",
+     "time limit",
+     "time limit"
+    ]
+   },
+   "criterion": "exit code 1; the cut-off rank and at least one other by the time limit, the rest when that one stops"
+  },
+  {
+   "time": "2026-12-23T11:36:28Z",
+   "step": "link-down",
+   "check": "they stop when the time limit runs out",
+   "result": "PASS",
+   "value": [
+    30.18,
+    30.18,
+    30.18,
+    30.14
+   ],
+   "criterion": "28 to 45 s after the fault, limit 30 s"
+  },
+  {
+   "time": "2026-12-23T11:36:28Z",
+   "step": "link-down",
+   "check": "the node is back when its cable is",
+   "result": "PASS",
+   "value": 1.11,
+   "criterion": "answers a ping within 15 s"
+  },
+  {
+   "time": "2026-12-23T11:36:28Z",
+   "step": "link-down",
+   "check": "the words each rank stopped with, as it should",
+   "result": "INFO",
+   "value": {
+    "rank 0": "Timed out waiting 30000ms for recv operation to complete",
+    "rank 1": "Timed out waiting 30000ms for recv operation to complete",
+    "rank 2": "Timed out waiting 30000ms for recv operation to complete",
+    "rank 3": "Timed out waiting 30000ms for recv operation to complete"
+   },
+   "criterion": "reported, not judged"
+  },
+  {
+   "time": "2026-12-23T11:36:34Z",
+   "step": "control-half-rate",
+   "check": "one link at 500 Mbit/s: noticed",
+   "result": "PASS",
+   "value": {
+    "noticed": true,
+    "found": [
+     469.9,
+     477.4,
+     925.4,
+     929.6
+    ]
+   },
+   "criterion": "the check \u201cevery link alone carries 1 Gbit/s Ethernet's goodput\u201d of links must not pass on this network"
+  },
+  {
+   "time": "2026-12-23T11:36:52Z",
+   "step": "control-pulled-cable",
+   "check": "one cable pulled: noticed",
+   "result": "PASS",
+   "value": {
+    "noticed": true,
+    "found": {
+     "pairs": 3,
+     "of": 6,
+     "pings_each": 2
+    }
+   },
+   "criterion": "the check \u201cevery pair answers every ping\u201d of ping must not pass on this network"
+  },
+  {
+   "time": "2026-12-23T11:36:56Z",
+   "step": "control-stray-traffic",
+   "check": "another program sends on node 0: noticed",
+   "result": "PASS",
+   "value": {
+    "noticed": true,
+    "found": {
+     "other_traffic": [
+      [
+       "all_reduce 1048576 B",
+       [
+        29,
+        29
+       ]
+      ]
+     ]
+    }
+   },
+   "criterion": "the check \u201call-reduce: nothing else on the links\u201d of netbench-p2 must not pass on this network"
+  },
+  {
+   "time": "2026-12-23T11:36:57Z",
+   "step": "control-dead-job",
+   "check": "a job that dies before it starts: noticed",
+   "result": "PASS",
+   "value": {
+    "noticed": true,
+    "found": {
+     "action": "not struck: the job was not at work",
+     "link_carried_mb": 0.0,
+     "mb_per_s_at_the_fault": 0.0
+    }
+   },
+   "criterion": "the check \u201cstruck while the training was at work\u201d of killed-rank must not pass on this network"
+  },
+  {
+   "time": "2026-12-23T11:36:58Z",
+   "step": "delay",
+   "check": "a delay of 250 \u00b5s per hop adds four hops to a round trip",
+   "result": "SKIP",
+   "value": "this kernel has no netem qdisc (Ubuntu: linux-modules-extra-6.18.44-fc-v5705)",
+   "criterion": "needs the kernel's netem qdisc"
+  },
+  {
+   "time": "2026-12-23T11:36:58Z",
+   "step": "teardown",
+   "check": "nothing of the star is left",
+   "result": "PASS",
+   "value": {
+    "namespaces": [],
+    "interfaces": []
+   },
+   "criterion": "no namespace and no interface"
+  },
+  {
+   "time": "2026-12-23T11:36:58Z",
+   "step": "teardown",
+   "check": "no measuring program is left",
+   "result": "PASS",
+   "value": "none",
+   "criterion": "every iperf3 server stopped"
+  }
+ ]
+}
