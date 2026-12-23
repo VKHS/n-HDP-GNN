@@ -1,4 +1,4 @@
-"""Dataset loading: Cora, Citeseer, PubMed, Amazon Photo/Computers, ogbn-arxiv/products/proteins, synthetic.
+"""Dataset loading: Cora, Citeseer, PubMed, Amazon Photo/Computers, ogbn-arxiv/products/proteins, synthetic graphs.
 
 Everything is returned as numpy arrays in a ``GraphData``; edges are undirected
 (both directions stored), without self-loops and without duplicates.
@@ -27,6 +27,8 @@ from pathlib import Path
 
 import numpy as np
 
+from .tag import generate, is_tag
+
 PLANETOID = {"cora": "Cora", "citeseer": "CiteSeer", "pubmed": "PubMed"}
 AMAZON = {"photo": "Photo", "computers": "Computers"}
 OGB = ("ogbn-arxiv", "ogbn-products", "ogbn-proteins")
@@ -44,7 +46,9 @@ class GraphData:
     multilabel: bool = False
     official_split: tuple | None = None   # OGB (train, val, test) masks
     public_split: tuple | None = None     # Planetoid public split masks
-    community: np.ndarray | None = None   # planted communities (synthetic only)
+    community: np.ndarray | None = None   # planted communities (synthetic graphs only)
+    topic: np.ndarray | None = None       # planted topics (synthetic text-attributed graphs only, see tag.py)
+    sha256: str | None = None             # fingerprint of the drawn graph (tag.py)
 
     @property
     def num_nodes(self) -> int:
@@ -214,7 +218,17 @@ def _ogb_compat():
             os.environ[env_key] = old_env
 
 
-def load_dataset(name: str, root: str = "data", synthetic: dict | None = None) -> GraphData:
+def load_dataset(name: str, root: str = "data", synthetic: dict | None = None, seed: int = 0) -> GraphData:
+    """``seed`` draws the synthetic text-attributed graphs (names ``tag``, ``tag+noise=0.4``, ..., see tag.py), so
+    that every seed of a sweep is another graph; ``synthetic = {"seed": s}`` fixes the graph instead.  The other
+    datasets do not depend on it."""
+    if is_tag(name):
+        extra = dict(synthetic or {})
+        g = generate(name, int(extra.pop("seed", seed)))
+        if extra:
+            raise ValueError(f"{name}: put the knobs in the name (tag+knob=value), not in synthetic={extra}")
+        return GraphData(name, g.features(), g.y, g.edge_index(), g.spec.classes, community=g.community,
+                         topic=g.topic, sha256=g.sha256())
     name = name.lower()
     if name == "synthetic":
         from .synthetic import hierarchical_sbm

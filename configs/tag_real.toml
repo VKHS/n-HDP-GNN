@@ -1,0 +1,87 @@
+# The plug-in gate on the four real graphs, everything else as in configs/table3_semi.toml.
+# Written by `python scripts/tag_study.py` from configs/tag_study.toml. Do not edit.
+name = "tag_real"
+
+[base]
+regime = "semi"
+hidden = 64
+epochs = 500
+patience = 100
+diagnostics = false
+layer_profile = false
+save_curves = false
+
+[grid]
+dataset = ["cora", "citeseer", "pubmed", "photo"]
+depth = [2, 10, 30]
+seed = [0, 1, 2, 3, 4]
+
+[[variant]]
+name = "sgc"
+model = "sgc"
+
+[[variant]]
+name = "sgc+gate 0.9"
+model = "sgc"
+edge_gate = true
+gate_strength = 0.9
+
+[[variant]]
+name = "sgc+gate 1"
+model = "sgc"
+edge_gate = true
+gate_strength = 1.0
+
+[[variant]]
+name = "appnp"
+model = "appnp"
+
+[[variant]]
+name = "appnp+gate 0.9"
+model = "appnp"
+edge_gate = true
+gate_strength = 0.9
+
+[[variant]]
+name = "appnp+gate 1"
+model = "appnp"
+edge_gate = true
+gate_strength = 1.0
+
+[[variant]]
+name = "gcn"
+model = "gcn"
+
+[[variant]]
+name = "gcn+gate 0.9"
+model = "gcn"
+edge_gate = true
+gate_strength = 0.9
+
+[[variant]]
+name = "gcn+gate 1"
+model = "gcn"
+edge_gate = true
+gate_strength = 1.0
+
+[[variant]]
+name = "gcnii"
+model = "gcnii"
+
+[[variant]]
+name = "gcnii+gate 0.9"
+model = "gcnii"
+edge_gate = true
+gate_strength = 0.9
+
+[[variant]]
+name = "gcnii+gate 1"
+model = "gcnii"
+edge_gate = true
+gate_strength = 1.0
+
+[actions]
+runs_per_job = 16
+max_parallel = 18
+memory_gb = 13
+run_minutes = 150

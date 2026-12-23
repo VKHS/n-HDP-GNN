@@ -27,6 +27,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from .utils import dirichlet
+
 
 def stick_breaking(alpha: float, K: int, rng: np.random.Generator) -> np.ndarray:
     """w ~ GEM(alpha) truncated at K: v_k ~ Beta(1, alpha) for k < K, v_K = 1, w_k = v_k prod_{l<k} (1 - v_l)."""
@@ -53,32 +55,6 @@ def crp_occupied(alpha: float, n: int, rng: np.random.Generator) -> np.ndarray:
 def truncation_mass(alpha: float, K) -> np.ndarray:
     """E[sum_{k>K} w_k] for w ~ GEM(alpha)."""
     return (alpha / (1.0 + alpha)) ** np.asarray(K, dtype=np.float64)
-
-
-def dirichlet(conc: np.ndarray, rng: np.random.Generator) -> np.ndarray:
-    """One Dirichlet(conc) draw (1-D), exact for tiny parameters.
-
-    numpy's sampler underflows to 0/0 when every parameter is very small; here log G_k = log Gamma(c_k + 1) +
-    log(U_k) / c_k (the Gamma(c) = Gamma(c + 1) U^(1/c) identity) and the draw is a softmax of the logs.  Entries
-    with a zero parameter get zero weight.  When every log is -inf (parameters near the smallest float), the draw
-    is a vertex chosen with probability c_k / sum(c), the limit of the Dirichlet as all parameters go to 0.
-    """
-    conc = np.asarray(conc, dtype=np.float64)
-    if conc.ndim != 1:
-        raise ValueError("dirichlet draws one vector: conc must be 1-D")
-    out = np.zeros_like(conc)
-    pos = conc > 0
-    c = conc[pos]
-    with np.errstate(over="ignore", divide="ignore"):
-        logg = np.log(rng.gamma(c + 1.0)) + np.log(np.maximum(rng.random(c.size), 1e-300)) / c
-    top = logg.max()
-    if np.isfinite(top):
-        w = np.exp(logg - top)
-    else:
-        w = np.zeros(c.size)
-        w[rng.choice(c.size, p=c / c.sum())] = 1.0
-    out[pos] = w / w.sum()
-    return out
 
 
 def tree(num_super: int, comm_per_super: int, nodes_per_comm: int) -> tuple[np.ndarray, np.ndarray]:

@@ -1,0 +1,423 @@
+# The protocol of the study on large synthetic text-attributed graphs (docs/TAG.md).
+#
+# Written and pushed before the final runs. scripts/tag_study.py expands it:
+#   python scripts/tag_study.py plan                              -> configs/tag_tuning.toml
+#   python scripts/tag_study.py select --runs <tuning results>    -> configs/tag_chosen.json and the scenario sweeps
+#   python scripts/tag_study.py collect ...                       -> artifacts/tag/<scenario>/
+# The reference graph `tag` and the knobs of the scenarios (tag+noise=0.4, ...) are defined in nhdp_gnn/tag.py.
+
+[seeds]                              # a seed draws the graph, the split and the initial weights
+calibration = [990, 991, 992]        # difficulty of the reference graph (text-only model and GCN only)
+tuning = [900, 901]                  # development and hyper-parameter search
+final = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]    # every reported number
+
+[base]                               # shared by all trained runs
+regime = "semi"                      # 20 labels per class, 20% of the nodes for validation, 20% for the test
+hidden = 64
+epochs = 500
+patience = 100
+louvain_backend = "igraph"
+diagnostics = false
+layer_profile = false
+save_curves = false
+
+[actions]
+pip = "igraph"
+runs_per_job = 16
+max_parallel = 18
+memory_gb = 13
+run_minutes = 150
+
+# ---------------------------------------------------------------- difficulty of the reference graph
+# Targets: the means over CiteSeer, Cora and PubMed in Kipf and Welling (ICLR 2017), Table 3: multi-layer perceptron
+# 57.7% (46.5, 55.1, 71.4), graph convolutional network 76.9% (70.3, 81.5, 79.0), both with 20 labels per class.
+[calibration]
+datasets = ["tag+on_topic=0.24", "tag+on_topic=0.27", "tag"]
+models = ["mlp", "gcn"]
+
+# ---------------------------------------------------------------- hyper-parameters: the same number of trials for all
+[tuning]
+trials = 24
+seed = 2026
+depth = [2, 4, 8, 16]                # trial k uses the (k mod 4)-th, so every arm tries every depth six times
+
+# A knob has one random stream, so trial k gives every arm the same value of the knobs they share.
+[tuning.space]
+lr = {log_uniform = [0.001, 0.03]}
+weight_decay = {log_uniform = [1e-6, 0.01]}
+dropout = {uniform = [0.0, 0.8]}
+alpha = {uniform = [0.05, 0.5]}                    # teleport (APPNP), initial residual (GCNII, n-HDP-GNN)
+theta = {uniform = [0.1, 1.5]}                     # GCNII
+heads = {choice = [1, 2, 4, 8]}
+attn_dropout = {uniform = [0.0, 0.5]}
+topk = {choice = [2, 4, 8]}
+gate_strength = {choice = [0.5, 0.8, 0.9, 0.95, 1.0]}
+node_op = {choice = ["gat", "gcn"]}
+residual = {choice = ["res", "initial", "none"]}
+norm = {choice = ["batch", "layer", "none"]}
+community = {choice = [true, false]}
+global_attn = {choice = [true, false]}
+
+# ---------------------------------------------------------------- arms
+# group: "design" = uses the article's n-HDP gate, "baseline" = does not. `knobs` are the ones the search sets
+# (depth is set too unless `no_depth`); an arm without knobs keeps the published settings.
+[[arm]]
+name = "nhdp-published"
+label = "n-HDP-GNN, as published"
+group = "design"
+model = "nhdp"
+depth = 2
+
+[[arm]]
+name = "nhdp"
+label = "n-HDP-GNN, tuned"
+group = "design"
+model = "nhdp"
+knobs = ["lr", "weight_decay", "dropout", "attn_dropout", "heads", "topk", "gate_strength", "node_op", "residual", "alpha", "norm", "community", "global_attn"]
+
+[[arm]]
+name = "appnp+gate"
+label = "APPNP + n-HDP gate"
+group = "design"
+model = "appnp"
+edge_gate = true
+knobs = ["lr", "weight_decay", "dropout", "alpha", "gate_strength"]
+
+[[arm]]
+name = "gcnii+gate"
+label = "GCNII + n-HDP gate"
+group = "design"
+model = "gcnii"
+edge_gate = true
+knobs = ["lr", "weight_decay", "dropout", "alpha", "theta", "gate_strength"]
+
+[[arm]]
+name = "sgc+gate"
+label = "SGC + n-HDP gate"
+group = "design"
+model = "sgc"
+edge_gate = true
+knobs = ["lr", "weight_decay", "gate_strength"]
+
+[[arm]]
+name = "gcn+gate"
+label = "GCN + n-HDP gate"
+group = "design"
+model = "gcn"
+edge_gate = true
+knobs = ["lr", "weight_decay", "dropout", "gate_strength"]
+
+[[arm]]
+name = "appnp"
+label = "APPNP"
+group = "baseline"
+model = "appnp"
+knobs = ["lr", "weight_decay", "dropout", "alpha"]
+
+[[arm]]
+name = "gcnii"
+label = "GCNII"
+group = "baseline"
+model = "gcnii"
+knobs = ["lr", "weight_decay", "dropout", "alpha", "theta"]
+
+[[arm]]
+name = "sgc"
+label = "SGC"
+group = "baseline"
+model = "sgc"
+knobs = ["lr", "weight_decay"]
+
+[[arm]]
+name = "gcn"
+label = "GCN"
+group = "baseline"
+model = "gcn"
+knobs = ["lr", "weight_decay", "dropout"]
+
+[[arm]]
+name = "gat"
+label = "GAT"
+group = "baseline"
+model = "gat"
+knobs = ["lr", "weight_decay", "dropout", "heads"]
+
+[[arm]]
+name = "mlp"
+label = "MLP (text only)"
+group = "baseline"
+model = "mlp"
+knobs = ["lr", "weight_decay", "dropout"]
+no_depth = true                      # it does not propagate: two layers
+
+[[arm]]
+name = "dropedge"
+label = "DropEdge"
+group = "baseline"
+model = "dropedge"
+knobs = ["lr", "weight_decay", "dropout"]
+only = ["reference", "depth"]        # variants of GCN against over-smoothing: compared where depth is the question
+
+[[arm]]
+name = "pairnorm"
+label = "PairNorm"
+group = "baseline"
+model = "pairnorm"
+knobs = ["lr", "weight_decay", "dropout"]
+only = ["reference", "depth"]
+
+# ---------------------------------------------------------------- scenarios (one artifact each)
+# `field` is the setting that varies; `reference` its value in the reference sweep, whose runs are not repeated.
+[[scenario]]
+name = "reference"
+title = "The reference graph"
+question = "Where does every model stand on the graph all scenarios start from?"
+field = "dataset"
+levels = ["tag"]
+
+[[scenario]]
+name = "depth"
+title = "Depth"
+question = "Does the n-HDP gate stop over-smoothing when a network gets deep?"
+field = "depth"
+axis = "Layers (propagation steps)"
+levels = [2, 4, 8, 16, 32]
+full_strength = true                 # adds the four networks with the published gate (strength 1)
+
+[[scenario]]
+name = "noise"
+title = "Noisy edges"
+question = "Does the gate keep the messages clean when edges join random nodes?"
+field = "dataset"
+knob = "noise"
+axis = "Share of random edges"
+reference = 0.1
+levels = [0.0, 0.2, 0.4, 0.6, 0.8]
+
+[[scenario]]
+name = "mixing"
+title = "Mixed communities"
+question = "What if a community holds several topics, so that community and class disagree?"
+field = "dataset"
+knob = "a0"
+axis = "Mixing of topics in a community (a0)"
+reference = 0.3
+levels = [1.0, 3.0, 10.0]
+
+[[scenario]]
+name = "labels"
+title = "Few labels"
+question = "How many labels per class does each model need?"
+field = "semi_per_class"
+axis = "Labels per class"
+reference = 20
+levels = [1, 5, 100, 500]
+
+[[scenario]]
+name = "text"
+title = "Short texts"
+question = "The gate reads the documents: how short may they be?"
+field = "dataset"
+knob = "words"
+axis = "Mean words per document"
+reference = 50.0
+levels = [10.0, 25.0, 100.0, 200.0]
+
+[[scenario]]
+name = "imbalance"
+title = "Unequal classes"
+question = "What happens to small classes, with 1% of the nodes labelled at random?"
+field = "dataset"
+knob = "imbalance"
+axis = "Largest / smallest class"
+levels = [1.0, 10.0, 30.0, 100.0]
+metric = "test_macro_f1"
+[scenario.set]
+regime = "scarce"
+scarce_ratio = 0.01
+
+[[scenario]]
+name = "communities"
+title = "Community size"
+question = "The nested prior shares strength inside communities: which sizes does it need?"
+field = "dataset"
+knob = "community_size"
+axis = "Mean nodes per community"
+reference = 100.0
+levels = [10.0, 30.0, 300.0, 1000.0]
+
+[[scenario]]
+name = "topics"
+title = "More topics than atoms"
+question = "Stage B has 64 atoms: what if the graph has fewer topics, or many more?"
+field = "dataset"
+knob = "topics_per_class"
+axis = "Planted topics"
+axis_factor = 10
+reference = 4
+levels = [1, 2, 8, 16]
+
+[[scenario]]
+name = "scale"
+title = "Graph size"
+question = "Do accuracy, time and memory hold up to half a million documents?"
+field = "dataset"
+knob = "nodes"
+axis = "Nodes"
+reference = 20000
+levels = [50000, 100000, 200000, 500000]
+seeds = [0, 1, 2]
+[scenario.actions]
+runs_per_job = 6
+workers = 2
+
+# ---------------------------------------------------------------- the design taken apart, on two graphs
+[design]
+title = "The design taken apart"
+question = "Which part of the published design carries it, and which setting should change?"
+graphs = ["tag", "tag+noise=0.4"]
+
+[[design.variant]]
+name = "full"
+label = "as published"
+[[design.variant]]
+name = "gate-off"
+label = "no gate"
+gate = false
+[[design.variant]]
+name = "gate-louvain"
+label = "hard Louvain gate"
+assign = "louvain"
+[[design.variant]]
+name = "gate-random"
+label = "random gate (control)"
+assign = "random"
+[[design.variant]]
+name = "gate-top1"
+label = "hard n-HDP gate (top 1)"
+topk = 1
+[[design.variant]]
+name = "gate-top8"
+label = "softer n-HDP gate (top 8)"
+topk = 8
+[[design.variant]]
+name = "gate-0.9"
+label = "leaky gate (strength 0.9)"
+gate_strength = 0.9
+[[design.variant]]
+name = "two-levels"
+label = "HDP without super-communities"
+nhdp_levels = 2
+[[design.variant]]
+name = "start-dp"
+label = "stage B started from a DP fit"
+nhdp_init = "dp"
+[[design.variant]]
+name = "atoms-16"
+label = "16 atoms"
+nhdp_K = 16
+[[design.variant]]
+name = "atoms-128"
+label = "128 atoms"
+nhdp_K = 128
+[[design.variant]]
+name = "text-smoothed"
+label = "text smoothed over 2 hops before stage B"
+feature_hops = 2
+[[design.variant]]
+name = "no-community-level"
+label = "no community attention"
+community = false
+[[design.variant]]
+name = "no-global-level"
+label = "no global attention"
+global_attn = false
+[[design.variant]]
+name = "node-level-only"
+label = "node attention only, gated"
+community = false
+global_attn = false
+[[design.variant]]
+name = "node-level-only-gate-off"
+label = "node attention only, no gate"
+community = false
+global_attn = false
+gate = false
+[[design.variant]]
+name = "gcn-operator"
+label = "gated GCN instead of attention"
+node_op = "gcn"
+[[design.variant]]
+name = "one-head"
+label = "one attention head"
+heads = 1
+[[design.variant]]
+name = "no-residual"
+label = "no residual connection"
+residual = "none"
+[[design.variant]]
+name = "layer-norm"
+label = "layer norm instead of batch norm"
+norm = "layer"
+[[design.variant]]
+name = "depth-8"
+label = "8 layers"
+depth = 8
+[[design.variant]]
+name = "depth-8-gate-off"
+label = "8 layers, no gate"
+depth = 8
+gate = false
+
+# ---------------------------------------------------------------- the gate alone, no trained network (tagprobe.py)
+[probe]
+title = "The gate on its own"
+question = "What does the gate do to propagation, before any network is trained?"
+[[probe.variant]]
+name = "n-HDP"
+[[probe.variant]]
+name = "HDP"
+nhdp_levels = 2
+[[probe.variant]]
+name = "n-HDP from DP"
+nhdp_init = "dp"
+[[probe.variant]]
+name = "Louvain"
+assign = "louvain"
+[[probe.variant]]
+name = "random"
+assign = "random"
+
+# ---------------------------------------------------------------- several machines
+[machines]
+title = "Several machines"
+question = "What do accuracy and traffic look like when 2 to 14 machines share the graph?"
+seeds = [0, 1, 2, 3, 4]
+parts = [2, 4, 8, 14]
+# name -> the arm whose settings it takes, and whether the cut edges are dropped or their end states exchanged
+arms = [
+    {name = "nhdp-published drop", arm = "nhdp-published", cut_edges = "drop"},
+    {name = "appnp+gate drop", arm = "appnp+gate", cut_edges = "drop"},
+    {name = "gcnii+gate drop", arm = "gcnii+gate", cut_edges = "drop"},
+    {name = "gcn+gate drop", arm = "gcn+gate", cut_edges = "drop"},
+    {name = "appnp drop", arm = "appnp", cut_edges = "drop"},
+    {name = "gcnii drop", arm = "gcnii", cut_edges = "drop"},
+    {name = "gcn drop", arm = "gcn", cut_edges = "drop"},
+    {name = "gcnii halo", arm = "gcnii", cut_edges = "halo"},
+    {name = "gcn halo", arm = "gcn", cut_edges = "halo"},
+]
+[machines.actions]
+runs_per_job = 12
+workers = 1
+run_minutes = 60
+
+# ---------------------------------------------------------------- and on real graphs?
+# The plug-in gate on the four real graphs of the article, with the settings of results/table3_semi for everything.
+[real]
+title = "The same gate on real graphs"
+question = "Does what helps on synthetic graphs help on Cora, CiteSeer, PubMed and Photo?"
+datasets = ["cora", "citeseer", "pubmed", "photo"]
+models = ["sgc", "appnp", "gcn", "gcnii"]
+depths = [2, 10, 30]
+strengths = [0.9, 1.0]
+seeds = [0, 1, 2, 3, 4]

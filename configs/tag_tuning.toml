@@ -1,0 +1,3048 @@
+# The hyper-parameter search: 24 trials for each of 13 arms on 2 tuning graphs.
+# Written by `python scripts/tag_study.py` from configs/tag_study.toml. Do not edit.
+name = "tag_tuning"
+
+[base]
+regime = "semi"
+hidden = 64
+epochs = 500
+patience = 100
+louvain_backend = "igraph"
+diagnostics = false
+layer_profile = false
+save_curves = false
+dataset = "tag"
+
+[grid]
+seed = [900, 901]
+
+[[variant]]
+name = "nhdp trial 01"
+model = "nhdp"
+depth = 2
+lr = 0.02001
+weight_decay = 8.666e-05
+dropout = 0.1351
+attn_dropout = 0.2462
+heads = 8
+topk = 8
+gate_strength = 1.0
+node_op = "gcn"
+residual = "res"
+alpha = 0.1265
+norm = "none"
+community = true
+global_attn = false
+
+[[variant]]
+name = "nhdp trial 02"
+model = "nhdp"
+depth = 4
+lr = 0.007074
+weight_decay = 0.001052
+dropout = 0.7164
+attn_dropout = 0.1372
+heads = 1
+topk = 2
+gate_strength = 0.5
+node_op = "gcn"
+residual = "res"
+alpha = 0.4196
+norm = "batch"
+community = true
+global_attn = true
+
+[[variant]]
+name = "nhdp trial 03"
+model = "nhdp"
+depth = 8
+lr = 0.002206
+weight_decay = 1.471e-06
+dropout = 0.2772
+attn_dropout = 0.09694
+heads = 1
+topk = 8
+gate_strength = 0.8
+node_op = "gcn"
+residual = "initial"
+alpha = 0.08511
+norm = "layer"
+community = true
+global_attn = true
+
+[[variant]]
+name = "nhdp trial 04"
+model = "nhdp"
+depth = 16
+lr = 0.003906
+weight_decay = 9.948e-06
+dropout = 0.1939
+attn_dropout = 0.2935
+heads = 8
+topk = 4
+gate_strength = 0.5
+node_op = "gcn"
+residual = "res"
+alpha = 0.2875
+norm = "batch"
+community = true
+global_attn = true
+
+[[variant]]
+name = "nhdp trial 05"
+model = "nhdp"
+depth = 2
+lr = 0.0179
+weight_decay = 0.007232
+dropout = 0.3426
+attn_dropout = 0.09472
+heads = 2
+topk = 8
+gate_strength = 0.9
+node_op = "gcn"
+residual = "res"
+alpha = 0.4939
+norm = "batch"
+community = true
+global_attn = false
+
+[[variant]]
+name = "nhdp trial 06"
+model = "nhdp"
+depth = 4
+lr = 0.001526
+weight_decay = 0.0005621
+dropout = 0.1426
+attn_dropout = 0.4036
+heads = 4
+topk = 4
+gate_strength = 0.8
+node_op = "gcn"
+residual = "none"
+alpha = 0.4316
+norm = "layer"
+community = true
+global_attn = false
+
+[[variant]]
+name = "nhdp trial 07"
+model = "nhdp"
+depth = 8
+lr = 0.01922
+weight_decay = 0.006787
+dropout = 0.03625
+attn_dropout = 0.4303
+heads = 4
+topk = 8
+gate_strength = 0.8
+node_op = "gat"
+residual = "res"
+alpha = 0.3374
+norm = "batch"
+community = false
+global_attn = true
+
+[[variant]]
+name = "nhdp trial 08"
+model = "nhdp"
+depth = 16
+lr = 0.016
+weight_decay = 2.27e-06
+dropout = 0.7914
+attn_dropout = 0.1167
+heads = 8
+topk = 2
+gate_strength = 0.9
+node_op = "gcn"
+residual = "none"
+alpha = 0.4328
+norm = "layer"
+community = false
+global_attn = false
+
+[[variant]]
+name = "nhdp trial 09"
+model = "nhdp"
+depth = 2
+lr = 0.002593
+weight_decay = 1.417e-06
+dropout = 0.3041
+attn_dropout = 0.1724
+heads = 2
+topk = 2
+gate_strength = 1.0
+node_op = "gat"
+residual = "initial"
+alpha = 0.3097
+norm = "batch"
+community = true
+global_attn = true
+
+[[variant]]
+name = "nhdp trial 10"
+model = "nhdp"
+depth = 4
+lr = 0.004281
+weight_decay = 0.0006883
+dropout = 0.6079
+attn_dropout = 0.3952
+heads = 1
+topk = 2
+gate_strength = 0.9
+node_op = "gcn"
+residual = "res"
+alpha = 0.378
+norm = "none"
+community = false
+global_attn = true
+
+[[variant]]
+name = "nhdp trial 11"
+model = "nhdp"
+depth = 8
+lr = 0.004461
+weight_decay = 0.007931
+dropout = 0.2834
+attn_dropout = 0.1867
+heads = 8
+topk = 8
+gate_strength = 0.9
+node_op = "gcn"
+residual = "initial"
+alpha = 0.375
+norm = "batch"
+community = true
+global_attn = false
+
+[[variant]]
+name = "nhdp trial 12"
+model = "nhdp"
+depth = 16
+lr = 0.01046
+weight_decay = 8.993e-05
+dropout = 0.6097
+attn_dropout = 0.4268
+heads = 2
+topk = 2
+gate_strength = 0.8
+node_op = "gcn"
+residual = "res"
+alpha = 0.4336
+norm = "layer"
+community = false
+global_attn = false
+
+[[variant]]
+name = "nhdp trial 13"
+model = "nhdp"
+depth = 2
+lr = 0.001307
+weight_decay = 3.785e-05
+dropout = 0.5813
+attn_dropout = 0.09232
+heads = 2
+topk = 4
+gate_strength = 0.8
+node_op = "gcn"
+residual = "res"
+alpha = 0.2432
+norm = "layer"
+community = true
+global_attn = true
+
+[[variant]]
+name = "nhdp trial 14"
+model = "nhdp"
+depth = 4
+lr = 0.0123
+weight_decay = 0.005402
+dropout = 0.0369
+attn_dropout = 0.2403
+heads = 2
+topk = 4
+gate_strength = 0.95
+node_op = "gcn"
+residual = "initial"
+alpha = 0.07097
+norm = "layer"
+community = false
+global_attn = false
+
+[[variant]]
+name = "nhdp trial 15"
+model = "nhdp"
+depth = 8
+lr = 0.02862
+weight_decay = 0.0007467
+dropout = 0.4448
+attn_dropout = 0.3918
+heads = 8
+topk = 4
+gate_strength = 1.0
+node_op = "gat"
+residual = "none"
+alpha = 0.1475
+norm = "batch"
+community = true
+global_attn = false
+
+[[variant]]
+name = "nhdp trial 16"
+model = "nhdp"
+depth = 16
+lr = 0.01031
+weight_decay = 0.004565
+dropout = 0.7586
+attn_dropout = 0.4129
+heads = 8
+topk = 8
+gate_strength = 0.8
+node_op = "gcn"
+residual = "res"
+alpha = 0.279
+norm = "none"
+community = true
+global_attn = true
+
+[[variant]]
+name = "nhdp trial 17"
+model = "nhdp"
+depth = 2
+lr = 0.00164
+weight_decay = 0.0002531
+dropout = 0.2948
+attn_dropout = 0.1978
+heads = 4
+topk = 4
+gate_strength = 0.8
+node_op = "gcn"
+residual = "res"
+alpha = 0.3773
+norm = "batch"
+community = false
+global_attn = false
+
+[[variant]]
+name = "nhdp trial 18"
+model = "nhdp"
+depth = 4
+lr = 0.001428
+weight_decay = 1.383e-05
+dropout = 0.3421
+attn_dropout = 0.2304
+heads = 1
+topk = 2
+gate_strength = 1.0
+node_op = "gcn"
+residual = "initial"
+alpha = 0.3439
+norm = "none"
+community = false
+global_attn = true
+
+[[variant]]
+name = "nhdp trial 19"
+model = "nhdp"
+depth = 8
+lr = 0.003083
+weight_decay = 3.499e-05
+dropout = 0.7103
+attn_dropout = 0.06566
+heads = 1
+topk = 4
+gate_strength = 0.5
+node_op = "gat"
+residual = "none"
+alpha = 0.2421
+norm = "layer"
+community = false
+global_attn = true
+
+[[variant]]
+name = "nhdp trial 20"
+model = "nhdp"
+depth = 16
+lr = 0.02307
+weight_decay = 0.00077
+dropout = 0.2204
+attn_dropout = 0.1612
+heads = 4
+topk = 8
+gate_strength = 0.9
+node_op = "gat"
+residual = "none"
+alpha = 0.4438
+norm = "layer"
+community = true
+global_attn = true
+
+[[variant]]
+name = "nhdp trial 21"
+model = "nhdp"
+depth = 2
+lr = 0.001617
+weight_decay = 2.383e-05
+dropout = 0.7474
+attn_dropout = 0.05391
+heads = 8
+topk = 2
+gate_strength = 0.8
+node_op = "gat"
+residual = "initial"
+alpha = 0.2815
+norm = "batch"
+community = true
+global_attn = false
+
+[[variant]]
+name = "nhdp trial 22"
+model = "nhdp"
+depth = 4
+lr = 0.02186
+weight_decay = 0.009763
+dropout = 0.5043
+attn_dropout = 0.2397
+heads = 1
+topk = 8
+gate_strength = 0.95
+node_op = "gcn"
+residual = "none"
+alpha = 0.4803
+norm = "none"
+community = true
+global_attn = true
+
+[[variant]]
+name = "nhdp trial 23"
+model = "nhdp"
+depth = 8
+lr = 0.003308
+weight_decay = 4.92e-05
+dropout = 0.5308
+attn_dropout = 0.3143
+heads = 1
+topk = 2
+gate_strength = 0.5
+node_op = "gcn"
+residual = "none"
+alpha = 0.07024
+norm = "batch"
+community = false
+global_attn = false
+
+[[variant]]
+name = "nhdp trial 24"
+model = "nhdp"
+depth = 16
+lr = 0.003373
+weight_decay = 3.284e-06
+dropout = 0.06528
+attn_dropout = 0.2472
+heads = 8
+topk = 2
+gate_strength = 0.5
+node_op = "gat"
+residual = "initial"
+alpha = 0.4626
+norm = "layer"
+community = false
+global_attn = true
+
+[[variant]]
+name = "appnp+gate trial 01"
+model = "appnp"
+edge_gate = true
+depth = 2
+lr = 0.02001
+weight_decay = 8.666e-05
+dropout = 0.1351
+alpha = 0.1265
+gate_strength = 1.0
+
+[[variant]]
+name = "appnp+gate trial 02"
+model = "appnp"
+edge_gate = true
+depth = 4
+lr = 0.007074
+weight_decay = 0.001052
+dropout = 0.7164
+alpha = 0.4196
+gate_strength = 0.5
+
+[[variant]]
+name = "appnp+gate trial 03"
+model = "appnp"
+edge_gate = true
+depth = 8
+lr = 0.002206
+weight_decay = 1.471e-06
+dropout = 0.2772
+alpha = 0.08511
+gate_strength = 0.8
+
+[[variant]]
+name = "appnp+gate trial 04"
+model = "appnp"
+edge_gate = true
+depth = 16
+lr = 0.003906
+weight_decay = 9.948e-06
+dropout = 0.1939
+alpha = 0.2875
+gate_strength = 0.5
+
+[[variant]]
+name = "appnp+gate trial 05"
+model = "appnp"
+edge_gate = true
+depth = 2
+lr = 0.0179
+weight_decay = 0.007232
+dropout = 0.3426
+alpha = 0.4939
+gate_strength = 0.9
+
+[[variant]]
+name = "appnp+gate trial 06"
+model = "appnp"
+edge_gate = true
+depth = 4
+lr = 0.001526
+weight_decay = 0.0005621
+dropout = 0.1426
+alpha = 0.4316
+gate_strength = 0.8
+
+[[variant]]
+name = "appnp+gate trial 07"
+model = "appnp"
+edge_gate = true
+depth = 8
+lr = 0.01922
+weight_decay = 0.006787
+dropout = 0.03625
+alpha = 0.3374
+gate_strength = 0.8
+
+[[variant]]
+name = "appnp+gate trial 08"
+model = "appnp"
+edge_gate = true
+depth = 16
+lr = 0.016
+weight_decay = 2.27e-06
+dropout = 0.7914
+alpha = 0.4328
+gate_strength = 0.9
+
+[[variant]]
+name = "appnp+gate trial 09"
+model = "appnp"
+edge_gate = true
+depth = 2
+lr = 0.002593
+weight_decay = 1.417e-06
+dropout = 0.3041
+alpha = 0.3097
+gate_strength = 1.0
+
+[[variant]]
+name = "appnp+gate trial 10"
+model = "appnp"
+edge_gate = true
+depth = 4
+lr = 0.004281
+weight_decay = 0.0006883
+dropout = 0.6079
+alpha = 0.378
+gate_strength = 0.9
+
+[[variant]]
+name = "appnp+gate trial 11"
+model = "appnp"
+edge_gate = true
+depth = 8
+lr = 0.004461
+weight_decay = 0.007931
+dropout = 0.2834
+alpha = 0.375
+gate_strength = 0.9
+
+[[variant]]
+name = "appnp+gate trial 12"
+model = "appnp"
+edge_gate = true
+depth = 16
+lr = 0.01046
+weight_decay = 8.993e-05
+dropout = 0.6097
+alpha = 0.4336
+gate_strength = 0.8
+
+[[variant]]
+name = "appnp+gate trial 13"
+model = "appnp"
+edge_gate = true
+depth = 2
+lr = 0.001307
+weight_decay = 3.785e-05
+dropout = 0.5813
+alpha = 0.2432
+gate_strength = 0.8
+
+[[variant]]
+name = "appnp+gate trial 14"
+model = "appnp"
+edge_gate = true
+depth = 4
+lr = 0.0123
+weight_decay = 0.005402
+dropout = 0.0369
+alpha = 0.07097
+gate_strength = 0.95
+
+[[variant]]
+name = "appnp+gate trial 15"
+model = "appnp"
+edge_gate = true
+depth = 8
+lr = 0.02862
+weight_decay = 0.0007467
+dropout = 0.4448
+alpha = 0.1475
+gate_strength = 1.0
+
+[[variant]]
+name = "appnp+gate trial 16"
+model = "appnp"
+edge_gate = true
+depth = 16
+lr = 0.01031
+weight_decay = 0.004565
+dropout = 0.7586
+alpha = 0.279
+gate_strength = 0.8
+
+[[variant]]
+name = "appnp+gate trial 17"
+model = "appnp"
+edge_gate = true
+depth = 2
+lr = 0.00164
+weight_decay = 0.0002531
+dropout = 0.2948
+alpha = 0.3773
+gate_strength = 0.8
+
+[[variant]]
+name = "appnp+gate trial 18"
+model = "appnp"
+edge_gate = true
+depth = 4
+lr = 0.001428
+weight_decay = 1.383e-05
+dropout = 0.3421
+alpha = 0.3439
+gate_strength = 1.0
+
+[[variant]]
+name = "appnp+gate trial 19"
+model = "appnp"
+edge_gate = true
+depth = 8
+lr = 0.003083
+weight_decay = 3.499e-05
+dropout = 0.7103
+alpha = 0.2421
+gate_strength = 0.5
+
+[[variant]]
+name = "appnp+gate trial 20"
+model = "appnp"
+edge_gate = true
+depth = 16
+lr = 0.02307
+weight_decay = 0.00077
+dropout = 0.2204
+alpha = 0.4438
+gate_strength = 0.9
+
+[[variant]]
+name = "appnp+gate trial 21"
+model = "appnp"
+edge_gate = true
+depth = 2
+lr = 0.001617
+weight_decay = 2.383e-05
+dropout = 0.7474
+alpha = 0.2815
+gate_strength = 0.8
+
+[[variant]]
+name = "appnp+gate trial 22"
+model = "appnp"
+edge_gate = true
+depth = 4
+lr = 0.02186
+weight_decay = 0.009763
+dropout = 0.5043
+alpha = 0.4803
+gate_strength = 0.95
+
+[[variant]]
+name = "appnp+gate trial 23"
+model = "appnp"
+edge_gate = true
+depth = 8
+lr = 0.003308
+weight_decay = 4.92e-05
+dropout = 0.5308
+alpha = 0.07024
+gate_strength = 0.5
+
+[[variant]]
+name = "appnp+gate trial 24"
+model = "appnp"
+edge_gate = true
+depth = 16
+lr = 0.003373
+weight_decay = 3.284e-06
+dropout = 0.06528
+alpha = 0.4626
+gate_strength = 0.5
+
+[[variant]]
+name = "gcnii+gate trial 01"
+model = "gcnii"
+edge_gate = true
+depth = 2
+lr = 0.02001
+weight_decay = 8.666e-05
+dropout = 0.1351
+alpha = 0.1265
+theta = 0.5028
+gate_strength = 1.0
+
+[[variant]]
+name = "gcnii+gate trial 02"
+model = "gcnii"
+edge_gate = true
+depth = 4
+lr = 0.007074
+weight_decay = 0.001052
+dropout = 0.7164
+alpha = 0.4196
+theta = 0.4
+gate_strength = 0.5
+
+[[variant]]
+name = "gcnii+gate trial 03"
+model = "gcnii"
+edge_gate = true
+depth = 8
+lr = 0.002206
+weight_decay = 1.471e-06
+dropout = 0.2772
+alpha = 0.08511
+theta = 0.5254
+gate_strength = 0.8
+
+[[variant]]
+name = "gcnii+gate trial 04"
+model = "gcnii"
+edge_gate = true
+depth = 16
+lr = 0.003906
+weight_decay = 9.948e-06
+dropout = 0.1939
+alpha = 0.2875
+theta = 0.3304
+gate_strength = 0.5
+
+[[variant]]
+name = "gcnii+gate trial 05"
+model = "gcnii"
+edge_gate = true
+depth = 2
+lr = 0.0179
+weight_decay = 0.007232
+dropout = 0.3426
+alpha = 0.4939
+theta = 1.361
+gate_strength = 0.9
+
+[[variant]]
+name = "gcnii+gate trial 06"
+model = "gcnii"
+edge_gate = true
+depth = 4
+lr = 0.001526
+weight_decay = 0.0005621
+dropout = 0.1426
+alpha = 0.4316
+theta = 0.7149
+gate_strength = 0.8
+
+[[variant]]
+name = "gcnii+gate trial 07"
+model = "gcnii"
+edge_gate = true
+depth = 8
+lr = 0.01922
+weight_decay = 0.006787
+dropout = 0.03625
+alpha = 0.3374
+theta = 0.3929
+gate_strength = 0.8
+
+[[variant]]
+name = "gcnii+gate trial 08"
+model = "gcnii"
+edge_gate = true
+depth = 16
+lr = 0.016
+weight_decay = 2.27e-06
+dropout = 0.7914
+alpha = 0.4328
+theta = 1.165
+gate_strength = 0.9
+
+[[variant]]
+name = "gcnii+gate trial 09"
+model = "gcnii"
+edge_gate = true
+depth = 2
+lr = 0.002593
+weight_decay = 1.417e-06
+dropout = 0.3041
+alpha = 0.3097
+theta = 0.803
+gate_strength = 1.0
+
+[[variant]]
+name = "gcnii+gate trial 10"
+model = "gcnii"
+edge_gate = true
+depth = 4
+lr = 0.004281
+weight_decay = 0.0006883
+dropout = 0.6079
+alpha = 0.378
+theta = 0.435
+gate_strength = 0.9
+
+[[variant]]
+name = "gcnii+gate trial 11"
+model = "gcnii"
+edge_gate = true
+depth = 8
+lr = 0.004461
+weight_decay = 0.007931
+dropout = 0.2834
+alpha = 0.375
+theta = 0.4259
+gate_strength = 0.9
+
+[[variant]]
+name = "gcnii+gate trial 12"
+model = "gcnii"
+edge_gate = true
+depth = 16
+lr = 0.01046
+weight_decay = 8.993e-05
+dropout = 0.6097
+alpha = 0.4336
+theta = 0.5523
+gate_strength = 0.8
+
+[[variant]]
+name = "gcnii+gate trial 13"
+model = "gcnii"
+edge_gate = true
+depth = 2
+lr = 0.001307
+weight_decay = 3.785e-05
+dropout = 0.5813
+alpha = 0.2432
+theta = 0.5239
+gate_strength = 0.8
+
+[[variant]]
+name = "gcnii+gate trial 14"
+model = "gcnii"
+edge_gate = true
+depth = 4
+lr = 0.0123
+weight_decay = 0.005402
+dropout = 0.0369
+alpha = 0.07097
+theta = 0.8628
+gate_strength = 0.95
+
+[[variant]]
+name = "gcnii+gate trial 15"
+model = "gcnii"
+edge_gate = true
+depth = 8
+lr = 0.02862
+weight_decay = 0.0007467
+dropout = 0.4448
+alpha = 0.1475
+theta = 0.5565
+gate_strength = 1.0
+
+[[variant]]
+name = "gcnii+gate trial 16"
+model = "gcnii"
+edge_gate = true
+depth = 16
+lr = 0.01031
+weight_decay = 0.004565
+dropout = 0.7586
+alpha = 0.279
+theta = 0.7254
+gate_strength = 0.8
+
+[[variant]]
+name = "gcnii+gate trial 17"
+model = "gcnii"
+edge_gate = true
+depth = 2
+lr = 0.00164
+weight_decay = 0.0002531
+dropout = 0.2948
+alpha = 0.3773
+theta = 0.4302
+gate_strength = 0.8
+
+[[variant]]
+name = "gcnii+gate trial 18"
+model = "gcnii"
+edge_gate = true
+depth = 4
+lr = 0.001428
+weight_decay = 1.383e-05
+dropout = 0.3421
+alpha = 0.3439
+theta = 1.128
+gate_strength = 1.0
+
+[[variant]]
+name = "gcnii+gate trial 19"
+model = "gcnii"
+edge_gate = true
+depth = 8
+lr = 0.003083
+weight_decay = 3.499e-05
+dropout = 0.7103
+alpha = 0.2421
+theta = 0.865
+gate_strength = 0.5
+
+[[variant]]
+name = "gcnii+gate trial 20"
+model = "gcnii"
+edge_gate = true
+depth = 16
+lr = 0.02307
+weight_decay = 0.00077
+dropout = 0.2204
+alpha = 0.4438
+theta = 1.071
+gate_strength = 0.9
+
+[[variant]]
+name = "gcnii+gate trial 21"
+model = "gcnii"
+edge_gate = true
+depth = 2
+lr = 0.001617
+weight_decay = 2.383e-05
+dropout = 0.7474
+alpha = 0.2815
+theta = 1.091
+gate_strength = 0.8
+
+[[variant]]
+name = "gcnii+gate trial 22"
+model = "gcnii"
+edge_gate = true
+depth = 4
+lr = 0.02186
+weight_decay = 0.009763
+dropout = 0.5043
+alpha = 0.4803
+theta = 1.244
+gate_strength = 0.95
+
+[[variant]]
+name = "gcnii+gate trial 23"
+model = "gcnii"
+edge_gate = true
+depth = 8
+lr = 0.003308
+weight_decay = 4.92e-05
+dropout = 0.5308
+alpha = 0.07024
+theta = 1.183
+gate_strength = 0.5
+
+[[variant]]
+name = "gcnii+gate trial 24"
+model = "gcnii"
+edge_gate = true
+depth = 16
+lr = 0.003373
+weight_decay = 3.284e-06
+dropout = 0.06528
+alpha = 0.4626
+theta = 1.06
+gate_strength = 0.5
+
+[[variant]]
+name = "sgc+gate trial 01"
+model = "sgc"
+edge_gate = true
+depth = 2
+lr = 0.02001
+weight_decay = 8.666e-05
+gate_strength = 1.0
+
+[[variant]]
+name = "sgc+gate trial 02"
+model = "sgc"
+edge_gate = true
+depth = 4
+lr = 0.007074
+weight_decay = 0.001052
+gate_strength = 0.5
+
+[[variant]]
+name = "sgc+gate trial 03"
+model = "sgc"
+edge_gate = true
+depth = 8
+lr = 0.002206
+weight_decay = 1.471e-06
+gate_strength = 0.8
+
+[[variant]]
+name = "sgc+gate trial 04"
+model = "sgc"
+edge_gate = true
+depth = 16
+lr = 0.003906
+weight_decay = 9.948e-06
+gate_strength = 0.5
+
+[[variant]]
+name = "sgc+gate trial 05"
+model = "sgc"
+edge_gate = true
+depth = 2
+lr = 0.0179
+weight_decay = 0.007232
+gate_strength = 0.9
+
+[[variant]]
+name = "sgc+gate trial 06"
+model = "sgc"
+edge_gate = true
+depth = 4
+lr = 0.001526
+weight_decay = 0.0005621
+gate_strength = 0.8
+
+[[variant]]
+name = "sgc+gate trial 07"
+model = "sgc"
+edge_gate = true
+depth = 8
+lr = 0.01922
+weight_decay = 0.006787
+gate_strength = 0.8
+
+[[variant]]
+name = "sgc+gate trial 08"
+model = "sgc"
+edge_gate = true
+depth = 16
+lr = 0.016
+weight_decay = 2.27e-06
+gate_strength = 0.9
+
+[[variant]]
+name = "sgc+gate trial 09"
+model = "sgc"
+edge_gate = true
+depth = 2
+lr = 0.002593
+weight_decay = 1.417e-06
+gate_strength = 1.0
+
+[[variant]]
+name = "sgc+gate trial 10"
+model = "sgc"
+edge_gate = true
+depth = 4
+lr = 0.004281
+weight_decay = 0.0006883
+gate_strength = 0.9
+
+[[variant]]
+name = "sgc+gate trial 11"
+model = "sgc"
+edge_gate = true
+depth = 8
+lr = 0.004461
+weight_decay = 0.007931
+gate_strength = 0.9
+
+[[variant]]
+name = "sgc+gate trial 12"
+model = "sgc"
+edge_gate = true
+depth = 16
+lr = 0.01046
+weight_decay = 8.993e-05
+gate_strength = 0.8
+
+[[variant]]
+name = "sgc+gate trial 13"
+model = "sgc"
+edge_gate = true
+depth = 2
+lr = 0.001307
+weight_decay = 3.785e-05
+gate_strength = 0.8
+
+[[variant]]
+name = "sgc+gate trial 14"
+model = "sgc"
+edge_gate = true
+depth = 4
+lr = 0.0123
+weight_decay = 0.005402
+gate_strength = 0.95
+
+[[variant]]
+name = "sgc+gate trial 15"
+model = "sgc"
+edge_gate = true
+depth = 8
+lr = 0.02862
+weight_decay = 0.0007467
+gate_strength = 1.0
+
+[[variant]]
+name = "sgc+gate trial 16"
+model = "sgc"
+edge_gate = true
+depth = 16
+lr = 0.01031
+weight_decay = 0.004565
+gate_strength = 0.8
+
+[[variant]]
+name = "sgc+gate trial 17"
+model = "sgc"
+edge_gate = true
+depth = 2
+lr = 0.00164
+weight_decay = 0.0002531
+gate_strength = 0.8
+
+[[variant]]
+name = "sgc+gate trial 18"
+model = "sgc"
+edge_gate = true
+depth = 4
+lr = 0.001428
+weight_decay = 1.383e-05
+gate_strength = 1.0
+
+[[variant]]
+name = "sgc+gate trial 19"
+model = "sgc"
+edge_gate = true
+depth = 8
+lr = 0.003083
+weight_decay = 3.499e-05
+gate_strength = 0.5
+
+[[variant]]
+name = "sgc+gate trial 20"
+model = "sgc"
+edge_gate = true
+depth = 16
+lr = 0.02307
+weight_decay = 0.00077
+gate_strength = 0.9
+
+[[variant]]
+name = "sgc+gate trial 21"
+model = "sgc"
+edge_gate = true
+depth = 2
+lr = 0.001617
+weight_decay = 2.383e-05
+gate_strength = 0.8
+
+[[variant]]
+name = "sgc+gate trial 22"
+model = "sgc"
+edge_gate = true
+depth = 4
+lr = 0.02186
+weight_decay = 0.009763
+gate_strength = 0.95
+
+[[variant]]
+name = "sgc+gate trial 23"
+model = "sgc"
+edge_gate = true
+depth = 8
+lr = 0.003308
+weight_decay = 4.92e-05
+gate_strength = 0.5
+
+[[variant]]
+name = "sgc+gate trial 24"
+model = "sgc"
+edge_gate = true
+depth = 16
+lr = 0.003373
+weight_decay = 3.284e-06
+gate_strength = 0.5
+
+[[variant]]
+name = "gcn+gate trial 01"
+model = "gcn"
+edge_gate = true
+depth = 2
+lr = 0.02001
+weight_decay = 8.666e-05
+dropout = 0.1351
+gate_strength = 1.0
+
+[[variant]]
+name = "gcn+gate trial 02"
+model = "gcn"
+edge_gate = true
+depth = 4
+lr = 0.007074
+weight_decay = 0.001052
+dropout = 0.7164
+gate_strength = 0.5
+
+[[variant]]
+name = "gcn+gate trial 03"
+model = "gcn"
+edge_gate = true
+depth = 8
+lr = 0.002206
+weight_decay = 1.471e-06
+dropout = 0.2772
+gate_strength = 0.8
+
+[[variant]]
+name = "gcn+gate trial 04"
+model = "gcn"
+edge_gate = true
+depth = 16
+lr = 0.003906
+weight_decay = 9.948e-06
+dropout = 0.1939
+gate_strength = 0.5
+
+[[variant]]
+name = "gcn+gate trial 05"
+model = "gcn"
+edge_gate = true
+depth = 2
+lr = 0.0179
+weight_decay = 0.007232
+dropout = 0.3426
+gate_strength = 0.9
+
+[[variant]]
+name = "gcn+gate trial 06"
+model = "gcn"
+edge_gate = true
+depth = 4
+lr = 0.001526
+weight_decay = 0.0005621
+dropout = 0.1426
+gate_strength = 0.8
+
+[[variant]]
+name = "gcn+gate trial 07"
+model = "gcn"
+edge_gate = true
+depth = 8
+lr = 0.01922
+weight_decay = 0.006787
+dropout = 0.03625
+gate_strength = 0.8
+
+[[variant]]
+name = "gcn+gate trial 08"
+model = "gcn"
+edge_gate = true
+depth = 16
+lr = 0.016
+weight_decay = 2.27e-06
+dropout = 0.7914
+gate_strength = 0.9
+
+[[variant]]
+name = "gcn+gate trial 09"
+model = "gcn"
+edge_gate = true
+depth = 2
+lr = 0.002593
+weight_decay = 1.417e-06
+dropout = 0.3041
+gate_strength = 1.0
+
+[[variant]]
+name = "gcn+gate trial 10"
+model = "gcn"
+edge_gate = true
+depth = 4
+lr = 0.004281
+weight_decay = 0.0006883
+dropout = 0.6079
+gate_strength = 0.9
+
+[[variant]]
+name = "gcn+gate trial 11"
+model = "gcn"
+edge_gate = true
+depth = 8
+lr = 0.004461
+weight_decay = 0.007931
+dropout = 0.2834
+gate_strength = 0.9
+
+[[variant]]
+name = "gcn+gate trial 12"
+model = "gcn"
+edge_gate = true
+depth = 16
+lr = 0.01046
+weight_decay = 8.993e-05
+dropout = 0.6097
+gate_strength = 0.8
+
+[[variant]]
+name = "gcn+gate trial 13"
+model = "gcn"
+edge_gate = true
+depth = 2
+lr = 0.001307
+weight_decay = 3.785e-05
+dropout = 0.5813
+gate_strength = 0.8
+
+[[variant]]
+name = "gcn+gate trial 14"
+model = "gcn"
+edge_gate = true
+depth = 4
+lr = 0.0123
+weight_decay = 0.005402
+dropout = 0.0369
+gate_strength = 0.95
+
+[[variant]]
+name = "gcn+gate trial 15"
+model = "gcn"
+edge_gate = true
+depth = 8
+lr = 0.02862
+weight_decay = 0.0007467
+dropout = 0.4448
+gate_strength = 1.0
+
+[[variant]]
+name = "gcn+gate trial 16"
+model = "gcn"
+edge_gate = true
+depth = 16
+lr = 0.01031
+weight_decay = 0.004565
+dropout = 0.7586
+gate_strength = 0.8
+
+[[variant]]
+name = "gcn+gate trial 17"
+model = "gcn"
+edge_gate = true
+depth = 2
+lr = 0.00164
+weight_decay = 0.0002531
+dropout = 0.2948
+gate_strength = 0.8
+
+[[variant]]
+name = "gcn+gate trial 18"
+model = "gcn"
+edge_gate = true
+depth = 4
+lr = 0.001428
+weight_decay = 1.383e-05
+dropout = 0.3421
+gate_strength = 1.0
+
+[[variant]]
+name = "gcn+gate trial 19"
+model = "gcn"
+edge_gate = true
+depth = 8
+lr = 0.003083
+weight_decay = 3.499e-05
+dropout = 0.7103
+gate_strength = 0.5
+
+[[variant]]
+name = "gcn+gate trial 20"
+model = "gcn"
+edge_gate = true
+depth = 16
+lr = 0.02307
+weight_decay = 0.00077
+dropout = 0.2204
+gate_strength = 0.9
+
+[[variant]]
+name = "gcn+gate trial 21"
+model = "gcn"
+edge_gate = true
+depth = 2
+lr = 0.001617
+weight_decay = 2.383e-05
+dropout = 0.7474
+gate_strength = 0.8
+
+[[variant]]
+name = "gcn+gate trial 22"
+model = "gcn"
+edge_gate = true
+depth = 4
+lr = 0.02186
+weight_decay = 0.009763
+dropout = 0.5043
+gate_strength = 0.95
+
+[[variant]]
+name = "gcn+gate trial 23"
+model = "gcn"
+edge_gate = true
+depth = 8
+lr = 0.003308
+weight_decay = 4.92e-05
+dropout = 0.5308
+gate_strength = 0.5
+
+[[variant]]
+name = "gcn+gate trial 24"
+model = "gcn"
+edge_gate = true
+depth = 16
+lr = 0.003373
+weight_decay = 3.284e-06
+dropout = 0.06528
+gate_strength = 0.5
+
+[[variant]]
+name = "appnp trial 01"
+model = "appnp"
+depth = 2
+lr = 0.02001
+weight_decay = 8.666e-05
+dropout = 0.1351
+alpha = 0.1265
+
+[[variant]]
+name = "appnp trial 02"
+model = "appnp"
+depth = 4
+lr = 0.007074
+weight_decay = 0.001052
+dropout = 0.7164
+alpha = 0.4196
+
+[[variant]]
+name = "appnp trial 03"
+model = "appnp"
+depth = 8
+lr = 0.002206
+weight_decay = 1.471e-06
+dropout = 0.2772
+alpha = 0.08511
+
+[[variant]]
+name = "appnp trial 04"
+model = "appnp"
+depth = 16
+lr = 0.003906
+weight_decay = 9.948e-06
+dropout = 0.1939
+alpha = 0.2875
+
+[[variant]]
+name = "appnp trial 05"
+model = "appnp"
+depth = 2
+lr = 0.0179
+weight_decay = 0.007232
+dropout = 0.3426
+alpha = 0.4939
+
+[[variant]]
+name = "appnp trial 06"
+model = "appnp"
+depth = 4
+lr = 0.001526
+weight_decay = 0.0005621
+dropout = 0.1426
+alpha = 0.4316
+
+[[variant]]
+name = "appnp trial 07"
+model = "appnp"
+depth = 8
+lr = 0.01922
+weight_decay = 0.006787
+dropout = 0.03625
+alpha = 0.3374
+
+[[variant]]
+name = "appnp trial 08"
+model = "appnp"
+depth = 16
+lr = 0.016
+weight_decay = 2.27e-06
+dropout = 0.7914
+alpha = 0.4328
+
+[[variant]]
+name = "appnp trial 09"
+model = "appnp"
+depth = 2
+lr = 0.002593
+weight_decay = 1.417e-06
+dropout = 0.3041
+alpha = 0.3097
+
+[[variant]]
+name = "appnp trial 10"
+model = "appnp"
+depth = 4
+lr = 0.004281
+weight_decay = 0.0006883
+dropout = 0.6079
+alpha = 0.378
+
+[[variant]]
+name = "appnp trial 11"
+model = "appnp"
+depth = 8
+lr = 0.004461
+weight_decay = 0.007931
+dropout = 0.2834
+alpha = 0.375
+
+[[variant]]
+name = "appnp trial 12"
+model = "appnp"
+depth = 16
+lr = 0.01046
+weight_decay = 8.993e-05
+dropout = 0.6097
+alpha = 0.4336
+
+[[variant]]
+name = "appnp trial 13"
+model = "appnp"
+depth = 2
+lr = 0.001307
+weight_decay = 3.785e-05
+dropout = 0.5813
+alpha = 0.2432
+
+[[variant]]
+name = "appnp trial 14"
+model = "appnp"
+depth = 4
+lr = 0.0123
+weight_decay = 0.005402
+dropout = 0.0369
+alpha = 0.07097
+
+[[variant]]
+name = "appnp trial 15"
+model = "appnp"
+depth = 8
+lr = 0.02862
+weight_decay = 0.0007467
+dropout = 0.4448
+alpha = 0.1475
+
+[[variant]]
+name = "appnp trial 16"
+model = "appnp"
+depth = 16
+lr = 0.01031
+weight_decay = 0.004565
+dropout = 0.7586
+alpha = 0.279
+
+[[variant]]
+name = "appnp trial 17"
+model = "appnp"
+depth = 2
+lr = 0.00164
+weight_decay = 0.0002531
+dropout = 0.2948
+alpha = 0.3773
+
+[[variant]]
+name = "appnp trial 18"
+model = "appnp"
+depth = 4
+lr = 0.001428
+weight_decay = 1.383e-05
+dropout = 0.3421
+alpha = 0.3439
+
+[[variant]]
+name = "appnp trial 19"
+model = "appnp"
+depth = 8
+lr = 0.003083
+weight_decay = 3.499e-05
+dropout = 0.7103
+alpha = 0.2421
+
+[[variant]]
+name = "appnp trial 20"
+model = "appnp"
+depth = 16
+lr = 0.02307
+weight_decay = 0.00077
+dropout = 0.2204
+alpha = 0.4438
+
+[[variant]]
+name = "appnp trial 21"
+model = "appnp"
+depth = 2
+lr = 0.001617
+weight_decay = 2.383e-05
+dropout = 0.7474
+alpha = 0.2815
+
+[[variant]]
+name = "appnp trial 22"
+model = "appnp"
+depth = 4
+lr = 0.02186
+weight_decay = 0.009763
+dropout = 0.5043
+alpha = 0.4803
+
+[[variant]]
+name = "appnp trial 23"
+model = "appnp"
+depth = 8
+lr = 0.003308
+weight_decay = 4.92e-05
+dropout = 0.5308
+alpha = 0.07024
+
+[[variant]]
+name = "appnp trial 24"
+model = "appnp"
+depth = 16
+lr = 0.003373
+weight_decay = 3.284e-06
+dropout = 0.06528
+alpha = 0.4626
+
+[[variant]]
+name = "gcnii trial 01"
+model = "gcnii"
+depth = 2
+lr = 0.02001
+weight_decay = 8.666e-05
+dropout = 0.1351
+alpha = 0.1265
+theta = 0.5028
+
+[[variant]]
+name = "gcnii trial 02"
+model = "gcnii"
+depth = 4
+lr = 0.007074
+weight_decay = 0.001052
+dropout = 0.7164
+alpha = 0.4196
+theta = 0.4
+
+[[variant]]
+name = "gcnii trial 03"
+model = "gcnii"
+depth = 8
+lr = 0.002206
+weight_decay = 1.471e-06
+dropout = 0.2772
+alpha = 0.08511
+theta = 0.5254
+
+[[variant]]
+name = "gcnii trial 04"
+model = "gcnii"
+depth = 16
+lr = 0.003906
+weight_decay = 9.948e-06
+dropout = 0.1939
+alpha = 0.2875
+theta = 0.3304
+
+[[variant]]
+name = "gcnii trial 05"
+model = "gcnii"
+depth = 2
+lr = 0.0179
+weight_decay = 0.007232
+dropout = 0.3426
+alpha = 0.4939
+theta = 1.361
+
+[[variant]]
+name = "gcnii trial 06"
+model = "gcnii"
+depth = 4
+lr = 0.001526
+weight_decay = 0.0005621
+dropout = 0.1426
+alpha = 0.4316
+theta = 0.7149
+
+[[variant]]
+name = "gcnii trial 07"
+model = "gcnii"
+depth = 8
+lr = 0.01922
+weight_decay = 0.006787
+dropout = 0.03625
+alpha = 0.3374
+theta = 0.3929
+
+[[variant]]
+name = "gcnii trial 08"
+model = "gcnii"
+depth = 16
+lr = 0.016
+weight_decay = 2.27e-06
+dropout = 0.7914
+alpha = 0.4328
+theta = 1.165
+
+[[variant]]
+name = "gcnii trial 09"
+model = "gcnii"
+depth = 2
+lr = 0.002593
+weight_decay = 1.417e-06
+dropout = 0.3041
+alpha = 0.3097
+theta = 0.803
+
+[[variant]]
+name = "gcnii trial 10"
+model = "gcnii"
+depth = 4
+lr = 0.004281
+weight_decay = 0.0006883
+dropout = 0.6079
+alpha = 0.378
+theta = 0.435
+
+[[variant]]
+name = "gcnii trial 11"
+model = "gcnii"
+depth = 8
+lr = 0.004461
+weight_decay = 0.007931
+dropout = 0.2834
+alpha = 0.375
+theta = 0.4259
+
+[[variant]]
+name = "gcnii trial 12"
+model = "gcnii"
+depth = 16
+lr = 0.01046
+weight_decay = 8.993e-05
+dropout = 0.6097
+alpha = 0.4336
+theta = 0.5523
+
+[[variant]]
+name = "gcnii trial 13"
+model = "gcnii"
+depth = 2
+lr = 0.001307
+weight_decay = 3.785e-05
+dropout = 0.5813
+alpha = 0.2432
+theta = 0.5239
+
+[[variant]]
+name = "gcnii trial 14"
+model = "gcnii"
+depth = 4
+lr = 0.0123
+weight_decay = 0.005402
+dropout = 0.0369
+alpha = 0.07097
+theta = 0.8628
+
+[[variant]]
+name = "gcnii trial 15"
+model = "gcnii"
+depth = 8
+lr = 0.02862
+weight_decay = 0.0007467
+dropout = 0.4448
+alpha = 0.1475
+theta = 0.5565
+
+[[variant]]
+name = "gcnii trial 16"
+model = "gcnii"
+depth = 16
+lr = 0.01031
+weight_decay = 0.004565
+dropout = 0.7586
+alpha = 0.279
+theta = 0.7254
+
+[[variant]]
+name = "gcnii trial 17"
+model = "gcnii"
+depth = 2
+lr = 0.00164
+weight_decay = 0.0002531
+dropout = 0.2948
+alpha = 0.3773
+theta = 0.4302
+
+[[variant]]
+name = "gcnii trial 18"
+model = "gcnii"
+depth = 4
+lr = 0.001428
+weight_decay = 1.383e-05
+dropout = 0.3421
+alpha = 0.3439
+theta = 1.128
+
+[[variant]]
+name = "gcnii trial 19"
+model = "gcnii"
+depth = 8
+lr = 0.003083
+weight_decay = 3.499e-05
+dropout = 0.7103
+alpha = 0.2421
+theta = 0.865
+
+[[variant]]
+name = "gcnii trial 20"
+model = "gcnii"
+depth = 16
+lr = 0.02307
+weight_decay = 0.00077
+dropout = 0.2204
+alpha = 0.4438
+theta = 1.071
+
+[[variant]]
+name = "gcnii trial 21"
+model = "gcnii"
+depth = 2
+lr = 0.001617
+weight_decay = 2.383e-05
+dropout = 0.7474
+alpha = 0.2815
+theta = 1.091
+
+[[variant]]
+name = "gcnii trial 22"
+model = "gcnii"
+depth = 4
+lr = 0.02186
+weight_decay = 0.009763
+dropout = 0.5043
+alpha = 0.4803
+theta = 1.244
+
+[[variant]]
+name = "gcnii trial 23"
+model = "gcnii"
+depth = 8
+lr = 0.003308
+weight_decay = 4.92e-05
+dropout = 0.5308
+alpha = 0.07024
+theta = 1.183
+
+[[variant]]
+name = "gcnii trial 24"
+model = "gcnii"
+depth = 16
+lr = 0.003373
+weight_decay = 3.284e-06
+dropout = 0.06528
+alpha = 0.4626
+theta = 1.06
+
+[[variant]]
+name = "sgc trial 01"
+model = "sgc"
+depth = 2
+lr = 0.02001
+weight_decay = 8.666e-05
+
+[[variant]]
+name = "sgc trial 02"
+model = "sgc"
+depth = 4
+lr = 0.007074
+weight_decay = 0.001052
+
+[[variant]]
+name = "sgc trial 03"
+model = "sgc"
+depth = 8
+lr = 0.002206
+weight_decay = 1.471e-06
+
+[[variant]]
+name = "sgc trial 04"
+model = "sgc"
+depth = 16
+lr = 0.003906
+weight_decay = 9.948e-06
+
+[[variant]]
+name = "sgc trial 05"
+model = "sgc"
+depth = 2
+lr = 0.0179
+weight_decay = 0.007232
+
+[[variant]]
+name = "sgc trial 06"
+model = "sgc"
+depth = 4
+lr = 0.001526
+weight_decay = 0.0005621
+
+[[variant]]
+name = "sgc trial 07"
+model = "sgc"
+depth = 8
+lr = 0.01922
+weight_decay = 0.006787
+
+[[variant]]
+name = "sgc trial 08"
+model = "sgc"
+depth = 16
+lr = 0.016
+weight_decay = 2.27e-06
+
+[[variant]]
+name = "sgc trial 09"
+model = "sgc"
+depth = 2
+lr = 0.002593
+weight_decay = 1.417e-06
+
+[[variant]]
+name = "sgc trial 10"
+model = "sgc"
+depth = 4
+lr = 0.004281
+weight_decay = 0.0006883
+
+[[variant]]
+name = "sgc trial 11"
+model = "sgc"
+depth = 8
+lr = 0.004461
+weight_decay = 0.007931
+
+[[variant]]
+name = "sgc trial 12"
+model = "sgc"
+depth = 16
+lr = 0.01046
+weight_decay = 8.993e-05
+
+[[variant]]
+name = "sgc trial 13"
+model = "sgc"
+depth = 2
+lr = 0.001307
+weight_decay = 3.785e-05
+
+[[variant]]
+name = "sgc trial 14"
+model = "sgc"
+depth = 4
+lr = 0.0123
+weight_decay = 0.005402
+
+[[variant]]
+name = "sgc trial 15"
+model = "sgc"
+depth = 8
+lr = 0.02862
+weight_decay = 0.0007467
+
+[[variant]]
+name = "sgc trial 16"
+model = "sgc"
+depth = 16
+lr = 0.01031
+weight_decay = 0.004565
+
+[[variant]]
+name = "sgc trial 17"
+model = "sgc"
+depth = 2
+lr = 0.00164
+weight_decay = 0.0002531
+
+[[variant]]
+name = "sgc trial 18"
+model = "sgc"
+depth = 4
+lr = 0.001428
+weight_decay = 1.383e-05
+
+[[variant]]
+name = "sgc trial 19"
+model = "sgc"
+depth = 8
+lr = 0.003083
+weight_decay = 3.499e-05
+
+[[variant]]
+name = "sgc trial 20"
+model = "sgc"
+depth = 16
+lr = 0.02307
+weight_decay = 0.00077
+
+[[variant]]
+name = "sgc trial 21"
+model = "sgc"
+depth = 2
+lr = 0.001617
+weight_decay = 2.383e-05
+
+[[variant]]
+name = "sgc trial 22"
+model = "sgc"
+depth = 4
+lr = 0.02186
+weight_decay = 0.009763
+
+[[variant]]
+name = "sgc trial 23"
+model = "sgc"
+depth = 8
+lr = 0.003308
+weight_decay = 4.92e-05
+
+[[variant]]
+name = "sgc trial 24"
+model = "sgc"
+depth = 16
+lr = 0.003373
+weight_decay = 3.284e-06
+
+[[variant]]
+name = "gcn trial 01"
+model = "gcn"
+depth = 2
+lr = 0.02001
+weight_decay = 8.666e-05
+dropout = 0.1351
+
+[[variant]]
+name = "gcn trial 02"
+model = "gcn"
+depth = 4
+lr = 0.007074
+weight_decay = 0.001052
+dropout = 0.7164
+
+[[variant]]
+name = "gcn trial 03"
+model = "gcn"
+depth = 8
+lr = 0.002206
+weight_decay = 1.471e-06
+dropout = 0.2772
+
+[[variant]]
+name = "gcn trial 04"
+model = "gcn"
+depth = 16
+lr = 0.003906
+weight_decay = 9.948e-06
+dropout = 0.1939
+
+[[variant]]
+name = "gcn trial 05"
+model = "gcn"
+depth = 2
+lr = 0.0179
+weight_decay = 0.007232
+dropout = 0.3426
+
+[[variant]]
+name = "gcn trial 06"
+model = "gcn"
+depth = 4
+lr = 0.001526
+weight_decay = 0.0005621
+dropout = 0.1426
+
+[[variant]]
+name = "gcn trial 07"
+model = "gcn"
+depth = 8
+lr = 0.01922
+weight_decay = 0.006787
+dropout = 0.03625
+
+[[variant]]
+name = "gcn trial 08"
+model = "gcn"
+depth = 16
+lr = 0.016
+weight_decay = 2.27e-06
+dropout = 0.7914
+
+[[variant]]
+name = "gcn trial 09"
+model = "gcn"
+depth = 2
+lr = 0.002593
+weight_decay = 1.417e-06
+dropout = 0.3041
+
+[[variant]]
+name = "gcn trial 10"
+model = "gcn"
+depth = 4
+lr = 0.004281
+weight_decay = 0.0006883
+dropout = 0.6079
+
+[[variant]]
+name = "gcn trial 11"
+model = "gcn"
+depth = 8
+lr = 0.004461
+weight_decay = 0.007931
+dropout = 0.2834
+
+[[variant]]
+name = "gcn trial 12"
+model = "gcn"
+depth = 16
+lr = 0.01046
+weight_decay = 8.993e-05
+dropout = 0.6097
+
+[[variant]]
+name = "gcn trial 13"
+model = "gcn"
+depth = 2
+lr = 0.001307
+weight_decay = 3.785e-05
+dropout = 0.5813
+
+[[variant]]
+name = "gcn trial 14"
+model = "gcn"
+depth = 4
+lr = 0.0123
+weight_decay = 0.005402
+dropout = 0.0369
+
+[[variant]]
+name = "gcn trial 15"
+model = "gcn"
+depth = 8
+lr = 0.02862
+weight_decay = 0.0007467
+dropout = 0.4448
+
+[[variant]]
+name = "gcn trial 16"
+model = "gcn"
+depth = 16
+lr = 0.01031
+weight_decay = 0.004565
+dropout = 0.7586
+
+[[variant]]
+name = "gcn trial 17"
+model = "gcn"
+depth = 2
+lr = 0.00164
+weight_decay = 0.0002531
+dropout = 0.2948
+
+[[variant]]
+name = "gcn trial 18"
+model = "gcn"
+depth = 4
+lr = 0.001428
+weight_decay = 1.383e-05
+dropout = 0.3421
+
+[[variant]]
+name = "gcn trial 19"
+model = "gcn"
+depth = 8
+lr = 0.003083
+weight_decay = 3.499e-05
+dropout = 0.7103
+
+[[variant]]
+name = "gcn trial 20"
+model = "gcn"
+depth = 16
+lr = 0.02307
+weight_decay = 0.00077
+dropout = 0.2204
+
+[[variant]]
+name = "gcn trial 21"
+model = "gcn"
+depth = 2
+lr = 0.001617
+weight_decay = 2.383e-05
+dropout = 0.7474
+
+[[variant]]
+name = "gcn trial 22"
+model = "gcn"
+depth = 4
+lr = 0.02186
+weight_decay = 0.009763
+dropout = 0.5043
+
+[[variant]]
+name = "gcn trial 23"
+model = "gcn"
+depth = 8
+lr = 0.003308
+weight_decay = 4.92e-05
+dropout = 0.5308
+
+[[variant]]
+name = "gcn trial 24"
+model = "gcn"
+depth = 16
+lr = 0.003373
+weight_decay = 3.284e-06
+dropout = 0.06528
+
+[[variant]]
+name = "gat trial 01"
+model = "gat"
+depth = 2
+lr = 0.02001
+weight_decay = 8.666e-05
+dropout = 0.1351
+heads = 8
+
+[[variant]]
+name = "gat trial 02"
+model = "gat"
+depth = 4
+lr = 0.007074
+weight_decay = 0.001052
+dropout = 0.7164
+heads = 1
+
+[[variant]]
+name = "gat trial 03"
+model = "gat"
+depth = 8
+lr = 0.002206
+weight_decay = 1.471e-06
+dropout = 0.2772
+heads = 1
+
+[[variant]]
+name = "gat trial 04"
+model = "gat"
+depth = 16
+lr = 0.003906
+weight_decay = 9.948e-06
+dropout = 0.1939
+heads = 8
+
+[[variant]]
+name = "gat trial 05"
+model = "gat"
+depth = 2
+lr = 0.0179
+weight_decay = 0.007232
+dropout = 0.3426
+heads = 2
+
+[[variant]]
+name = "gat trial 06"
+model = "gat"
+depth = 4
+lr = 0.001526
+weight_decay = 0.0005621
+dropout = 0.1426
+heads = 4
+
+[[variant]]
+name = "gat trial 07"
+model = "gat"
+depth = 8
+lr = 0.01922
+weight_decay = 0.006787
+dropout = 0.03625
+heads = 4
+
+[[variant]]
+name = "gat trial 08"
+model = "gat"
+depth = 16
+lr = 0.016
+weight_decay = 2.27e-06
+dropout = 0.7914
+heads = 8
+
+[[variant]]
+name = "gat trial 09"
+model = "gat"
+depth = 2
+lr = 0.002593
+weight_decay = 1.417e-06
+dropout = 0.3041
+heads = 2
+
+[[variant]]
+name = "gat trial 10"
+model = "gat"
+depth = 4
+lr = 0.004281
+weight_decay = 0.0006883
+dropout = 0.6079
+heads = 1
+
+[[variant]]
+name = "gat trial 11"
+model = "gat"
+depth = 8
+lr = 0.004461
+weight_decay = 0.007931
+dropout = 0.2834
+heads = 8
+
+[[variant]]
+name = "gat trial 12"
+model = "gat"
+depth = 16
+lr = 0.01046
+weight_decay = 8.993e-05
+dropout = 0.6097
+heads = 2
+
+[[variant]]
+name = "gat trial 13"
+model = "gat"
+depth = 2
+lr = 0.001307
+weight_decay = 3.785e-05
+dropout = 0.5813
+heads = 2
+
+[[variant]]
+name = "gat trial 14"
+model = "gat"
+depth = 4
+lr = 0.0123
+weight_decay = 0.005402
+dropout = 0.0369
+heads = 2
+
+[[variant]]
+name = "gat trial 15"
+model = "gat"
+depth = 8
+lr = 0.02862
+weight_decay = 0.0007467
+dropout = 0.4448
+heads = 8
+
+[[variant]]
+name = "gat trial 16"
+model = "gat"
+depth = 16
+lr = 0.01031
+weight_decay = 0.004565
+dropout = 0.7586
+heads = 8
+
+[[variant]]
+name = "gat trial 17"
+model = "gat"
+depth = 2
+lr = 0.00164
+weight_decay = 0.0002531
+dropout = 0.2948
+heads = 4
+
+[[variant]]
+name = "gat trial 18"
+model = "gat"
+depth = 4
+lr = 0.001428
+weight_decay = 1.383e-05
+dropout = 0.3421
+heads = 1
+
+[[variant]]
+name = "gat trial 19"
+model = "gat"
+depth = 8
+lr = 0.003083
+weight_decay = 3.499e-05
+dropout = 0.7103
+heads = 1
+
+[[variant]]
+name = "gat trial 20"
+model = "gat"
+depth = 16
+lr = 0.02307
+weight_decay = 0.00077
+dropout = 0.2204
+heads = 4
+
+[[variant]]
+name = "gat trial 21"
+model = "gat"
+depth = 2
+lr = 0.001617
+weight_decay = 2.383e-05
+dropout = 0.7474
+heads = 8
+
+[[variant]]
+name = "gat trial 22"
+model = "gat"
+depth = 4
+lr = 0.02186
+weight_decay = 0.009763
+dropout = 0.5043
+heads = 1
+
+[[variant]]
+name = "gat trial 23"
+model = "gat"
+depth = 8
+lr = 0.003308
+weight_decay = 4.92e-05
+dropout = 0.5308
+heads = 1
+
+[[variant]]
+name = "gat trial 24"
+model = "gat"
+depth = 16
+lr = 0.003373
+weight_decay = 3.284e-06
+dropout = 0.06528
+heads = 8
+
+[[variant]]
+name = "mlp trial 01"
+model = "mlp"
+lr = 0.02001
+weight_decay = 8.666e-05
+dropout = 0.1351
+
+[[variant]]
+name = "mlp trial 02"
+model = "mlp"
+lr = 0.007074
+weight_decay = 0.001052
+dropout = 0.7164
+
+[[variant]]
+name = "mlp trial 03"
+model = "mlp"
+lr = 0.002206
+weight_decay = 1.471e-06
+dropout = 0.2772
+
+[[variant]]
+name = "mlp trial 04"
+model = "mlp"
+lr = 0.003906
+weight_decay = 9.948e-06
+dropout = 0.1939
+
+[[variant]]
+name = "mlp trial 05"
+model = "mlp"
+lr = 0.0179
+weight_decay = 0.007232
+dropout = 0.3426
+
+[[variant]]
+name = "mlp trial 06"
+model = "mlp"
+lr = 0.001526
+weight_decay = 0.0005621
+dropout = 0.1426
+
+[[variant]]
+name = "mlp trial 07"
+model = "mlp"
+lr = 0.01922
+weight_decay = 0.006787
+dropout = 0.03625
+
+[[variant]]
+name = "mlp trial 08"
+model = "mlp"
+lr = 0.016
+weight_decay = 2.27e-06
+dropout = 0.7914
+
+[[variant]]
+name = "mlp trial 09"
+model = "mlp"
+lr = 0.002593
+weight_decay = 1.417e-06
+dropout = 0.3041
+
+[[variant]]
+name = "mlp trial 10"
+model = "mlp"
+lr = 0.004281
+weight_decay = 0.0006883
+dropout = 0.6079
+
+[[variant]]
+name = "mlp trial 11"
+model = "mlp"
+lr = 0.004461
+weight_decay = 0.007931
+dropout = 0.2834
+
+[[variant]]
+name = "mlp trial 12"
+model = "mlp"
+lr = 0.01046
+weight_decay = 8.993e-05
+dropout = 0.6097
+
+[[variant]]
+name = "mlp trial 13"
+model = "mlp"
+lr = 0.001307
+weight_decay = 3.785e-05
+dropout = 0.5813
+
+[[variant]]
+name = "mlp trial 14"
+model = "mlp"
+lr = 0.0123
+weight_decay = 0.005402
+dropout = 0.0369
+
+[[variant]]
+name = "mlp trial 15"
+model = "mlp"
+lr = 0.02862
+weight_decay = 0.0007467
+dropout = 0.4448
+
+[[variant]]
+name = "mlp trial 16"
+model = "mlp"
+lr = 0.01031
+weight_decay = 0.004565
+dropout = 0.7586
+
+[[variant]]
+name = "mlp trial 17"
+model = "mlp"
+lr = 0.00164
+weight_decay = 0.0002531
+dropout = 0.2948
+
+[[variant]]
+name = "mlp trial 18"
+model = "mlp"
+lr = 0.001428
+weight_decay = 1.383e-05
+dropout = 0.3421
+
+[[variant]]
+name = "mlp trial 19"
+model = "mlp"
+lr = 0.003083
+weight_decay = 3.499e-05
+dropout = 0.7103
+
+[[variant]]
+name = "mlp trial 20"
+model = "mlp"
+lr = 0.02307
+weight_decay = 0.00077
+dropout = 0.2204
+
+[[variant]]
+name = "mlp trial 21"
+model = "mlp"
+lr = 0.001617
+weight_decay = 2.383e-05
+dropout = 0.7474
+
+[[variant]]
+name = "mlp trial 22"
+model = "mlp"
+lr = 0.02186
+weight_decay = 0.009763
+dropout = 0.5043
+
+[[variant]]
+name = "mlp trial 23"
+model = "mlp"
+lr = 0.003308
+weight_decay = 4.92e-05
+dropout = 0.5308
+
+[[variant]]
+name = "mlp trial 24"
+model = "mlp"
+lr = 0.003373
+weight_decay = 3.284e-06
+dropout = 0.06528
+
+[[variant]]
+name = "dropedge trial 01"
+model = "dropedge"
+depth = 2
+lr = 0.02001
+weight_decay = 8.666e-05
+dropout = 0.1351
+
+[[variant]]
+name = "dropedge trial 02"
+model = "dropedge"
+depth = 4
+lr = 0.007074
+weight_decay = 0.001052
+dropout = 0.7164
+
+[[variant]]
+name = "dropedge trial 03"
+model = "dropedge"
+depth = 8
+lr = 0.002206
+weight_decay = 1.471e-06
+dropout = 0.2772
+
+[[variant]]
+name = "dropedge trial 04"
+model = "dropedge"
+depth = 16
+lr = 0.003906
+weight_decay = 9.948e-06
+dropout = 0.1939
+
+[[variant]]
+name = "dropedge trial 05"
+model = "dropedge"
+depth = 2
+lr = 0.0179
+weight_decay = 0.007232
+dropout = 0.3426
+
+[[variant]]
+name = "dropedge trial 06"
+model = "dropedge"
+depth = 4
+lr = 0.001526
+weight_decay = 0.0005621
+dropout = 0.1426
+
+[[variant]]
+name = "dropedge trial 07"
+model = "dropedge"
+depth = 8
+lr = 0.01922
+weight_decay = 0.006787
+dropout = 0.03625
+
+[[variant]]
+name = "dropedge trial 08"
+model = "dropedge"
+depth = 16
+lr = 0.016
+weight_decay = 2.27e-06
+dropout = 0.7914
+
+[[variant]]
+name = "dropedge trial 09"
+model = "dropedge"
+depth = 2
+lr = 0.002593
+weight_decay = 1.417e-06
+dropout = 0.3041
+
+[[variant]]
+name = "dropedge trial 10"
+model = "dropedge"
+depth = 4
+lr = 0.004281
+weight_decay = 0.0006883
+dropout = 0.6079
+
+[[variant]]
+name = "dropedge trial 11"
+model = "dropedge"
+depth = 8
+lr = 0.004461
+weight_decay = 0.007931
+dropout = 0.2834
+
+[[variant]]
+name = "dropedge trial 12"
+model = "dropedge"
+depth = 16
+lr = 0.01046
+weight_decay = 8.993e-05
+dropout = 0.6097
+
+[[variant]]
+name = "dropedge trial 13"
+model = "dropedge"
+depth = 2
+lr = 0.001307
+weight_decay = 3.785e-05
+dropout = 0.5813
+
+[[variant]]
+name = "dropedge trial 14"
+model = "dropedge"
+depth = 4
+lr = 0.0123
+weight_decay = 0.005402
+dropout = 0.0369
+
+[[variant]]
+name = "dropedge trial 15"
+model = "dropedge"
+depth = 8
+lr = 0.02862
+weight_decay = 0.0007467
+dropout = 0.4448
+
+[[variant]]
+name = "dropedge trial 16"
+model = "dropedge"
+depth = 16
+lr = 0.01031
+weight_decay = 0.004565
+dropout = 0.7586
+
+[[variant]]
+name = "dropedge trial 17"
+model = "dropedge"
+depth = 2
+lr = 0.00164
+weight_decay = 0.0002531
+dropout = 0.2948
+
+[[variant]]
+name = "dropedge trial 18"
+model = "dropedge"
+depth = 4
+lr = 0.001428
+weight_decay = 1.383e-05
+dropout = 0.3421
+
+[[variant]]
+name = "dropedge trial 19"
+model = "dropedge"
+depth = 8
+lr = 0.003083
+weight_decay = 3.499e-05
+dropout = 0.7103
+
+[[variant]]
+name = "dropedge trial 20"
+model = "dropedge"
+depth = 16
+lr = 0.02307
+weight_decay = 0.00077
+dropout = 0.2204
+
+[[variant]]
+name = "dropedge trial 21"
+model = "dropedge"
+depth = 2
+lr = 0.001617
+weight_decay = 2.383e-05
+dropout = 0.7474
+
+[[variant]]
+name = "dropedge trial 22"
+model = "dropedge"
+depth = 4
+lr = 0.02186
+weight_decay = 0.009763
+dropout = 0.5043
+
+[[variant]]
+name = "dropedge trial 23"
+model = "dropedge"
+depth = 8
+lr = 0.003308
+weight_decay = 4.92e-05
+dropout = 0.5308
+
+[[variant]]
+name = "dropedge trial 24"
+model = "dropedge"
+depth = 16
+lr = 0.003373
+weight_decay = 3.284e-06
+dropout = 0.06528
+
+[[variant]]
+name = "pairnorm trial 01"
+model = "pairnorm"
+depth = 2
+lr = 0.02001
+weight_decay = 8.666e-05
+dropout = 0.1351
+
+[[variant]]
+name = "pairnorm trial 02"
+model = "pairnorm"
+depth = 4
+lr = 0.007074
+weight_decay = 0.001052
+dropout = 0.7164
+
+[[variant]]
+name = "pairnorm trial 03"
+model = "pairnorm"
+depth = 8
+lr = 0.002206
+weight_decay = 1.471e-06
+dropout = 0.2772
+
+[[variant]]
+name = "pairnorm trial 04"
+model = "pairnorm"
+depth = 16
+lr = 0.003906
+weight_decay = 9.948e-06
+dropout = 0.1939
+
+[[variant]]
+name = "pairnorm trial 05"
+model = "pairnorm"
+depth = 2
+lr = 0.0179
+weight_decay = 0.007232
+dropout = 0.3426
+
+[[variant]]
+name = "pairnorm trial 06"
+model = "pairnorm"
+depth = 4
+lr = 0.001526
+weight_decay = 0.0005621
+dropout = 0.1426
+
+[[variant]]
+name = "pairnorm trial 07"
+model = "pairnorm"
+depth = 8
+lr = 0.01922
+weight_decay = 0.006787
+dropout = 0.03625
+
+[[variant]]
+name = "pairnorm trial 08"
+model = "pairnorm"
+depth = 16
+lr = 0.016
+weight_decay = 2.27e-06
+dropout = 0.7914
+
+[[variant]]
+name = "pairnorm trial 09"
+model = "pairnorm"
+depth = 2
+lr = 0.002593
+weight_decay = 1.417e-06
+dropout = 0.3041
+
+[[variant]]
+name = "pairnorm trial 10"
+model = "pairnorm"
+depth = 4
+lr = 0.004281
+weight_decay = 0.0006883
+dropout = 0.6079
+
+[[variant]]
+name = "pairnorm trial 11"
+model = "pairnorm"
+depth = 8
+lr = 0.004461
+weight_decay = 0.007931
+dropout = 0.2834
+
+[[variant]]
+name = "pairnorm trial 12"
+model = "pairnorm"
+depth = 16
+lr = 0.01046
+weight_decay = 8.993e-05
+dropout = 0.6097
+
+[[variant]]
+name = "pairnorm trial 13"
+model = "pairnorm"
+depth = 2
+lr = 0.001307
+weight_decay = 3.785e-05
+dropout = 0.5813
+
+[[variant]]
+name = "pairnorm trial 14"
+model = "pairnorm"
+depth = 4
+lr = 0.0123
+weight_decay = 0.005402
+dropout = 0.0369
+
+[[variant]]
+name = "pairnorm trial 15"
+model = "pairnorm"
+depth = 8
+lr = 0.02862
+weight_decay = 0.0007467
+dropout = 0.4448
+
+[[variant]]
+name = "pairnorm trial 16"
+model = "pairnorm"
+depth = 16
+lr = 0.01031
+weight_decay = 0.004565
+dropout = 0.7586
+
+[[variant]]
+name = "pairnorm trial 17"
+model = "pairnorm"
+depth = 2
+lr = 0.00164
+weight_decay = 0.0002531
+dropout = 0.2948
+
+[[variant]]
+name = "pairnorm trial 18"
+model = "pairnorm"
+depth = 4
+lr = 0.001428
+weight_decay = 1.383e-05
+dropout = 0.3421
+
+[[variant]]
+name = "pairnorm trial 19"
+model = "pairnorm"
+depth = 8
+lr = 0.003083
+weight_decay = 3.499e-05
+dropout = 0.7103
+
+[[variant]]
+name = "pairnorm trial 20"
+model = "pairnorm"
+depth = 16
+lr = 0.02307
+weight_decay = 0.00077
+dropout = 0.2204
+
+[[variant]]
+name = "pairnorm trial 21"
+model = "pairnorm"
+depth = 2
+lr = 0.001617
+weight_decay = 2.383e-05
+dropout = 0.7474
+
+[[variant]]
+name = "pairnorm trial 22"
+model = "pairnorm"
+depth = 4
+lr = 0.02186
+weight_decay = 0.009763
+dropout = 0.5043
+
+[[variant]]
+name = "pairnorm trial 23"
+model = "pairnorm"
+depth = 8
+lr = 0.003308
+weight_decay = 4.92e-05
+dropout = 0.5308
+
+[[variant]]
+name = "pairnorm trial 24"
+model = "pairnorm"
+depth = 16
+lr = 0.003373
+weight_decay = 3.284e-06
+dropout = 0.06528
+
+[actions]
+pip = "igraph"
+runs_per_job = 16
+max_parallel = 18
+memory_gb = 13
+run_minutes = 150

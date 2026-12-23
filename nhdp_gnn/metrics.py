@@ -11,6 +11,8 @@ kmeans_nmi_ari   k-means on L2-normalised embeddings, k = #classes; NMI and ARI
 partition_purity Accuracy of the best predictor that is constant within each cell of a
                  partition.  For propagation confined to communities this bounds the
                  accuracy of the infinite-depth limit (see docs/METHOD.md).
+class_scores     Macro-F1 and balanced accuracy, for classes of very different size.
+planted_report   For a graph with planted topics (tag.py): what the assignment and the gate do, against the truth.
 score            The reported metric: accuracy from logits or predicted classes, or the
                  mean ROC-AUC over labels for multi-label data.
 mean_ci, paired_difference, holm, variance_components
@@ -41,6 +43,55 @@ def score(outputs: np.ndarray, y: np.ndarray, mask: np.ndarray, multilabel: bool
         return float(np.mean([roc_auc_score(yt[:, c], yp[:, c]) for c in cols])) if cols else float("nan")
     pred = outputs if outputs.ndim == 1 else outputs.argmax(1)
     return float((pred[mask] == y[mask]).mean())
+
+
+def class_scores(outputs: np.ndarray, y: np.ndarray, mask: np.ndarray) -> dict:
+    """Macro-F1 and balanced accuracy (mean recall) on ``mask`` over the classes that occur there."""
+    pred = (outputs if outputs.ndim == 1 else outputs.argmax(1))[mask]
+    true = np.asarray(y)[mask]
+    n = int(max(pred.max(), true.max())) + 1
+    hit = np.bincount(true[pred == true], minlength=n).astype(np.float64)
+    n_true, n_pred = np.bincount(true, minlength=n), np.bincount(pred, minlength=n)
+    seen = n_true > 0
+    return {"macro_f1": float((2 * hit / np.maximum(n_true + n_pred, 1))[seen].mean()),
+            "balanced_acc": float((hit / np.maximum(n_true, 1))[seen].mean())}
+
+
+def planted_report(edge_index: np.ndarray, y: np.ndarray, topic: np.ndarray, R: np.ndarray | None,
+                   gate: np.ndarray | None = None) -> dict:
+    """The assignment R (N x K) and its gate on the edges against the planted classes and topics.
+
+    ``homophily`` is the share of the edges that join one class, ``homophily_gated`` the same share with every edge
+    weighted by its gate: what the gate changes in the messages.  ``gate_same_class`` and ``gate_cross_class`` are
+    the mean gate of the two kinds of edges, ``gate_auc`` the probability that an edge inside a class has the
+    larger gate of the two (ties count half)."""
+    src, dst = np.asarray(edge_index)
+    same = np.asarray(y)[src] == np.asarray(y)[dst]
+    out = {"homophily": float(same.mean())}
+    if R is None:
+        return out
+    g = np.einsum("ek,ek->e", R[src], R[dst]) if gate is None else np.asarray(gate)
+    lab = R.argmax(1)
+    size = np.sort(np.bincount(lab))[::-1]
+    out.update({
+        "homophily_gated": float(g[same].sum() / max(g.sum(), 1e-12)), "gate_mean": float(g.mean()),
+        "gate_same_class": float(g[same].mean()) if same.any() else float("nan"),
+        "gate_cross_class": float(g[~same].mean()) if (~same).any() else float("nan"),
+        "gate_same_topic": float(g[np.asarray(topic)[src] == np.asarray(topic)[dst]].mean()),
+        "gate_auc": _auc(g, same),
+        "atoms": int((size > 0).sum()), "atoms_90": int(np.searchsorted(np.cumsum(size), 0.9 * lab.size) + 1),
+        "nmi_topic": float(normalized_mutual_info_score(topic, lab)),
+        "nmi_class": float(normalized_mutual_info_score(y, lab)),
+        "purity_topic": partition_purity(lab, np.asarray(topic)), "purity_class": partition_purity(lab, np.asarray(y))})
+    return out
+
+
+def _auc(score_: np.ndarray, positive: np.ndarray) -> float:
+    n1, n0 = int(positive.sum()), int((~positive).sum())
+    if n1 == 0 or n0 == 0:
+        return float("nan")
+    r = stats.rankdata(score_)
+    return float((r[positive].sum() - n1 * (n1 + 1) / 2) / (n1 * n0))
 
 
 def _l2n(H: np.ndarray) -> np.ndarray:

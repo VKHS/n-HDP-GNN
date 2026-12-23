@@ -187,6 +187,9 @@ def worker(cfg: RunConfig) -> dict | None:
         raise ValueError(f"cut_edges must be 'drop' or 'halo', not {cfg.cut_edges!r}")
     if cfg.cut_edges == "halo" and cfg.model not in HALO_MODELS:
         raise ValueError(f"cut_edges='halo' supports {', '.join(HALO_MODELS)}, not {cfg.model!r}")
+    if cfg.cut_edges == "halo" and cfg.edge_gate:
+        raise ValueError("edge_gate needs the responsibilities of both ends of an edge; with cut_edges='halo' the "
+                         "remote ends have none")
     if cfg.save_predictions or cfg.seed < cfg.checkpoint_seeds:
         raise ValueError("save_predictions and checkpoint_seeds are supported by single-process runs "
                          "(nhdp_gnn.train), not by distributed runs")
@@ -196,7 +199,7 @@ def worker(cfg: RunConfig) -> dict | None:
     cfg = replace(cfg, num_parts=world, aux_weight=0.0)
     if rank != 0:                                       # rank 0 downloads and processes first
         dist.barrier()
-    data = load_dataset(cfg.dataset, cfg.root, cfg.synthetic)
+    data = load_dataset(cfg.dataset, cfg.root, cfg.synthetic, cfg.seed)
     if rank == 0:
         dist.barrier()
     split = split_for(cfg, data)
@@ -217,7 +220,8 @@ def worker(cfg: RunConfig) -> dict | None:
     if cfg.cut_edges == "halo":
         batch, halo = build_halo_batch(data, parts.numpy(), rank, split)
     else:
-        batch = build_batches(data, stages, split, gate=cfg.gate, parts_to_build=[rank])[0]
+        batch = build_batches(data, stages, split, gate=cfg.gate, parts_to_build=[rank],
+                              edge_gate=cfg.edge_gate, gate_strength=cfg.gate_strength)[0]
 
     model = build_model(cfg, data.x.shape[1], data.num_classes)
     if halo is not None:
@@ -400,7 +404,7 @@ def _write_partition(cfg_dict: dict, path: str) -> None:
     """Child process of ``part_footprint``: the edge cut of ``cfg``, saved to ``path`` (its memory stays out of the
     measuring process's peak)."""
     cfg = config_from_dict(cfg_dict)
-    data = load_dataset(cfg.dataset, cfg.root, cfg.synthetic)
+    data = load_dataset(cfg.dataset, cfg.root, cfg.synthetic, cfg.seed)
     parts = compute_partition(data, cfg.pipeline())
     tmp = f"{path}.{os.getpid()}.tmp.npy"
     np.save(tmp, parts)
@@ -438,7 +442,7 @@ def part_footprint(cfg: RunConfig) -> dict:
         child.join()
         if child.exitcode != 0:
             raise RuntimeError(f"computing the partition failed (exit code {child.exitcode})")
-    data = load_dataset(cfg.dataset, cfg.root, cfg.synthetic)
+    data = load_dataset(cfg.dataset, cfg.root, cfg.synthetic, cfg.seed)
     split = split_for(cfg, data)
     rss["after_load"] = peak_rss_mb()
     parts = np.load(part_file) if world > 1 else np.zeros(data.num_nodes, dtype=np.int64)
@@ -452,7 +456,8 @@ def part_footprint(cfg: RunConfig) -> dict:
     if cfg.cut_edges == "halo":
         batch, halo = build_halo_batch(data, parts, rank, split)
     else:
-        batch = build_batches(data, stages, split, gate=cfg.gate, parts_to_build=[rank])[0]
+        batch = build_batches(data, stages, split, gate=cfg.gate, parts_to_build=[rank],
+                              edge_gate=cfg.edge_gate, gate_strength=cfg.gate_strength)[0]
     rss["after_batch"] = peak_rss_mb()
     model = build_model(cfg, data.x.shape[1], data.num_classes)
     opt = torch.optim.AdamW(model.parameters(), lr=cfg.lr, weight_decay=cfg.weight_decay)

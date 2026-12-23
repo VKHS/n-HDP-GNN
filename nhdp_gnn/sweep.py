@@ -431,8 +431,11 @@ def main(argv=None) -> None:
         return
     if args.prefetch:
         from .data import load_dataset
+        from .tag import is_tag
 
-        for name, root in sorted({(c.dataset, c.root) for c in cfgs if c.dataset != "synthetic"}):
+        # synthetic graphs are drawn by the runs themselves: nothing to download
+        for name, root in sorted({(c.dataset, c.root) for c in cfgs
+                                  if c.dataset != "synthetic" and not is_tag(c.dataset)}):
             t = time.perf_counter()
             data = load_dataset(name, root)
             print(f"{name}: {data.num_nodes} nodes, {data.edge_index.shape[1]} directed edges "

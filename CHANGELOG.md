@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- Large synthetic text-attributed graphs ([docs/TAG.md](docs/TAG.md)): `nhdp_gnn/tag.py` draws graphs of 20,000 to
+  500,000 synthetic documents from the tree the nested HDP assumes, with one knob per scenario (`tag+noise=0.4`); every
+  run on them records the graph's SHA-256, the macro-F1 and what the gate does against the planted truth. The protocol
+  of a study on them (`configs/tag_study.toml`, `scripts/tag_study.py`): the same hyper-parameter search for every
+  model, twelve scenarios, and the questions and tests fixed before the final runs.
+- The article's operator P_ij = A_ij <pi_i, pi_j> inside GCN, PairNorm-GCN, SGC, APPNP, ARMA and GCNII
+  (`edge_gate = true`); a leaky gate (`gate_strength`, 1 as published); stage B started from a DP fit
+  (`nhdp_init = "dp"`); a perceptron on the features alone (`mlp`); the gate without a trained network
+  (`nhdp_gnn/tagprobe.py`). All are off by default, and the keys of all earlier runs are unchanged.
+- SGC keeps its propagated features after the first pass instead of propagating them again in every epoch: the same
+  numbers, a much shorter epoch (the times of SGC in earlier results include the repeated propagation).
 - The testbed's network, studied (`docs/NETWORK.md`, a README section): the stack and the TCP connections of a run;
   what a training step sends, counted from the partitions and the models and checked against all 1,617 runs of the
   communication study (`scripts/net_traffic.py`, `results/net_traffic/`); what the wire adds to every message; what

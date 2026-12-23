@@ -140,10 +140,12 @@ class _Datasets:
 
     def get(self, cfg):
         from .data import load_dataset
+        from .tag import is_tag
 
-        k = (cfg.dataset, json.dumps(cfg.synthetic, sort_keys=True))
+        # a synthetic text-attributed graph is another one for every seed, the other datasets do not depend on it
+        k = (cfg.dataset, json.dumps(cfg.synthetic, sort_keys=True), cfg.seed if is_tag(cfg.dataset) else 0)
         if k not in self.cache:
-            self.cache[k] = load_dataset(cfg.dataset, self.root, cfg.synthetic)
+            self.cache[k] = load_dataset(cfg.dataset, self.root, cfg.synthetic, cfg.seed)
         return self.cache[k]
 
 
@@ -200,7 +202,8 @@ def check_models(runs, datasets: _Datasets, rtol: float, threads: int = 0) -> di
         data = datasets.get(cfg)
         split = split_for(cfg, data)
         stages = load_stages(path.parent / files["stages"]["name"])
-        batches = build_batches(data, stages, split, gate=cfg.gate, device="cpu")
+        batches = build_batches(data, stages, split, gate=cfg.gate, device="cpu", edge_gate=cfg.edge_gate,
+                                gate_strength=cfg.gate_strength)
         model = build_model(cfg, ck["in_dim"], ck["out_dim"], ck["aux_classes"])
         model.load_state_dict(ck["state_dict"])
         logits, _ = predict(model, batches, data.num_nodes)

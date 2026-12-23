@@ -61,7 +61,46 @@ LAYOUTS = {
     "comm_reference": [dict(rows="tag", cols="dataset", by="", value="test", scale=100.0),
                        dict(rows="tag", cols="dataset", by="", value="systems.peak_rss_mb.max", scale=1.0)],
 }
-UNITS = {"test": "accuracy in %", "timings.epoch_s_mean": "seconds per training epoch (one thread)",
+
+
+def _tag(value="test", scale=100.0, cols="dataset", by="", **kw) -> dict:
+    return dict(rows="tag", cols=cols, by=by, value=value, scale=scale, **kw)
+
+
+# the study on synthetic text-attributed graphs (configs/tag_study.toml); its other sweeps have one column per graph
+_PROBE = (("test", 100.0), ("probe.plain.test", 100.0), ("planted.gate_auc", 1.0), ("planted.homophily_gated", 1.0),
+          ("planted.gate_same_class", 1.0), ("planted.gate_cross_class", 1.0))
+TAG_LAYOUTS = {
+    "tag_calibration": [dict(rows="model", cols="dataset", by="", value="test", scale=100.0)],
+    "tag_tuning": [_tag("val")],
+    **{n: [_tag(v, s) for v, s in _PROBE] for n in ("tag_development", "tag_probe")},
+    "tag_probe_labels": [_tag(v, s, cols="semi_per_class") for v, s in _PROBE[:2]],
+    "tag_design": [_tag(reference="full"), _tag("test_macro_f1"), _tag("planted.gate_auc", 1.0)],
+    "tag_real": [_tag(cols="depth", by="dataset")],
+    "tag_depth": [_tag(cols="depth")],
+    "tag_labels": [_tag(cols="semi_per_class")],
+    "tag_imbalance": [_tag("test_macro_f1"), _tag()],
+    "tag_scale": [_tag(), _tag("timings.epoch_s_mean", 1.0), _tag("peak_rss_mb", 1.0)],
+    **{n: [_tag(v, s, cols="num_parts", by="partition") for v, s in (
+        ("test", 100.0), ("systems.bytes_per_step_sent_per_rank", 1 / 1024), ("systems.rho", 1.0))]
+       for n in ("tag_machines", "tag_machines_random")},
+}
+
+
+def layouts_for(name: str) -> list[dict]:
+    if name in LAYOUTS:
+        return LAYOUTS[name]
+    if name.startswith("tag_"):
+        return TAG_LAYOUTS.get(name, [_tag(), _tag("test_macro_f1")])
+    return [ACCURACY]
+
+
+UNITS = {"test": "accuracy in %", "test_macro_f1": "macro-F1 in %", "val": "validation accuracy in %",
+         "probe.plain.test": "accuracy in %: the same probe without a gate",
+         "planted.gate_auc": "chance that an edge inside a class has a larger gate than an edge between classes",
+         "planted.homophily_gated": "share of the gated edge weight that stays inside a class",
+         "planted.gate_same_class": "mean gate of the edges inside a class",
+         "planted.gate_cross_class": "mean gate of the edges between classes", "timings.epoch_s_mean": "seconds per training epoch (one thread)",
          "peak_rss_mb": "peak resident memory of the run's process in MB",
          "systems.bytes_per_step_sent_per_rank": "KiB that a rank sends per training step: the gradient all-reduce "
                                                  "(ring estimate) plus, for the halo arms, the halo exchange",
@@ -154,7 +193,7 @@ def main(argv=None) -> None:
                   + "; ".join(f"*{r}*: {REASONS.get(r, r)}" for r in sorted(by_reason)) + ".", ""]
     if commits:
         lines += [f"Code commit(s) of the runs: {', '.join(commits)}", ""]
-    for lay in LAYOUTS.get(name, [ACCURACY]):
+    for lay in layouts_for(name):
         if lay.get("kind") == "variance":
             lines += [f"## {lay['value']}: where the variance comes from", "",
                       variance_table(results, lay["value"], tuple(_split(lay["by"])), lay["scale"])]

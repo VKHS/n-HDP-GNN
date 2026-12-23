@@ -1,0 +1,40 @@
+# The gate on its own on the tuning graphs: what was known before the protocol was fixed.
+# Written by `python scripts/tag_study.py` from configs/tag_study.toml. Do not edit.
+name = "tag_development"
+runner = "nhdp_gnn.tagprobe:run"
+
+[base]
+model = "probe"
+edge_gate = true
+regime = "semi"
+louvain_backend = "igraph"
+
+[grid]
+dataset = ["tag", "tag+noise=0.4"]
+seed = [900, 901]
+
+[[variant]]
+name = "n-HDP"
+
+[[variant]]
+name = "HDP"
+nhdp_levels = 2
+
+[[variant]]
+name = "n-HDP from DP"
+nhdp_init = "dp"
+
+[[variant]]
+name = "Louvain"
+assign = "louvain"
+
+[[variant]]
+name = "random"
+assign = "random"
+
+[actions]
+pip = "igraph"
+runs_per_job = 16
+max_parallel = 18
+memory_gb = 13
+run_minutes = 150

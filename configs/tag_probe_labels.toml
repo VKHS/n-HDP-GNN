@@ -1,0 +1,41 @@
+# The gate on its own with fewer and with more labels.
+# Written by `python scripts/tag_study.py` from configs/tag_study.toml. Do not edit.
+name = "tag_probe_labels"
+runner = "nhdp_gnn.tagprobe:run"
+
+[base]
+model = "probe"
+edge_gate = true
+regime = "semi"
+louvain_backend = "igraph"
+dataset = "tag"
+
+[grid]
+semi_per_class = [1, 5, 100, 500]
+seed = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+[[variant]]
+name = "n-HDP"
+
+[[variant]]
+name = "HDP"
+nhdp_levels = 2
+
+[[variant]]
+name = "n-HDP from DP"
+nhdp_init = "dp"
+
+[[variant]]
+name = "Louvain"
+assign = "louvain"
+
+[[variant]]
+name = "random"
+assign = "random"
+
+[actions]
+pip = "igraph"
+runs_per_job = 16
+max_parallel = 18
+memory_gb = 13
+run_minutes = 150

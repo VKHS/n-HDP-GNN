@@ -1,0 +1,117 @@
+# The published design taken apart: one change at a time, all else as published.
+# Written by `python scripts/tag_study.py` from configs/tag_study.toml. Do not edit.
+name = "tag_design"
+
+[base]
+regime = "semi"
+hidden = 64
+epochs = 500
+patience = 100
+louvain_backend = "igraph"
+diagnostics = false
+layer_profile = false
+save_curves = false
+model = "nhdp"
+depth = 2
+
+[grid]
+dataset = ["tag", "tag+noise=0.4"]
+seed = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+[[variant]]
+name = "full"
+
+[[variant]]
+name = "gate-off"
+gate = false
+
+[[variant]]
+name = "gate-louvain"
+assign = "louvain"
+
+[[variant]]
+name = "gate-random"
+assign = "random"
+
+[[variant]]
+name = "gate-top1"
+topk = 1
+
+[[variant]]
+name = "gate-top8"
+topk = 8
+
+[[variant]]
+name = "gate-0.9"
+gate_strength = 0.9
+
+[[variant]]
+name = "two-levels"
+nhdp_levels = 2
+
+[[variant]]
+name = "start-dp"
+nhdp_init = "dp"
+
+[[variant]]
+name = "atoms-16"
+nhdp_K = 16
+
+[[variant]]
+name = "atoms-128"
+nhdp_K = 128
+
+[[variant]]
+name = "text-smoothed"
+feature_hops = 2
+
+[[variant]]
+name = "no-community-level"
+community = false
+
+[[variant]]
+name = "no-global-level"
+global_attn = false
+
+[[variant]]
+name = "node-level-only"
+community = false
+global_attn = false
+
+[[variant]]
+name = "node-level-only-gate-off"
+community = false
+global_attn = false
+gate = false
+
+[[variant]]
+name = "gcn-operator"
+node_op = "gcn"
+
+[[variant]]
+name = "one-head"
+heads = 1
+
+[[variant]]
+name = "no-residual"
+residual = "none"
+
+[[variant]]
+name = "layer-norm"
+norm = "layer"
+
+[[variant]]
+name = "depth-8"
+depth = 8
+
+[[variant]]
+name = "depth-8-gate-off"
+depth = 8
+gate = false
+
+[actions]
+pip = "igraph"
+runs_per_job = 16
+max_parallel = 18
+memory_gb = 13
+run_minutes = 150

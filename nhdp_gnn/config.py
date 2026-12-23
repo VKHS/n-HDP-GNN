@@ -62,6 +62,8 @@ class RunConfig:
     cut_edges: str = "drop"             # distributed runs: drop the cut edges | halo (exchange boundary states)
     assign: str = "nhdp"                # nhdp | louvain | random | none
     gate: bool = True
+    edge_gate: bool = False             # baselines: propagate over the article's operator P_ij = A_ij <pi_i, pi_j>
+    gate_strength: float = 1.0          # b in the edge weight (1 - b) + b <pi_i, pi_j>: 1 as published, 0 no gate
     topk: int = 4
     feature_dim: int = 32
     feature_hops: int = 0
@@ -73,6 +75,7 @@ class RunConfig:
     nhdp_alpha1: float = 1.0
     nhdp_alpha0: float = 1.0
     nhdp_max_iter: int = 100
+    nhdp_init: str = "kmeans"           # start of stage B: kmeans (as published) | dp (the clusters of a plain DP fit)
     # outputs
     out_dir: str = "runs/default"
     cache_dir: str = "cache"
@@ -93,19 +96,25 @@ class RunConfig:
                    "save_curves", "threads", "device", "tag", "max_train_minutes", "net_timeout_min")
     # fields added after results were published: hashed only when they differ from these values, so that the keys of
     # every earlier configuration, and of the runs recorded under them, stay as they were
-    _KEY_IF_NOT = {"cut_edges": "drop", "split_seed": -1}
+    _KEY_IF_NOT = {"cut_edges": "drop", "split_seed": -1, "edge_gate": False, "nhdp_init": "kmeans",
+                   "gate_strength": 1.0}
 
     def key(self) -> str:
         d = {k: v for k, v in asdict(self).items()
              if k not in self._NOT_IN_KEY and not (k in self._KEY_IF_NOT and v == self._KEY_IF_NOT[k])}
         return config_hash(d)
 
+    @property
+    def uses_stages(self) -> bool:
+        """n-HDP-GNN, and a baseline that propagates over the gated operator, need stages A and B."""
+        return self.model == "nhdp" or self.edge_gate
+
     def pipeline(self) -> PipelineConfig:
         return PipelineConfig(
             num_parts=self.num_parts, partition=self.partition, louvain_resolution=self.louvain_resolution,
-            louvain_backend=self.louvain_backend, assign=self.assign if self.model == "nhdp" else "none",
+            louvain_backend=self.louvain_backend, assign=self.assign if self.uses_stages else "none",
             gate=self.gate, topk=self.topk, feature_dim=self.feature_dim, feature_hops=self.feature_hops,
-            communities=self.model == "nhdp", seed=self.seed,
+            communities=self.uses_stages, seed=self.seed, init=self.nhdp_init,
             nhdp=NHDPConfig(K=self.nhdp_K, T1=self.nhdp_T1, T2=self.nhdp_T2, levels=self.nhdp_levels,
                             gamma=self.nhdp_gamma, alpha1=self.nhdp_alpha1, alpha0=self.nhdp_alpha0,
                             max_iter=self.nhdp_max_iter, seed=self.seed))

@@ -17,7 +17,7 @@ from __future__ import annotations
 import os
 import time
 import zipfile
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 
 import numpy as np
@@ -43,6 +43,7 @@ class PipelineConfig:
     feature_dim: int = 32              # SVD dimension of the n-HDP likelihood
     feature_hops: int = 0              # graph smoothing before the n-HDP (0 = node features as in the paper)
     nhdp: NHDPConfig = field(default_factory=NHDPConfig)
+    init: str = "kmeans"               # kmeans (K centres) | dp (the clusters of a DP fit: every part one group)
     communities: bool = True           # False skips Louvain (baselines that use neither S nor the aux task)
     seed: int = 0
 
@@ -147,13 +148,24 @@ def run_stages(data, cfg: PipelineConfig, cache_dir: str | None = "cache", reduc
         Z = reduce_features(_smooth(data, cfg.feature_hops), cfg.feature_dim, seed=rng_seed)
         ncfg = cfg.nhdp
         shard_parts = sub_parts if cfg.num_parts > 1 else None
-        shards = make_shards(Z[sel], nc.community[sel], nc.super_of, ncfg,
-                             parts=None if shard_parts is None else shard_parts[sel])
-        for sh in shards:                               # make_shards indexed the selected rows
-            sh.nodes = np.flatnonzero(sel)[sh.nodes]
         rng = np.random.default_rng(ncfg.seed)
         init_idx = np.sort(rng.choice(N, size=min(ncfg.init_sample, N), replace=False))
-        res = fit_nhdp(shards, ncfg, reduce=reduce, X_init=Z[init_idx], num_nodes=N, verbose=verbose)
+
+        def fit(community, super_of, c, labels=None):
+            shards = make_shards(Z[sel], community[sel], super_of, c,
+                                 parts=None if shard_parts is None else shard_parts[sel])
+            for sh in shards:                           # make_shards indexed the selected rows
+                sh.nodes = np.flatnonzero(sel)[sh.nodes]
+            return fit_nhdp(shards, c, reduce=reduce, X_init=Z[init_idx], num_nodes=N, verbose=verbose,
+                            init_labels=labels)
+
+        if cfg.init not in ("kmeans", "dp"):
+            raise ValueError(f"unknown start of stage B {cfg.init!r}: kmeans or dp")
+        labels = None
+        if cfg.init == "dp":
+            flat = replace(ncfg, levels=2, T1=ncfg.K)   # one group: a Dirichlet-process mixture
+            labels = fit(np.zeros(N, dtype=np.int64), np.zeros(1, dtype=np.int64), flat).R.argmax(1)
+        res = fit(nc.community, nc.super_of, ncfg, labels)
         R = topk_responsibilities(res.R[sel], cfg.topk) if only_part is not None else topk_responsibilities(res.R, cfg.topk)
         if only_part is not None:
             full = np.zeros((N, res.R.shape[1]))
@@ -204,8 +216,13 @@ def run_stages(data, cfg: PipelineConfig, cache_dir: str | None = "cache", reduc
 
 
 # ----------------------------------------------------------------------------- torch batches
-def build_batches(data, stages: StageOutput, split, gate: bool = True, parts_to_build=None, device="cpu"):
-    """One PartBatch per part (or only ``parts_to_build``)."""
+def build_batches(data, stages: StageOutput, split, gate: bool = True, parts_to_build=None, device="cpu",
+                  edge_gate: bool = False, gate_strength: float = 1.0):
+    """One PartBatch per part (or only ``parts_to_build``).  With ``edge_gate`` the gate also becomes the weight of
+    the edges, for the baselines (they normalise the weighted adjacency themselves, with self-loops of weight 1).
+    ``gate_strength`` b makes the gate leaky: (1 - b) + b <pi_i, pi_j>."""
+    if not 0.0 <= gate_strength <= 1.0:
+        raise ValueError(f"gate_strength must lie in [0, 1], not {gate_strength}")
     import torch
 
     N, ei = data.num_nodes, data.edge_index
@@ -226,6 +243,8 @@ def build_batches(data, stages: StageOutput, split, gate: bool = True, parts_to_
         S = None if stages.R is None else stages.R[nodes]
         if gate and S is not None:
             g = gate_weights(e_sl, S)
+            if gate_strength != 1.0:
+                g = (1.0 - gate_strength) + gate_strength * g
         else:
             g = np.ones(e_sl.shape[1])
         sup = None
@@ -245,7 +264,8 @@ def build_batches(data, stages: StageOutput, split, gate: bool = True, parts_to_
             S=None if S is None else torch.as_tensor(S, dtype=torch.float32),
             super_edge_index=sup,
             aux_target=torch.as_tensor(louvain[nodes], dtype=torch.long),
-            node_ids=torch.as_tensor(nodes, dtype=torch.long)).to(device))
+            node_ids=torch.as_tensor(nodes, dtype=torch.long),
+            edge_weight=torch.as_tensor(g[:e.shape[1]], dtype=torch.float32) if edge_gate else None).to(device))
     return batches
 
 

@@ -104,7 +104,7 @@ def main(argv=None) -> int:
     for ds in a.datasets:
         mine = [r for r in runs if r["config"]["dataset"] == ds]
         cfg0 = run_config(mine[0])
-        data = load_dataset(cfg0.dataset, cfg0.root, cfg0.synthetic)
+        data = load_dataset(cfg0.dataset, cfg0.root, cfg0.synthetic, cfg0.seed)
         ei = np.asarray(data.edge_index)
         entry = {"nodes": int(data.num_nodes), "directed_edges": int(ei.shape[1]), "features": int(data.x.shape[1]),
                  "classes": int(data.num_classes), "models": {}, "splits": {}}

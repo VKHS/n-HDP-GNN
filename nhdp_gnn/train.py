@@ -34,7 +34,8 @@ import torch
 from .config import RunConfig, config_from_dict, parse_args  # noqa: F401  (re-exported)
 from .data import load_dataset
 from .losses import supervised_loss
-from .metrics import centroid_gap, kmeans_nmi_ari, madgap, score  # noqa: F401  (score is re-exported)
+from .metrics import (centroid_gap, class_scores, kmeans_nmi_ari, madgap, planted_report,  # noqa: F401
+                      score)  # (score is re-exported)
 from .outputs import save_checkpoint, save_predictions
 from .pipeline import build_batches, run_stages
 from .splits import split_for
@@ -50,8 +51,10 @@ def build_model(cfg: RunConfig, in_dim: int, out_dim: int, aux_classes: int = 0)
         return NHDPGNN(in_dim, cfg.hidden, out_dim, cfg.depth, cfg.heads, cfg.dropout, cfg.attn_dropout,
                        cfg.node_op, cfg.community and use_s, cfg.global_attn and use_s, cfg.residual, cfg.alpha,
                        cfg.norm, aux_classes if cfg.aux_weight > 0 else 0)
-    from .baselines import build_baseline
+    from .baselines import GATED_BASELINES, build_baseline
 
+    if cfg.edge_gate and cfg.model not in GATED_BASELINES:
+        raise ValueError(f"edge_gate works with {', '.join(GATED_BASELINES)}, not with {cfg.model!r}")
     return build_baseline(cfg.model, in_dim, cfg.hidden, out_dim, cfg.depth, heads=cfg.heads, dropout=cfg.dropout,
                           alpha=cfg.alpha, theta=cfg.theta)
 
@@ -122,13 +125,14 @@ def run(cfg: RunConfig, verbose: bool = True) -> dict:
     set_seed(cfg.seed)
     if cfg.threads:
         torch.set_num_threads(cfg.threads)
-    data = load_dataset(cfg.dataset, cfg.root, cfg.synthetic)
+    data = load_dataset(cfg.dataset, cfg.root, cfg.synthetic, cfg.seed)
     split = split_for(cfg, data)
     timings = {}
     t0 = time.perf_counter()
     stages = run_stages(data, cfg.pipeline(), cache_dir=cfg.cache_dir, verbose=False)
     timings["stages_s"] = time.perf_counter() - t0
-    batches = build_batches(data, stages, split, gate=cfg.gate, device=cfg.device)
+    batches = build_batches(data, stages, split, gate=cfg.gate, device=cfg.device, edge_gate=cfg.edge_gate,
+                            gate_strength=cfg.gate_strength)
 
     out_dim = data.num_classes
     aux_classes = int(np.unique(stages.louvain).size)
@@ -205,6 +209,11 @@ def run(cfg: RunConfig, verbose: bool = True) -> dict:
         "n_train": int(split[0].sum()), "n_val": int(val_mask.sum()), "n_test": int(test_mask.sum()),
         "timings": timings, "stages": stages.diagnostics,
     }
+    if not data.multilabel:
+        result.update({f"test_{k}": v for k, v in class_scores(logits, y_np, test_mask).items()})
+    if data.topic is not None:                           # synthetic text-attributed graph: the truth is known
+        result["planted"] = {"sha256": data.sha256,
+                             **planted_report(data.edge_index, y_np, data.topic, stages.R)}
     if cfg.diagnostics:
         result["embedding"] = {
             "representation": "logits",
