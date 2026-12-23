@@ -50,7 +50,7 @@ tables in [results/](../results/README.md) are this repository's runs of the art
 | the implementation of Louvain | networkx and igraph find different communities, so stage B starts from others | a sweep file names the one its published runs used (`louvain_backend`, or `env = { NHDP_LOUVAIN = ... }` for `"auto"`), and later records name it too |
 | the number of threads | sums are added in another order | one thread per run, everywhere |
 | the datasets | a changed file would change everything | the 26 raw files of Cora, CiteSeer, PubMed, Photo and Computers are checked against their SHA-256 when they are read; the synthetic graphs carry the SHA-256 of the drawn graph in every record |
-| MADGap | It counts pairs of nodes at a distance above zero, and for equal rows rounding decides that | may move by 0.02; nothing is concluded from smaller differences |
+| MADGap | It counts pairs of nodes at a distance above zero, and for equal rows rounding decides that | may move by 0.02, so smaller differences of MADGap mean nothing |
 | time and memory | depend on the machine | recorded, never compared |
 
 <!-- repeated runs, written by scripts/reproduce.py list --write -->

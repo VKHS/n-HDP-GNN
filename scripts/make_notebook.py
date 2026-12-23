@@ -142,15 +142,18 @@ print(f"GCN test accuracy: {without:.1%} without the gate, {with_gate:.1%} with 
 ```python
 from nhdp_gnn import NHDPGate
 
-gate = NHDPGate()                                             # strength 0.8
-data = gate(data)                                             # a PyTorch Geometric Data object
-print(gate.separation(data.edge_index, data.y, data.train_mask))   # does it suit this graph?
+data = NHDPGate()(data)                                       # a PyTorch Geometric graph; strength 0.8
+
+for gate in (NHDPGate(), NHDPGate(levels=2), NHDPGate(kind="cosine")):      # which one suits this graph?
+    print(gate, gate.fit(data.x, data.edge_index).separation(data.edge_index, data.y, data.train_mask))
 ```
 
 `separation` compares the weights of edges inside a class and between classes, using the training labels only. An `auc` near 0.5 means that the text
-does not tell which edges are wrong, and the gate will not help: that is the case on Cora, CiteSeer and PubMed, whose edges are clean anyway. The
-gate pays off when edges are noisy or join different topics, and when the network is deep. The
-[study](https://github.com/VKHS/n-HDP-GNN/blob/main/docs/TAG.md) shows where it helps and where it does not.
+does not tell which edges are wrong, and no gate will help: that is the case on Cora, CiteSeer and PubMed as they are.
+
+What the [study](https://github.com/VKHS/n-HDP-GNN/blob/main/docs/TAG.md) found: the n-HDP gate pays off when the network is deep, when communities
+mix topics, and when labels are few. If most edges are noise, the version with two levels is better. On real citation texts with noisy edges the
+simple cosine gate did at least as well, so try it too.
 
 If you use it, please cite the [article](https://doi.org/10.1007/s11227-025-08017-9). Questions and results from your graphs are welcome in the
 [issues](https://github.com/VKHS/n-HDP-GNN/issues).'''),
