@@ -19,6 +19,11 @@ clusters the features with these communities as a prior (stage B), and an edge g
 that hardly share a cluster keeps only 1 - strength.  These are the stages of n-HDP-GNN with their published settings;
 strength 1 is the published gate, and the default 0.8 is what a hyper-parameter search chose for APPNP, GCN and
 n-HDP-GNN on synthetic text graphs (docs/TAG.md).  The network, its loss and its training stay as they are.
+
+``NHDPGate(kind="cosine")`` is the simplest gate of this kind: the weight comes from the cosine similarity of the two
+nodes' reduced features, without communities or clusters.  Compare the two on your graph with ``separation`` or with the
+validation accuracy.  Where nodes form clusters, the n-HDP gate keeps deep propagation intact and the cosine gate does
+not; on citation graphs with noisy edges the cosine gate was the better one (artifacts/tag/real).
 """
 from __future__ import annotations
 
@@ -48,21 +53,30 @@ class NHDPGate:
     atoms        most clusters the nested HDP may use (at most the number of nodes)
     topk         clusters kept per node
     feature_dim  the features are reduced to this many SVD components for the clustering
-    levels       3: communities inside super-communities (n-HDP), 2: communities only (HDP)
+    levels       3: communities inside super-communities (n-HDP), 2: communities only (HDP), the better choice when most
+                 edges are noise
     seed         the communities and the start of the clustering
     backend      Louvain: "igraph" (fast), "networkx", or "auto" (igraph when it is installed)
+    kind         "n-hdp", or "cosine" for the similarity of the features alone; the settings of the clusters then have no
+                 effect
 
-    After a call, ``responsibilities`` (nodes x clusters), ``communities`` and ``diagnostics`` describe the fit."""
+    After a call, ``responsibilities`` (nodes x clusters; with ``kind="cosine"`` the unit-length features),
+    ``communities`` and ``diagnostics`` describe the fit."""
 
     def __init__(self, strength: float = 0.8, *, atoms: int = 64, topk: int = 4, feature_dim: int = 32,
-                 levels: int = 3, seed: int = 0, max_iter: int = 100, backend: str = "auto"):
+                 levels: int = 3, seed: int = 0, max_iter: int = 100, backend: str = "auto", kind: str = "n-hdp"):
         if not 0.0 <= strength <= 1.0:
             raise ValueError(f"strength must lie in [0, 1], not {strength}")
+        if kind not in ("n-hdp", "cosine"):
+            raise ValueError(f"unknown kind of gate {kind!r}: n-hdp or cosine")
+        self.kind = kind
         self.strength, self.atoms, self.topk, self.feature_dim = float(strength), int(atoms), int(topk), int(feature_dim)
         self.levels, self.seed, self.max_iter, self.backend = int(levels), int(seed), int(max_iter), backend
         self.responsibilities = self.communities = self.diagnostics = None
 
     def __repr__(self) -> str:
+        if self.kind == "cosine":
+            return f"NHDPGate(strength={self.strength:g}, kind='cosine', feature_dim={self.feature_dim})"
         return f"NHDPGate(strength={self.strength:g}, atoms={self.atoms}, topk={self.topk}, levels={self.levels})"
 
     def fit(self, x, edge_index) -> "NHDPGate":
@@ -78,12 +92,14 @@ class NHDPGate:
             raise ValueError("the features contain NaN or infinity")
         K = min(self.atoms, n)
         T1 = min(16, K)
+        cosine = self.kind == "cosine"
         cfg = PipelineConfig(topk=min(self.topk, K), feature_dim=self.feature_dim, seed=self.seed, louvain_backend=self.backend,
+                             assign="cosine" if cosine else "nhdp", communities=not cosine,
                              nhdp=NHDPConfig(K=K, T1=T1, T2=min(8, T1), levels=self.levels, seed=self.seed, max_iter=self.max_iter))
         # no labels: the stages use them only for diagnostics, which multilabel=True switches off
         graph = GraphData("graph", x, np.zeros((n, 1), np.float32), undirected(ei.astype(np.int64), n), 1, multilabel=True)
         out = run_stages(graph, cfg, cache_dir=None)
-        self.responsibilities, self.communities = out.R, out.community
+        self.responsibilities, self.communities = out.R, None if cosine else out.community
         self.diagnostics = {k: v for k, v in out.diagnostics.items() if k != "nhdp_elbo_trace"}
         return self
 

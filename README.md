@@ -37,8 +37,9 @@ h = conv(data.x, data.edge_index, data.edge_weight)     # GCNConv, SGConv, APPNP
 20,000 nodes take about 20 seconds on a CPU. The network, its loss and its training stay as they are. Without PyTorch
 Geometric, `nhdp_gnn.edge_weights(x, edge_index)` returns the weights for arrays or tensors.
 
-**Does it suit your graph?** `gate.separation(edge_index, y, train_mask)` says so before you train: it compares the
-weights of edges inside a class and between classes, with the training labels only. The
+**Does it suit your graph?** Not every one. `gate.separation(edge_index, y, train_mask)` says so before you train: it
+compares the weights of edges inside a class and between classes, with the training labels only. The simplest alternative is
+built in as `NHDPGate(kind="cosine")`, the similarity of the two texts without clusters; compare the two. The
 [five-minute notebook](examples/quickstart.ipynb) goes through all of this on a CPU or on
 [Colab](https://colab.research.google.com/github/VKHS/n-HDP-GNN/blob/main/examples/quickstart.ipynb).
 
@@ -642,6 +643,7 @@ accuracy on real graphs; [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) shows how 
 ```bash
 python scripts/reproduce.py tables      # under a minute: every published table and quoted number again, from the run records
 python scripts/reproduce.py runs        # about 10 minutes: random published runs trained again, next to their records
+python scripts/reproduce.py figures     # seconds: every chart drawn again from the records and compared pixel by pixel
 python scripts/reproduce.py studies     # about 15 minutes: what needs no training, measured again, value by value
 ```
 

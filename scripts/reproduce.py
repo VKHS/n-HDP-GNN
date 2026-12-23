@@ -3,6 +3,7 @@
 
     python scripts/reproduce.py tables      # every table and quoted number again from the run records: a minute, no download
     python scripts/reproduce.py runs        # 8 random published runs again, next to their records: about 10 minutes
+    python scripts/reproduce.py figures     # every chart drawn again from the records, compared pixel by pixel: seconds
     python scripts/reproduce.py studies     # the studies that train nothing, measured again, value by value: about 15 minutes
     python scripts/reproduce.py list        # every result: its runs, what they cost, and the command that repeats all of them
 
@@ -24,6 +25,7 @@ import importlib.util
 import io
 import json
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -47,6 +49,14 @@ STUDIES = (
     ("examples/output", "the demonstration on a planted graph", "python examples/demo.py --train yes --out runs/demo", "10 min", "PyTorch"),
     ("results/net_emulated", "the 14-machine network, emulated on one computer", "./scripts/emulated_campaign.sh", "20 min", "Linux, sudo"),
     ("results/net_smoke", "the smoke test of the network code", "./scripts/net_smoke.sh", "4 min", "Linux, sudo"),
+)
+# charts drawn from committed records: (script, its arguments with {out} and {copy}, folder of the committed pictures)
+CHARTS = (
+    ("scripts/make_net_figures.py", ("--out", "{out}"), "docs/images"),
+    ("scripts/make_comm_figures.py", ("--out", "{out}"), "docs/images"),
+    ("scripts/make_figures.py", ("--artifacts", "{copy}", "--out", "{out}"), "artifacts/figures"),      # also writes a table there
+    ("scripts/make_testbed_figures.py", ("--out", "{out}"), "docs/images"),
+    ("scripts/make_tag_figures.py", ("--out", "{out}"), "."),
 )
 DOCUMENT = ROOT / "docs" / "REPRODUCING.md"
 MARKS = {"costs": ("<!-- costs, written by scripts/reproduce.py list --write -->", "<!-- end of costs -->"),
@@ -149,22 +159,50 @@ def _values(old: dict, new: dict, leave_out=()) -> tuple[int, int, list]:
             [(k, a[k], b.get(k)) for k in keys if k not in b or not _agree(k, a[k], b[k])])
 
 
-def _same_pictures(old: Path, new: Path) -> str:
+def pictures(old: Path, new: Path) -> tuple[int, list[str]]:
+    """(pictures drawn, names of those that are not pixel for pixel the committed ones)."""
     from PIL import Image, ImageChops
 
-    names = sorted(p.name for p in old.glob("*.png"))
-    same = 0
+    names, other = sorted(p.relative_to(new) for p in new.rglob("*.png")), []
     for n in names:
+        if not (old / n).exists():
+            other.append(f"{n} (not committed)")
+            continue
         x, y = (Image.open(d / n).convert("RGB") for d in (old, new))
-        same += x.size == y.size and ImageChops.difference(x, y).getbbox() is None
-    return f"{same} of {len(names)} figures are the same picture"       # another matplotlib or font draws them a little differently
+        if x.size != y.size or ImageChops.difference(x, y).getbbox() is not None:
+            other.append(str(n))
+    return len(names), other
+
+
+def figures() -> int:
+    """Every chart again from the records.  Another version of matplotlib or another font draws a picture a little
+    differently, so a difference is shown and is no failure; a script that stops or draws nothing is one."""
+    if importlib.util.find_spec("matplotlib") is None:
+        print("skipped: needs matplotlib")
+        return 0
+    bad = drawn = same = 0
+    for script, argv, committed in CHARTS:
+        with tempfile.TemporaryDirectory(prefix="nhdp-figures-") as tmp:
+            out, copy = Path(tmp) / "out", Path(tmp) / "copy"
+            out.mkdir()
+            if "{copy}" in argv:
+                shutil.copytree(ROOT / "artifacts", copy, ignore=shutil.ignore_patterns("tag"))
+            try:
+                _script(script, *(a.format(out=out, copy=copy) for a in argv))
+                n, other = pictures(ROOT / committed, out)
+            except Exception as e:                       # noqa: BLE001 -- reported, the other scripts go on
+                n, other = 0, [f"{type(e).__name__}: {e}"]
+        bad, drawn, same = bad + (n == 0), drawn + n, same + n - (len(other) if n else 0)
+        print(f"{script:32} " + (f"{n - len(other)} of {n} the same picture" if n else "nothing drawn") + (f"; {', '.join(other)}" if other else ""), flush=True)
+    print(f"\n{drawn} pictures drawn, {same} pixel for pixel the committed ones.")
+    return 1 if bad else 0
 
 
 def study_statistics(tmp: Path) -> tuple[int, int, list, str]:
     _script("examples/bnp_demo.py", "--out", tmp, "--seeds", 10)
     old = ROOT / "examples" / "bnp"
     return (*_values(json.loads((old / "results.json").read_text()), json.loads((tmp / "results.json").read_text()), ("provenance",)),
-            _same_pictures(old, tmp))
+            "{1} of {0} figures are the same picture".format(*(lambda n, other: (n, n - len(other)))(*pictures(old, tmp))))
 
 
 def study_stages(tmp: Path) -> tuple[int, int, list, str]:
@@ -289,6 +327,7 @@ def main(argv=None) -> int:
     t = sub.add_parser("tables", help="build every published table again from the records and compare")
     t.add_argument("sweep", nargs="*", help="only these folders of results/ (default: everything, and the quoted numbers)")
     sub.add_parser("runs", help="train random published runs again and compare; takes the options of python -m nhdp_gnn.repeat", add_help=False)
+    sub.add_parser("figures", help="draw every chart again from the records and compare the pictures")
     d = sub.add_parser("studies", help="measure again what needs no training, and compare value by value")
     d.add_argument("study", nargs="*", choices=[[], *REPEATED], help="only these (default: all three)")
     w = sub.add_parser("list", help="every result with its cost and its command")
@@ -303,6 +342,8 @@ def main(argv=None) -> int:
         ap.error(f"unknown arguments: {' '.join(rest)}")
     if args.what == "tables":
         return tables([Path(s).name for s in args.sweep])
+    if args.what == "figures":
+        return figures()
     if args.what == "studies":
         return studies(args.study)
     if args.write:

@@ -78,6 +78,19 @@ def test_a_graph_smaller_than_the_number_of_atoms():
     assert w.shape == (26,) and w[:24].mean() > w[24:].mean()
 
 
+def test_the_cosine_gate_is_the_similarity_of_the_reduced_features(graph):
+    from nhdp_gnn.pipeline import reduce_features
+
+    gate = NHDPGate(1.0, kind="cosine").fit(graph.x, graph.edge_index)
+    z = reduce_features(np.asarray(graph.x, dtype=np.float64), 32, seed=0)
+    z /= np.maximum(np.linalg.norm(z, axis=1, keepdims=True), 1e-12)
+    want = np.clip((z[graph.edge_index[0]] * z[graph.edge_index[1]]).sum(1), 0, 1)
+    assert gate.weights(graph.edge_index) == pytest.approx(want, abs=1e-6)
+    assert gate.communities is None and "cosine" in repr(gate) and 0.5 < gate.separation(graph.edge_index, graph.y)["auc"] < 1
+    with pytest.raises(ValueError, match="unknown kind of gate"):
+        NHDPGate(kind="dot")
+
+
 def test_transform_for_pytorch_geometric(graph):
     torch = pytest.importorskip("torch")
     pytest.importorskip("torch_geometric")

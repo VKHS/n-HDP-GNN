@@ -42,7 +42,7 @@ def test_the_commands_of_the_guide_exist():
     makefile = (ROOT / "Makefile").read_text()
     assert "make reproduce" in GUIDE and re.search(r"^reproduce:", makefile, flags=re.M)
     for name in set(re.findall(r"python scripts/reproduce\.py (\w+)", GUIDE + (ROOT / "README.md").read_text())):
-        assert name in ("tables", "runs", "studies", "list"), name
+        assert name in ("tables", "runs", "figures", "studies", "list"), name
     for module in set(re.findall(r"python -m (nhdp_gnn\.\w+)", GUIDE)):
         assert importlib.util.find_spec(module), module
     for path in set(re.findall(r"(?:python |\./)((?:scripts|examples)/[\w.]+)", GUIDE)):
@@ -58,6 +58,26 @@ def test_studies_are_skipped_not_passed_when_a_package_is_missing(monkeypatch, c
     assert R.studies(["traffic"]) == 0
     out = capsys.readouterr().out
     assert "skipped: needs a_package_that_does_not_exist" in out and "1 skipped" in out
+
+
+def test_pictures_are_compared_pixel_by_pixel(tmp_path):
+    pytest.importorskip("PIL")
+    from PIL import Image
+
+    for d in ("old", "new"):
+        (tmp_path / d).mkdir()
+        for n in ("a", "b"):
+            Image.new("RGB", (8, 8), "white").save(tmp_path / d / f"{n}.png")
+    im = Image.new("RGB", (8, 8), "white")
+    im.putpixel((3, 3), (254, 255, 255))
+    im.save(tmp_path / "new" / "b.png")
+    im.save(tmp_path / "new" / "c.png")
+    assert R.pictures(tmp_path / "old", tmp_path / "new") == (3, ["b.png", "c.png (not committed)"])
+
+
+def test_every_chart_script_and_its_folder_exist():
+    for script, argv, folder in R.CHARTS:
+        assert (ROOT / script).exists() and (ROOT / folder).is_dir() and "{out}" in argv
 
 
 def test_values_are_compared_to_nine_digits_and_whole_numbers_exactly():

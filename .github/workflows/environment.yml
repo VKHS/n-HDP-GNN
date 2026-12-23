@@ -4,7 +4,8 @@ name: environment
 #   lock       installs what the reproduce workflow installs (and the test and figure extras), writes `pip freeze`
 #              as the artifact environment-lock, and says in the run summary whether the committed
 #              requirements/lock-cpu.txt is the same
-#   docker     builds Dockerfile.cpu with that lock and runs the full smoke check in the container
+#   docker     builds Dockerfile.cpu twice, with the committed lock and with that one, runs the full smoke check in the
+#              container and builds the published tables again there (scripts/reproduce.py tables)
 #   apptainer  builds apptainer.def with that lock and runs the full smoke check in the image
 # Start it by hand (Actions tab, "Run workflow"); pushes to main that change the definitions or the lock start it too.
 
@@ -68,6 +69,10 @@ jobs:
     needs: lock
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        lock: [committed, newest]            # what docs/REPRODUCING.md tells people to build, and what a renewal would give
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -76,18 +81,22 @@ jobs:
           path: lock
       - name: Build
         run: |
-          cp lock/lock-cpu.txt requirements/lock-cpu.txt
+          if [ "${{ matrix.lock }}" = newest ]; then cp lock/lock-cpu.txt requirements/lock-cpu.txt; fi
           docker build -f Dockerfile.cpu --build-arg NHDP_CODE_COMMIT="$GITHUB_SHA" -t n-hdp-gnn:cpu .
           docker image ls n-hdp-gnn:cpu
       - name: Smoke check in the container
         run: |
           mkdir -p smoke && chmod 777 smoke
           docker run --rm -v "$PWD/smoke:/out" n-hdp-gnn:cpu python scripts/smoke.py --level full --out /out
-          { echo "### Docker"; cat smoke/report.md; } >> "$GITHUB_STEP_SUMMARY"
+          { echo "### Docker, ${{ matrix.lock }} lock"; cat smoke/report.md; } >> "$GITHUB_STEP_SUMMARY"
+      - name: The published tables in the container
+        run: |
+          docker run --rm n-hdp-gnn:cpu python scripts/reproduce.py tables | tee tables.txt
+          { echo '```'; cat tables.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: smoke-docker
+          name: smoke-docker-${{ matrix.lock }}
           path: smoke/
           if-no-files-found: ignore
           retention-days: 30

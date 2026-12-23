@@ -12,7 +12,8 @@ all that most readers need; the others are the reference for running, extending 
 | 3 | `python scripts/reproduce.py studies` | about 15 minutes | at most 57 MB | what needs no training comes back value by value: the statistical study (56,000 values and its figures), stages A and B on two graphs, the traffic of a training step |
 | 4 | `python -m nhdp_gnn.sweep configs/table3_semi.toml --workers 4` | hours, see [below](#what-every-result-cost) | at most 57 MB, and OGB for two sweeps | a whole table from nothing; then `scripts/make_tables.py` writes it |
 
-`make reproduce` does the first two. Way 1 needs no PyTorch. On GitHub the `reproducibility` workflow does ways 1 and 2
+`python scripts/reproduce.py figures` draws every chart again from the records in seconds and compares the pictures.
+`make reproduce` does the first two ways. Way 1 needs no PyTorch. On GitHub the `reproducibility` workflow does ways 1 and 2
 every Monday with a new random sample, and anyone can start it in a fork (Actions tab, "reproducibility", "Run workflow").
 
 One run, or all runs of a kind, by name:
