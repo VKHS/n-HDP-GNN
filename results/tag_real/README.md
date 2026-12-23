@@ -1,6 +1,6 @@
 # tag_real
 
-Sweep `configs/tag_real.toml`: 720 runs expected, 533 completed, 0 failed, 187 missing.
+Sweep `configs/tag_real.toml`: 720 runs expected, 564 completed, 0 failed, 156 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
@@ -14,14 +14,14 @@ Code commit(s) of the runs: 74cc7b0404bfee46976a9299d7e9f8ee44577f97
 |---|---|---|---|
 | appnp | 69.55 ± 0.83 (n=4) | 69.92 ± 1.40 (n=4) | 70.34 ± 0.34 (n=5) |
 | appnp+gate 0.9 | 67.33 ± 0.42 (n=4) | 69.36 ± 1.00 (n=5) | 69.88 ± 0.67 (n=4) |
-| appnp+gate 1 | 63.08 ± 3.75 (n=4) | 65.30 ± 1.48 (n=5) | 65.80 ± 3.50 (n=3) |
-| gcn | 68.77 ± 1.47 (n=4) | 54.35 ± 5.37 (n=4) | 36.57 ± 2.51 (n=3) |
-| gcn+gate 0.9 | 67.50 ± 1.73 (n=5) | 49.67 ± 5.36 (n=3) | 30.60 ± 1.79 (n=3) |
-| gcn+gate 1 | 62.92 ± 2.39 (n=5) | 32.65 ± 24.78 (n=2) | 17.23 ± 1.83 (n=3) |
-| gcnii | 62.42 ± 0.85 (n=4) | 61.85 ± 26.05 (n=2) | 68.25 ± 2.69 (n=4) |
-| gcnii+gate 0.9 | 60.80 ± 3.75 (n=3) | 65.50 ± 25.41 (n=2) | 68.76 ± 1.14 (n=5) |
-| gcnii+gate 1 | 57.23 ± 6.00 (n=3) | 58.60 ± 10.43 (n=3) | 64.40 ± 1.75 (n=4) |
-| sgc | 66.45 ± 1.91 (n=2) | 68.82 ± 1.15 (n=4) | 68.68 ± 1.96 (n=4) |
+| appnp+gate 1 | 63.08 ± 3.75 (n=4) | 65.30 ± 1.48 (n=5) | 65.75 ± 1.84 (n=4) |
+| gcn | 68.77 ± 1.47 (n=4) | 54.35 ± 5.37 (n=4) | 37.05 ± 2.02 (n=4) |
+| gcn+gate 0.9 | 67.50 ± 1.73 (n=5) | 50.58 ± 4.03 (n=4) | 30.60 ± 1.79 (n=3) |
+| gcn+gate 1 | 62.92 ± 2.39 (n=5) | 32.60 ± 4.85 (n=3) | 17.23 ± 1.83 (n=3) |
+| gcnii | 62.42 ± 0.85 (n=4) | 62.87 ± 6.71 (n=3) | 68.25 ± 2.69 (n=4) |
+| gcnii+gate 0.9 | 61.52 ± 3.03 (n=4) | 65.50 ± 25.41 (n=2) | 68.76 ± 1.14 (n=5) |
+| gcnii+gate 1 | 57.27 ± 3.14 (n=4) | 58.60 ± 10.43 (n=3) | 64.40 ± 1.75 (n=4) |
+| sgc | 67.23 ± 3.39 (n=3) | 68.82 ± 1.15 (n=4) | 68.68 ± 1.96 (n=4) |
 | sgc+gate 0.9 | 65.45 ± 8.26 (n=2) | 68.02 ± 0.87 (n=5) | 68.85 ± 0.88 (n=4) |
 | sgc+gate 1 | 58.83 ± 2.31 (n=3) | 61.27 ± 0.24 (n=4) | 62.36 ± 0.39 (n=5) |
 
@@ -29,52 +29,52 @@ Code commit(s) of the runs: 74cc7b0404bfee46976a9299d7e9f8ee44577f97
 
 | tag | 2 | 10 | 30 |
 |---|---|---|---|
-| appnp | 81.76 ± 0.62 (n=5) | 82.40 ± 1.08 (n=3) | 82.33 ± 1.25 (n=3) |
-| appnp+gate 0.9 | 74.96 ± 0.82 (n=5) | 78.30 ± 6.35 (n=2) | 79.50 ± 0.43 (n=3) |
-| appnp+gate 1 | 67.53 ± 2.57 (n=4) | 67.00 ± 8.89 (n=2) | 68.10 ± 2.78 (n=4) |
-| gcn | 81.73 ± 2.07 (n=3) | 71.80 ± 17.79 (n=2) | 27.50 ± 6.97 (n=5) |
-| gcn+gate 0.9 | 75.50 ± 3.87 (n=3) | 64.27 ± 10.95 (n=3) | 35.12 ± 8.57 (n=4) |
+| appnp | 81.76 ± 0.62 (n=5) | 82.47 ± 0.61 (n=4) | 82.33 ± 1.25 (n=3) |
+| appnp+gate 0.9 | 74.96 ± 0.82 (n=5) | 78.43 ± 1.37 (n=3) | 79.50 ± 0.43 (n=3) |
+| appnp+gate 1 | 67.53 ± 2.57 (n=4) | 68.20 ± 5.45 (n=3) | 68.10 ± 2.78 (n=4) |
+| gcn | 81.80 ± 1.10 (n=4) | 71.80 ± 17.79 (n=2) | 27.50 ± 6.97 (n=5) |
+| gcn+gate 0.9 | 75.35 ± 2.08 (n=4) | 64.27 ± 10.95 (n=3) | 35.12 ± 8.57 (n=4) |
 | gcn+gate 1 | 67.30 ± 2.86 (n=3) | 35.10 ± 6.08 (n=4) | 23.38 ± 15.06 (n=4) |
 | gcnii | 78.47 ± 0.63 (n=3) | 77.90 ± 1.98 (n=4) | 79.06 ± 1.32 (n=5) |
 | gcnii+gate 0.9 | 72.00 ± 3.72 (n=4) | 75.10 ± 3.65 (n=4) | 78.54 ± 1.57 (n=5) |
 | gcnii+gate 1 | 63.44 ± 3.57 (n=5) | 60.70 ± 4.41 (n=4) | 65.80 ± 4.95 (n=4) |
 | sgc | 78.15 ± 1.08 (n=4) | 78.06 ± 0.87 (n=5) | 70.30 ± 0.45 (n=4) |
-| sgc+gate 0.9 | 70.25 ± 2.70 (n=4) | 77.00 ± 1.61 (n=5) | 78.27 ± 0.52 (n=3) |
-| sgc+gate 1 | 58.85 ± 3.38 (n=4) | 61.50 ± 2.11 (n=4) | 62.60 ± 6.59 (n=3) |
+| sgc+gate 0.9 | 70.25 ± 2.70 (n=4) | 77.00 ± 1.61 (n=5) | 78.35 ± 0.38 (n=4) |
+| sgc+gate 1 | 58.85 ± 3.38 (n=4) | 61.50 ± 2.11 (n=4) | 62.60 ± 3.44 (n=4) |
 
 **photo** -- test
 
 | tag | 2 | 10 | 30 |
 |---|---|---|---|
-| appnp | 90.24 ± 2.30 (n=5) | 89.57 ± 2.98 (n=4) | 90.65 ± 9.14 (n=2) |
-| appnp+gate 0.9 | 88.50 ± 1.31 (n=5) | 89.23 ± 2.86 (n=3) | 89.83 ± 6.23 (n=2) |
-| appnp+gate 1 | 84.91 ± 1.21 (n=4) | 86.29 ± 4.27 (n=3) | 86.37 ± 3.42 (n=3) |
-| gcn | 88.49 ± 5.46 (n=3) | 71.88 ± 19.41 (n=3) | 27.24 ± 5.53 (n=4) |
-| gcn+gate 0.9 | 88.46 ± 12.05 (n=2) | 79.44 ± 16.77 (n=3) | 40.30 ± 42.42 (n=4) |
-| gcn+gate 1 | 84.66 ± 2.91 (n=2) | 66.97 ± 16.76 (n=4) | 19.52 ± 8.95 (n=4) |
+| appnp | 90.24 ± 2.30 (n=5) | 89.57 ± 2.98 (n=4) | 89.49 ± 5.28 (n=3) |
+| appnp+gate 0.9 | 88.50 ± 1.31 (n=5) | 89.24 ± 1.50 (n=4) | 89.83 ± 6.23 (n=2) |
+| appnp+gate 1 | 84.91 ± 1.21 (n=4) | 86.04 ± 2.37 (n=4) | 86.37 ± 3.42 (n=3) |
+| gcn | 89.22 ± 3.69 (n=4) | 71.88 ± 19.41 (n=3) | 27.24 ± 5.53 (n=4) |
+| gcn+gate 0.9 | 88.66 ± 2.52 (n=3) | 79.44 ± 16.77 (n=3) | 40.30 ± 42.42 (n=4) |
+| gcn+gate 1 | 84.80 ± 0.83 (n=3) | 66.97 ± 16.76 (n=4) | 19.52 ± 8.95 (n=4) |
 | gcnii | 89.47 ± 12.47 (n=2) | 81.18 ± 5.49 (n=5) | 67.54 ± 12.54 (n=4) |
 | gcnii+gate 0.9 | 84.89 ± 8.68 (n=3) | 84.37 ± 3.31 (n=4) | 75.81 ± 7.84 (n=5) |
 | gcnii+gate 1 | 81.08 ± 5.10 (n=4) | 77.78 ± 1.70 (n=4) | 64.25 ± 12.74 (n=5) |
 | sgc | 67.65 ± 7.61 (n=5) | 51.99 ± 10.32 (n=4) | 38.24 ± 10.55 (n=4) |
-| sgc+gate 0.9 | 76.49 ± 1.08 (n=4) | 59.57 ± 9.32 (n=5) | 45.45 ± 11.52 (n=3) |
-| sgc+gate 1 | 71.35 ± 8.11 (n=4) | 69.94 ± 6.47 (n=5) | 66.74 ± 46.95 (n=2) |
+| sgc+gate 0.9 | 76.49 ± 1.08 (n=4) | 59.57 ± 9.32 (n=5) | 46.62 ± 7.07 (n=4) |
+| sgc+gate 1 | 71.35 ± 8.11 (n=4) | 69.94 ± 6.47 (n=5) | 68.89 ± 13.02 (n=3) |
 
 **pubmed** -- test
 
 | tag | 2 | 10 | 30 |
 |---|---|---|---|
-| appnp | 76.85 ± 3.18 (n=2) | 77.93 ± 0.76 (n=3) | 78.10 ± 0.43 (n=4) |
-| appnp+gate 0.9 | 73.40 ± 11.44 (n=2) | 76.15 ± 1.84 (n=4) | 77.05 ± 0.38 (n=4) |
+| appnp | 76.80 ± 0.66 (n=3) | 77.93 ± 0.76 (n=3) | 78.10 ± 0.43 (n=4) |
+| appnp+gate 0.9 | 73.60 ± 2.40 (n=3) | 76.15 ± 1.84 (n=4) | 77.05 ± 0.38 (n=4) |
 | appnp+gate 1 | 72.15 ± 14.61 (n=2) | 72.90 ± 1.81 (n=5) | 72.70 ± 2.99 (n=4) |
 | gcn | 77.10 ± 0.25 (n=3) | 74.90 ± 2.61 (n=4) | 51.42 ± 11.61 (n=5) |
 | gcn+gate 0.9 | 74.48 ± 0.40 (n=4) | 74.02 ± 9.04 (n=4) | 57.30 ± 4.77 (n=5) |
 | gcn+gate 1 | 71.47 ± 1.36 (n=4) | 65.28 ± 10.18 (n=5) | 48.02 ± 14.05 (n=4) |
-| gcnii | 77.07 ± 0.40 (n=4) | 77.72 ± 1.37 (n=5) | 79.03 ± 1.23 (n=3) |
-| gcnii+gate 0.9 | 74.62 ± 0.15 (n=4) | 77.75 ± 0.67 (n=4) | 78.60 ± 2.77 (n=3) |
-| gcnii+gate 1 | 72.44 ± 0.89 (n=5) | 74.97 ± 2.61 (n=3) | 72.73 ± 2.08 (n=3) |
-| sgc | 75.02 ± 1.13 (n=5) | 70.20 ± 5.38 (n=3) | 67.85 ± 9.53 (n=2) |
-| sgc+gate 0.9 | 72.35 ± 1.71 (n=4) | 73.17 ± 6.65 (n=3) | 71.20 ± 2.58 (n=3) |
-| sgc+gate 1 | 69.77 ± 2.91 (n=3) | 69.70 ± 0.86 (n=3) | 71.12 ± 5.05 (n=4) |
+| gcnii | 77.07 ± 0.40 (n=4) | 77.72 ± 1.37 (n=5) | 78.83 ± 0.92 (n=4) |
+| gcnii+gate 0.9 | 74.62 ± 0.15 (n=4) | 77.75 ± 0.67 (n=4) | 78.55 ± 1.46 (n=4) |
+| gcnii+gate 1 | 72.44 ± 0.89 (n=5) | 74.50 ± 2.02 (n=4) | 72.73 ± 2.08 (n=3) |
+| sgc | 75.02 ± 1.13 (n=5) | 70.85 ± 3.49 (n=4) | 67.85 ± 9.53 (n=2) |
+| sgc+gate 0.9 | 72.35 ± 1.71 (n=4) | 72.95 ± 3.55 (n=4) | 71.20 ± 2.58 (n=3) |
+| sgc+gate 1 | 70.28 ± 2.22 (n=4) | 69.70 ± 0.86 (n=3) | 71.12 ± 5.05 (n=4) |
 
 ## Missing runs
 
@@ -84,187 +84,156 @@ Not attempted, or stopped by the job's deadline.
 |---|---|---|---|---|---|
 | 58be03fd1587 | cora | sgc | sgc+gate 1 | 2 | 0 |
 | a2c3e7592920 | cora | gcn | gcn | 2 | 1 |
-| a9837d238c24 | cora | gcn | gcn+gate 0.9 | 2 | 1 |
 | 8b1c8382eb12 | cora | gcn | gcn+gate 1 | 2 | 1 |
 | 0d6f03e08c56 | cora | gcnii | gcnii | 2 | 1 |
 | 4143748ccd73 | cora | gcnii | gcnii+gate 0.9 | 2 | 1 |
 | 38f69ae60b6c | cora | sgc | sgc+gate 0.9 | 2 | 2 |
 | d2942182c315 | cora | appnp | appnp+gate 1 | 2 | 3 |
-| 29033a2b6b6c | cora | gcn | gcn | 2 | 3 |
 | 91c311fda949 | cora | gcn | gcn+gate 0.9 | 2 | 3 |
 | 23ff1620aa18 | cora | gcn | gcn+gate 1 | 2 | 3 |
 | 6f975b75e7ab | cora | gcnii | gcnii | 2 | 3 |
 | e34a89918318 | cora | sgc | sgc | 2 | 4 |
 | cbe6bc10e829 | cora | appnp | appnp+gate 0.9 | 10 | 0 |
-| b3c7da905622 | cora | appnp | appnp+gate 1 | 10 | 0 |
 | ad703ed8c2dc | cora | gcn | gcn | 10 | 0 |
 | c6175890e013 | cora | gcn | gcn+gate 0.9 | 10 | 0 |
 | d60f688e4d58 | cora | gcn | gcn+gate 1 | 10 | 0 |
 | 8da8e14b3ab5 | cora | gcnii | gcnii+gate 1 | 10 | 0 |
 | bdfb48a78627 | cora | appnp | appnp | 10 | 2 |
-| ec79dd3c744d | cora | appnp | appnp+gate 0.9 | 10 | 2 |
 | c422a4e9d130 | cora | appnp | appnp+gate 1 | 10 | 2 |
 | ece3e074d746 | cora | gcn | gcn | 10 | 2 |
 | e40e77173c32 | cora | gcn | gcn+gate 0.9 | 10 | 2 |
 | c1aff76fec7f | cora | gcnii | gcnii+gate 0.9 | 10 | 2 |
 | 8dc618911a9f | cora | sgc | sgc+gate 1 | 10 | 4 |
-| d33d3250b7c6 | cora | appnp | appnp | 10 | 4 |
 | 99f9fe723c0e | cora | appnp | appnp+gate 0.9 | 10 | 4 |
 | e9e1183571dd | cora | appnp | appnp+gate 1 | 10 | 4 |
 | 215e2cb77c7a | cora | gcn | gcn | 10 | 4 |
 | f1fc193ba6e6 | cora | gcnii | gcnii | 10 | 4 |
 | a08a885aeab6 | cora | sgc | sgc+gate 0.9 | 30 | 1 |
-| 76e73e7c331a | cora | sgc | sgc+gate 1 | 30 | 1 |
 | df9c97a853e2 | cora | appnp | appnp | 30 | 1 |
 | ee133e16d00b | cora | appnp | appnp+gate 0.9 | 30 | 1 |
 | fd83f70b29c0 | cora | appnp | appnp+gate 1 | 30 | 1 |
 | b6f2c8ebbbd1 | cora | gcn | gcn+gate 1 | 30 | 1 |
 | cc97d30ab53f | cora | sgc | sgc | 30 | 3 |
-| b7bcca910655 | cora | sgc | sgc+gate 0.9 | 30 | 3 |
 | c0e7d81430eb | cora | sgc | sgc+gate 1 | 30 | 3 |
 | 579c3c8901c9 | cora | appnp | appnp | 30 | 3 |
 | d4b3cd3b39c7 | cora | appnp | appnp+gate 0.9 | 30 | 3 |
 | f44bef962061 | cora | gcn | gcn+gate 0.9 | 30 | 3 |
 | b8255b3d74f8 | cora | gcnii | gcnii+gate 1 | 30 | 4 |
-| 3980eb98b156 | citeseer | sgc | sgc | 2 | 0 |
 | 0a6cb48331a8 | citeseer | sgc | sgc+gate 0.9 | 2 | 0 |
 | 6544711eb7e6 | citeseer | sgc | sgc+gate 1 | 2 | 0 |
 | 1e1d4e2a2c15 | citeseer | appnp | appnp | 2 | 0 |
 | ddf31fa93c85 | citeseer | gcn | gcn | 2 | 0 |
 | d406c85c681c | citeseer | gcnii | gcnii+gate 0.9 | 2 | 1 |
-| 58248735bee6 | citeseer | gcnii | gcnii+gate 1 | 2 | 1 |
 | 610b47e519df | citeseer | sgc | sgc | 2 | 2 |
 | c735805aa046 | citeseer | sgc | sgc+gate 0.9 | 2 | 2 |
 | 8d82d3b46f6f | citeseer | sgc | sgc+gate 1 | 2 | 2 |
 | faf1bba4f34d | citeseer | appnp | appnp+gate 1 | 2 | 2 |
 | b5d8c55a67c2 | citeseer | gcnii | gcnii | 2 | 3 |
-| 924c8d81548d | citeseer | gcnii | gcnii+gate 0.9 | 2 | 3 |
 | 79f6f1beb184 | citeseer | gcnii | gcnii+gate 1 | 2 | 3 |
 | b9a1aaf32879 | citeseer | sgc | sgc | 2 | 4 |
 | 9e69f66e307d | citeseer | sgc | sgc+gate 0.9 | 2 | 4 |
 | d1f538d09d34 | citeseer | appnp | appnp+gate 0.9 | 2 | 4 |
 | 57362c7bd23a | citeseer | gcn | gcn+gate 1 | 10 | 0 |
-| 8810d9a8d2c6 | citeseer | gcnii | gcnii | 10 | 0 |
 | b90fdc6feb90 | citeseer | gcnii | gcnii+gate 0.9 | 10 | 0 |
 | 6f3e29a704b3 | citeseer | gcnii | gcnii+gate 1 | 10 | 0 |
 | be67ac117071 | citeseer | sgc | sgc | 10 | 1 |
 | 7651986de596 | citeseer | appnp | appnp | 10 | 1 |
 | 6b65f02641de | citeseer | gcn | gcn+gate 0.9 | 10 | 2 |
-| f8031065d6a7 | citeseer | gcn | gcn+gate 1 | 10 | 2 |
 | c1398fbea2a3 | citeseer | gcnii | gcnii | 10 | 2 |
 | 2280dc8b09b1 | citeseer | gcnii | gcnii+gate 0.9 | 10 | 2 |
 | 4fdcad54918c | citeseer | gcnii | gcnii+gate 1 | 10 | 2 |
 | b8f7eee05cad | citeseer | sgc | sgc+gate 1 | 10 | 3 |
 | 30e40134aaa0 | citeseer | gcn | gcn | 10 | 4 |
-| 439155bc05fd | citeseer | gcn | gcn+gate 0.9 | 10 | 4 |
 | a352409dbf71 | citeseer | gcn | gcn+gate 1 | 10 | 4 |
 | d3600f916794 | citeseer | gcnii | gcnii | 10 | 4 |
 | 16f8708582d9 | citeseer | gcnii | gcnii+gate 0.9 | 10 | 4 |
 | 8e18f5d5ca15 | citeseer | sgc | sgc+gate 0.9 | 30 | 0 |
 | ae829eaca6a1 | citeseer | appnp | appnp+gate 1 | 30 | 1 |
-| b4ab2cc3f759 | citeseer | gcn | gcn | 30 | 1 |
 | e7ab20cc521c | citeseer | gcn | gcn+gate 0.9 | 30 | 1 |
 | 57f3e731c345 | citeseer | gcn | gcn+gate 1 | 30 | 1 |
 | e109a3c8de41 | citeseer | gcnii | gcnii | 30 | 1 |
 | 40ef710c8239 | citeseer | sgc | sgc | 30 | 2 |
 | 58bd820722c8 | citeseer | appnp | appnp+gate 0.9 | 30 | 3 |
-| 39b6aa8ff271 | citeseer | appnp | appnp+gate 1 | 30 | 3 |
 | ceecd308e75e | citeseer | gcn | gcn | 30 | 3 |
 | 3141d4679e9d | citeseer | gcn | gcn+gate 0.9 | 30 | 3 |
 | e9892981b2ba | citeseer | gcn | gcn+gate 1 | 30 | 3 |
 | cd5ed7fdc793 | citeseer | gcnii | gcnii+gate 1 | 30 | 3 |
 | b5b52b5a3edd | pubmed | appnp | appnp | 2 | 0 |
-| 7e777bfb4ac8 | pubmed | appnp | appnp+gate 0.9 | 2 | 0 |
 | 418d11e811cd | pubmed | appnp | appnp+gate 1 | 2 | 0 |
 | b579d627a870 | pubmed | gcn | gcn | 2 | 0 |
 | 44f8fdf20466 | pubmed | gcn | gcn+gate 0.9 | 2 | 0 |
 | 74dff8534edd | pubmed | gcnii | gcnii+gate 0.9 | 2 | 0 |
 | 0c1c8d1a7a4a | pubmed | sgc | sgc+gate 1 | 2 | 2 |
-| 33b883f86f0e | pubmed | appnp | appnp | 2 | 2 |
 | 0e91c2f3b529 | pubmed | appnp | appnp+gate 0.9 | 2 | 2 |
 | 59f7273330e8 | pubmed | appnp | appnp+gate 1 | 2 | 2 |
 | 22ac7c0b5c2b | pubmed | gcn | gcn | 2 | 2 |
 | 9d6e480d6446 | pubmed | gcnii | gcnii | 2 | 2 |
 | aeb5d44a7a90 | pubmed | sgc | sgc+gate 0.9 | 2 | 4 |
-| e62f3041f47b | pubmed | sgc | sgc+gate 1 | 2 | 4 |
 | e57fa7d99cb3 | pubmed | appnp | appnp | 2 | 4 |
 | 99847f9a2b77 | pubmed | appnp | appnp+gate 0.9 | 2 | 4 |
 | 2de1468e1561 | pubmed | appnp | appnp+gate 1 | 2 | 4 |
 | 7a26930225b8 | pubmed | gcn | gcn+gate 1 | 2 | 4 |
 | 52eea41f9e9e | pubmed | sgc | sgc | 10 | 1 |
-| 0a6759d6ec80 | pubmed | sgc | sgc+gate 0.9 | 10 | 1 |
 | 57b9feed3d5c | pubmed | sgc | sgc+gate 1 | 10 | 1 |
 | 73ce91094750 | pubmed | appnp | appnp | 10 | 1 |
 | c531e1dc087c | pubmed | appnp | appnp+gate 0.9 | 10 | 1 |
 | 3634a1d05fa8 | pubmed | gcn | gcn+gate 0.9 | 10 | 1 |
 | 673a03222b1c | pubmed | gcnii | gcnii+gate 1 | 10 | 2 |
-| a26e765c4460 | pubmed | sgc | sgc | 10 | 3 |
 | 8c55cec98184 | pubmed | sgc | sgc+gate 0.9 | 10 | 3 |
 | 563c6ca8497b | pubmed | sgc | sgc+gate 1 | 10 | 3 |
 | b41252ff852f | pubmed | appnp | appnp | 10 | 3 |
 | 65792ae9e083 | pubmed | gcn | gcn | 10 | 3 |
 | 5342adf94299 | pubmed | gcnii | gcnii+gate 0.9 | 10 | 4 |
-| 1adafb635068 | pubmed | gcnii | gcnii+gate 1 | 10 | 4 |
 | e18cbba44409 | pubmed | sgc | sgc | 30 | 0 |
 | e3595b45afb2 | pubmed | sgc | sgc+gate 0.9 | 30 | 0 |
 | b5c46199d039 | pubmed | sgc | sgc+gate 1 | 30 | 0 |
 | 5971e596f873 | pubmed | appnp | appnp+gate 1 | 30 | 0 |
 | dd95caf600c0 | pubmed | gcnii | gcnii | 30 | 1 |
-| 712ec7994d11 | pubmed | gcnii | gcnii+gate 0.9 | 30 | 1 |
 | cfd5decfed9b | pubmed | gcnii | gcnii+gate 1 | 30 | 1 |
 | 5537c97f8985 | pubmed | sgc | sgc | 30 | 2 |
 | f1651588cc97 | pubmed | sgc | sgc+gate 0.9 | 30 | 2 |
 | 311b499e5274 | pubmed | appnp | appnp+gate 0.9 | 30 | 2 |
 | 9439d77c1d14 | pubmed | gcn | gcn+gate 1 | 30 | 3 |
-| b88c3dc5f86a | pubmed | gcnii | gcnii | 30 | 3 |
 | ab61c06c7504 | pubmed | gcnii | gcnii+gate 0.9 | 30 | 3 |
 | cacb22482c31 | pubmed | gcnii | gcnii+gate 1 | 30 | 3 |
 | d70ce0c72c0a | pubmed | sgc | sgc | 30 | 4 |
 | f4bd93542e5f | pubmed | appnp | appnp | 30 | 4 |
 | 0740534551cf | photo | gcn | gcn+gate 0.9 | 2 | 0 |
-| 845352b87f72 | photo | gcn | gcn+gate 1 | 2 | 0 |
 | cb0ce8ed00f7 | photo | gcnii | gcnii | 2 | 0 |
 | e5c463b0dc4f | photo | gcnii | gcnii+gate 0.9 | 2 | 0 |
 | 2154488897b7 | photo | gcnii | gcnii+gate 1 | 2 | 0 |
 | 92c41d55b4cf | photo | sgc | sgc+gate 1 | 2 | 1 |
 | f2261b01dfa2 | photo | gcn | gcn | 2 | 2 |
-| fb491da79b2a | photo | gcn | gcn+gate 0.9 | 2 | 2 |
 | e79b2924ca8a | photo | gcn | gcn+gate 1 | 2 | 2 |
 | 797d24d4d7e2 | photo | gcnii | gcnii | 2 | 2 |
 | 0f7837188378 | photo | gcnii | gcnii+gate 0.9 | 2 | 2 |
 | b83223d6bb44 | photo | sgc | sgc+gate 0.9 | 2 | 3 |
 | 78d8e8debf7e | photo | appnp | appnp+gate 1 | 2 | 4 |
-| 99b2561fcbef | photo | gcn | gcn | 2 | 4 |
 | 67f83f6b0411 | photo | gcn | gcn+gate 0.9 | 2 | 4 |
 | 86095f946e76 | photo | gcn | gcn+gate 1 | 2 | 4 |
 | 2cb542a7460e | photo | gcnii | gcnii | 2 | 4 |
 | 56abd63a84d9 | photo | sgc | sgc | 10 | 0 |
 | c7f941ff3825 | photo | appnp | appnp+gate 0.9 | 10 | 1 |
-| 59a3b7006e94 | photo | appnp | appnp+gate 1 | 10 | 1 |
 | c846fa707284 | photo | gcn | gcn | 10 | 1 |
 | ec2e73c9baf3 | photo | gcn | gcn+gate 0.9 | 10 | 1 |
 | 1470b16bef10 | photo | gcn | gcn+gate 1 | 10 | 1 |
 | b6d2569804a1 | photo | gcnii | gcnii+gate 1 | 10 | 1 |
 | 1ccf403b704b | photo | appnp | appnp | 10 | 3 |
-| 3317e14249f6 | photo | appnp | appnp+gate 0.9 | 10 | 3 |
 | 0570ad1d1dcf | photo | appnp | appnp+gate 1 | 10 | 3 |
 | 381245291626 | photo | gcn | gcn | 10 | 3 |
 | cf363ef4d6df | photo | gcn | gcn+gate 0.9 | 10 | 3 |
 | fcf933966617 | photo | gcnii | gcnii+gate 0.9 | 10 | 3 |
 | 1907f9a0ad57 | photo | sgc | sgc+gate 1 | 30 | 0 |
-| 06a46ddbb3ae | photo | appnp | appnp | 30 | 0 |
 | da75ee016333 | photo | appnp | appnp+gate 0.9 | 30 | 0 |
 | 57b3253b9bb3 | photo | appnp | appnp+gate 1 | 30 | 0 |
 | a10a6b86029d | photo | gcn | gcn | 30 | 0 |
 | 7fcec3676bc9 | photo | gcnii | gcnii | 30 | 0 |
 | d56810ff3fd4 | photo | sgc | sgc+gate 0.9 | 30 | 2 |
-| a704786a740a | photo | sgc | sgc+gate 1 | 30 | 2 |
 | 3a0051b84e10 | photo | appnp | appnp | 30 | 2 |
 | 832ebec57b35 | photo | appnp | appnp+gate 0.9 | 30 | 2 |
 | 961adccab0ea | photo | appnp | appnp+gate 1 | 30 | 2 |
 | aec53edd086a | photo | gcn | gcn+gate 1 | 30 | 2 |
 | 320377439850 | photo | sgc | sgc | 30 | 4 |
-| f6753fa2ca42 | photo | sgc | sgc+gate 0.9 | 30 | 4 |
 | 522a82f1535d | photo | sgc | sgc+gate 1 | 30 | 4 |
 | 887c5bc9acf2 | photo | appnp | appnp | 30 | 4 |
 | 99632e0bc6d6 | photo | appnp | appnp+gate 0.9 | 30 | 4 |
