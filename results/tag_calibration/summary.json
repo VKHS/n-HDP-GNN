@@ -1,0 +1,53 @@
+{
+  "sweep": "configs/tag_calibration.toml",
+  "name": "tag_calibration",
+  "only": {},
+  "overrides": {},
+  "expected": 18,
+  "completed": 9,
+  "failed": 0,
+  "failed_by_reason": {},
+  "missing": 9,
+  "failed_keys": [],
+  "missing_keys": [
+    "e9e14ef15145",
+    "b5830c2a180a",
+    "638a0d50e045",
+    "6725cd526639",
+    "98ee36c2860a",
+    "35870f883569",
+    "94ed4d925b65",
+    "8ad8c8866af6",
+    "2676568f10e4"
+  ],
+  "code_commits": [
+    "c7a4e0a78fc653ae705f0b8ec15ecd647fa6e1ae"
+  ],
+  "base": {
+    "regime": "semi",
+    "hidden": 64,
+    "epochs": 500,
+    "patience": 100,
+    "louvain_backend": "igraph",
+    "diagnostics": false,
+    "layer_profile": false,
+    "save_curves": false,
+    "depth": 2
+  },
+  "grid": {
+    "dataset": [
+      "tag+on_topic=0.24",
+      "tag+on_topic=0.27",
+      "tag"
+    ],
+    "model": [
+      "mlp",
+      "gcn"
+    ],
+    "seed": [
+      990,
+      991,
+      992
+    ]
+  }
+}
