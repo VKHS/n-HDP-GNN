@@ -1,0 +1,21 @@
+name: Runs repeated on my machine
+description: You repeated published runs with scripts/reproduce.py runs. Send the report, whatever it says.
+title: "[repeated] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        `python scripts/reproduce.py runs --seed <any number> --out runs/again` repeats eight random published runs in about
+        ten minutes and writes `runs/again/report.md`. A report with differences is as useful as one without.
+  - type: textarea
+    id: report
+    attributes:
+      label: The report
+      description: Please paste the whole file runs/again/report.md
+    validations:
+      required: true
+  - type: textarea
+    id: machine
+    attributes:
+      label: Your machine
+      description: CPU, operating system, and how you installed the packages (the lock file, a container, your own versions)

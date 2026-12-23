@@ -3,13 +3,17 @@
 Questions, results from your own graphs, corrections and new code are all welcome. You do not need to ask before you
 open an issue or a pull request, and a small pull request is better than none.
 
-## Three ways to take part
+## Four ways to take part
 
 1. **Try the gate on your graph and tell what happened.** Use the issue form
    [*Result on my graph*](https://github.com/VKHS/n-HDP-GNN/issues/new?template=my-graph.yml). A graph on which the gate
    does not help is as useful as one on which it does.
-2. **Report a problem** with the form [*Something does not work*](https://github.com/VKHS/n-HDP-GNN/issues/new?template=problem.yml).
-3. **Fork and change the code.** The list below has places to start.
+2. **Repeat eight published runs on your machine** (ten minutes) and send the report with the form
+   [*Runs repeated on my machine*](https://github.com/VKHS/n-HDP-GNN/issues/new?template=repeated.yml):
+   `python scripts/reproduce.py runs --seed <any number> --out runs/again`. Every other CPU makes the picture in
+   [results/repeated](results/repeated/README.md) more complete.
+3. **Report a problem** with the form [*Something does not work*](https://github.com/VKHS/n-HDP-GNN/issues/new?template=problem.yml).
+4. **Fork and change the code.** The list below has places to start.
 
 ## Good first contributions
 
@@ -39,7 +43,8 @@ diagram true, so a new module needs a place in it.
 
 ## Rules for results
 
-- Every number in a document comes from a run whose record is in the repository, and a test recomputes it.
+- Every number in a document comes from a run whose record is in the repository, and a test recomputes it
+  (`python scripts/reproduce.py tables` runs all of these checks in under a minute).
 - Nothing is filled in: a run that failed is listed with its reason, and a check that cannot run is reported as skipped,
   never as passed.
 - A comparison names its number of seeds or graphs. "Better" needs a test that accounts for how many comparisons were made.
