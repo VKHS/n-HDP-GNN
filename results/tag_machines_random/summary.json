@@ -1,0 +1,77 @@
+{
+  "sweep": "configs/tag_machines_random.toml",
+  "name": "tag_machines_random",
+  "only": {},
+  "overrides": {},
+  "expected": 45,
+  "completed": 11,
+  "failed": 0,
+  "failed_by_reason": {},
+  "missing": 34,
+  "failed_keys": [],
+  "missing_keys": [
+    "5c4f6d5d6b2d",
+    "2d62267a7fa9",
+    "75f3754bbe31",
+    "a8f2d17272c6",
+    "6fb366d58c34",
+    "489e47284feb",
+    "e76365df55b8",
+    "4bb392ff6f75",
+    "a1a4f548e190",
+    "8b13a66a56c2",
+    "917af453deec",
+    "33ef5e12beb4",
+    "c207911b6561",
+    "5413ba1caf90",
+    "43f58ca76001",
+    "2784a6916d3f",
+    "350b2a20cf67",
+    "7e1f3349073b",
+    "86f387bb3a4c",
+    "d048cae2030f",
+    "eae0f635915e",
+    "65ae968434ce",
+    "5bc845df7b50",
+    "463c52ee7d42",
+    "f0b952853411",
+    "6e3e1a759256",
+    "eceb3a39110c",
+    "ea4dd03bda56",
+    "11d63576d170",
+    "f7469457e009",
+    "bc59b85aec75",
+    "d7bd3a8d7d05",
+    "48b1c0a5a426",
+    "8b0d57d4b3b8"
+  ],
+  "code_commits": [
+    "c4bcf353559642c3745a092f3bb9ccd325887982"
+  ],
+  "base": {
+    "regime": "semi",
+    "hidden": 64,
+    "epochs": 500,
+    "patience": 100,
+    "louvain_backend": "igraph",
+    "diagnostics": false,
+    "layer_profile": false,
+    "save_curves": false,
+    "dataset": "tag",
+    "norm": "layer",
+    "aux_weight": 0.0,
+    "partition": "random"
+  },
+  "grid": {
+    "num_parts": [
+      14
+    ],
+    "seed": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  }
+}
