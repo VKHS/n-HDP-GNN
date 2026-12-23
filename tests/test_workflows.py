@@ -71,3 +71,25 @@ def test_the_demo_workflow_trains_and_publishes_to_the_branch_the_documents_name
     for doc in ("examples/README.md", "docs/diagrams/verification.mmd"):
         text = (ROOT / doc).read_text(encoding="utf-8")
         assert "results/demo" in text and "demo-output" in text, doc
+
+
+def test_the_reproducibility_workflow_uses_the_versions_that_the_results_were_made_with():
+    data = load("reproducibility")
+    assert data["triggers"]["schedule"][0]["cron"].endswith("* * 1") and "workflow_dispatch" in data["triggers"]
+    assert data["permissions"] == {"contents": "read"} and set(data["jobs"]) == {"tables", "runs", "verdict"}
+    page = (ROOT / "requirements" / "README.md").read_text(encoding="utf-8")
+    for group in data["jobs"]["runs"]["strategy"]["matrix"]["group"]:
+        assert (ROOT / "requirements" / group["lock"]).exists()
+        row = next(line for line in page.splitlines() if line.startswith(f"| [{group['lock']}]"))
+        for folder in group["records"].split():
+            assert f"`{folder}" in row, f"{folder} is not listed next to {group['lock']} in requirements/README.md"
+    runs = " ".join(s["run"] for s in steps(data) if "run" in s)
+    assert "scripts/reproduce.py tables" in runs and "nhdp_gnn.repeat --combine" in runs
+
+
+def test_workflows_that_make_results_install_a_lock():
+    for name in ("reproduce", "reproducibility", "demo", "determinism", "verify"):
+        for job, spec in load(name)["jobs"].items():
+            installs = " ".join(s["run"] for s in spec["steps"] if "pip install" in s.get("run", ""))
+            assert "requirements/" in installs, f"{name}: {job}"
+            assert "torch<2.16" not in installs, f"{name}: {job} resolves torch by itself"

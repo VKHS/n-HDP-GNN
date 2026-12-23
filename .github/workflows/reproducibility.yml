@@ -4,8 +4,9 @@ name: reproducibility
 #
 #   tables   builds every published table and every quoted number again from the run records and compares them with the
 #            committed files (scripts/reproduce.py tables)
-#   runs     trains a random sample of the published runs again, on six runners, with the pinned environment; the number
-#            of the workflow run draws the sample, so every week repeats other runs (python -m nhdp_gnn.repeat)
+#   runs     trains a random sample of the published runs again, on six runners, every result with the package versions it
+#            was made with (requirements/README.md); the number of the workflow run draws the sample, so every week repeats
+#            other runs (python -m nhdp_gnn.repeat)
 #   verdict  puts all repeated runs next to their records.  It fails if a run on the same CPU model with the same
 #            versions is not identical, if the mean difference is clearly away from zero, or if a run gave no result
 #
@@ -17,14 +18,11 @@ on:
   workflow_dispatch:
     inputs:
       sample:
-        description: "how many runs to repeat"
-        default: "24"
+        description: "runs to repeat from each of the two groups of results"
+        default: "12"
       seed:
         description: "draws the sample (empty: the number of this workflow run)"
         default: ""
-      records:
-        description: "folders with run records (runs.jsonl.gz)"
-        default: "results artifacts examples/output"
       only:
         description: "optional filter on the configurations, e.g. model=nhdp,dataset=cora"
         default: ""
@@ -36,9 +34,8 @@ permissions:
   contents: read
 
 env:
-  SAMPLE: ${{ inputs.sample || '24' }}
+  SAMPLE: ${{ inputs.sample || '12' }}
   SEED: ${{ inputs.seed || github.run_number }}
-  RECORDS: ${{ inputs.records || 'results artifacts examples/output' }}
   ONLY: ${{ inputs.only }}
   MAX_MINUTES: ${{ inputs.max_minutes || '15' }}
 
@@ -72,17 +69,23 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        job: [0, 1, 2, 3, 4, 5]
+        part: [0, 1, 2]
+        group:
+          - {records: "results examples/output", lock: lock-cpu-2026-12-06.txt}
+          - {records: "artifacts", lock: lock-cpu.txt}
+    env:
+      RECORDS: ${{ matrix.group.records }}
+      LOCK: ${{ matrix.group.lock }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
-      - name: Install
+      - name: Install the versions that these results were made with
         run: |
           python -m pip install --upgrade pip
-          pip install --no-deps --extra-index-url https://download.pytorch.org/whl/cpu -r requirements/lock-cpu.txt
+          pip install --no-deps --extra-index-url https://download.pytorch.org/whl/cpu -r "requirements/$LOCK"
           pip install --no-deps -e .
       - uses: actions/cache@v4
         with:
@@ -92,14 +95,16 @@ jobs:
             datasets-repeat-
       - name: Repeat
         run: |
-          args=(--sample "$SAMPLE" --seed "$SEED" --shard "${{ matrix.job }}/6" --max-minutes "$MAX_MINUTES" --workers 4 --out repeat)
+          if ! find $RECORDS -name runs.jsonl.gz | grep -q .; then echo "no run records in $RECORDS: skipped"; exit 0; fi
+          args=(--sample "$SAMPLE" --seed "$SEED" --shard "${{ matrix.part }}/3" --max-minutes "$MAX_MINUTES" --workers 4 --out repeat)
           [ -n "$ONLY" ] && args+=(--only "$ONLY")
-          # the verdict is about all six parts together: here only a missing report is a failure
+          # the verdict is about all parts together: here only a missing report is a failure
           python -m nhdp_gnn.repeat $RECORDS "${args[@]}" || test -f repeat/report.json
       - uses: actions/upload-artifact@v4
         with:
-          name: repeat-${{ matrix.job }}
+          name: repeat-${{ matrix.group.lock }}-${{ matrix.part }}
           path: repeat/report.*
+          if-no-files-found: ignore
 
   verdict:
     needs: runs

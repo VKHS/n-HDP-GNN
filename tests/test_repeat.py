@@ -36,6 +36,15 @@ def test_a_sample_is_drawn_by_its_seed_and_takes_the_folders_in_turn(tmp_path):
     assert Counter(k[0] for k in draw(1, 20)) == {"a": 15, "b": 5}      # a small folder is used up, nothing twice
 
 
+def test_the_scatter_of_the_seeds_stands_next_to_a_difference(tmp_path):
+    rows = [_record(f"k{i}", seed=i, test=0.8 + i / 100) for i in range(3)] + [_record("alone", seed=0, depth=9)]
+    got = {r["key"]: r["seed_sd"] for r in R.read(_write(tmp_path / "a", rows) / "runs.jsonl.gz")}
+    assert got["k0"] == got["k2"] == pytest.approx(1.0) and got["alone"] is None
+    row = R.compare({**rows[0], "seed_sd": got["k0"]}, _record("k0", test=0.79, cpu="B"))
+    text = R.report([row], [], R.judge([row], []), Counter())
+    assert "| 80.00 | 79.00 | -1.00 | 1.0 | other score; another CPU model |" in text
+
+
 def test_what_does_not_fit_is_left_out_of_a_draw_with_its_reason_but_not_when_asked_for(tmp_path):
     long, big = _record("long", seconds=3600), {**_record("big"), "peak_rss_mb": 40_000}
     wide, plain, bare = {**_record("wide"), "world_size": 64}, _record("plain"), {k: v for k, v in _record("bare").items() if k != "timings"}

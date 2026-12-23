@@ -28,6 +28,7 @@ import gzip
 import json
 import os
 import random
+import statistics
 import sys
 import tempfile
 from collections import Counter
@@ -67,7 +68,15 @@ def read(path: Path) -> list[dict]:
         rows = [json.loads(line) for line in fh if line.strip()]
     name = path.parent.resolve()
     name = name.relative_to(ROOT).as_posix() if name.is_relative_to(ROOT) else name.name
-    return [{**r, "source": name, "sweep": r.get("sweep") or Path(r["config"].get("out_dir", "")).name} for r in rows]
+    cells = {}                                   # the runs that differ only in their seed: how much do they scatter?
+    for r in rows:
+        r["cell"] = json.dumps({k: v for k, v in r["config"].items() if k not in ("seed", "out_dir", "cache_dir", "root", "checkpoint_seeds")},
+                               sort_keys=True)
+        if r.get("test") is not None:
+            cells.setdefault(r["cell"], []).append(100.0 * r["test"])
+    scatter = {k: statistics.stdev(v) if len(v) > 2 else None for k, v in cells.items()}
+    return [{**r, "source": name, "sweep": r.get("sweep") or Path(r["config"].get("out_dir", "")).name, "seed_sd": scatter.get(r.pop("cell"))}
+            for r in rows]
 
 
 def _sweep_file(sweep: str) -> dict:
@@ -175,7 +184,7 @@ def compare(old: dict, new: dict) -> dict:
     verdict = "identical in every digit" if same else ("same score; " if old["test"] == new["test"] else "other score; ") + why
     return {"source": old["source"], "key": old["key"], "run": _describe(config_from_dict(old["config"])),
             "recorded": old["test"], "repeated": new["test"], "points": 100.0 * (new["test"] - old["test"]),
-            "same_score": old["test"] == new["test"], "identical": same, "verdict": verdict, "same_machine": comparable, "cpu_recorded": cpu[0], "cpu_repeated": cpu[1],
+            "seed_sd": old.get("seed_sd"), "same_score": old["test"] == new["test"], "identical": same, "verdict": verdict, "same_machine": comparable, "cpu_recorded": cpu[0], "cpu_repeated": cpu[1],
             "versions": versions or {}, "commit_recorded": old.get("code_commit"), "commit_repeated": new.get("code_commit")}
 
 
@@ -207,9 +216,11 @@ def report(rows: list[dict], failed: list[dict], summary: dict, left: Counter) -
     if rows:
         ci = f" (95% interval ± {summary['ci95']:.2f})" if summary["ci95"] is not None else ""
         lines[-1] += f" Mean difference {summary['mean']:+.2f} points{ci}, largest {summary['largest']:+.2f}."
-        lines += ["", "| from | run | recorded, % | repeated, % | points | |", "|---|---|---|---|---|---|"]
+        lines += ["", "*Scatter*: the standard deviation of the recorded scores over the seeds of the same configuration, in points.", "",
+                  "| from | run | recorded, % | repeated, % | points | scatter | |", "|---|---|---|---|---|---|---|"]
         lines += [f"| {r['source']} | {r['run']} | {pct(r['recorded'])} | {pct(r['repeated'])} | "
-                  f"{'0' if r['same_score'] else format(r['points'], '+.2f')} | {r['verdict']} |" for r in rows]
+                  f"{'0' if r['same_score'] else format(r['points'], '+.2f')} | {'' if r.get('seed_sd') is None else format(r['seed_sd'], '.1f')} | "
+                  f"{r['verdict']} |" for r in rows]
         cpus = lambda k: ", ".join(f"{c or 'not recorded'} ({n})" for c, n in Counter(r[k] for r in rows).most_common())  # noqa: E731
         lines += ["", f"CPU models of the records: {cpus('cpu_recorded')}. Of the repeated runs: {cpus('cpu_repeated')}."]
         changed = {k: v for r in rows for k, v in r["versions"].items()}
