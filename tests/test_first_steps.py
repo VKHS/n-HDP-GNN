@@ -80,3 +80,58 @@ def test_the_contributing_guide_points_to_things_that_exist():
 
     assert hasattr(nhdp.Shard, "update") and hasattr(nhdp, "fit_nhdp") and hasattr(plugin.NHDPGate, "__call__")
     assert hasattr(tag, "TagSpec") and "_KEY_IF_NOT" in vars(config.RunConfig)
+
+
+@pytest.fixture(scope="module")
+def animations():
+    return json.loads((ROOT / "docs" / "images" / "oversmoothing.json").read_text(encoding="utf-8"))
+
+
+def test_the_animations_are_the_ones_the_script_draws(animations):
+    import make_hero as hero
+
+    Image = pytest.importorskip("PIL.Image")
+    assert animations["steps"] == hero.STEPS
+    assert [(x["graph"], x["title"]) for x in animations["scenes"]] == [s[:2] for s in hero.SCENES]
+    assert [(x["row"], x["graph"], x["title"]) for x in animations["situations"]] == [(r, *g) for r, row in hero.SITUATIONS for g in row]
+    for name, graphs in (("oversmoothing.gif", len(hero.SCENES)), ("situations.gif", 1)):
+        path = ROOT / "docs" / "images" / name
+        with Image.open(path) as im:
+            assert im.n_frames == graphs * len(hero.STEPS) and im.info["loop"] == 0, name
+        assert path.stat().st_size < 4e6, f"{name}: a visitor has to load it"
+
+
+def test_the_readme_quotes_the_numbers_of_the_animations(animations):
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    end = {x["graph"]: tuple(f"{x[s][-1]:.0f}%" for s in ("without", "with")) for x in animations["scenes"] + animations["situations"]}
+    for name, part in (("oversmoothing.gif", "scenes"), ("situations.gif", "situations")):
+        alt = re.search(rf'{re.escape(name)}"[^>]*alt="([^"]*)"', readme).group(1)
+        assert re.findall(r"\((\d+%), (\d+%)\)", alt) == [end[x["graph"]] for x in animations[part]], name
+    said = re.search(r"right class for (\d+%) of\s+the documents without the gate and for (\d+%) with it", readme).groups()
+    assert said == end["tag"]
+    # "keeps most of the accuracy that plain message passing loses", and "it does not"
+    for x in animations["situations"]:
+        lost, kept = max(x["without"]) - x["without"][-1], x["with"][-1] - x["without"][-1]
+        assert (kept > 0.5 * lost) == (x["row"] == animations["situations"][0]["row"]), x["title"]
+
+
+@pytest.mark.skipif(not (ROOT / "artifacts" / "tag" / "README.md").exists(), reason="artifacts/tag is not built yet")
+def test_the_animations_show_the_accuracies_of_the_study(animations):
+    import gzip
+
+    records = {}
+    for name in ("probe", "real"):
+        with gzip.open(ROOT / "artifacts" / "tag" / name / "runs.jsonl.gz", "rt") as f:
+            for r in map(json.loads, f):
+                c = r["config"]
+                if "probe" in r and (c["tag"], c["seed"], c["semi_per_class"]) == ("n-HDP", animations["seed"], 20):
+                    records[c["dataset"]] = r["probe"]
+    compared = 0
+    for x in animations["scenes"] + animations["situations"]:
+        if x["graph"] in records:
+            p = records[x["graph"]]
+            for i, step in enumerate(p["steps"]):
+                for side, strength in (("without", 0), ("with", -1)):
+                    assert abs(x[side][animations["steps"].index(step)] - 100 * p["test"][strength][i]) < 0.5, (x["graph"], side, step)
+            compared += 1
+    assert compared >= 12

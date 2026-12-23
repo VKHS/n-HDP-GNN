@@ -11,10 +11,11 @@ Add it to your PyTorch Geometric model in three lines, or use the full network a
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-0072B2)](LICENSE)
 
 <p align="center">
-  <img src="docs/images/oversmoothing.gif" width="840" alt="Animation of 64 steps of message passing on 20,000 documents. Without a gate the four coloured classes run into one another and the accuracy falls from 82% to 37%; with the n-HDP gate the classes stay apart and the accuracy stays at 84%.">
+  <img src="docs/images/oversmoothing.gif" width="100%" alt="Animation of 64 steps of message passing on five graphs, one after the other, left without and right with the n-HDP gate. Without the gate the four coloured classes run into one another, with it they stay apart. Nodes in the right class after 64 steps, without and with the gate: 20,000 documents (37%, 84%), 40% random edges (12%, 72%), mixed communities (31%, 69%), 200,000 documents (36%, 88%), the real graph Amazon Photo (63%, 83%).">
 </p>
-<p align="center"><sub>64 steps of message passing on 20,000 synthetic documents. A linear classifier then finds the right class for 37% of the
-test nodes without the gate and for 84% with it (one graph; <a href="scripts/make_hero.py">script</a>).</sub></p>
+<p align="center"><sub>64 steps of message passing on five graphs, the last one real. On the first, a linear classifier then finds the right class for 37% of
+the documents without the gate and for 84% with it (one graph each; <a href="scripts/make_hero.py">script</a>). The gate does not help everywhere:
+<a href="#where-it-helps-and-where-it-does-not">nine other graphs</a>.</sub></p>
 
 A graph neural network mixes every node with its neighbours, layer after layer, until all nodes look alike. n-HDP-GNN
 decides **once, before training and without a label,** how much each edge may carry. It finds nested communities in the
@@ -42,6 +43,20 @@ compares the weights of edges inside a class and between classes, with the train
 built in as `NHDPGate(kind="cosine")`, the similarity of the two texts without clusters; compare the two. The
 [five-minute notebook](examples/quickstart.ipynb) goes through all of this on a CPU or on
 [Colab](https://colab.research.google.com/github/VKHS/n-HDP-GNN/blob/main/examples/quickstart.ipynb).
+
+## Where it helps, and where it does not
+
+<p align="center">
+  <img src="docs/images/situations.gif" width="100%" alt="Animation of 64 steps of message passing on nine graphs at the same time, left without and right with the n-HDP gate. Nodes in the right class after 64 steps, without and with the gate. The gate keeps the classes apart: 80% random edges (12%, 45%), 160 topics in 10 classes (17%, 66%), communities of 1,000 (11%, 51%), communities of 10 (24%, 86%), rare classes (33%, 83%), texts of 25 words (36%, 72%). It does not help, or does harm: texts of 10 words (35%, 30%), Cora (76%, 72%), CiteSeer (70%, 71%).">
+</p>
+
+The same 64 steps on nine other graphs; the synthetic ones differ from the first graph above in one thing each. In the first two rows the gate
+keeps most of the accuracy that plain message passing loses: with 80% random edges, with more topics than the gate has clusters,
+with very large and very small communities, with rare classes and with short texts. In the last row it does not. Ten words are
+too few to find the topics, and on Cora and CiteSeer the gate hardly tells the edges inside a class from the others.
+
+The study behind these pictures tests the gate in trained networks as well: 18 models, twelve scenarios and four real graphs, with the
+rules fixed before the runs ([docs/TAG.md](docs/TAG.md)). Its last runs are being computed; the results will be added here.
 
 ## Find your way
 

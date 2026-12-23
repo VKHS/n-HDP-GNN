@@ -28,8 +28,9 @@
   `"auto"` used networkx; their sweep files say so (`env`), `$NHDP_LOUVAIN` decides elsewhere, and every run records its choice.
   `nhdp_gnn.artifacts` uses networkx by default, as its committed files did.
 - First steps for visitors: a new first screen of the README, `examples/quickstart.ipynb` (the gate in five minutes, on a
-  CPU or on Colab; written and run by `scripts/make_notebook.py`), an animation of 64 steps of message passing
-  (`scripts/make_hero.py`), a contributing guide and issue forms.
+  CPU or on Colab; written and run by `scripts/make_notebook.py`), animations of 64 steps of message passing on fourteen
+  graphs, three of them graphs where the gate does not help (`scripts/make_hero.py`; their numbers are in
+  `docs/images/oversmoothing.json` and in the records of the study), a contributing guide and issue forms.
 - Every commit on `main` keeps its own test run. Before, quick pushes cancelled each other's runs, and GitHub's badge shows a
   cancelled run as failing although no test had failed.
 - SGC keeps its propagated features after the first pass instead of propagating them again in every epoch: the same

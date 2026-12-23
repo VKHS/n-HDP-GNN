@@ -102,6 +102,9 @@ Results that are not sweeps:
 | [results/net_smoke](../results/net_smoke/README.md) | the smoke test of the network code | `./scripts/net_smoke.sh` | 4 min | Linux, sudo |
 <!-- end of studies -->
 
+`python scripts/make_hero.py` computes and draws the two animations of the README (15 minutes, 57 MB download). Their accuracies are in
+[docs/images/oversmoothing.json](images/oversmoothing.json), and a test compares them with the records of the study.
+
 ## How the runs are organised
 
 Every experiment is one `RunConfig` (see `nhdp_gnn/config.py`). A sweep file
