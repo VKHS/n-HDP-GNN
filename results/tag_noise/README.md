@@ -1,6 +1,6 @@
 # tag_noise
 
-Sweep `configs/tag_noise.toml`: 800 runs expected, 64 completed, 0 failed, 736 missing.
+Sweep `configs/tag_noise.toml`: 800 runs expected, 96 completed, 0 failed, 704 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
@@ -12,22 +12,22 @@ Code commit(s) of the runs: 68acb45d589a218180030d51492e29e40e43f8c8
 
 | tag | tag+noise=0 | tag+noise=0.2 | tag+noise=0.4 | tag+noise=0.6 | tag+noise=0.8 |
 |---|---|---|---|---|---|
-| appnp | 85.42 (n=1) | 83.05 (n=1) | 70.57 (n=1) |  | 55.19 (n=1) |
-| appnp+cosine |  | 83.95 (n=1) | 79.39 (n=1) | 67.33 (n=1) | 56.98 (n=1) |
-| appnp+gate | 88.77 (n=1) | 85.25 (n=1) | 76.12 (n=1) |  | 54.41 (n=1) |
-| gat | 82.33 (n=1) |  | 70.74 (n=1) | 55.60 (n=1) | 33.99 (n=1) |
-| gcn | 81.75 (n=1) |  | 71.73 (n=1) | 57.35 (n=1) | 40.91 (n=1) |
-| gcn+cosine | 87.67 (n=1) | 83.42 (n=1) | 76.84 (n=1) | 63.70 (n=1) |  |
-| gcn+gate | 84.52 (n=1) |  | 74.48 (n=1) | 64.41 (n=1) | 48.30 (n=1) |
-| gcnii | 81.00 (n=1) | 79.39 (n=1) |  | 61.48 (n=1) | 55.31 (n=1) |
-| gcnii+cosine |  | 76.51 (n=1) | 69.63 (n=1) | 62.50 (n=1) | 58.50 (n=1) |
-| gcnii+gate | 83.70 (n=1) | 76.19 (n=1) |  | 62.71 (n=1) | 58.15 (n=1) |
-| mlp |  | 54.36 (n=1) | 58.40 (n=1) | 56.07 (n=1) | 55.11 (n=1) |
-| nhdp | 82.97 (n=1) | 74.28 (n=1) | 68.86 (n=1) |  | 45.84 (n=1) |
-| nhdp-published | 78.13 (n=1) | 72.24 (n=1) | 63.32 (n=1) | 49.34 (n=1) |  |
-| sgc | 78.55 (n=1) | 71.00 (n=1) |  | 42.51 (n=1) | 30.07 (n=1) |
-| sgc+cosine | 82.18 (n=1) | 74.36 (n=1) | 62.38 (n=1) | 48.39 (n=1) |  |
-| sgc+gate | 84.99 (n=1) | 77.03 (n=1) |  | 53.04 (n=1) | 37.22 (n=1) |
+| appnp | 85.42 (n=1) | 83.32 ± 3.44 (n=2) | 70.57 (n=1) | 62.52 (n=1) | 55.19 (n=1) |
+| appnp+cosine | 84.97 (n=1) | 83.95 (n=1) | 79.39 (n=1) | 67.56 ± 2.86 (n=2) | 56.98 (n=1) |
+| appnp+gate | 89.08 ± 3.99 (n=2) | 85.25 (n=1) | 77.06 ± 11.84 (n=2) |  | 54.41 (n=1) |
+| gat | 82.33 (n=1) |  | 70.25 ± 6.26 (n=2) | 55.60 (n=1) | 36.43 ± 30.96 (n=2) |
+| gcn | 82.56 ± 10.35 (n=2) |  | 71.73 (n=1) | 56.32 ± 13.14 (n=2) | 40.91 (n=1) |
+| gcn+cosine | 86.60 ± 13.62 (n=2) | 83.42 (n=1) | 74.87 ± 24.98 (n=2) | 63.70 (n=1) |  |
+| gcn+gate | 84.52 (n=1) | 82.55 (n=1) | 74.48 (n=1) | 64.41 (n=1) | 49.99 ± 21.45 (n=2) |
+| gcnii | 81.57 ± 7.22 (n=2) | 79.39 (n=1) | 65.77 (n=1) | 61.48 (n=1) | 55.31 (n=1) |
+| gcnii+cosine |  | 76.51 (n=1) | 70.71 ± 13.71 (n=2) | 62.50 (n=1) | 57.09 ± 17.93 (n=2) |
+| gcnii+gate | 83.70 (n=1) | 78.25 ± 26.09 (n=2) |  | 62.71 (n=1) | 56.55 ± 20.44 (n=2) |
+| mlp | 57.30 (n=1) | 54.36 (n=1) | 58.40 (n=1) | 55.75 ± 4.11 (n=2) | 55.11 (n=1) |
+| nhdp | 82.97 (n=1) | 74.62 ± 4.33 (n=2) | 68.86 (n=1) | 50.34 (n=1) | 45.84 (n=1) |
+| nhdp-published | 78.13 (n=1) | 72.24 (n=1) | 65.18 ± 23.56 (n=2) | 49.34 (n=1) | 45.00 (n=1) |
+| sgc | 78.55 (n=1) | 70.93 ± 0.89 (n=2) |  | 42.51 (n=1) | 31.37 ± 16.63 (n=2) |
+| sgc+cosine | 82.18 (n=1) | 74.53 ± 2.19 (n=2) | 62.38 (n=1) | 51.79 ± 43.28 (n=2) |  |
+| sgc+gate | 82.30 ± 34.23 (n=2) | 77.03 (n=1) |  | 50.40 ± 33.51 (n=2) | 37.22 (n=1) |
 
 ## test_macro_f1 (macro-F1 in %)
 
@@ -35,22 +35,22 @@ Code commit(s) of the runs: 68acb45d589a218180030d51492e29e40e43f8c8
 
 | tag | tag+noise=0 | tag+noise=0.2 | tag+noise=0.4 | tag+noise=0.6 | tag+noise=0.8 |
 |---|---|---|---|---|---|
-| appnp | 84.64 (n=1) | 82.13 (n=1) | 68.83 (n=1) |  | 54.28 (n=1) |
-| appnp+cosine |  | 83.88 (n=1) | 77.87 (n=1) | 65.81 (n=1) | 56.21 (n=1) |
-| appnp+gate | 88.21 (n=1) | 84.41 (n=1) | 75.36 (n=1) |  | 53.65 (n=1) |
-| gat | 81.07 (n=1) |  | 69.09 (n=1) | 53.80 (n=1) | 34.26 (n=1) |
-| gcn | 79.67 (n=1) |  | 71.31 (n=1) | 56.36 (n=1) | 39.14 (n=1) |
-| gcn+cosine | 86.21 (n=1) | 82.86 (n=1) | 76.02 (n=1) | 62.28 (n=1) |  |
-| gcn+gate | 82.94 (n=1) |  | 72.94 (n=1) | 63.33 (n=1) | 46.56 (n=1) |
-| gcnii | 79.67 (n=1) | 78.70 (n=1) |  | 60.71 (n=1) | 53.36 (n=1) |
-| gcnii+cosine |  | 75.26 (n=1) | 68.94 (n=1) | 61.20 (n=1) | 57.25 (n=1) |
-| gcnii+gate | 82.78 (n=1) | 74.36 (n=1) |  | 61.85 (n=1) | 57.16 (n=1) |
-| mlp |  | 53.51 (n=1) | 57.06 (n=1) | 54.58 (n=1) | 53.76 (n=1) |
-| nhdp | 81.09 (n=1) | 73.43 (n=1) | 67.66 (n=1) |  | 44.04 (n=1) |
-| nhdp-published | 77.04 (n=1) | 72.10 (n=1) | 62.24 (n=1) | 49.04 (n=1) |  |
-| sgc | 76.99 (n=1) | 69.57 (n=1) |  | 40.99 (n=1) | 29.58 (n=1) |
-| sgc+cosine | 81.94 (n=1) | 73.77 (n=1) | 60.97 (n=1) | 46.39 (n=1) |  |
-| sgc+gate | 84.48 (n=1) | 75.67 (n=1) |  | 51.46 (n=1) | 36.41 (n=1) |
+| appnp | 84.64 (n=1) | 82.60 ± 5.99 (n=2) | 68.83 (n=1) | 60.97 (n=1) | 54.28 (n=1) |
+| appnp+cosine | 83.28 (n=1) | 83.88 (n=1) | 77.87 (n=1) | 66.29 ± 6.14 (n=2) | 56.21 (n=1) |
+| appnp+gate | 88.21 ± 0.03 (n=2) | 84.41 (n=1) | 76.38 ± 12.94 (n=2) |  | 53.65 (n=1) |
+| gat | 81.07 (n=1) |  | 68.86 ± 2.84 (n=2) | 53.80 (n=1) | 35.11 ± 10.89 (n=2) |
+| gcn | 80.93 ± 16.03 (n=2) |  | 71.31 (n=1) | 55.24 ± 14.27 (n=2) | 39.14 (n=1) |
+| gcn+cosine | 85.84 ± 4.61 (n=2) | 82.86 (n=1) | 73.86 ± 27.45 (n=2) | 62.28 (n=1) |  |
+| gcn+gate | 82.94 (n=1) | 81.56 (n=1) | 72.94 (n=1) | 63.33 (n=1) | 48.58 ± 25.61 (n=2) |
+| gcnii | 80.62 ± 12.05 (n=2) | 78.70 (n=1) | 63.59 (n=1) | 60.71 (n=1) | 53.36 (n=1) |
+| gcnii+cosine |  | 75.26 (n=1) | 69.54 ± 7.71 (n=2) | 61.20 (n=1) | 55.98 ± 16.10 (n=2) |
+| gcnii+gate | 82.78 (n=1) | 76.88 ± 32.07 (n=2) |  | 61.85 (n=1) | 55.74 ± 18.07 (n=2) |
+| mlp | 56.26 (n=1) | 53.51 (n=1) | 57.06 (n=1) | 54.56 ± 0.31 (n=2) | 53.76 (n=1) |
+| nhdp | 81.09 (n=1) | 73.79 ± 4.59 (n=2) | 67.66 (n=1) | 49.39 (n=1) | 44.04 (n=1) |
+| nhdp-published | 77.04 (n=1) | 72.10 (n=1) | 64.08 ± 23.40 (n=2) | 49.04 (n=1) | 43.40 (n=1) |
+| sgc | 76.99 (n=1) | 69.89 ± 4.02 (n=2) |  | 40.99 (n=1) | 30.34 ± 9.63 (n=2) |
+| sgc+cosine | 81.94 (n=1) | 73.54 ± 2.93 (n=2) | 60.97 (n=1) | 50.00 ± 45.86 (n=2) |  |
+| sgc+gate | 81.59 ± 36.68 (n=2) | 75.67 (n=1) |  | 49.29 ± 27.57 (n=2) | 36.41 (n=1) |
 
 ## Missing runs
 
@@ -66,7 +66,6 @@ Not attempted, or stopped by the job's deadline.
 | c463fd5ca043 | tag+noise=0 | gcn | gcn+gate | 2 | 0 |
 | 1674d3528d1e | tag+noise=0 | appnp | appnp+cosine | 8 | 0 |
 | d02506c74981 | tag+noise=0 | gcnii | gcnii+cosine | 16 | 0 |
-| 44f41e09ef97 | tag+noise=0 | gcn | gcn+cosine | 2 | 0 |
 | ad6cc2e0cbcb | tag+noise=0 | appnp | appnp | 8 | 0 |
 | f1825d68bf27 | tag+noise=0 | gcnii | gcnii | 8 | 0 |
 | d4af30ef5d1c | tag+noise=0 | sgc | sgc | 2 | 0 |
@@ -89,7 +88,6 @@ Not attempted, or stopped by the job's deadline.
 | f29664c5860b | tag+noise=0 | gat | gat | 2 | 1 |
 | de045040c6f0 | tag+noise=0 | mlp | mlp | 2 | 1 |
 | 4a0cb8775b06 | tag+noise=0 | nhdp | nhdp-published | 2 | 2 |
-| e12f5b8dc2a0 | tag+noise=0 | appnp | appnp+gate | 8 | 2 |
 | 0d758021e513 | tag+noise=0 | gcnii | gcnii+gate | 16 | 2 |
 | 464fda421c74 | tag+noise=0 | sgc | sgc+gate | 4 | 2 |
 | 857de735c4da | tag+noise=0 | gcn | gcn+gate | 2 | 2 |
@@ -112,7 +110,6 @@ Not attempted, or stopped by the job's deadline.
 | 9ca1d7c3490a | tag+noise=0 | gcnii | gcnii+cosine | 16 | 3 |
 | 47e64a94fb43 | tag+noise=0 | sgc | sgc+cosine | 4 | 3 |
 | d7dada724a2c | tag+noise=0 | gcn | gcn+cosine | 2 | 3 |
-| 0336018113ff | tag+noise=0 | gcnii | gcnii | 8 | 3 |
 | e6f4c27cef1f | tag+noise=0 | sgc | sgc | 2 | 3 |
 | bda50996f53a | tag+noise=0 | gcn | gcn | 2 | 3 |
 | ee906fd43116 | tag+noise=0 | gat | gat | 2 | 3 |
@@ -135,7 +132,6 @@ Not attempted, or stopped by the job's deadline.
 | b46d68cea926 | tag+noise=0 | nhdp | nhdp-published | 2 | 5 |
 | bf3062477694 | tag+noise=0 | nhdp | nhdp | 2 | 5 |
 | 9d75571a0734 | tag+noise=0 | appnp | appnp+gate | 8 | 5 |
-| 41cab6a268a1 | tag+noise=0 | sgc | sgc+gate | 4 | 5 |
 | 210b365907e7 | tag+noise=0 | gcn | gcn+gate | 2 | 5 |
 | 3cc1a79cb830 | tag+noise=0 | appnp | appnp+cosine | 8 | 5 |
 | 3936783676e3 | tag+noise=0 | gcnii | gcnii+cosine | 16 | 5 |
@@ -158,7 +154,6 @@ Not attempted, or stopped by the job's deadline.
 | f0a4e1051bd7 | tag+noise=0 | gcn | gcn+cosine | 2 | 6 |
 | 0397817f8760 | tag+noise=0 | appnp | appnp | 8 | 6 |
 | c798241ef344 | tag+noise=0 | gcnii | gcnii | 8 | 6 |
-| c1ada305d5c4 | tag+noise=0 | gcn | gcn | 2 | 6 |
 | 7aff410303b9 | tag+noise=0 | gat | gat | 2 | 6 |
 | 8adc2c952c9e | tag+noise=0 | mlp | mlp | 2 | 6 |
 | 45ed38fd9be7 | tag+noise=0 | nhdp | nhdp-published | 2 | 7 |
@@ -181,7 +176,6 @@ Not attempted, or stopped by the job's deadline.
 | 7d229376fa68 | tag+noise=0 | appnp | appnp+gate | 8 | 8 |
 | 9046f4289844 | tag+noise=0 | gcnii | gcnii+gate | 16 | 8 |
 | 254c0cb27399 | tag+noise=0 | sgc | sgc+gate | 4 | 8 |
-| a83d8af03b2b | tag+noise=0 | appnp | appnp+cosine | 8 | 8 |
 | efa550d6f7ec | tag+noise=0 | gcnii | gcnii+cosine | 16 | 8 |
 | 3144ea16feb3 | tag+noise=0 | sgc | sgc+cosine | 4 | 8 |
 | 912cefa7d69f | tag+noise=0 | gcn | gcn+cosine | 2 | 8 |
@@ -204,7 +198,6 @@ Not attempted, or stopped by the job's deadline.
 | 22e2ee8f595f | tag+noise=0 | gcnii | gcnii | 8 | 9 |
 | 328e331c6de5 | tag+noise=0 | sgc | sgc | 2 | 9 |
 | 07ff706aeec3 | tag+noise=0 | gcn | gcn | 2 | 9 |
-| b1424f43be2b | tag+noise=0 | mlp | mlp | 2 | 9 |
 | d03273542a81 | tag+noise=0.2 | nhdp | nhdp-published | 2 | 0 |
 | df36e2b52da5 | tag+noise=0.2 | nhdp | nhdp | 2 | 0 |
 | 77ec299057f1 | tag+noise=0.2 | appnp | appnp+gate | 8 | 0 |
@@ -227,7 +220,6 @@ Not attempted, or stopped by the job's deadline.
 | 96f99e5fcbc5 | tag+noise=0.2 | sgc | sgc+gate | 4 | 1 |
 | 6054dce6e454 | tag+noise=0.2 | gcn | gcn+gate | 2 | 1 |
 | 3ae251ca625f | tag+noise=0.2 | appnp | appnp+cosine | 8 | 1 |
-| 129bc00c18fd | tag+noise=0.2 | sgc | sgc+cosine | 4 | 1 |
 | 4ef3e27f9ec5 | tag+noise=0.2 | gcn | gcn+cosine | 2 | 1 |
 | 5a3bf64e468b | tag+noise=0.2 | appnp | appnp | 8 | 1 |
 | 8ed137c0b676 | tag+noise=0.2 | gcnii | gcnii | 8 | 1 |
@@ -250,7 +242,6 @@ Not attempted, or stopped by the job's deadline.
 | 068e221d9021 | tag+noise=0.2 | gcn | gcn | 2 | 2 |
 | 456526c1820f | tag+noise=0.2 | gat | gat | 2 | 2 |
 | aa83ea05cece | tag+noise=0.2 | mlp | mlp | 2 | 2 |
-| 054d99cdfbec | tag+noise=0.2 | nhdp | nhdp | 2 | 3 |
 | baff60139038 | tag+noise=0.2 | appnp | appnp+gate | 8 | 3 |
 | b8477714e24e | tag+noise=0.2 | gcnii | gcnii+gate | 16 | 3 |
 | da72dffd7cbc | tag+noise=0.2 | sgc | sgc+gate | 4 | 3 |
@@ -273,7 +264,6 @@ Not attempted, or stopped by the job's deadline.
 | 62f1afce87fc | tag+noise=0.2 | appnp | appnp+cosine | 8 | 4 |
 | 295455290804 | tag+noise=0.2 | gcnii | gcnii+cosine | 16 | 4 |
 | f01f38650969 | tag+noise=0.2 | sgc | sgc+cosine | 4 | 4 |
-| c10f34fba369 | tag+noise=0.2 | appnp | appnp | 8 | 4 |
 | 3922b4ec9897 | tag+noise=0.2 | gcnii | gcnii | 8 | 4 |
 | b63d7c64f6b9 | tag+noise=0.2 | sgc | sgc | 2 | 4 |
 | 4a1fc4315088 | tag+noise=0.2 | gcn | gcn | 2 | 4 |
@@ -296,7 +286,6 @@ Not attempted, or stopped by the job's deadline.
 | 78d643a448dc | tag+noise=0.2 | mlp | mlp | 2 | 5 |
 | c6fac631c5c9 | tag+noise=0.2 | nhdp | nhdp-published | 2 | 6 |
 | 625d0c04b590 | tag+noise=0.2 | nhdp | nhdp | 2 | 6 |
-| 69f8e42668a9 | tag+noise=0.2 | gcnii | gcnii+gate | 16 | 6 |
 | d7cd0a9a4063 | tag+noise=0.2 | sgc | sgc+gate | 4 | 6 |
 | a7740a298d7b | tag+noise=0.2 | gcn | gcn+gate | 2 | 6 |
 | b165568dcbb3 | tag+noise=0.2 | appnp | appnp+cosine | 8 | 6 |
@@ -319,7 +308,6 @@ Not attempted, or stopped by the job's deadline.
 | 8660cd2c884c | tag+noise=0.2 | sgc | sgc+cosine | 4 | 7 |
 | 512c3dcaf7e6 | tag+noise=0.2 | gcn | gcn+cosine | 2 | 7 |
 | 28807a19fd40 | tag+noise=0.2 | appnp | appnp | 8 | 7 |
-| 12d78cd9fc3b | tag+noise=0.2 | sgc | sgc | 2 | 7 |
 | 181158dd802d | tag+noise=0.2 | gcn | gcn | 2 | 7 |
 | ad251b4fcc97 | tag+noise=0.2 | gat | gat | 2 | 7 |
 | 96e3585e2b60 | tag+noise=0.2 | mlp | mlp | 2 | 7 |
@@ -342,7 +330,6 @@ Not attempted, or stopped by the job's deadline.
 | a02dd1feab43 | tag+noise=0.2 | nhdp | nhdp | 2 | 9 |
 | 2e2107c8cb72 | tag+noise=0.2 | appnp | appnp+gate | 8 | 9 |
 | 81ae4c1bdc9f | tag+noise=0.2 | gcnii | gcnii+gate | 16 | 9 |
-| 7e641c823afd | tag+noise=0.2 | gcn | gcn+gate | 2 | 9 |
 | 840453c0fc4a | tag+noise=0.2 | appnp | appnp+cosine | 8 | 9 |
 | 129bd7867517 | tag+noise=0.2 | gcnii | gcnii+cosine | 16 | 9 |
 | 0662200f22e2 | tag+noise=0.2 | sgc | sgc+cosine | 4 | 9 |
@@ -365,7 +352,6 @@ Not attempted, or stopped by the job's deadline.
 | 57c58bd4d791 | tag+noise=0.4 | appnp | appnp | 8 | 0 |
 | f37db3e7b7c0 | tag+noise=0.4 | gcnii | gcnii | 8 | 0 |
 | 6326f4d1c86f | tag+noise=0.4 | sgc | sgc | 2 | 0 |
-| 7aac7022dee5 | tag+noise=0.4 | gat | gat | 2 | 0 |
 | 7c4588bd74b5 | tag+noise=0.4 | mlp | mlp | 2 | 0 |
 | 3ca9fded4ba9 | tag+noise=0.4 | nhdp | nhdp-published | 2 | 1 |
 | 44037489ee42 | tag+noise=0.4 | nhdp | nhdp | 2 | 1 |
@@ -388,7 +374,6 @@ Not attempted, or stopped by the job's deadline.
 | 8085b1b51f5b | tag+noise=0.4 | gcnii | gcnii+gate | 16 | 2 |
 | d225543c586b | tag+noise=0.4 | sgc | sgc+gate | 4 | 2 |
 | 5bf89110c7df | tag+noise=0.4 | gcn | gcn+gate | 2 | 2 |
-| 637e807825c5 | tag+noise=0.4 | gcnii | gcnii+cosine | 16 | 2 |
 | d1b073d199ea | tag+noise=0.4 | sgc | sgc+cosine | 4 | 2 |
 | e63689268967 | tag+noise=0.4 | gcn | gcn+cosine | 2 | 2 |
 | 21ab371a56c3 | tag+noise=0.4 | appnp | appnp | 8 | 2 |
@@ -411,7 +396,6 @@ Not attempted, or stopped by the job's deadline.
 | 16753d8aa50e | tag+noise=0.4 | sgc | sgc | 2 | 3 |
 | af1e99f77542 | tag+noise=0.4 | gcn | gcn | 2 | 3 |
 | d4d6f7e70f32 | tag+noise=0.4 | gat | gat | 2 | 3 |
-| 033115396a12 | tag+noise=0.4 | nhdp | nhdp-published | 2 | 4 |
 | 68ebb8400c0f | tag+noise=0.4 | nhdp | nhdp | 2 | 4 |
 | d811aa69165d | tag+noise=0.4 | appnp | appnp+gate | 8 | 4 |
 | c5f2cc3dc7f8 | tag+noise=0.4 | gcnii | gcnii+gate | 16 | 4 |
@@ -434,7 +418,6 @@ Not attempted, or stopped by the job's deadline.
 | b0c940eb14b2 | tag+noise=0.4 | gcn | gcn+gate | 2 | 5 |
 | bfcb51233115 | tag+noise=0.4 | appnp | appnp+cosine | 8 | 5 |
 | f3fda937e562 | tag+noise=0.4 | gcnii | gcnii+cosine | 16 | 5 |
-| ad4e9ce92ba7 | tag+noise=0.4 | gcn | gcn+cosine | 2 | 5 |
 | bc0d293399e5 | tag+noise=0.4 | appnp | appnp | 8 | 5 |
 | 22740f19323f | tag+noise=0.4 | gcnii | gcnii | 8 | 5 |
 | 791979fd0899 | tag+noise=0.4 | sgc | sgc | 2 | 5 |
@@ -457,7 +440,6 @@ Not attempted, or stopped by the job's deadline.
 | d1a99f0c102d | tag+noise=0.4 | gat | gat | 2 | 6 |
 | 281192ad75f8 | tag+noise=0.4 | mlp | mlp | 2 | 6 |
 | e883b916d6f0 | tag+noise=0.4 | nhdp | nhdp-published | 2 | 7 |
-| c49646fd4cc2 | tag+noise=0.4 | appnp | appnp+gate | 8 | 7 |
 | 45173f2875c4 | tag+noise=0.4 | gcnii | gcnii+gate | 16 | 7 |
 | afcf387b9f79 | tag+noise=0.4 | sgc | sgc+gate | 4 | 7 |
 | 9e07aa358069 | tag+noise=0.4 | gcn | gcn+gate | 2 | 7 |
@@ -480,7 +462,6 @@ Not attempted, or stopped by the job's deadline.
 | 82bf9b326724 | tag+noise=0.4 | gcnii | gcnii+cosine | 16 | 8 |
 | b22c81ef1130 | tag+noise=0.4 | sgc | sgc+cosine | 4 | 8 |
 | fa628027b641 | tag+noise=0.4 | gcn | gcn+cosine | 2 | 8 |
-| 3d3274a529ce | tag+noise=0.4 | gcnii | gcnii | 8 | 8 |
 | 2a300f01bec3 | tag+noise=0.4 | sgc | sgc | 2 | 8 |
 | 3aede2981b61 | tag+noise=0.4 | gcn | gcn | 2 | 8 |
 | 475b8b6f2159 | tag+noise=0.4 | gat | gat | 2 | 8 |
@@ -503,7 +484,6 @@ Not attempted, or stopped by the job's deadline.
 | 870c339ca68f | tag+noise=0.6 | nhdp | nhdp-published | 2 | 0 |
 | ef2706270541 | tag+noise=0.6 | nhdp | nhdp | 2 | 0 |
 | e8a13d51baf3 | tag+noise=0.6 | appnp | appnp+gate | 8 | 0 |
-| 1573b8232614 | tag+noise=0.6 | sgc | sgc+gate | 4 | 0 |
 | d6ea0fcc8922 | tag+noise=0.6 | gcn | gcn+gate | 2 | 0 |
 | 9945e7b70c6d | tag+noise=0.6 | appnp | appnp+cosine | 8 | 0 |
 | ec29a6bfca6a | tag+noise=0.6 | gcnii | gcnii+cosine | 16 | 0 |
@@ -526,7 +506,6 @@ Not attempted, or stopped by the job's deadline.
 | fda6844dd389 | tag+noise=0.6 | gcn | gcn+cosine | 2 | 1 |
 | 16d7863fbd06 | tag+noise=0.6 | appnp | appnp | 8 | 1 |
 | 6fc52885fb01 | tag+noise=0.6 | gcnii | gcnii | 8 | 1 |
-| 6b2f3ac7ca7f | tag+noise=0.6 | gcn | gcn | 2 | 1 |
 | 9e4c1b01b990 | tag+noise=0.6 | gat | gat | 2 | 1 |
 | 8b48af4ae874 | tag+noise=0.6 | mlp | mlp | 2 | 1 |
 | f0850beff548 | tag+noise=0.6 | nhdp | nhdp-published | 2 | 2 |
@@ -549,7 +528,6 @@ Not attempted, or stopped by the job's deadline.
 | 29f5ea187fbc | tag+noise=0.6 | appnp | appnp+gate | 8 | 3 |
 | eb13c18a84d6 | tag+noise=0.6 | gcnii | gcnii+gate | 16 | 3 |
 | 3b19a9ab28c3 | tag+noise=0.6 | sgc | sgc+gate | 4 | 3 |
-| b0c522f07661 | tag+noise=0.6 | appnp | appnp+cosine | 8 | 3 |
 | 1c75f77c6b9f | tag+noise=0.6 | gcnii | gcnii+cosine | 16 | 3 |
 | 67e02f4cc0f6 | tag+noise=0.6 | sgc | sgc+cosine | 4 | 3 |
 | a288c76104bb | tag+noise=0.6 | gcn | gcn+cosine | 2 | 3 |
@@ -572,7 +550,6 @@ Not attempted, or stopped by the job's deadline.
 | b730a6282e56 | tag+noise=0.6 | gcnii | gcnii | 8 | 4 |
 | 2b5146d75be0 | tag+noise=0.6 | sgc | sgc | 2 | 4 |
 | e832462dba08 | tag+noise=0.6 | gcn | gcn | 2 | 4 |
-| b35073b54a27 | tag+noise=0.6 | mlp | mlp | 2 | 4 |
 | 527320718f71 | tag+noise=0.6 | nhdp | nhdp-published | 2 | 5 |
 | 29973c293e60 | tag+noise=0.6 | nhdp | nhdp | 2 | 5 |
 | c76df2bb0784 | tag+noise=0.6 | appnp | appnp+gate | 8 | 5 |
@@ -595,7 +572,6 @@ Not attempted, or stopped by the job's deadline.
 | e309576c9a4e | tag+noise=0.6 | sgc | sgc+gate | 4 | 6 |
 | 4a7f54a47248 | tag+noise=0.6 | gcn | gcn+gate | 2 | 6 |
 | e7509e5fe676 | tag+noise=0.6 | appnp | appnp+cosine | 8 | 6 |
-| 7859107c3f40 | tag+noise=0.6 | sgc | sgc+cosine | 4 | 6 |
 | 3820fbd434b2 | tag+noise=0.6 | gcn | gcn+cosine | 2 | 6 |
 | fa3e688fc75e | tag+noise=0.6 | appnp | appnp | 8 | 6 |
 | 79e136a36ffc | tag+noise=0.6 | gcnii | gcnii | 8 | 6 |
@@ -618,7 +594,6 @@ Not attempted, or stopped by the job's deadline.
 | 61997fab48e6 | tag+noise=0.6 | gcn | gcn | 2 | 7 |
 | 7fec101a4db5 | tag+noise=0.6 | gat | gat | 2 | 7 |
 | 582981fe500e | tag+noise=0.6 | mlp | mlp | 2 | 7 |
-| 5d29ee02605f | tag+noise=0.6 | nhdp | nhdp | 2 | 8 |
 | 7b28bd39e96e | tag+noise=0.6 | appnp | appnp+gate | 8 | 8 |
 | 1f9f2ecc2913 | tag+noise=0.6 | gcnii | gcnii+gate | 16 | 8 |
 | 6a8115367d1f | tag+noise=0.6 | sgc | sgc+gate | 4 | 8 |
@@ -641,7 +616,6 @@ Not attempted, or stopped by the job's deadline.
 | 56c21021976b | tag+noise=0.6 | appnp | appnp+cosine | 8 | 9 |
 | f768ca202596 | tag+noise=0.6 | gcnii | gcnii+cosine | 16 | 9 |
 | c214cab67ad8 | tag+noise=0.6 | sgc | sgc+cosine | 4 | 9 |
-| 62cb9017afec | tag+noise=0.6 | appnp | appnp | 8 | 9 |
 | 93732f15cc5b | tag+noise=0.6 | gcnii | gcnii | 8 | 9 |
 | 00e203896997 | tag+noise=0.6 | sgc | sgc | 2 | 9 |
 | ac3ed7d0e3f2 | tag+noise=0.6 | gcn | gcn | 2 | 9 |
@@ -664,7 +638,6 @@ Not attempted, or stopped by the job's deadline.
 | 6d4b46c922f3 | tag+noise=0.8 | mlp | mlp | 2 | 0 |
 | 482337cb9a91 | tag+noise=0.8 | nhdp | nhdp-published | 2 | 1 |
 | 4868d65e307c | tag+noise=0.8 | nhdp | nhdp | 2 | 1 |
-| baa9e0bad729 | tag+noise=0.8 | gcnii | gcnii+gate | 16 | 1 |
 | 1c996f05c04f | tag+noise=0.8 | sgc | sgc+gate | 4 | 1 |
 | 0a540958fb91 | tag+noise=0.8 | gcn | gcn+gate | 2 | 1 |
 | d049002d8de2 | tag+noise=0.8 | appnp | appnp+cosine | 8 | 1 |
@@ -687,7 +660,6 @@ Not attempted, or stopped by the job's deadline.
 | 172f0e06cce7 | tag+noise=0.8 | sgc | sgc+cosine | 4 | 2 |
 | 5e798339603b | tag+noise=0.8 | gcn | gcn+cosine | 2 | 2 |
 | ba9af74508b2 | tag+noise=0.8 | appnp | appnp | 8 | 2 |
-| 7f2243c94cd8 | tag+noise=0.8 | sgc | sgc | 2 | 2 |
 | 2ab4c00a0de6 | tag+noise=0.8 | gcn | gcn | 2 | 2 |
 | 7457c1240710 | tag+noise=0.8 | gat | gat | 2 | 2 |
 | f80fb04985a2 | tag+noise=0.8 | mlp | mlp | 2 | 2 |
@@ -710,7 +682,6 @@ Not attempted, or stopped by the job's deadline.
 | 6d5a6bb9b1e3 | tag+noise=0.8 | nhdp | nhdp | 2 | 4 |
 | 55dd9984b826 | tag+noise=0.8 | appnp | appnp+gate | 8 | 4 |
 | 3a12c5b35954 | tag+noise=0.8 | gcnii | gcnii+gate | 16 | 4 |
-| 32abb6e99ff1 | tag+noise=0.8 | gcn | gcn+gate | 2 | 4 |
 | 2d72d116a231 | tag+noise=0.8 | appnp | appnp+cosine | 8 | 4 |
 | 8c51fd9b8509 | tag+noise=0.8 | gcnii | gcnii+cosine | 16 | 4 |
 | a02248f3fadc | tag+noise=0.8 | sgc | sgc+cosine | 4 | 4 |
@@ -733,7 +704,6 @@ Not attempted, or stopped by the job's deadline.
 | f88fa305113d | tag+noise=0.8 | appnp | appnp | 8 | 5 |
 | 5202c4d1bebc | tag+noise=0.8 | gcnii | gcnii | 8 | 5 |
 | bfd20682a168 | tag+noise=0.8 | sgc | sgc | 2 | 5 |
-| 6d1fb21812fd | tag+noise=0.8 | gat | gat | 2 | 5 |
 | 416d0bca2f52 | tag+noise=0.8 | mlp | mlp | 2 | 5 |
 | df278f007557 | tag+noise=0.8 | nhdp | nhdp-published | 2 | 6 |
 | 1ce3f6fa159d | tag+noise=0.8 | nhdp | nhdp | 2 | 6 |
@@ -756,7 +726,6 @@ Not attempted, or stopped by the job's deadline.
 | cb79ff8205bc | tag+noise=0.8 | gcnii | gcnii+gate | 16 | 7 |
 | 5d8dbf429110 | tag+noise=0.8 | sgc | sgc+gate | 4 | 7 |
 | e23cef2cb8e8 | tag+noise=0.8 | gcn | gcn+gate | 2 | 7 |
-| 6ecf6a586868 | tag+noise=0.8 | gcnii | gcnii+cosine | 16 | 7 |
 | 803a4dd58e2f | tag+noise=0.8 | sgc | sgc+cosine | 4 | 7 |
 | 85ad49e2b9c5 | tag+noise=0.8 | gcn | gcn+cosine | 2 | 7 |
 | e3fd7d37e429 | tag+noise=0.8 | appnp | appnp | 8 | 7 |
@@ -779,7 +748,6 @@ Not attempted, or stopped by the job's deadline.
 | bd0b9652d506 | tag+noise=0.8 | sgc | sgc | 2 | 8 |
 | 2f906f9b2cfc | tag+noise=0.8 | gcn | gcn | 2 | 8 |
 | ddc9575f2527 | tag+noise=0.8 | gat | gat | 2 | 8 |
-| c16dc7dad650 | tag+noise=0.8 | nhdp | nhdp-published | 2 | 9 |
 | bc5b0b61db7d | tag+noise=0.8 | nhdp | nhdp | 2 | 9 |
 | de5668b42a5b | tag+noise=0.8 | appnp | appnp+gate | 8 | 9 |
 | 1f2ef0efe289 | tag+noise=0.8 | gcnii | gcnii+gate | 16 | 9 |
