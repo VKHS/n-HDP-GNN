@@ -1,0 +1,174 @@
+# Depth: Does the n-HDP gate stop over-smoothing when a network gets deep?
+# Written by `python scripts/tag_study.py` from configs/tag_study.toml. Do not edit.
+name = "tag_depth"
+
+[base]
+regime = "semi"
+hidden = 64
+epochs = 500
+patience = 100
+louvain_backend = "igraph"
+diagnostics = false
+layer_profile = false
+save_curves = false
+dataset = "tag"
+
+[grid]
+depth = [2, 4, 8, 16, 32]
+seed = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+[[variant]]
+name = "nhdp-published"
+model = "nhdp"
+
+[[variant]]
+name = "nhdp"
+model = "nhdp"
+lr = 0.001307
+weight_decay = 3.785e-05
+dropout = 0.5813
+attn_dropout = 0.09232
+heads = 2
+topk = 4
+gate_strength = 0.8
+node_op = "gcn"
+residual = "res"
+alpha = 0.2432
+norm = "layer"
+community = true
+global_attn = true
+
+[[variant]]
+name = "appnp+gate"
+model = "appnp"
+edge_gate = true
+lr = 0.002206
+weight_decay = 1.471e-06
+dropout = 0.2772
+alpha = 0.08511
+gate_strength = 0.8
+
+[[variant]]
+name = "gcnii+gate"
+model = "gcnii"
+edge_gate = true
+lr = 0.003906
+weight_decay = 9.948e-06
+dropout = 0.1939
+alpha = 0.2875
+theta = 0.3304
+gate_strength = 0.5
+
+[[variant]]
+name = "sgc+gate"
+model = "sgc"
+edge_gate = true
+lr = 0.004281
+weight_decay = 0.0006883
+gate_strength = 0.9
+
+[[variant]]
+name = "gcn+gate"
+model = "gcn"
+edge_gate = true
+lr = 0.001617
+weight_decay = 2.383e-05
+dropout = 0.7474
+gate_strength = 0.8
+
+[[variant]]
+name = "appnp"
+model = "appnp"
+lr = 0.02862
+weight_decay = 0.0007467
+dropout = 0.4448
+alpha = 0.1475
+
+[[variant]]
+name = "gcnii"
+model = "gcnii"
+lr = 0.02862
+weight_decay = 0.0007467
+dropout = 0.4448
+alpha = 0.1475
+theta = 0.5565
+
+[[variant]]
+name = "sgc"
+model = "sgc"
+lr = 0.02001
+weight_decay = 8.666e-05
+
+[[variant]]
+name = "gcn"
+model = "gcn"
+lr = 0.001617
+weight_decay = 2.383e-05
+dropout = 0.7474
+
+[[variant]]
+name = "gat"
+model = "gat"
+lr = 0.001617
+weight_decay = 2.383e-05
+dropout = 0.7474
+heads = 8
+
+[[variant]]
+name = "dropedge"
+model = "dropedge"
+lr = 0.001617
+weight_decay = 2.383e-05
+dropout = 0.7474
+
+[[variant]]
+name = "pairnorm"
+model = "pairnorm"
+lr = 0.001617
+weight_decay = 2.383e-05
+dropout = 0.7474
+
+[[variant]]
+name = "appnp+gate b=1"
+model = "appnp"
+edge_gate = true
+lr = 0.002206
+weight_decay = 1.471e-06
+dropout = 0.2772
+alpha = 0.08511
+gate_strength = 1.0
+
+[[variant]]
+name = "gcnii+gate b=1"
+model = "gcnii"
+edge_gate = true
+lr = 0.003906
+weight_decay = 9.948e-06
+dropout = 0.1939
+alpha = 0.2875
+theta = 0.3304
+gate_strength = 1.0
+
+[[variant]]
+name = "sgc+gate b=1"
+model = "sgc"
+edge_gate = true
+lr = 0.004281
+weight_decay = 0.0006883
+gate_strength = 1.0
+
+[[variant]]
+name = "gcn+gate b=1"
+model = "gcn"
+edge_gate = true
+lr = 0.001617
+weight_decay = 2.383e-05
+dropout = 0.7474
+gate_strength = 1.0
+
+[actions]
+pip = "igraph"
+runs_per_job = 14
+max_parallel = 18
+memory_gb = 13
+run_minutes = 150

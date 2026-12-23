@@ -1,0 +1,167 @@
+{
+ "from": "the records of configs/tag_tuning.toml, by validation accuracy",
+ "records": 624,
+ "arms": {
+  "nhdp": {
+   "trial": 13,
+   "val": 0.8099,
+   "completed_trials": 24,
+   "settings": {
+    "depth": 2,
+    "lr": 0.001307,
+    "weight_decay": 3.785e-05,
+    "dropout": 0.5813,
+    "attn_dropout": 0.09232,
+    "heads": 2,
+    "topk": 4,
+    "gate_strength": 0.8,
+    "node_op": "gcn",
+    "residual": "res",
+    "alpha": 0.2432,
+    "norm": "layer",
+    "community": true,
+    "global_attn": true
+   }
+  },
+  "appnp+gate": {
+   "trial": 3,
+   "val": 0.874267,
+   "completed_trials": 24,
+   "settings": {
+    "depth": 8,
+    "lr": 0.002206,
+    "weight_decay": 1.471e-06,
+    "dropout": 0.2772,
+    "alpha": 0.08511,
+    "gate_strength": 0.8
+   }
+  },
+  "gcnii+gate": {
+   "trial": 4,
+   "val": 0.845145,
+   "completed_trials": 24,
+   "settings": {
+    "depth": 16,
+    "lr": 0.003906,
+    "weight_decay": 9.948e-06,
+    "dropout": 0.1939,
+    "alpha": 0.2875,
+    "theta": 0.3304,
+    "gate_strength": 0.5
+   }
+  },
+  "sgc+gate": {
+   "trial": 10,
+   "val": 0.840521,
+   "completed_trials": 24,
+   "settings": {
+    "depth": 4,
+    "lr": 0.004281,
+    "weight_decay": 0.0006883,
+    "gate_strength": 0.9
+   }
+  },
+  "gcn+gate": {
+   "trial": 21,
+   "val": 0.860643,
+   "completed_trials": 24,
+   "settings": {
+    "depth": 2,
+    "lr": 0.001617,
+    "weight_decay": 2.383e-05,
+    "dropout": 0.7474,
+    "gate_strength": 0.8
+   }
+  },
+  "appnp": {
+   "trial": 15,
+   "val": 0.862768,
+   "completed_trials": 24,
+   "settings": {
+    "depth": 8,
+    "lr": 0.02862,
+    "weight_decay": 0.0007467,
+    "dropout": 0.4448,
+    "alpha": 0.1475
+   }
+  },
+  "gcnii": {
+   "trial": 15,
+   "val": 0.838146,
+   "completed_trials": 24,
+   "settings": {
+    "depth": 8,
+    "lr": 0.02862,
+    "weight_decay": 0.0007467,
+    "dropout": 0.4448,
+    "alpha": 0.1475,
+    "theta": 0.5565
+   }
+  },
+  "sgc": {
+   "trial": 1,
+   "val": 0.788028,
+   "completed_trials": 24,
+   "settings": {
+    "depth": 2,
+    "lr": 0.02001,
+    "weight_decay": 8.666e-05
+   }
+  },
+  "gcn": {
+   "trial": 21,
+   "val": 0.829773,
+   "completed_trials": 24,
+   "settings": {
+    "depth": 2,
+    "lr": 0.001617,
+    "weight_decay": 2.383e-05,
+    "dropout": 0.7474
+   }
+  },
+  "gat": {
+   "trial": 21,
+   "val": 0.8179,
+   "completed_trials": 24,
+   "settings": {
+    "depth": 2,
+    "lr": 0.001617,
+    "weight_decay": 2.383e-05,
+    "dropout": 0.7474,
+    "heads": 8
+   }
+  },
+  "mlp": {
+   "trial": 19,
+   "val": 0.546555,
+   "completed_trials": 24,
+   "settings": {
+    "lr": 0.003083,
+    "weight_decay": 3.499e-05,
+    "dropout": 0.7103
+   }
+  },
+  "dropedge": {
+   "trial": 21,
+   "val": 0.829398,
+   "completed_trials": 24,
+   "settings": {
+    "depth": 2,
+    "lr": 0.001617,
+    "weight_decay": 2.383e-05,
+    "dropout": 0.7474
+   }
+  },
+  "pairnorm": {
+   "trial": 21,
+   "val": 0.817025,
+   "completed_trials": 24,
+   "settings": {
+    "depth": 2,
+    "lr": 0.001617,
+    "weight_decay": 2.383e-05,
+    "dropout": 0.7474
+   }
+  }
+ }
+}
