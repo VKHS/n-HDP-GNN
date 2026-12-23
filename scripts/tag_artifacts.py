@@ -540,14 +540,21 @@ def files(p: dict, chosen: dict) -> dict[str, str]:
     return out
 
 
+def documents(p: dict, chosen: dict) -> dict[str, str]:
+    """{document: its whole text} for README.md and docs/TAG.md, with their result sections as the records give them."""
+    from tag_text import replace_section, sections
+
+    return {name: replace_section((ROOT / name).read_text(), text) for name, text in sections(p, chosen, everything(p, chosen)).items()}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("collect", help="take the records of the sweeps into artifacts/tag")
     c.add_argument("--from", dest="source", type=Path, required=True)
     sub.add_parser("graphs", help="store one graph per scenario")
-    sub.add_parser("build", help="write the tables and the READMEs")
-    sub.add_parser("check", help="compare the committed tables and READMEs with the records")
+    sub.add_parser("build", help="write the tables, the READMEs and the result sections of README.md and docs/TAG.md")
+    sub.add_parser("check", help="compare the committed tables and texts with the records")
     args = ap.parse_args(argv)
     p = tag_study.protocol()
     if args.cmd == "collect":
@@ -558,13 +565,14 @@ def main(argv=None) -> int:
         return 0
     chosen = json.loads(tag_study.CHOSEN.read_text())["arms"]
     bad = 0
-    for name, text in files(p, chosen).items():
-        path = OUT / name
+    expected = {OUT / name: text for name, text in files(p, chosen).items()}
+    expected |= {ROOT / name: text for name, text in documents(p, chosen).items()}
+    for path, text in expected.items():
         if args.cmd == "build":
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text)
         elif not path.exists() or path.read_text() != text:
-            print(f"artifacts/tag/{name} is not what the records give")
+            print(f"{path.relative_to(ROOT)} is not what the records give")
             bad += 1
     print("built" if args.cmd == "build" else f"{bad} files differ")
     return 1 if bad else 0

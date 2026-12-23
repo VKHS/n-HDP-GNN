@@ -93,6 +93,36 @@ def test_scenario_takes_the_reference_runs_and_picks_by_validation(monkeypatch):
     assert gain["sgc", 0.4] == pytest.approx(5, abs=0.3) and gain["appnp", 0.1] == pytest.approx(25, abs=0.3)
 
 
+def test_the_control_is_compared_with_the_gate_in_the_same_network(monkeypatch):
+    p, runs = tag_study.protocol(), {"noise": [], "reference": []}
+    for tag, test in {"sgc+gate": 0.85, "sgc+cosine": 0.83, "sgc": 0.80, "gcn+gate": 0.80, "gcn+cosine": 0.84, "gcn": 0.79}.items():
+        for seed in range(10):
+            runs["noise"].append(_record(tag, seed, test, test + 1e-4 * (seed % 3), dataset="tag+noise=0.4"))
+    monkeypatch.setattr(ta, "runs_of", lambda name: tuple(runs.get(name, ())))
+    a = ta.analyse(p, {n: {"settings": {"gate_strength": 0.9}} for n in tag_study.GATED_NETWORKS}, tag_study.scenario(p, "noise"))
+    assert {r["network"]: round(r["mean"], 1) for r in a["control"]} == {"sgc": 2.0, "gcn": -4.0}
+    # the cosine gate is not the design: it belongs to the baselines and can be the best of them
+    best = next(r for r in a["versus"] if r["who"] == "best design")
+    assert best["arm"] == "sgc+gate" and best["baseline"] == "gcn+cosine" and best["mean"] == pytest.approx(1.0, abs=0.05)
+    text = tag_text._control_sentence("noise", a)
+    assert "better than the cosine similarity of the texts in" in text and "worse in" in text
+
+
+def test_the_reference_graph_counts_once_in_the_totals():
+    p = tag_study.protocol()
+    row = lambda level: {"network": "sgc", "level": level, "mean": 1.0, "verdict": "better", "who": "best design"}  # noqa: E731
+    a = lambda *levels: {k: [row(x) for x in levels] for k in ("gain", "control", "versus")}  # noqa: E731
+    pool = tag_text.pooled(p, {"reference": a("tag"), "noise": a(0.0, 0.1, 0.4), "text": a(10.0, 50.0)})
+    assert [(r["scenario"], r["level"]) for r in pool["gain"]] == [("reference", "tag"), ("noise", 0.0), ("noise", 0.4), ("text", 10.0)]
+
+
+def test_a_result_section_replaces_only_what_lies_between_its_markers():
+    doc = f"before\n{tag_text.START}\nold\n{tag_text.END}\nafter\n"
+    assert tag_text.replace_section(doc, "new\n") == f"before\n{tag_text.START}\nnew\n{tag_text.END}\nafter\n"
+    with pytest.raises(ValueError):
+        tag_text.replace_section("a document without markers", "new")
+
+
 def test_one_graph_cannot_have_two_fingerprints(monkeypatch):
     a, b = _record("x", 0, 1, 1), _record("y", 0, 1, 1)
     a["planted"], b["planted"] = {"sha256": "1" * 64}, {"sha256": "2" * 64}
@@ -121,6 +151,21 @@ def chosen():
 def test_committed_files_are_what_the_records_give(protocol, chosen):
     for name, text in ta.files(protocol, chosen).items():
         assert (ta.OUT / name).read_text() == text, name
+
+
+@needs_artifacts
+def test_the_results_in_the_documents_are_what_the_records_give(protocol, chosen):
+    for name, text in ta.documents(protocol, chosen).items():
+        assert (ROOT / name).read_text() == text, name
+
+
+@needs_artifacts
+def test_what_the_document_says_about_development_is_in_the_records():
+    text = re.sub(r"\s+", " ", (ROOT / "docs" / "TAG.md").read_text())
+    said = re.search(r"raised the share of same-class messages from (0\.\d\d) to (0\.\d\d)", text).groups()
+    rows = [r["planted"] for r in ta.runs_of("development") if (r["config"]["tag"], r["config"]["dataset"]) == ("n-HDP", "tag")]
+    assert len(rows) == 2
+    assert said == tuple(f"{np.mean([r[k] for r in rows]):.2f}" for k in ("homophily", "homophily_gated"))
 
 
 @needs_artifacts

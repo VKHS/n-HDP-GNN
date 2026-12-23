@@ -50,8 +50,8 @@ was not run for this choice. The runs are in `configs/tag_calibration.toml`, on 
 
 Two graphs (seeds 900 and 901) served for development. Three findings shaped the study:
 
-- **The gate works, the network around it hides it.** The n-HDP gate raised the share of same-class messages from 0.63
-  to 0.93 without seeing a label, yet the published 2-layer network was less accurate than a 2-layer GCN. So the study
+- **The gate works, the network around it hides it.** The n-HDP gate raised the share of same-class messages from 0.61
+  to 0.91 without seeing a label, yet the published 2-layer network was less accurate than a 2-layer GCN. So the study
   also puts the article's operator, P_ij = Â_ij⟨π_i, π_j⟩, into four established networks (SGC, APPNP, GCN, GCNII),
   which separates the gate from the network.
 - **Depth is where the gate matters.** Plain propagation loses most of its accuracy after 64 steps, the gated operator
@@ -82,7 +82,8 @@ Each scenario changes one thing. The levels were fixed before the final runs.
 
 ## 5. The models and their settings
 
-Twelve models run in every scenario, and two more where depth is the question:
+Twelve models were planned for every scenario, and two more where depth is the question. A control, described below, added
+four:
 
 - **the design**: n-HDP-GNN as published, n-HDP-GNN tuned, and SGC, APPNP, GCN and GCNII with the n-HDP gate;
 - **the baselines**: the same four networks without the gate, GAT, and a perceptron on the text alone; for depth also

@@ -302,8 +302,7 @@ def step_curves(ax, a: dict, dataset: str, legend=True, labels=20, gates=GATES) 
             ax.plot(x, g[name]["test"][-1], ls, marker=m, color=c, ms=4, lw=1.7, mec="white", mew=0.5, label=text,
                     zorder=5 if name == "n-HDP" else 3)
     ax.plot(x, any_["test"][0], "--s", color=PLAIN, ms=3.6, lw=1.6, mec="white", mew=0.5, label="no gate")
-    ax.axhline(any_["text"], color=MUTED, lw=0.8, ls=(0, (1, 2)))
-    ax.text(x[0], any_["text"] - 1.2, "text only", fontsize=6.6, color=MUTED, va="top")
+    ax.axhline(any_["text"], color=MUTED, lw=0.9, ls=(0, (1, 2)), label="text only, no edges")
     ax.set_xscale("log", base=2)
     ax.set_xticks(x, [str(v) for v in x])
     ax.xaxis.set_minor_locator(NullLocator())
@@ -432,7 +431,7 @@ def fig_design(p: dict, a: dict):
     axes[0].set_yticks(range(len(variants)), [v["label"] for v in reversed(variants)], fontsize=7.6)
     for c, t in (("better", "better"), ("worse", "worse"), ("no clear difference", "no clear difference")):
         axes[1].plot([], [], "o", color=VERDICT[c], label=t)
-    axes[1].legend(loc="best", fontsize=7)
+    fig.legend(*axes[1].get_legend_handles_labels(), loc="outside lower right", ncols=3, fontsize=7.4, handlelength=1)
     return fig
 
 

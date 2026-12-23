@@ -29,8 +29,8 @@ pip install igraph "git+https://github.com/VKHS/n-HDP-GNN"
 ```python
 from nhdp_gnn import NHDPGate
 
-data = NHDPGate()(data)                                 # a PyTorch Geometric graph; adds data.edge_weight
-h = conv(data.x, data.edge_index, data.edge_weight)     # GCNConv, SGConv, APPNP, GCN2Conv, ARMAConv, ...
+data = NHDPGate()(data)                                 # adds data.edge_weight
+h = conv(data.x, data.edge_index, data.edge_weight)     # GCNConv, SGConv, APPNP, GCN2Conv, ...
 ```
 
 20,000 nodes take about 20 seconds on a CPU. The network, its loss and its training stay as they are. Without PyTorch
