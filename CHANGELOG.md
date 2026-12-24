@@ -25,7 +25,8 @@
   that has run already; `studies` measures again what needs no
   training and compares value by value, `figures` draws every chart again. The `reproducibility` workflow repeats another sample every Monday. The sweeps
   install the pinned environment, the raw dataset files are checked against their SHA-256, and earlier locks are kept with
-  the results they belong to.
+  the results they belong to. A repeated run must be identical in every digit on the same CPU with the same instruction
+  sets; the model name alone is not enough, because a cloud may hide some of them (AVX-512 on an AMD EPYC 9V74).
 - The implementation of Louvain no longer depends on what is installed when a published run is repeated: networkx and igraph
   find different communities, and `louvain_backend = "auto"` took igraph whenever it was there. The published runs with
   `"auto"` used networkx; their sweep files say so (`env`), `$NHDP_LOUVAIN` decides elsewhere, and every run records its choice.

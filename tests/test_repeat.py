@@ -20,9 +20,9 @@ def _write(folder, records):
     return folder
 
 
-def _record(key, seconds=60.0, test=0.8, cpu="A", **config):
+def _record(key, seconds=60.0, test=0.8, cpu="A", simd=("avx2", "avx512f"), **config):
     return {"key": key, "config": {**CONFIG, **config}, "val": 0.7, "test": test, "best_epoch": 3, "timings": {"train_s": seconds, "stages_s": 0.0},
-            "environment": {"cpu_model": cpu, "python": "3.12", "packages": {"numpy": "2.5"}}, "source": "x", "sweep": "tiny"}
+            "environment": {"cpu_model": cpu, "cpu_simd": simd and list(simd), "python": "3.12", "packages": {"numpy": "2.5"}}, "source": "x", "sweep": "tiny"}
 
 
 # ----------------------------------------------------------------------------- the draw
@@ -69,8 +69,19 @@ def test_the_same_machine_must_give_the_same_digits():
     same = R.compare(old, _record("k"))
     assert same["identical"] and same["same_score"] and same["verdict"] == "identical in every digit"
     other = R.compare(old, _record("k", test=0.8000001))
-    assert not other["identical"] and other["same_machine"] and "although CPU model and versions are the same" in other["verdict"]
+    assert not other["identical"] and other["same_machine"] and "although CPU, instruction sets and versions are the same" in other["verdict"]
     assert not R.judge([other], [])["reproduced"] and "1 runs differ" in R.judge([other], [])["problems"][0]
+
+
+def test_one_cpu_model_can_be_two_machines():
+    """GitHub's AMD EPYC 9V74 comes with and without AVX-512, and OpenBLAS then takes another kernel: the last digits differ."""
+    old, fewer, unknown = _record("k"), _record("k", test=0.8000001, simd=("avx2",)), _record("k", test=0.8000001, simd=None)
+    r = R.compare(old, fewer)
+    assert r["same_machine"] is False and r["same_instructions"] is False
+    assert r["verdict"] == "other score; the same CPU model with other instruction sets" and R.judge([r], [])["reproduced"]
+    r = R.compare(unknown, old)                                     # an earlier record, which does not name them
+    assert r["same_machine"] is None and r["same_instructions"] is None
+    assert r["verdict"] == "other score; the record does not name the instruction sets of its CPU" and R.judge([r], [])["reproduced"]
 
 
 def test_another_machine_may_round_differently_but_not_shift_the_mean():
@@ -116,7 +127,7 @@ def test_runs_that_exist_already_are_compared_without_training(tmp_path, capsys)
     assert "2 of 3 published runs are in" in said and done["runs"] == 2 and done["identical"] == 1 and list(done["not_drawn"].values()) == [1]
     # the same from a packed file; the same machine must give the same digits
     packed = _write(tmp_path / "packed", [_record("k2", seed=1, test=0.79)]) / "runs.jsonl.gz"
-    assert R.main([str(published), "--against", str(packed)]) == 1 and "although CPU model and versions are the same" in capsys.readouterr().out
+    assert R.main([str(published), "--against", str(packed)]) == 1 and "although CPU, instruction sets and versions are the same" in capsys.readouterr().out
     # nothing in common is no success
     assert R.main([str(published), "--against", str(_write(tmp_path / "other", [_record("z")]))]) == 1
     assert "no run was repeated" in capsys.readouterr().out
@@ -142,7 +153,7 @@ def test_a_recorded_run_comes_back_to_the_last_digit(tmp_path, capsys):
     # a record that does not belong to its configuration's results is caught
     wrong = _write(tmp_path / "wrong", [{**record, "test": record["test"] + 0.01}])
     assert R.main([str(wrong), "--workers", "1"]) == 1
-    assert "1 runs differ although CPU model and versions are the same" in capsys.readouterr().out
+    assert "1 runs differ although CPU, instruction sets and versions are the same" in capsys.readouterr().out
     # and so is one whose key is not that of its configuration
     foreign = _write(tmp_path / "foreign", [{**record, "key": "0" * 12}])
     assert R.main([str(foreign), "--workers", "1"]) == 1

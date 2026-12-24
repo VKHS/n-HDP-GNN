@@ -318,9 +318,10 @@ def repetitions() -> list[dict]:
 
 def _groups(rows: list[dict]) -> list[tuple[str, list[dict]]]:
     ours = lambda r: re.search(r"\bnhdp\b", r["run"]) is not None  # noqa: E731
-    same = lambda r: r["cpu_recorded"] is not None and r["cpu_recorded"] == r["cpu_repeated"]  # noqa: E731
+    same = lambda r: (r["cpu_recorded"] is not None and r["cpu_recorded"] == r["cpu_repeated"]  # noqa: E731
+                      and r.get("same_instructions") is not False)
     return [("n-HDP-GNN", [r for r in rows if ours(r)]), ("the other models", [r for r in rows if not ours(r)]),
-            ("runs on the CPU model of their record", [r for r in rows if same(r)])]
+            ("runs on the CPU of their record", [r for r in rows if same(r)])]
 
 
 def _signed(x: float) -> str:
@@ -349,7 +350,7 @@ def repeated_text() -> str:
     out = []
     for d in repetitions():
         worst = max(d["comparisons"], key=lambda r: abs(r["points"]))
-        which = (f"{d['which']}, trained again" if "which" in d else f"{d['runs']} published runs, drawn at random, trained again on GitHub's machines")
+        which = (f"{d['which']}, trained again {d['after']}" if "which" in d else f"{d['runs']} published runs, drawn at random, trained again on GitHub's machines")
         out += [f"**Measured on {d['date']}** ([all runs](../results/repeated/README.md), {_workflow(d)}): {which}. "
                 f"The mean difference is {_signed(d['mean'])} ± {d['ci95']:.2f} points (95% interval).", "",
                 repeated_table(d),
@@ -377,7 +378,7 @@ def repeated_page() -> str:
         lines += [f"## {d['date']}" + (f": {d['title']}" if "title" in d else ""), "",
                   f"{link[0].upper() + link[1:] if link[0] != '[' else '[W' + link[2:]}, commit{'s' if len(commits) > 1 else ''} "
                   f"{', '.join(f'`{c}`' for c in commits)}, data in [{d['file']}]({d['file']}).", "",
-                  *([f"Not a random draw: {d['which']}, trained again. {d['why']}", ""] if "which" in d else []), repeated_table(d), body]
+                  *([f"Not a random draw: {d['which']}, trained again {d['after']}. {d['why']}", ""] if "which" in d else []), repeated_table(d), body]
     return "\n".join(lines).rstrip("\n") + "\n"
 
 

@@ -70,7 +70,7 @@ def slim(r: dict, sweep: str) -> dict:
     if isinstance(out.get("stages"), dict):
         out["stages"] = {k: v for k, v in out["stages"].items() if k != "nhdp_elbo_trace"}
     env = r.get("environment") or {}
-    out["environment"] = {k: env[k] for k in ("cpu_model", "cpu_count", "packages", "python", "platform") if k in env}
+    out["environment"] = {k: env[k] for k in ("cpu_model", "cpu_simd", "cpu_count", "packages", "python", "platform") if k in env}
     out["sweep"] = sweep
     return out
 

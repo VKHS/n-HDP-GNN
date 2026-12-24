@@ -51,7 +51,7 @@ tables in [results/](../results/README.md) are this repository's runs of the art
 
 | what | what happens | how it is handled |
 |---|---|---|
-| the CPU model | Its kernels round differently. The last digits change, and the clustering of stage B amplifies them, so single runs of n-HDP-GNN move by up to a few points; GCN, SGC and APPNP mostly give the same score. Means over seeds stay where they are | every record since December 2026 names its CPU model; `nhdp_gnn.repeat` demands equal digits on the same model and an unchanged mean on others |
+| the CPU | Another model rounds differently. The last digits change, and the clustering of stage B amplifies them, so single runs of n-HDP-GNN move by up to a few points; GCN, SGC and APPNP mostly give the same score. Means over seeds stay where they are. One model can also be two machines: a cloud may hide instruction sets such as AVX-512, and OpenBLAS then takes another kernel ([an example](../results/repeated/README.md)) | every record since December 2026 names its CPU model, and later ones its instruction sets; `nhdp_gnn.repeat` demands equal digits where both are the same, and an unchanged mean elsewhere |
 | library versions | the same effect | the sweeps install [requirements/lock-cpu.txt](../requirements/README.md); every record names its versions |
 | the implementation of Louvain | networkx and igraph find different communities, so stage B starts from others | a sweep file names the one its published runs used (`louvain_backend`, or `env = { NHDP_LOUVAIN = ... }` for `"auto"`), and later records name it too |
 | the number of threads | sums are added in another order | one thread per run, everywhere |
@@ -67,9 +67,20 @@ tables in [results/](../results/README.md) are this repository's runs of the art
 | all | 96 | 57 | 38 | 0.00 | −0.02 | −9.55 |
 | n-HDP-GNN | 40 | 19 | 15 | 0.18 | −0.09 | −9.55 |
 | the other models | 56 | 38 | 23 | 0.00 | +0.03 | +2.49 |
-| runs on the CPU model of their record | 8 | 8 | 8 | 0.00 | 0.00 | 0.00 |
+| runs on the CPU of their record | 8 | 8 | 8 | 0.00 | 0.00 | 0.00 |
 
 The largest difference, −9.55 points, belongs to a configuration whose own seeds scatter by 10.0 points (photo full nhdp depth=10 seed=2 heads-8, results/fig11_heads).
+
+**Measured on 24 December 2026** ([all runs](../results/repeated/README.md), workflow runs [1](https://github.com/VKHS/n-HDP-GNN/actions/runs/51529605234), [2](https://github.com/VKHS/n-HDP-GNN/actions/runs/51529601291), [3](https://github.com/VKHS/n-HDP-GNN/actions/runs/51550733422), [4](https://github.com/VKHS/n-HDP-GNN/actions/runs/51550736841)): the 48 runs of SGC and of the published n-HDP-GNN on graphs of 50,000 to 200,000 nodes and on three graphs of the reference, trained again after changes that only save memory. The mean difference is +0.01 ± 0.07 points (95% interval).
+
+| | runs | exactly the recorded score | every digit of everything | median distance, points | mean difference, points | largest |
+|---|---|---|---|---|---|---|
+| all | 48 | 41 | 31 | 0.00 | +0.01 | +1.25 |
+| n-HDP-GNN | 15 | 8 | 8 | 0.00 | +0.05 | +1.25 |
+| the other models | 33 | 33 | 23 | 0.00 | 0.00 | 0.00 |
+| runs on the CPU of their record | 9 | 9 | 9 | 0.00 | 0.00 | 0.00 |
+
+The largest difference, +1.25 points, belongs to a configuration whose own seeds scatter by 1.2 points (tag+nodes=50000 semi nhdp depth=2 seed=0 nhdp-published, artifacts/tag/scale).
 <!-- end of repeated runs -->
 
 ## What every result cost
@@ -286,7 +297,7 @@ kernel selections above made the four CPU models seen (AMD EPYC 7763 and 9V45, I
 8573C and Xeon 6975P-C) agree. `OPENBLAS_CORETYPE=HASWELL` (`openblas`, `pinned` and `all`) crashes
 with a segmentation fault on AMD EPYC 9V45, and the `pinned` selection of the first execution also
 on EPYC 9V74, so do not pin it on such machines. To reproduce a run bit for bit, use the same CPU
-model; the `environment` of every run records it.
+model with the same instruction sets; the `environment` of every run records both.
 
 ## Smoke runs and the demo
 

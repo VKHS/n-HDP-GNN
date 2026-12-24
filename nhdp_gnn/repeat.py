@@ -10,12 +10,12 @@ code commit and, since December 2026, the machine and the library versions.  Thi
 ``--only`` and ``--key``, or a random sample of them), runs their configurations again, each in a process of its own and
 with an empty cache, and compares.
 
-What to expect.  The same code, library versions and CPU model give the same numbers to the last digit.  Another CPU model
-rounds differently: most runs of GCN, SGC or APPNP still give the same score, single runs of n-HDP-GNN can move by a few
-points, because its clustering amplifies the last digits, and the means over seeds stay where they are
-(docs/REPRODUCING.md).  So
+What to expect.  The same code, library versions and CPU give the same numbers to the last digit.  Another CPU model rounds
+differently, and so does the same model when a cloud machine hides some of its instruction sets (AVX-512, for example):
+most runs of GCN, SGC or APPNP still give the same score, single runs of n-HDP-GNN can move by a few points, because its
+clustering amplifies the last digits, and the means over seeds stay where they are (docs/REPRODUCING.md).  So
 
-  * a run on the same CPU model with the same library versions must be identical, and
+  * a run on the same CPU model with the same instruction sets and library versions must be identical, and
   * over all repeated runs the mean difference must not be clearly away from zero.
 
 The command ends with status 1 if either fails, if a run gives no result, or if a configuration no longer means the same
@@ -177,20 +177,29 @@ def _versions(r: dict) -> dict:
 
 def compare(old: dict, new: dict) -> dict:
     """One line of the report: the two scores, whether everything that both runs computed is equal, and what differs
-    between the two machines."""
+    between the two machines.  ``same_machine`` is None when a record does not say enough about its machine."""
     same = all(old[k] == new[k] for k in RESULTS if k in old and k in new)
     a, b = old.get("stages") or {}, new.get("stages") or {}
     same &= all(a[k] == b[k] for k in STAGES if k in a and k in b)
-    cpu = [(r.get("environment") or {}).get("cpu_model") for r in (old, new)]
+    cpu, simd = ([(r.get("environment") or {}).get(k) for r in (old, new)] for k in ("cpu_model", "cpu_simd"))
     va, vb = _versions(old), _versions(new)
     versions = {k: [va[k], vb.get(k)] for k in va if va[k] != vb.get(k)} if va else None
-    comparable = None if None in cpu else cpu[0] == cpu[1] and not versions
-    why = ("although CPU model and versions are the same" if comparable else "the record does not name its machine" if comparable is None
-           else " and ".join(x for x in ("another CPU model" if cpu[0] != cpu[1] else "", "other versions" if versions else "") if x))
+    instructions = None if None in simd else sorted(simd[0]) == sorted(simd[1])
+    cpus = ("another CPU model" if cpu[0] != cpu[1] else "the same CPU model with other instruction sets" if instructions is False else "")
+    other = " and ".join(x for x in (cpus, "other versions" if versions else "") if x)
+    if None in cpu:
+        comparable, why = None, "the record does not name its machine"
+    elif other:
+        comparable, why = False, other
+    elif instructions is None:
+        comparable, why = None, "the record does not name the instruction sets of its CPU"
+    else:
+        comparable, why = True, "although CPU, instruction sets and versions are the same"
     verdict = "identical in every digit" if same else ("same score; " if old["test"] == new["test"] else "other score; ") + why
     return {"source": old["source"], "key": old["key"], "run": _describe(config_from_dict(old["config"])),
             "recorded": old["test"], "repeated": new["test"], "points": 100.0 * (new["test"] - old["test"]),
-            "seed_sd": old.get("seed_sd"), "same_score": old["test"] == new["test"], "identical": same, "verdict": verdict, "same_machine": comparable, "cpu_recorded": cpu[0], "cpu_repeated": cpu[1],
+            "seed_sd": old.get("seed_sd"), "same_score": old["test"] == new["test"], "identical": same, "verdict": verdict,
+            "same_machine": comparable, "cpu_recorded": cpu[0], "cpu_repeated": cpu[1], "same_instructions": instructions,
             "versions": versions or {}, "commit_recorded": old.get("code_commit"), "commit_repeated": new.get("code_commit")}
 
 
@@ -199,7 +208,7 @@ def judge(rows: list[dict], failed: list[dict]) -> dict:
     problems = [f"{len(failed)} of {len(failed) + len(rows)} runs gave no result"] if failed else []
     broken = [r for r in rows if r["same_machine"] and not r["identical"]]
     if broken:
-        problems.append(f"{len(broken)} runs differ although CPU model and versions are the same")
+        problems.append(f"{len(broken)} runs differ although CPU, instruction sets and versions are the same")
     out = {"runs": len(rows), "same_score": sum(r["same_score"] for r in rows), "identical": sum(r["identical"] for r in rows),
            "same_machine": sum(bool(r["same_machine"]) for r in rows)}
     if rows:
