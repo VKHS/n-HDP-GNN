@@ -91,3 +91,21 @@ def test_partitioners_cover_all_nodes_and_balance():
                                                                  communities=g["community"]))
     rnd = cross_partition_ratio(g["edge_index"], partition_nodes(g["edge_index"], N, 3, method="random"))
     assert bfs < rnd
+
+
+def test_the_visiting_order_does_not_keep_one_array_per_component():
+    """SciPy's breadth_first_order returns a view of an array as long as the graph; 8,000 isolated nodes kept 384 MB."""
+    import tracemalloc
+
+    from nhdp_gnn.partition import bfs_order
+
+    n, linked = 12_000, 4_000
+    rng = np.random.default_rng(0)
+    pairs = rng.integers(0, linked, (2, 3 * linked))
+    edges = np.concatenate([pairs, pairs[::-1]], axis=1)
+    tracemalloc.start()
+    order = bfs_order(edges, n, seed=0)
+    peak = tracemalloc.get_traced_memory()[1]
+    tracemalloc.stop()
+    assert np.array_equal(np.sort(order), np.arange(n))
+    assert peak < 20e6, f"{peak / 1e6:.0f} MB"

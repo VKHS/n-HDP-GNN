@@ -32,11 +32,16 @@ def bfs_order(edge_index: np.ndarray, num_nodes: int, seed: int = 0) -> np.ndarr
     A = _csr(edge_index, num_nodes)
     ncomp, comp = csgraph.connected_components(A, directed=False)
     rng = np.random.default_rng(seed)
+    members = np.split(np.argsort(comp, kind="stable").astype(np.int32), np.cumsum(np.bincount(comp, minlength=ncomp))[:-1])
     order = []
     for c in rng.permutation(ncomp):
-        members = np.flatnonzero(comp == c)
-        start = members[rng.integers(members.size)]
-        order.append(csgraph.breadth_first_order(A, start, directed=False, return_predecessors=False))
+        start = members[c][rng.integers(members[c].size)]
+        if members[c].size == 1:
+            order.append(members[c])
+            continue
+        # SciPy returns a view of an array that is as long as the whole graph.  Without the copy every component keeps
+        # one, and with thousands of isolated nodes the memory grows with the square of the graph.
+        order.append(csgraph.breadth_first_order(A, start, directed=False, return_predecessors=False).copy())
     return np.concatenate(order)
 
 
