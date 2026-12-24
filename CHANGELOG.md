@@ -36,6 +36,9 @@
 - SGC keeps its propagated features after the first pass instead of propagating them again in every epoch, and propagates
   them in blocks of columns: the same digits, a much shorter epoch, and less than half the memory on large graphs (the
   times and the memory of SGC in earlier results are those of the earlier code).
+- n-HDP-GNN releases the scores of its auxiliary task (nodes x communities) before the backward pass: the same digits
+  with less memory. That table grows with the square of the graph; on 500,000 nodes in 8 parts it decided whether a run
+  fits into 13 GB.
 - The testbed's network, studied (`docs/NETWORK.md`, a README section): the stack and the TCP connections of a run;
   what a training step sends, counted from the partitions and the models and checked against all 1,617 runs of the
   communication study (`scripts/net_traffic.py`, `results/net_traffic/`); what the wire adds to every message; what

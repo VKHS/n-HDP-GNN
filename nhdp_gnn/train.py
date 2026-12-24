@@ -163,6 +163,7 @@ def run(cfg: RunConfig, verbose: bool = True) -> dict:
                                    cfg.focal_gamma, weight)
             if aux is not None:
                 loss = loss + cfg.aux_weight * torch.nn.functional.cross_entropy(aux, b.aux_target)
+                del aux              # nodes x communities; the backward pass needs three more tables of this size
             loss.backward()
             opt.step()
             total += float(loss.item())
