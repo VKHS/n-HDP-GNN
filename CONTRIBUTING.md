@@ -31,7 +31,7 @@ open an issue or a pull request, and a small pull request is better than none.
 ## Set up
 
 ```bash
-git clone --single-branch https://github.com/VKHS/n-HDP-GNN     # 60 MB; the other branches hold raw results, 500 MB
+git clone --single-branch https://github.com/VKHS/n-HDP-GNN     # 75 MB; the other branches hold raw results, 500 MB
 cd n-HDP-GNN
 pip install -e ".[test,figures]"
 pip install "torch<2.16" --index-url https://download.pytorch.org/whl/cpu && pip install torch_geometric
