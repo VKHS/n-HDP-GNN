@@ -1,0 +1,56 @@
+{
+  "sweep": "configs/tag_auxiliary_large.toml",
+  "name": "tag_auxiliary_large",
+  "only": {},
+  "overrides": {},
+  "expected": 12,
+  "completed": 1,
+  "failed": 0,
+  "failed_by_reason": {},
+  "missing": 11,
+  "failed_keys": [],
+  "missing_keys": [
+    "831283b755c9",
+    "ce54839bd8c5",
+    "cb591946d9da",
+    "cc8a1a14b19e",
+    "ac00883e2a24",
+    "026f332330af",
+    "511d15c520fe",
+    "cd6f414ce5bc",
+    "2200b8555839",
+    "8b6c2a5d9f68",
+    "551ce93f9a6e"
+  ],
+  "code_commits": [
+    "48de2a4c7d05ac5869cb7ffcab65872f5a249fc1"
+  ],
+  "base": {
+    "regime": "semi",
+    "hidden": 64,
+    "epochs": 500,
+    "patience": 100,
+    "louvain_backend": "igraph",
+    "diagnostics": false,
+    "layer_profile": false,
+    "save_curves": false,
+    "model": "nhdp",
+    "depth": 2,
+    "aux_weight": 0.0,
+    "num_parts": 8,
+    "partition": "community"
+  },
+  "grid": {
+    "dataset": [
+      "tag+nodes=50000",
+      "tag+nodes=100000",
+      "tag+nodes=200000",
+      "tag+nodes=500000"
+    ],
+    "seed": [
+      0,
+      1,
+      2
+    ]
+  }
+}
