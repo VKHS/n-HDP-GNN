@@ -1,6 +1,6 @@
 # tag_scale
 
-Sweep `configs/tag_scale.toml`: 102 runs expected, 24 completed, 0 failed, 78 missing.
+Sweep `configs/tag_scale.toml`: 102 runs expected, 28 completed, 0 failed, 74 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
@@ -20,10 +20,13 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc
 | gcn+cosine | 85.63 (n=1) |  |
 | gcn+gate | 87.93 ± 10.55 (n=2) | 89.64 (n=1) |
 | gcnii | 83.79 (n=1) |  |
+| gcnii+cosine | 85.78 (n=1) |  |
 | gcnii+gate | 86.02 ± 11.70 (n=2) |  |
-| mlp |  | 54.41 (n=1) |
+| mlp | 56.31 (n=1) | 54.41 (n=1) |
 | nhdp | 83.63 (n=1) |  |
+| nhdp-published 8 parts |  | 79.53 (n=1) |
 | sgc | 78.88 ± 2.67 (n=2) | 82.42 (n=1) |
+| sgc+cosine |  | 86.09 (n=1) |
 | sgc+gate | 86.08 (n=1) | 87.14 ± 9.34 (n=2) |
 
 ## timings.epoch_s_mean (seconds per training epoch (one thread))
@@ -40,10 +43,13 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc
 | gcn+cosine | 0.56 (n=1) |  |
 | gcn+gate | 0.57 ± 0.00 (n=2) | 1.70 (n=1) |
 | gcnii | 2.53 (n=1) |  |
+| gcnii+cosine | 3.88 (n=1) |  |
 | gcnii+gate | 4.57 ± 4.71 (n=2) |  |
-| mlp |  | 0.76 (n=1) |
+| mlp | 0.40 (n=1) | 0.76 (n=1) |
 | nhdp | 1.39 (n=1) |  |
+| nhdp-published 8 parts |  | 3.44 (n=1) |
 | sgc | 0.05 ± 0.04 (n=2) | 0.09 (n=1) |
+| sgc+cosine |  | 0.06 (n=1) |
 | sgc+gate | 0.05 (n=1) | 0.09 ± 0.01 (n=2) |
 
 ## peak_rss_mb (peak resident memory of the run's process in MB)
@@ -60,10 +66,13 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc
 | gcn+cosine | 1145.10 (n=1) |  |
 | gcn+gate | 1189.18 ± 12.51 (n=2) | 1777.12 (n=1) |
 | gcnii | 1652.22 (n=1) |  |
+| gcnii+cosine | 2241.73 (n=1) |  |
 | gcnii+gate | 2279.17 ± 94.18 (n=2) |  |
-| mlp |  | 1372.10 (n=1) |
+| mlp | 961.70 (n=1) | 1372.10 (n=1) |
 | nhdp | 1740.74 (n=1) |  |
+| nhdp-published 8 parts |  | 1584.72 (n=1) |
 | sgc | 2286.52 ± 2.21 (n=2) | 4043.28 (n=1) |
+| sgc+cosine |  | 4077.93 (n=1) |
 | sgc+gate | 2393.40 (n=1) | 4150.51 ± 161.21 (n=2) |
 
 ## Missing runs
@@ -81,7 +90,6 @@ Not attempted, or stopped by the job's deadline.
 | 616526a0154b | tag+nodes=50000 | sgc | sgc+cosine | 4 | 0 |
 | a8ac74b1aefd | tag+nodes=50000 | appnp | appnp | 8 | 0 |
 | 9649f3105737 | tag+nodes=50000 | gat | gat | 2 | 0 |
-| 51995fa57c04 | tag+nodes=50000 | mlp | mlp | 2 | 0 |
 | d7121935d86d | tag+nodes=50000 | nhdp | nhdp-published 8 parts | 2 | 0 |
 | 0aca6f198a17 | tag+nodes=50000 | nhdp | nhdp-published | 2 | 1 |
 | c628a8d73854 | tag+nodes=50000 | nhdp | nhdp | 2 | 1 |
@@ -101,7 +109,6 @@ Not attempted, or stopped by the job's deadline.
 | 0d9c5319e3d5 | tag+nodes=50000 | nhdp | nhdp-published | 2 | 2 |
 | eb8a63bc3c7a | tag+nodes=50000 | appnp | appnp+gate | 8 | 2 |
 | 163ad98a8b4b | tag+nodes=50000 | appnp | appnp+cosine | 8 | 2 |
-| ef28e36bbc92 | tag+nodes=50000 | gcnii | gcnii+cosine | 16 | 2 |
 | 54a3e9dcbbe7 | tag+nodes=50000 | sgc | sgc+cosine | 4 | 2 |
 | 4bbe03ca31b4 | tag+nodes=50000 | gcn | gcn+cosine | 2 | 2 |
 | 9536d3d61b5e | tag+nodes=50000 | appnp | appnp | 8 | 2 |
@@ -121,7 +128,6 @@ Not attempted, or stopped by the job's deadline.
 | 0bb0c6bfccd9 | tag+nodes=100000 | gcn | gcn+cosine | 2 | 0 |
 | 9eab808c67cf | tag+nodes=100000 | gcnii | gcnii | 8 | 0 |
 | e5422026e942 | tag+nodes=100000 | mlp | mlp | 2 | 0 |
-| 0f768518fab8 | tag+nodes=100000 | nhdp | nhdp-published 8 parts | 2 | 0 |
 | b00d28b54aa9 | tag+nodes=100000 | nhdp | nhdp-published | 2 | 1 |
 | 99182b568fa5 | tag+nodes=100000 | nhdp | nhdp | 2 | 1 |
 | 8ed4e34811aa | tag+nodes=100000 | appnp | appnp+gate | 8 | 1 |
@@ -141,7 +147,6 @@ Not attempted, or stopped by the job's deadline.
 | fda6731790b0 | tag+nodes=100000 | nhdp | nhdp | 2 | 2 |
 | 369b3023dc09 | tag+nodes=100000 | gcnii | gcnii+gate | 16 | 2 |
 | 58d2688b70cb | tag+nodes=100000 | gcnii | gcnii+cosine | 16 | 2 |
-| 2302e7b67c2f | tag+nodes=100000 | sgc | sgc+cosine | 4 | 2 |
 | ac1a29f76b46 | tag+nodes=100000 | gcn | gcn+cosine | 2 | 2 |
 | 57934ed06bcb | tag+nodes=100000 | appnp | appnp | 8 | 2 |
 | ddf901d5d1cc | tag+nodes=100000 | gcnii | gcnii | 8 | 2 |
