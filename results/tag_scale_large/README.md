@@ -1,6 +1,6 @@
 # tag_scale_large
 
-Sweep `./configs/tag_scale_large.toml`: 48 runs expected, 41 completed, 6 failed (6 memory), 1 missing.
+Sweep `configs/./tag_scale_large.toml`: 48 runs expected, 41 completed, 6 failed (6 memory), 1 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
@@ -34,7 +34,7 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc, 36e7ddb88e
 | gcn | 2.53 ± 0.75 (n=3) | 6.11 ± 0.63 (n=2) |
 | mlp | 1.89 ± 0.04 (n=3) | 4.15 ± 1.57 (n=3) |
 | nhdp-published | 15.37 ± 3.98 (n=3) | failed: 3 memory |
-| nhdp-published 8 parts | 10.59 ± 3.54 (n=3) | failed: 3 memory |
+| nhdp-published 8 parts | 11.52 ± 3.54 (n=3) | failed: 3 memory |
 | sgc | 0.17 ± 0.02 (n=3) | 0.35 ± 0.16 (n=3) |
 | sgc+gate | 0.15 ± 0.06 (n=3) | 0.39 ± 0.15 (n=3) |
 
@@ -49,7 +49,7 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc, 36e7ddb88e
 | gcn | 2719.91 ± 14.70 (n=3) | 5919.53 ± 8.88 (n=2) |
 | mlp | 2196.65 ± 13.88 (n=3) | 4683.60 ± 0.10 (n=3) |
 | nhdp-published | 12717.10 ± 236.63 (n=3) | failed: 3 memory |
-| nhdp-published 8 parts | 3048.13 ± 31.39 (n=3) | failed: 3 memory |
+| nhdp-published 8 parts | 3002.09 ± 204.10 (n=3) | failed: 3 memory |
 | sgc | 7559.27 ± 1.16 (n=3) | 5513.55 ± 0.16 (n=3) |
 | sgc+gate | 2674.46 ± 1.85 (n=3) | 5808.18 ± 1.92 (n=3) |
 
