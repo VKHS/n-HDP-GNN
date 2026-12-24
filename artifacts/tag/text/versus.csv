@@ -1,0 +1,16 @@
+who,level,arm,baseline,n,mean,ci95,dz,wins,ties,losses,p_t,p_wilcoxon,p_holm,verdict
+best design,10,appnp+gate,gcn,10,-4.54323,0.859069,-3.7832,0,0,10,7.90219e-07,0.00195312,6.32175e-06,worse
+nhdp,10,nhdp,gcn,10,-26.2858,0.991351,-18.9678,0,0,10,5.01511e-13,0.00195312,7.52267e-12,worse
+nhdp-published,10,nhdp-published,gcn,10,-37.9727,2.03183,-13.3693,0,0,10,1.15605e-11,0.00195312,1.50287e-10,worse
+best design,25,appnp+gate,appnp+cosine,10,1.52775,0.29554,3.69793,10,0,0,9.59282e-07,0.00195312,6.71497e-06,better
+nhdp,25,nhdp,appnp+cosine,10,-15.724,1.5651,-7.18694,0,0,10,2.9328e-09,0.00195312,3.51936e-08,worse
+nhdp-published,25,nhdp-published,appnp+cosine,10,-23.6727,1.12922,-14.9966,0,0,10,4.12899e-12,0.00195312,5.78059e-11,worse
+best design,50,appnp+gate,appnp+cosine,10,0.900118,0.135967,4.73576,10,0,0,1.14404e-07,0.00195312,1.02963e-06,better
+nhdp,50,nhdp,appnp+cosine,10,-6.84844,0.828908,-5.91028,0,0,10,1.6489e-08,0.00195312,1.6489e-07,worse
+nhdp-published,50,nhdp-published,appnp+cosine,10,-8.9913,1.04127,-6.17705,0,0,10,1.11794e-08,0.00195312,1.22973e-07,worse
+best design,100,gcnii+gate,gcnii+cosine,10,0.36252,0.133076,1.94874,10,0,0,0.000166204,0.00195312,0.000332407,better
+nhdp,100,nhdp,gcnii+cosine,10,-2.14033,0.669461,-2.28706,0,0,10,4.90879e-05,0.00195312,0.000147264,worse
+nhdp-published,100,nhdp-published,gcnii+cosine,10,-3.04799,0.603034,-3.61572,0,0,10,1.16085e-06,0.00195312,6.9651e-06,worse
+best design,200,gcnii+gate,gcnii+cosine,10,0.104992,0.100035,0.750806,7,1,2,0.0416176,0.0390625,0.0416176,better
+nhdp,200,nhdp,gcnii+cosine,10,-1.92769,0.531342,-2.59528,0,0,10,1.80379e-05,0.00195312,7.21515e-05,worse
+nhdp-published,200,nhdp-published,gcnii+cosine,10,-1.82019,0.487799,-2.6693,0,0,10,1.43806e-05,0.00195312,7.19031e-05,worse

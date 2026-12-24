@@ -25,7 +25,8 @@ open an issue or a pull request, and a small pull request is better than none.
 | A loader for text graphs with real documents, such as those of [CS-TAG](https://github.com/sktsherlock/TAG-Benchmark) | `load_dataset` in `nhdp_gnn/data.py` | medium |
 | Stage B on a GPU | the updates in `Shard.update` of `nhdp_gnn/nhdp.py` are matrix products | medium |
 | Merge moves for stage B, which the [statistical study](README.md#what-the-study-shows-and-what-it-indicates) asks for | `fit_nhdp` in `nhdp_gnn/nhdp.py`; a merge is kept only if the ELBO rises | medium |
-| A gate that works on short texts | the `text` scenario of [docs/TAG.md](docs/TAG.md) shows the limit | research |
+| A gate that works on short texts | the [`text` scenario](artifacts/tag/text/README.md) shows the limit | research |
+| A model that beats the best one of a scenario | the tables in [artifacts/tag](artifacts/tag/README.md); `configs/tag_<scenario>.toml` holds the graphs and settings | research |
 
 ## Set up
 

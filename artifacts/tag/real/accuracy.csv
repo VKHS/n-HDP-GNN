@@ -1,0 +1,145 @@
+arm,dataset,depth,n,mean,ci95
+sgc,cora,2,5,77.84,1.12985
+sgc+gate 0.9,cora,2,5,70.22,1.8236
+sgc+gate 1,cora,2,5,59.58,3.05586
+appnp,cora,2,5,81.76,0.618344
+appnp+gate 0.9,cora,2,5,74.96,0.817049
+appnp+gate 1,cora,2,5,67.24,1.90667
+gcn,cora,2,5,81.66,0.840305
+gcn+gate 0.9,cora,2,5,75.18,1.48326
+gcn+gate 1,cora,2,5,66.92,1.20192
+gcnii,cora,2,5,78.1,1.75378
+gcnii+gate 0.9,cora,2,5,72.14,2.54253
+gcnii+gate 1,cora,2,5,63.44,3.56814
+sgc,cora,10,5,78.06,0.867389
+sgc+gate 0.9,cora,10,5,77,1.60698
+sgc+gate 1,cora,10,5,61.28,1.55431
+appnp,cora,10,5,82.04,1.27716
+appnp+gate 0.9,cora,10,5,78.82,1.13597
+appnp+gate 1,cora,10,5,68.02,2.08769
+gcn,cora,10,5,70.36,4.49801
+gcn+gate 0.9,cora,10,5,64.5,4.40222
+gcn+gate 1,cora,10,5,35.42,4.20097
+gcnii,cora,10,5,77.62,1.54935
+gcnii+gate 0.9,cora,10,5,75.04,2.47493
+gcnii+gate 1,cora,10,5,61.92,4.51324
+sgc,cora,30,5,70.8,1.42115
+sgc+gate 0.9,cora,30,5,78.14,0.636769
+sgc+gate 1,cora,30,5,62.58,2.32858
+appnp,cora,30,5,82.34,0.592886
+appnp+gate 0.9,cora,30,5,79.44,0.435468
+appnp+gate 1,cora,30,5,68.06,1.88021
+gcn,cora,30,5,27.5,6.96716
+gcn+gate 0.9,cora,30,5,36.34,6.70246
+gcn+gate 1,cora,30,5,25.08,11.2264
+gcnii,cora,30,5,79.06,1.32166
+gcnii+gate 0.9,cora,30,5,78.54,1.56716
+gcnii+gate 1,cora,30,5,65.48,3.46266
+sgc,citeseer,2,5,67.44,1.50185
+sgc+gate 0.9,citeseer,2,5,64.7,1.32282
+sgc+gate 1,citeseer,2,5,59.1,0.94969
+appnp,citeseer,2,5,69.64,0.612079
+appnp+gate 0.9,citeseer,2,5,66.8,1.48481
+appnp+gate 1,citeseer,2,5,63.1,2.53403
+gcn,citeseer,2,5,69.06,1.26808
+gcn+gate 0.9,citeseer,2,5,67.5,1.72721
+gcn+gate 1,citeseer,2,5,62.92,2.38742
+gcnii,citeseer,2,5,63.34,2.60394
+gcnii+gate 0.9,citeseer,2,5,60.68,3.11333
+gcnii+gate 1,citeseer,2,5,57.8,2.57627
+sgc,citeseer,10,5,68.68,0.875351
+sgc+gate 0.9,citeseer,10,5,68.02,0.8665
+sgc+gate 1,citeseer,10,5,61.3,0.175598
+appnp,citeseer,10,5,70.12,1.09097
+appnp+gate 0.9,citeseer,10,5,69.36,0.995657
+appnp+gate 1,citeseer,10,5,65.3,1.47701
+gcn,citeseer,10,5,55.06,4.13178
+gcn+gate 0.9,citeseer,10,5,48.38,6.67468
+gcn+gate 1,citeseer,10,5,33.92,3.11581
+gcnii,citeseer,10,5,63.4,2.57776
+gcnii+gate 0.9,citeseer,10,5,65.1,2.62223
+gcnii+gate 1,citeseer,10,5,57.98,4.62793
+sgc,citeseer,30,5,68.8,1.37146
+sgc+gate 0.9,citeseer,30,5,69.26,1.28319
+sgc+gate 1,citeseer,30,5,62.36,0.388702
+appnp,citeseer,30,5,70.34,0.335479
+appnp+gate 0.9,citeseer,30,5,69.58,0.934966
+appnp+gate 1,citeseer,30,5,65.3,1.76255
+gcn,citeseer,30,5,36.72,1.64585
+gcn+gate 0.9,citeseer,30,5,30.54,0.711117
+gcn+gate 1,citeseer,30,5,17.24,0.648762
+gcnii,citeseer,30,5,68.68,2.17628
+gcnii+gate 0.9,citeseer,30,5,68.76,1.14341
+gcnii+gate 1,citeseer,30,5,64.36,1.18642
+sgc,pubmed,2,5,75.02,1.12574
+sgc+gate 0.9,pubmed,2,5,72.72,1.54436
+sgc+gate 1,pubmed,2,5,70.46,1.58671
+appnp,pubmed,2,5,76.9,0.421069
+appnp+gate 0.9,pubmed,2,5,73.84,1.03737
+appnp+gate 1,pubmed,2,5,72.44,1.11266
+gcn,pubmed,2,5,77.08,0.161893
+gcn+gate 0.9,pubmed,2,5,74.62,0.48409
+gcn+gate 1,pubmed,2,5,71.54,0.93579
+gcnii,pubmed,2,5,77.02,0.309172
+gcnii+gate 0.9,pubmed,2,5,74.58,0.161893
+gcnii+gate 1,pubmed,2,5,72.44,0.88933
+sgc,pubmed,10,5,70.76,2.37317
+sgc+gate 0.9,pubmed,10,5,72.54,2.65234
+sgc+gate 1,pubmed,10,5,70.02,2.96365
+appnp,pubmed,10,5,77.88,0.386714
+appnp+gate 0.9,pubmed,10,5,76.16,1.24353
+appnp+gate 1,pubmed,10,5,72.9,1.80789
+gcn,pubmed,10,5,74.74,1.81767
+gcn+gate 0.9,pubmed,10,5,72.24,7.86455
+gcn+gate 1,pubmed,10,5,65.28,10.1837
+gcnii,pubmed,10,5,77.72,1.36696
+gcnii+gate 0.9,pubmed,10,5,78.08,1.02164
+gcnii+gate 1,pubmed,10,5,73.84,2.28378
+sgc,pubmed,30,5,68.14,1.60842
+sgc+gate 0.9,pubmed,30,5,70.64,1.63457
+sgc+gate 1,pubmed,30,5,70.98,3.43921
+appnp,pubmed,30,5,78.08,0.296443
+appnp+gate 0.9,pubmed,30,5,77,0.291196
+appnp+gate 1,pubmed,30,5,72.72,2.02395
+gcn,pubmed,30,5,51.42,11.6138
+gcn+gate 0.9,pubmed,30,5,57.3,4.77436
+gcn+gate 1,pubmed,30,5,50.26,11.3422
+gcnii,pubmed,30,5,78.8,0.62701
+gcnii+gate 0.9,pubmed,30,5,78.68,1.04772
+gcnii+gate 1,pubmed,30,5,72.46,2.73251
+sgc,photo,2,5,67.6521,7.61201
+sgc+gate 0.9,photo,2,5,75.3041,3.36674
+sgc+gate 1,photo,2,5,71.9817,5.75332
+appnp,photo,2,5,90.242,2.29575
+appnp+gate 0.9,photo,2,5,88.5023,1.30616
+appnp+gate 1,photo,2,5,85.4807,1.78657
+gcn,photo,2,5,89.5487,2.65227
+gcn+gate 0.9,photo,2,5,88.62,1.32321
+gcn+gate 1,photo,2,5,85.1275,0.928754
+gcnii,photo,2,5,88.4238,2.13624
+gcnii+gate 0.9,photo,2,5,85.69,3.48692
+gcnii+gate 1,photo,2,5,81.4912,3.62808
+sgc,photo,10,5,50.9483,7.55623
+sgc+gate 0.9,photo,10,5,59.5683,9.31756
+sgc+gate 1,photo,10,5,69.9411,6.46624
+appnp,photo,10,5,89.4572,2.03457
+appnp+gate 0.9,photo,10,5,89.4964,1.23505
+appnp+gate 1,photo,10,5,85.9778,1.61049
+gcn,photo,10,5,74.6501,8.46774
+gcn+gate 0.9,photo,10,5,78.862,6.0155
+gcn+gate 1,photo,10,5,65.0098,12.5684
+gcnii,photo,10,5,81.1772,5.48779
+gcnii+gate 0.9,photo,10,5,84.1073,2.35292
+gcnii+gate 1,photo,10,5,78.4827,2.26437
+sgc,photo,30,5,40.0392,8.70085
+sgc+gate 0.9,photo,30,5,45.8993,5.17261
+sgc+gate 1,photo,30,5,69.3787,5.45858
+appnp,photo,30,5,89.5487,1.91863
+appnp+gate 0.9,photo,30,5,89.4833,1.08253
+appnp+gate 1,photo,30,5,86.0824,1.34594
+gcn,photo,30,5,31.1053,11.3629
+gcn+gate 0.9,photo,30,5,37.3185,29.8402
+gcn+gate 1,photo,30,5,20.0523,6.22566
+gcnii,photo,30,5,68.1099,8.62152
+gcnii+gate 0.9,photo,30,5,75.8143,7.83882
+gcnii+gate 1,photo,30,5,64.2511,12.7428

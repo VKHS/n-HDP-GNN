@@ -4,7 +4,7 @@ A text-attributed graph is a graph whose nodes carry text. This page describes t
 ([nhdp_gnn/tag.py](../nhdp_gnn/tag.py)), the study that runs n-HDP-GNN and its competitors on them, and the rules that
 were fixed before the final runs. **All documents and labels on these graphs are invented by a random generator.** The
 accuracies are measured, but on synthetic data: they show how the design behaves when its assumptions hold and how it
-fails when they do not. They are not a claim about real corpora; section 7 names the check on four real graphs.
+fails when they do not. They are not a claim about real corpora; the end of section 7 shows the same gate on four real graphs.
 
 ## 1. How a graph is drawn
 
@@ -80,6 +80,11 @@ Each scenario changes one thing. The levels were fixed before the final runs.
 | `machines` | parts of the graph, one per machine | 2, 4, 8, 14 |
 | `design` | one part of the published design at a time (22 variants) | reference graph, 40% random edges |
 
+The last check leaves the synthetic world. `configs/tag_real.toml` puts the same gate into the same four networks on Cora,
+CiteSeer, PubMed and Photo, `configs/tag_real_probe.toml` looks at the gate alone there with eleven settings of stage B
+(exploratory), and `configs/tag_real_noise.toml` asks whether the gate helps real documents when 20% to 60% of the edges are
+random.
+
 ## 5. The models and their settings
 
 Twelve models were planned for every scenario, and two more where depth is the question. A control, described below, added
@@ -128,9 +133,88 @@ graphs.
 
 ## 7. Results
 
-Running. Each scenario gets a folder in `artifacts/tag/` with its data, every run, the tables and a figure.
+[artifacts/tag](../artifacts/tag/README.md) has a folder for every scenario with its runs, tables and a figure. The answers below are
+written from these records by `scripts/tag_artifacts.py build`. *Better* and *worse* mean a Holm-adjusted p below 0.05.
 
-The last check leaves the synthetic world. `configs/tag_real.toml` puts the same gate into the same four networks on Cora,
-CiteSeer, PubMed and Photo, `configs/tag_real_probe.toml` looks at the gate alone there with eleven settings of stage B
-(exploratory), and `configs/tag_real_noise.toml` asks whether the gate helps real documents when 20% to 60% of the edges are
-random.
+![The gate alone over 64 steps, and every comparison of the study](../artifacts/tag/overview.png)
+
+<!-- results of artifacts/tag, written by scripts/tag_artifacts.py build -->
+### Q1. Does the gate clean the messages without seeing labels?
+
+On the reference graph the published gate raises the share of the message weight that stays inside a class from 60% to 90%, with 80% random edges from 22% to 38%. The chance that an edge inside a class has a larger weight than an edge between classes is 0.85 on the reference graph; over the 25 kinds of graph it lies between 0.54 (10 words per document) and 0.92 (200 words per document). 0.5 would be guessing.
+
+### Q2. Does it stop over-smoothing?
+
+Without a network ([probe](../artifacts/tag/probe/README.md)): after 64 steps the accuracy is 30.9% without a gate and 84.1% with it. Over the 25 kinds of graph the gate is better in 24 of 25 cases, worse in 0 (+1.2 to +66.6 points).
+
+In trained networks ([depth](../artifacts/tag/depth/README.md)): From 2 to 32 layers the accuracy changes by −44.8 points in SGC (+9.7 with the published gate), +0.9 points in APPNP (+5.4 with the published gate), −69.0 points in GCN (−66.8 with the published gate) and +5.3 points in GCNII (+4.9 with the published gate). At 32 layers the published gate changes the accuracy of SGC by +51.3 points, APPNP by −0.5 points, GCN by +0.4 points (no clear difference) and GCNII by −5.2 points. SGC has no trained layers between its steps, so it shows what the messages are worth: with the gate they still give 82.1% after 32 steps. A GCN of that depth gets the same messages and reaches 13.2%: what fails there is the training of many layers, and the gate does not change that. The published n-HDP-GNN changes by +1.8 points from 2 to 32 layers.
+
+### Q3. Does it improve established networks?
+
+Each network was tuned twice with the same search, with and without the gate. Over all levels of all scenarios the network with the gate is better in 117 of 148 comparisons, worse in 8.
+
+| network | better | no clear difference | worse | mean difference, points | range |
+|---|---|---|---|---|---|
+| SGC | 33 | 4 | 1 | +6.4 | −7.3 to +37.8 |
+| APPNP | 30 | 7 | 1 | +1.9 | −0.6 to +5.5 |
+| GCN | 30 | 4 | 2 | +3.3 | −13.6 to +10.2 |
+| GCNII | 24 | 8 | 4 | +1.0 | −6.2 to +4.7 |
+
+The largest gain is +37.8 points (SGC, depth: 32 layers), the largest loss −13.6 (GCN, short texts: 10 words).
+
+### Q4. Does the design beat the best baseline?
+
+Against the best of all models without the n-HDP gate, the cosine-gated ones included, picked by validation accuracy at every level:
+
+|  | better | no clear difference | worse | mean difference, points | range |
+|---|---|---|---|---|---|
+| best model with the gate | 33 | 3 | 2 | +1.0 | −4.5 to +4.9 |
+| n-HDP-GNN, tuned | 0 | 0 | 36 | −7.6 | −26.3 to −1.0 |
+| n-HDP-GNN as published | 0 | 0 | 37 | −9.0 | −38.0 to −1.8 |
+
+The best model with the gate is worse at: noisy edges, 60% (−1.1); short texts, 10 words (−4.5).
+
+### Q5. Is the Bayesian gate better than a simpler one?
+
+Without a network, the n-HDP gate against each other gate over the kinds of graph ([probe](../artifacts/tag/probe/README.md); better / no clear difference / worse, and the mean difference in points):
+
+| other gate | best number of steps | points | 64 steps | points |
+|---|---|---|---|---|
+| two-level HDP | 0 / 19 / 6 | −0.6 | 5 / 10 / 10 | −1.8 |
+| cosine gate | 12 / 10 / 3 | +0.8 | 24 / 0 / 1 | +12.1 |
+| hard Louvain gate | 23 / 1 / 1 | +6.7 | 24 / 1 / 0 | +38.8 |
+| random gate | 23 / 2 / 0 | +5.0 | 22 / 2 / 1 | +17.6 |
+
+In the tuned networks, against the cosine gate, it is better in 119 of 144 comparisons, worse in 8; on average SGC +2.5, APPNP +1.1, GCN +1.4, GCNII +1.0 points.
+
+Inside the published network ([design](../artifacts/tag/design/README.md)) a hard Louvain gate changes the accuracy by **−3.4 ± 0.9** points on the reference graph and **−7.7 ± 2.1** with 40% random edges, a random gate by **−27.5 ± 1.3** and **−18.6 ± 1.6**, and leaving out the super-communities by **−2.5 ± 1.0** and +1.3 ± 1.1.
+
+### Q6. Which part of the published network should change?
+
+Better than the published design on both graphs ([design](../artifacts/tag/design/README.md); points on the reference graph and with 40% random edges): leaky gate (strength 0.9) (+3.8 and +2.9) and 8 layers (+2.5 and +2.5). Worse on both: hard Louvain gate (−3.4 and −7.7), random gate (control) (−27.5 and −18.6) and gated GCN instead of attention (−12.1 and −16.3).
+
+### Q7. What does it cost to split the graph over machines?
+
+[machines](../artifacts/tag/machines/README.md):
+
+- **The split decides.** On 14 machines the community-aware split cuts 10% of the edges, a random split 93%.
+- **Dropping the cut edges** on 14 machines (community-aware split) changes the accuracy, against one machine, by −1.0 points in n-HDP-GNN, as published, −0.5 points in APPNP + n-HDP gate, +0.7 points in GCNII + n-HDP gate, −0.2 points in GCN + n-HDP gate, +0.1 points in APPNP, 0.0 points in GCNII and +0.2 points in GCN.
+- **Traffic.** GCNII that exchanges the cut edges sends 3,337 KiB per machine and step on 14 machines; GCNII with the gate, which drops them, sends 713 KiB (5 times less).
+- **Gate and no exchange against exchange and no gate** on 14 machines: GCN +2.9 points and GCNII +1.4 points (no clear difference).
+
+### Q8. Does it scale?
+
+From 20,000 to 500,000 nodes (25 times as many) the preparation of the gate, which runs once, takes 20 times as long (23 s to 446 s on one core), a training epoch of APPNP with the gate 31 times (0.31 s to 9.7 s), and the memory grows from 0.8 to 5.6 GB. The published n-HDP-GNN in one piece needs 10.2 GB at 200,000 nodes and more than the 13 GB that a run may use at 500,000.
+
+At 500,000 nodes the gate changes the accuracy of SGC by +4.5 ± 2.3 and APPNP by **+1.4 ± 0.3** points ([scale](../artifacts/tag/scale/README.md)).
+
+### Real graphs
+
+The same gate, not tuned, on Cora, CiteSeer, PubMed and Photo ([real](../artifacts/tag/real/README.md)):
+
+- **The gate hardly separates these classes.** The chance that an edge inside a class has a larger gate than an edge between two classes is 0.54 to 0.66, where 0.5 is guessing ([synthetic reference graph](../artifacts/tag/reference/README.md): 0.85). These graphs are also clean: 81% of the edges of Cora, 74% of the edges of CiteSeer, 80% of the edges of PubMed and 83% of the edges of Photo stay inside a class.
+- **So the gate alone changes little** at its best strength and depth: −0.5 points on Cora, +0.1 points on CiteSeer, +0.2 points on PubMed and +0.2 points on Photo. After 64 steps at full strength: −5.1 on Cora, −1.0 on CiteSeer, −3.3 on PubMed and +21.5 on Photo.
+- **In trained networks, strength 0.9,** the gate is better than no gate in 1 of 48 comparisons, worse in 8, not clearly different in 39. Mean difference in points: −2.8 at 2 layers, −0.3 at 10 layers and +2.1 at 30 layers.
+- **In trained networks, strength 1 (as published),** the gate is better than no gate in 0 of 48 comparisons, worse in 18, not clearly different in 30. Mean difference in points: −7.5 at 2 layers, −8.5 at 10 layers and −4.6 at 30 layers.
+- **Real documents, noisy edges.** When random edges are added, the gate (strength 0.8, not tuned) is better than no gate in 0 of 48 comparisons and worse in 0. Mean difference in points: +0.8 at 20%, +2.5 at 40% and +3.1 at 60% random edges. Against the cosine gate it is better in 0 and worse in 2 of 48.
+<!-- end of these results -->

@@ -86,7 +86,24 @@ configs/<name>.toml --workers 4` runs a whole sweep again and continues where it
 | [results/tuned_final](../results/tuned_final/README.md) | 1,121 and 9 failed | 249 | 146 min | 10.6 GB | 57 MB | `tuned_final` |
 | [results/tuned_search](../results/tuned_search/README.md) | 2,240 and 160 failed | 402 | 150 min | 10.2 GB | 57 MB | `tuned_search` |
 | [results/variance](../results/variance/README.md) | 400 | 8.2 | 5 min | 0.9 GB | 57 MB | `variance` |
-| **together** | **13,018** | **1,845** | | | | |
+| [artifacts/tag/calibration](../artifacts/tag/calibration/README.md) | 18 | 0.2 | 1 min | 0.8 GB | none | `tag_calibration` |
+| [artifacts/tag/communities](../artifacts/tag/communities/README.md) | 640 | 34 | 19 min | 1.3 GB | none | `tag_communities` |
+| [artifacts/tag/depth](../artifacts/tag/depth/README.md) | 1,050 | 91 | 53 min | 4.1 GB | none | `tag_depth` |
+| [artifacts/tag/design](../artifacts/tag/design/README.md) | 440 | 28 | 15 min | 1.7 GB | none | `tag_design` |
+| [artifacts/tag/development](../artifacts/tag/development/README.md) | 24 | 0.2 | 3 min | 0.9 GB | none | `tag_development` |
+| [artifacts/tag/imbalance](../artifacts/tag/imbalance/README.md) | 640 | 54 | 33 min | 1.3 GB | none | `tag_imbalance` |
+| [artifacts/tag/labels](../artifacts/tag/labels/README.md) | 640 | 42 | 33 min | 1.3 GB | none | `tag_labels` |
+| [artifacts/tag/machines](../artifacts/tag/machines/README.md) | 225 | 3.2 | 4 min | 0.4 GB | none | `tag_machines`<br>`tag_machines_random` |
+| [artifacts/tag/mixing](../artifacts/tag/mixing/README.md) | 480 | 25 | 17 min | 1.3 GB | none | `tag_mixing` |
+| [artifacts/tag/noise](../artifacts/tag/noise/README.md) | 800 | 43 | 27 min | 1.3 GB | none | `tag_noise` |
+| [artifacts/tag/probe](../artifacts/tag/probe/README.md) | 1,500 | 10 | 3 min | 0.9 GB | none | `tag_probe`<br>`tag_probe_labels` |
+| [artifacts/tag/real](../artifacts/tag/real/README.md) | 2,240 | 78 | 74 min | 4.1 GB | 57 MB | `tag_real`<br>`tag_real_noise`<br>`tag_real_noise_probe`<br>`tag_real_probe` |
+| [artifacts/tag/reference](../artifacts/tag/reference/README.md) | 180 | 11 | 20 min | 1.3 GB | none | `tag_reference` |
+| [artifacts/tag/scale](../artifacts/tag/scale/README.md) | 144 and 6 failed | 36 | 71 min | 10.3 GB | none | `tag_scale`<br>`tag_scale_large` |
+| [artifacts/tag/text](../artifacts/tag/text/README.md) | 640 | 42 | 31 min | 1.3 GB | none | `tag_text` |
+| [artifacts/tag/topics](../artifacts/tag/topics/README.md) | 640 | 35 | 29 min | 1.3 GB | none | `tag_topics` |
+| [artifacts/tag/tuning](../artifacts/tag/tuning/README.md) | 816 | 52 | 39 min | 2.6 GB | none | `tag_tuning` |
+| **together** | **24,135** | **2,429** | | | | |
 <!-- end of costs -->
 
 Results that are not sweeps:
@@ -223,8 +240,8 @@ runs saved predictions or weights, `full.zip` (those files too), each with a man
 
 ## The study on synthetic text-attributed graphs
 
-[TAG.md](TAG.md) describes the graphs, the protocol and the questions; `artifacts/tag/` will hold
-the results when its last sweep is done. One file, `configs/tag_study.toml`, is the protocol, and the scripts do the rest:
+[TAG.md](TAG.md) describes the graphs, the protocol and the questions; [artifacts/tag](../artifacts/tag/README.md) holds
+the results. One file, `configs/tag_study.toml`, is the protocol, and the scripts do the rest:
 
 ```bash
 python scripts/tag_study.py plan                       # the sweeps that need no tuning: tag_tuning, tag_probe, tag_design, ...

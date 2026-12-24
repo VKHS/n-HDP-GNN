@@ -1,0 +1,13 @@
+who,level,arm,baseline,n,mean,ci95,dz,wins,ties,losses,p_t,p_wilcoxon,p_holm,verdict
+best design,1,appnp+gate,appnp+cosine,10,0.924009,0.318384,2.0761,10,0,0,0.00010334,0.00195312,0.000516702,better
+nhdp,1,nhdp,appnp+cosine,10,-5.60518,0.742467,-5.40051,0,0,10,3.63871e-08,0.00195312,4.00258e-07,worse
+nhdp-published,1,nhdp-published,appnp+cosine,10,-10.3256,0.895357,-8.24976,0,0,10,8.62101e-10,0.00195312,1.03452e-08,worse
+best design,10,appnp+gate,appnp+cosine,10,1.19986,0.4315,1.98917,10,0,0,0.000142618,0.00195312,0.000570471,better
+nhdp,10,nhdp,appnp+cosine,10,-6.96761,0.968576,-5.14603,0,0,10,5.54914e-08,0.00195312,5.54914e-07,worse
+nhdp-published,10,nhdp-published,appnp+cosine,10,-7.4008,1.81655,-2.91443,0,0,10,7.02796e-06,0.00195312,5.62236e-05,worse
+best design,30,appnp+gate,appnp+cosine,10,2.13114,2.31323,0.659048,8,0,2,0.0668205,0.0488281,0.0668205,no clear difference
+nhdp,30,nhdp,appnp+cosine,10,-7.35282,1.39639,-3.76677,0,0,10,8.20041e-07,0.00195312,7.38037e-06,worse
+nhdp-published,30,nhdp-published,appnp+cosine,10,-5.12724,1.51248,-2.42503,0,0,10,3.09854e-05,0.00195312,0.000216898,worse
+best design,100,appnp+gate,appnp,10,1.71274,1.18173,1.03681,8,0,2,0.00954958,0.0136719,0.0190992,better
+nhdp,100,nhdp,appnp,10,-5.39833,1.6648,-2.31963,0,0,10,4.39552e-05,0.00195312,0.000263731,worse
+nhdp-published,100,nhdp-published,appnp,10,-4.24469,2.33352,-1.30124,0,0,10,0.00261784,0.00195312,0.00785351,worse

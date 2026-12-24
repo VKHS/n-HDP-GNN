@@ -1,0 +1,45 @@
+variant,label,dataset,n,mean,ci95
+full,as published,tag,10,76.5371,1.04416
+gate-off,no gate,tag,10,74.5421,1.8401
+gate-louvain,hard Louvain gate,tag,10,73.1169,1.34724
+gate-random,random gate (control),tag,10,48.9911,0.720808
+gate-top1,hard n-HDP gate (top 1),tag,10,72.2592,1.09526
+gate-top8,softer n-HDP gate (top 8),tag,10,76.2396,0.761823
+gate-0.9,leaky gate (strength 0.9),tag,10,80.3053,1.20795
+two-levels,HDP without super-communities,tag,10,74.0667,0.650585
+start-dp,stage B started from a DP fit,tag,10,75.7045,1.25795
+atoms-16,16 atoms,tag,10,76.3995,1.30093
+atoms-128,128 atoms,tag,10,76.6348,1.25603
+text-smoothed,text smoothed over 2 hops before stage B,tag,10,74.8448,1.94291
+no-community-level,no community attention,tag,10,74.5744,0.976613
+no-global-level,no global attention,tag,10,75.9996,1.06532
+node-level-only,"node attention only, gated",tag,10,75.4019,1.09778
+node-level-only-gate-off,"node attention only, no gate",tag,10,73.9697,1.72334
+gcn-operator,gated GCN instead of attention,tag,10,64.4008,2.54955
+one-head,one attention head,tag,10,76.0921,0.913921
+no-residual,no residual connection,tag,10,76.7123,1.10615
+layer-norm,layer norm instead of batch norm,tag,10,75.8946,0.782242
+depth-8,8 layers,tag,10,79.0525,1.43177
+depth-8-gate-off,"8 layers, no gate",tag,10,73.9252,4.06795
+full,as published,tag+noise=0.4,10,64.4881,0.941057
+gate-off,no gate,tag+noise=0.4,10,58.165,1.84562
+gate-louvain,hard Louvain gate,tag+noise=0.4,10,56.7996,1.85657
+gate-random,random gate (control),tag+noise=0.4,10,45.9208,1.16444
+gate-top1,hard n-HDP gate (top 1),tag+noise=0.4,10,63.1456,1.52691
+gate-top8,softer n-HDP gate (top 8),tag+noise=0.4,10,64.6483,1.42624
+gate-0.9,leaky gate (strength 0.9),tag+noise=0.4,10,67.3387,0.944165
+two-levels,HDP without super-communities,tag+noise=0.4,10,65.7558,0.908965
+start-dp,stage B started from a DP fit,tag+noise=0.4,10,66.3533,1.63807
+atoms-16,16 atoms,tag+noise=0.4,10,66.8035,0.967371
+atoms-128,128 atoms,tag+noise=0.4,10,63.9756,1.08216
+text-smoothed,text smoothed over 2 hops before stage B,tag+noise=0.4,10,62.9034,1.8652
+no-community-level,no community attention,tag+noise=0.4,10,64.3157,1.18629
+no-global-level,no global attention,tag+noise=0.4,10,65.8458,1.07163
+node-level-only,"node attention only, gated",tag+noise=0.4,10,64.5305,1.30617
+node-level-only-gate-off,"node attention only, no gate",tag+noise=0.4,10,58.2251,1.85462
+gcn-operator,gated GCN instead of attention,tag+noise=0.4,10,48.1967,3.85978
+one-head,one attention head,tag+noise=0.4,10,64.6256,1.01769
+no-residual,no residual connection,tag+noise=0.4,10,65.0682,1.08388
+layer-norm,layer norm instead of batch norm,tag+noise=0.4,10,65.5031,0.984551
+depth-8,8 layers,tag+noise=0.4,10,67.0233,1.67767
+depth-8-gate-off,"8 layers, no gate",tag+noise=0.4,10,51.3693,5.2331

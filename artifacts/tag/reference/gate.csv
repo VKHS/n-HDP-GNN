@@ -1,0 +1,2 @@
+level,n,homophily,homophily_gated,gate_same_class,gate_cross_class,gate_auc,atoms_90,nmi_topic,purity_class
+tag,10,0.599427,0.90456,0.459138,0.0718628,0.846418,40.9,0.570552,0.763

@@ -1,6 +1,8 @@
 # Measured artifacts: stages A and B, partitioning, and a training-free depth study
 
-Everything here was measured by
+*The study on large synthetic text graphs has a folder and a README of its own: [tag/](tag/README.md).*
+
+Everything else here was measured by
 
 ```bash
 python -m nhdp_gnn.artifacts --out artifacts      # Cora, CiteSeer, PubMed, Amazon Photo, Amazon Computers

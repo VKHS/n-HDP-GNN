@@ -55,15 +55,35 @@ keeps most of the accuracy that plain message passing loses: with 80% random edg
 with very large and very small communities, with rare classes and with short texts. In the last row it does not. Ten words are
 too few to find the topics, and on Cora and CiteSeer the gate hardly tells the edges inside a class from the others.
 
-The study behind these pictures tests the gate in trained networks as well: 18 models, twelve scenarios and four real graphs, with the
-rules fixed before the runs ([docs/TAG.md](docs/TAG.md)). Its last runs are being computed; the results will be added here.
+The study behind these pictures tests the gate in trained networks as well:
+
+<!-- results of artifacts/tag, written by scripts/tag_artifacts.py build -->
+11,117 runs on large graphs of synthetic documents, whose true classes are known, and on four real graphs. On the synthetic graphs all models got the same tuning. The rules were fixed before the final runs, and every run is in the repository. *Better* and *worse* mean a Holm-adjusted p below 0.05.
+
+![The gate alone over 64 steps, and every comparison of the study: against no gate, against a cosine gate, and the best model with the gate against the best without](artifacts/tag/overview.png)
+
+| what was tested | what came out |
+|---|---|
+| 64 steps of message passing, no network | **31% without a gate, 84% with it** (a hard Louvain gate: 40%); better in 24 of 25 kinds of graph, worse in 0 |
+| the same at the best number of steps | 81.9% without, 85.9% with it; better in 24 of 25 kinds of graph, worse in 0 |
+| the gate added to a tuned SGC, APPNP, GCN or GCNII | better in 117 of 148 comparisons, worse in 8; on average SGC +6.4, APPNP +1.9, GCN +3.3, GCNII +1.0 points |
+| the best model with the gate against the best without | better in 33 of 38 settings, worse in 2; −4.5 to +4.9 points |
+| the gate against the simplest alternative, the cosine similarity of two texts | in tuned networks: better in 119 of 144 comparisons, worse in 8; without a network: better in 12 of 25 kinds of graph, worse in 3; after 64 steps: better in 24 of 25 kinds of graph, worse in 1 |
+| three levels (n-HDP) against two (HDP), no network | at the best number of steps: better in 0 of 25 kinds of graph, worse in 6; after 64 steps: better in 5 of 25 kinds of graph, worse in 10 |
+| the whole network, n-HDP-GNN | the gate helps it (40% random edges: 58.2% without, 64.5% with it), but tuned like the others it stays below the best baseline in all 36 settings |
+| very short texts, 10 words | the clusters cannot be found: −0.2 points without a network; in tuned networks −13.6 points (GCN) to +1.9 points (APPNP) |
+| real graphs as they are: Cora, CiteSeer, PubMed, Photo | the gate hardly tells the edges inside a class from the others (score 0.54 to 0.66, where 0.5 is guessing; synthetic: 0.85): −0.5 to +0.2 points without a network; in networks better in 1 of 48 comparisons, worse in 8, on average SGC +1.7, APPNP −2.1, GCN −0.6, GCNII −0.4 |
+| the same real graphs with 20% to 60% random edges | better in 0 of 48 comparisons, worse in 0; on average SGC +2.9, APPNP +0.6, GCN +2.3, GCNII +2.7 points; against the cosine gate better in 0 of 48 comparisons, worse in 2 |
+
+[artifacts/tag](artifacts/tag/README.md) has one folder per scenario with its runs, tables and figure; [docs/TAG.md](docs/TAG.md) explains the graphs and the plan.
+<!-- end of these results -->
 
 ## Find your way
 
 | You want to ... | Start here |
 |---|---|
 | see what the gate does, in five minutes | [examples/quickstart.ipynb](examples/quickstart.ipynb) |
-| test a graph method on large text graphs whose truth is known: noise, few labels, short texts, up to 500,000 nodes | [docs/TAG.md](docs/TAG.md) |
+| test a graph method on large text graphs whose truth is known (noise, few labels, short texts, up to 500,000 nodes), next to the results of 18 models | [docs/TAG.md](docs/TAG.md), [artifacts/tag](artifacts/tag/README.md) |
 | understand Dirichlet processes, HDP and nested HDP, with figures | [The statistical model](#the-statistical-model) |
 | train a GNN on a shelf of ordinary computers, and see what the network has to carry | [The 14-node testbed](#the-14-node-testbed), [The network](#the-network) |
 | check or repeat the published results: from one minute (all tables from the run records) to a whole sweep | [Reproducing the results](#reproducing-the-results), [Results and artifacts](#results-and-artifacts) |
@@ -694,6 +714,7 @@ from the saved predictions and that the saved weights give the saved outputs
 |---|---|---|
 | Stages A and B on Cora, CiteSeer, PubMed, Photo, Computers: n-HDP convergence, community and cluster purity, gate selectivity, purity bounds of the infinite-depth limit, partition study (ρ, ρ_g, r_E) | [`artifacts/`](artifacts/README.md) | measured, included |
 | Training-free depth study: linear probe, centroid gap and MADGap of PᴸX for the normalised adjacency and the gated operators | [`artifacts/`](artifacts/README.md) | measured, included |
+| Large synthetic text graphs in twelve scenarios: the gate alone, in four networks and in n-HDP-GNN, against 18 models tuned alike and a control gate, and the same gate on four real graphs (not in the article) | [`artifacts/tag/`](artifacts/tag/README.md) | complete, summary [above](#where-it-helps-and-where-it-does-not) |
 | Trained models: Tables 1-8 and Fig. 11 (Cora, CiteSeer, PubMed, Photo; ogbn-arxiv in Table 5 and Fig. 11) | [`results/`](results/README.md) | Table 1 (400 runs), Table 2 (2248 of 2400 runs completed, 152 failed), Table 3 (2241 of 2400, 159 failed), Table 4 (2248 of 2400, 152 failed), Table 5 (190 of 200, 10 out of memory) and Fig. 11 (210 of 250, 40 out of memory or time) complete |
 | Multi-node scaling (Tables 9-12) and OGB-scale depth runs | `results/` | need a CPU cluster (`scripts/launch_cluster.sh`); not included yet |
 | Tuned comparison: every model with the same search budget (not in the article) | [docs/REPRODUCING.md](docs/REPRODUCING.md#the-tuned-comparison) | complete ([results/tuned_final](results/tuned_final/README.md): 1,121 of 1,130 runs, 9 failed (time); trials in [results/tuned_search](results/tuned_search/README.md)): tuning lowers n-HDP-GNN's mean by 3.37 points on average while every other model with all twelve cells gains, and APPNP and GCNII are above it at depth 30 on all four graphs |
@@ -702,8 +723,8 @@ from the saved predictions and that the saved weights give the saved outputs
 [results/README.md](results/README.md) opens with a summary of what the trained runs show,
 including where n-HDP-GNN is below the baselines under the shared hyper-parameters.
 
-Every number under `artifacts/` was produced by the command recorded in
-`artifacts/manifest.json`, at the code commit recorded there.
+The numbers of stages A and B were produced by the command recorded in `artifacts/manifest.json`, at the code commit
+recorded there. Those of `artifacts/tag/` follow from its run records, each of which names its commit, machine and versions.
 
 ## Tests
 

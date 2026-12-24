@@ -6,7 +6,9 @@
   500,000 synthetic documents from the tree the nested HDP assumes, with one knob per scenario (`tag+noise=0.4`); every
   run on them records the graph's SHA-256, the macro-F1 and what the gate does against the planted truth. The protocol
   of a study on them (`configs/tag_study.toml`, `scripts/tag_study.py`): the same hyper-parameter search for every
-  model, twelve scenarios, and the questions and tests fixed before the final runs.
+  model, twelve scenarios, and the questions and tests fixed before the final runs. The results: `artifacts/tag/`, one
+  folder per scenario with every run, its tables, the comparisons, a figure and a stored graph, built from the records
+  by `scripts/tag_artifacts.py`; the README and docs/TAG.md quote them, losses included.
 - The article's operator P_ij = A_ij <pi_i, pi_j> inside GCN, PairNorm-GCN, SGC, APPNP, ARMA and GCNII
   (`edge_gate = true`); a leaky gate (`gate_strength`, 1 as published); stage B started from a DP fit
   (`nhdp_init = "dp"`); a perceptron on the features alone (`mlp`); the gate without a trained network

@@ -1,0 +1,17 @@
+network,parts,arm,n,mean,ci95,dz,wins,ties,losses,p_t,p_wilcoxon,p_holm,verdict
+gcn,2,gcn drop,5,0.0250388,0.345059,0.0900997,2,0,3,0.850162,0.75,1,no clear difference
+gcn,2,gcn+gate drop,5,2.78536,0.543974,6.35781,5,0,0,0.000142164,0.0625,0.00227463,better
+gcn,4,gcn drop,5,0.020035,0.258324,0.0963007,2,0,3,0.84004,1,1,no clear difference
+gcn,4,gcn+gate drop,5,2.59038,1.05687,3.04332,5,0,0,0.00243642,0.0625,0.0316734,better
+gcn,8,gcn drop,5,0.22006,0.254475,1.07374,4,0,1,0.0742787,0.125,0.59423,no clear difference
+gcn,8,gcn+gate drop,5,2.67038,0.731704,4.5315,5,0,0,0.00053402,0.0625,0.00747629,better
+gcn,14,gcn drop,5,0.27506,0.282056,1.21087,4,0,1,0.0536714,0.125,0.483043,no clear difference
+gcn,14,gcn+gate drop,5,2.8804,0.567237,6.30511,5,0,0,0.000146898,0.0625,0.00227463,better
+gcnii,2,gcnii drop,5,-0.0348624,1.39596,-0.0310091,3,0,2,0.948048,1,1,no clear difference
+gcnii,2,gcnii+gate drop,5,0.875201,1.15442,0.941347,4,0,1,0.10308,0.1875,0.690205,no clear difference
+gcnii,4,gcnii drop,5,0.0949525,1.35127,0.0872506,2,0,3,0.854825,1,1,no clear difference
+gcnii,4,gcnii+gate drop,5,1.27517,1.2428,1.274,4,0,1,0.046454,0.125,0.46454,no clear difference
+gcnii,8,gcnii drop,5,0.555038,0.718634,0.959,4,0,1,0.0986006,0.1875,0.690205,no clear difference
+gcnii,8,gcnii+gate drop,5,1.40002,1.13067,1.53745,5,0,0,0.0263458,0.0625,0.289803,no clear difference
+gcnii,14,gcnii drop,5,0.119845,1.47265,0.101047,2,0,3,0.832317,0.8125,1,no clear difference
+gcnii,14,gcnii+gate drop,5,1.41505,0.956115,1.83766,5,0,0,0.0147427,0.0625,0.176912,no clear difference

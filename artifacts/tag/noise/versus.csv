@@ -1,0 +1,19 @@
+who,level,arm,baseline,n,mean,ci95,dz,wins,ties,losses,p_t,p_wilcoxon,p_holm,verdict
+best design,0,appnp+gate,appnp+cosine,10,0.920109,0.13483,4.88175,10,0,0,8.78652e-08,0.00195312,7.02922e-07,better
+nhdp,0,nhdp,appnp+cosine,10,-5.11064,0.717564,-5.09491,0,0,10,6.05438e-08,0.00195312,5.44894e-07,worse
+nhdp-published,0,nhdp-published,appnp+cosine,10,-7.72366,0.609556,-9.06426,0,0,10,3.72839e-10,0.00195312,6.71111e-09,worse
+best design,0.1,appnp+gate,appnp+cosine,10,0.900118,0.135967,4.73576,10,0,0,1.14404e-07,0.00195312,8.00826e-07,better
+nhdp,0.1,nhdp,appnp+cosine,10,-6.84844,0.828908,-5.91028,0,0,10,1.6489e-08,0.00195312,1.8138e-07,worse
+nhdp-published,0.1,nhdp-published,appnp+cosine,10,-8.9913,1.04127,-6.17705,0,0,10,1.11794e-08,0.00195312,1.34152e-07,worse
+best design,0.2,appnp+gate,appnp+cosine,10,0.965193,0.299324,2.30672,10,0,0,4.59164e-05,0.00195312,0.000183666,better
+nhdp,0.2,nhdp,appnp+cosine,10,-8.05342,1.22129,-4.71719,0,0,10,1.18375e-07,0.00195312,8.00826e-07,worse
+nhdp-published,0.2,nhdp-published,appnp+cosine,10,-11.0339,1.06527,-7.40954,0,0,10,2.23797e-09,0.00195312,3.58076e-08,worse
+best design,0.4,appnp+gate,appnp+cosine,10,0.590034,0.380251,1.11002,9,0,1,0.00661675,0.00390625,0.0132335,better
+nhdp,0.4,nhdp,appnp+cosine,10,-9.48617,1.00358,-6.76177,0,0,10,5.03139e-09,0.00195312,7.54708e-08,worse
+nhdp-published,0.4,nhdp-published,appnp+cosine,10,-12.1165,1.38932,-6.23875,0,0,10,1.02417e-08,0.00195312,1.33142e-07,worse
+best design,0.6,appnp+gate,appnp+cosine,10,-1.06505,0.632768,-1.20406,1,0,9,0.00416864,0.00976562,0.0125059,worse
+nhdp,0.6,nhdp,appnp+cosine,10,-11.2562,1.25347,-6.42392,0,0,10,7.91289e-09,0.00195312,1.10781e-07,worse
+nhdp-published,0.6,nhdp-published,appnp+cosine,10,-12.9868,1.65733,-5.60553,0,0,10,2.62505e-08,0.00195312,2.62505e-07,worse
+best design,0.8,gcnii+gate,appnp+cosine,10,-0.147465,0.715087,-0.147521,4,0,6,0.651942,0.556641,0.651942,no clear difference
+nhdp,0.8,nhdp,appnp+cosine,10,-11.6389,0.935158,-8.90327,0,0,10,4.37388e-10,0.00195312,7.43559e-09,worse
+nhdp-published,0.8,nhdp-published,appnp+cosine,10,-11.0987,2.31365,-3.43159,0,0,10,1.80507e-06,0.00195312,9.02537e-06,worse

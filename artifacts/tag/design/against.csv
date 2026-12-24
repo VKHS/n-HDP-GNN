@@ -1,0 +1,43 @@
+variant,label,dataset,n,mean,ci95,dz,wins,ties,losses,p_t,p_wilcoxon,p_holm,verdict
+gate-off,no gate,tag,10,-1.99496,1.5453,-0.923514,2,0,8,0.0170205,0.0195312,0.357431,no clear difference
+gate-louvain,hard Louvain gate,tag,10,-3.42023,0.913381,-2.67871,0,0,10,1.39775e-05,0.00195312,0.000489213,worse
+gate-random,random gate (control),tag,10,-27.546,1.31864,-14.9436,0,0,10,4.26206e-12,0.00195312,1.79007e-10,worse
+gate-top1,hard n-HDP gate (top 1),tag,10,-4.27792,0.717154,-4.2672,0,0,10,2.81737e-07,0.00195312,1.12695e-05,worse
+gate-top8,softer n-HDP gate (top 8),tag,10,-0.297495,0.741086,-0.287166,5,0,5,0.387495,0.492188,1,no clear difference
+gate-0.9,leaky gate (strength 0.9),tag,10,3.76815,0.718249,3.75298,10,0,0,8.46044e-07,0.00195312,3.29957e-05,better
+two-levels,HDP without super-communities,tag,10,-2.47036,0.953611,-1.85316,0,0,10,0.000240684,0.00195312,0.00697982,worse
+start-dp,stage B started from a DP fit,tag,10,-0.832604,0.70749,-0.841862,2,0,8,0.025952,0.0371094,0.51904,no clear difference
+atoms-16,16 atoms,tag,10,-0.137608,0.700524,-0.140522,5,0,5,0.667269,0.845703,1,no clear difference
+atoms-128,128 atoms,tag,10,0.0976656,1.00056,0.0698264,5,0,5,0.830168,1,1,no clear difference
+text-smoothed,text smoothed over 2 hops before stage B,tag,10,-1.69235,1.50964,-0.801938,3,0,7,0.0319222,0.0488281,0.540263,no clear difference
+no-community-level,no community attention,tag,10,-1.96269,0.57538,-2.44017,0,0,10,2.94956e-05,0.00195312,0.000973354,worse
+no-global-level,no global attention,tag,10,-0.537528,0.627665,-0.612626,1,1,8,0.084676,0.0742188,1,no clear difference
+node-level-only,"node attention only, gated",tag,10,-1.13517,0.51979,-1.56227,0,0,10,0.000801859,0.00195312,0.0216502,worse
+node-level-only-gate-off,"node attention only, no gate",tag,10,-2.56745,1.45239,-1.26456,0,0,10,0.0031156,0.00195312,0.0747743,no clear difference
+gcn-operator,gated GCN instead of attention,tag,10,-12.1363,2.94082,-2.95216,0,0,10,6.32243e-06,0.00195312,0.00023393,worse
+one-head,one attention head,tag,10,-0.445026,0.65548,-0.485678,4,0,6,0.158949,0.160156,1,no clear difference
+no-residual,no residual connection,tag,10,0.175198,1.03169,0.121479,6,0,4,0.709785,0.769531,1,no clear difference
+layer-norm,layer norm instead of batch norm,tag,10,-0.642521,0.631532,-0.727805,3,0,7,0.0468825,0.0644531,0.703238,no clear difference
+depth-8,8 layers,tag,10,2.51543,1.3093,1.37435,9,0,1,0.00186089,0.00390625,0.0483833,better
+depth-8-gate-off,"8 layers, no gate",tag,10,-2.61186,4.45832,-0.419084,6,0,4,0.217741,0.625,1,no clear difference
+gate-off,no gate,tag+noise=0.4,10,-6.32317,1.59654,-2.83321,0,0,10,8.85961e-06,0.00195312,0.000318946,worse
+gate-louvain,hard Louvain gate,tag+noise=0.4,10,-7.68851,2.07473,-2.65096,0,0,10,1.52043e-05,0.00195312,0.000516946,worse
+gate-random,random gate (control),tag+noise=0.4,10,-18.5674,1.56018,-8.5133,0,0,10,6.5172e-10,0.00195312,2.67205e-08,worse
+gate-top1,hard n-HDP gate (top 1),tag+noise=0.4,10,-1.34252,1.15415,-0.83211,1,0,9,0.0272975,0.0273438,0.51904,no clear difference
+gate-top8,softer n-HDP gate (top 8),tag+noise=0.4,10,0.160199,0.979102,0.117046,6,0,4,0.719845,0.492188,1,no clear difference
+gate-0.9,leaky gate (strength 0.9),tag+noise=0.4,10,2.85057,0.889531,2.29242,10,0,0,4.82009e-05,0.00195312,0.00149423,better
+two-levels,HDP without super-communities,tag+noise=0.4,10,1.26769,1.12961,0.802797,8,0,2,0.0317802,0.0273438,0.540263,no clear difference
+start-dp,stage B started from a DP fit,tag+noise=0.4,10,1.86516,1.22718,1.08726,8,0,2,0.00741147,0.0195312,0.170464,no clear difference
+atoms-16,16 atoms,tag+noise=0.4,10,2.31537,0.798348,2.07468,10,0,0,0.000103878,0.00195312,0.00311633,better
+atoms-128,128 atoms,tag+noise=0.4,10,-0.512546,0.989012,-0.370727,3,0,7,0.271156,0.310547,1,no clear difference
+text-smoothed,text smoothed over 2 hops before stage B,tag+noise=0.4,10,-1.58475,1.749,-0.648175,4,0,6,0.0706468,0.130859,0.989056,no clear difference
+no-community-level,no community attention,tag+noise=0.4,10,-0.172435,0.686884,-0.179583,3,0,7,0.583996,0.232422,1,no clear difference
+no-global-level,no global attention,tag+noise=0.4,10,1.3577,0.965622,1.00582,8,0,2,0.0111725,0.00976562,0.245795,no clear difference
+node-level-only,"node attention only, gated",tag+noise=0.4,10,0.0423881,0.973578,0.0311455,4,0,6,0.923701,0.695312,1,no clear difference
+node-level-only-gate-off,"node attention only, no gate",tag+noise=0.4,10,-6.26302,1.91507,-2.33949,0,0,10,4.11157e-05,0.00195312,0.0013157,worse
+gcn-operator,gated GCN instead of attention,tag+noise=0.4,10,-16.2914,3.40749,-3.42017,0,0,10,1.85645e-06,0.00195312,7.05451e-05,worse
+one-head,one attention head,tag+noise=0.4,10,0.137504,0.728566,0.135011,5,0,5,0.679454,1,1,no clear difference
+no-residual,no residual connection,tag+noise=0.4,10,0.580053,0.784844,0.528697,8,0,2,0.128879,0.105469,1,no clear difference
+layer-norm,layer norm instead of batch norm,tag+noise=0.4,10,1.015,0.866732,0.837733,8,0,2,0.0265134,0.0195312,0.51904,no clear difference
+depth-8,8 layers,tag+noise=0.4,10,2.53516,1.32126,1.37259,10,0,0,0.00187608,0.00195312,0.0483833,better
+depth-8-gate-off,"8 layers, no gate",tag+noise=0.4,10,-13.1188,5.43326,-1.72726,0,0,10,0.000399345,0.00195312,0.0111816,worse

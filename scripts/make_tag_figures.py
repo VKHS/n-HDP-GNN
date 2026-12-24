@@ -216,7 +216,7 @@ def fig_reference(p: dict, a: dict):
         t.set_color(GATE if group[r["arm"]] == "design" else INK)
     ax.set_xlabel("Test accuracy (%)")
     ax.grid(axis="x", color=GRID, lw=0.5)
-    ax.set_title("All models (blue: n-HDP gate, orange: cosine gate)")
+    ax.set_title("All models (blue: n-HDP gate, orange: cosine)")
     letter(ax, "a")
     ax = axes[1]
     messages(ax, a, next(x for x in p["scenario"] if x["name"] == "reference"))
@@ -282,7 +282,7 @@ def fig_scale(p: dict, a: dict, s: dict):
         if first:
             y0 = first[k] / (1024 if k == "peak_rss_mb" else 1)
             ax.plot(x, 0.55 * y0 * x / x[0], ":", color=MUTED, lw=1)
-            ax.annotate("linear", (x[1], 0.55 * y0 * x[1] / x[0]), xytext=(2, -11 if k == "stages_s" else 5), textcoords="offset points",
+            ax.annotate("linear", (x[1], 0.55 * y0 * x[1] / x[0]), xytext=(6, -17 if k == "stages_s" else 5), textcoords="offset points",
                         ha="right", fontsize=6.6, color=MUTED)
         ax.set_title(title)
         ax.set_ylabel(unit)
@@ -462,12 +462,14 @@ def fig_machines(p: dict, a: dict):
         c = colour[base.replace("+gate", "")]
         gated = base.endswith("+gate") or base == "nhdp-published"
         ls, m = ("-", "o") if gated else ((":", "D") if cut == "halo" else ("--", "s"))
-        line(axes[0], rows[arm], c, ls, m, None, 4 if gated else 3, 1.6 if gated else 1.2)
+        line(axes[0], rows[arm], c, ls, m, None, 4 if gated else 3, 1.6 if gated else 1.2, band=False)
         xs = sorted(rows[arm], key=lambda r: r["parts"])
         axes[1].plot([r["parts"] for r in xs], [r["kib_per_step"] for r in xs], ls, marker=m, color=c, ms=3.8, lw=1.4, mec="white", mew=0.5)
         last = xs[-1]
-        axes[2].errorbar(last["kib_per_step"], last["test"], yerr=last["ci95"], fmt=m, color=c, ms=5.5, lw=1.2, mec="white", mew=0.6,
-                         mfc=c if gated else "white" if cut == "drop" else c)
+        aside = {"appnp": 0.93, "gcn": 1.07}.get(base.replace("+gate", ""), 1) if cut == "drop" else 1     # both send the same amount
+        open_ = not gated and cut == "drop"
+        axes[2].errorbar(last["kib_per_step"] * aside, last["test"], yerr=last["ci95"], fmt=m, color=c, ms=5 if open_ else 5.5, lw=1.2,
+                         mec=c if open_ else "white", mew=1.2 if open_ else 0.6, mfc="white" if open_ else c)
     axes[0].set_ylabel("Test accuracy (%)")
     axes[0].set_title("Accuracy")
     axes[1].set_title("Sent per machine and step")
@@ -483,8 +485,8 @@ def fig_machines(p: dict, a: dict):
     for ax in axes:
         ax.grid(axis="y", color=GRID, lw=0.5)
     axes[1].yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:,.0f}"))
-    axes[2].xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:,.0f}"))
     axes[2].xaxis.set_minor_locator(NullLocator())
+    axes[2].set_xticks([300, 1000, 3000], ["300", "1,000", "3,000"])
     for i, ax in enumerate(axes):
         letter(ax, "abc"[i])
     handles = [plt.Line2D([], [], color=c, lw=3, label=t) for t, c in (("n-HDP-GNN, published", FULL), ("APPNP", "#E69F00"),

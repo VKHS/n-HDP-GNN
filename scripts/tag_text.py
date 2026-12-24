@@ -44,7 +44,17 @@ CAPTION = {
                  "orange clearly worse, grey no clear difference.*",
     "scale": "*In **a** and **b**: means over three graphs; their intervals are in the table below. In **c**: the difference on the same graphs with "
              "its 95% interval; blue is clearly better (adjusted p below 0.05), orange clearly worse, grey no clear difference. **d** to **f**: "
-             "measured on GitHub's machines, one core per run; the dotted line grows in proportion to the graph.*"}
+             "measured on GitHub's machines, one core per run; the dotted line grows in proportion to the graph.*",
+    "probe": "*Means over ten graphs. **a**, **b**: the gates at full strength. **c**, **d**: every strength and number of steps; the frame marks the "
+             "best cell. **e**: gate minus no gate with 95% intervals; pale means no clear difference.*",
+    "design": "*One change to the published network at a time, on the same ten graphs, with 95% intervals. Blue is clearly better than the published "
+              "design (adjusted p below 0.05), orange clearly worse, grey no clear difference.*",
+    "tuning": "*One point per trial of the search: the same settings with the gate and without it, on the two tuning graphs. Above the line the gate "
+              "is higher.*",
+    "machines": "*Community-aware split, means over five graphs. In **c**: 95% intervals; APPNP and GCN send the same amount and are drawn side by "
+                "side.*",
+    "real": "*Top: means over five seeds, with the settings of the repository's own Table 3. Bottom: each dot is one of the four networks, the bar "
+            "their mean.*"}
 
 
 def signed(x: float, digits: int = 1) -> str:
@@ -201,7 +211,7 @@ def scenario_readme(p, chosen, name: str, a: dict, label, n_runs: int, failures:
                 _versus_sentence(p, name, a, "nhdp", "**n-HDP-GNN, tuned,**"),
                 _versus_sentence(p, name, a, "nhdp-published", "**n-HDP-GNN as published**")]
     if "cost" in a:
-        bullets.append(_cost_sentence(a))
+        bullets.append(_cost_sentence(a, failures))
     lines = [f"# {s['title']}", "", f"**{s['question']}**", "", SYNTHETIC, "",
              f"![{s['title']}: accuracy with and without the n-HDP gate, and what the gate does](figure.png)", "",
              CAPTION.get(name, CAPTION["panels"]), "", "## What came out", ""] + [f"- {b}" for b in bullets if b] + [""]
@@ -252,6 +262,7 @@ def scenario_readme(p, chosen, name: str, a: dict, label, n_runs: int, failures:
         lines += _smoothing_tables(p, a, label)
     if "cost" in a:
         lines += _cost_table(p, a, label)
+    lines += _without_result(p, failures, label)
     lines += _files(name, n_runs, failures, extra=[f for f, k in (("gain.csv", a["gain"]), ("control.csv", a.get("control")), ("versus.csv", a["versus"]),
                                                                   ("gate.csv", a["gate"])) if k])
     return "\n".join(lines) + "\n"
@@ -271,17 +282,35 @@ def _smoothing_tables(p, a, label) -> list[str]:
             ""]
 
 
-def _cost_sentence(a: dict) -> str | None:
+def _cost_sentence(a: dict, failures: list) -> str | None:
     cell = {(r["arm"], r["level"]): r for r in a["cost"]}
     lo, hi = min(a["levels"]), max(a["levels"])
-    arm = "nhdp-published"
-    if (arm, lo) not in cell or (arm, hi) not in cell:
+    gb = lambda r: f"{r['peak_rss_mb'] / 1024:.1f}"  # noqa: E731
+    x, y = cell.get(("appnp+gate", lo)), cell.get(("appnp+gate", hi))
+    if not x or not y:
         return None
-    x, y = cell[arm, lo], cell[arm, hi]
-    return (f"**Cost.** From {lo:,} to {hi:,} nodes ({hi / lo:.0f} times as many) an epoch of the published n-HDP-GNN takes "
-            f"{y['epoch_s'] / x['epoch_s']:.0f} times as long ({x['epoch_s']:.2f} s to {y['epoch_s']:.1f} s on one core), "
-            f"stages A and B {y['stages_s'] / x['stages_s']:.0f} times ({x['stages_s']:.0f} s to {y['stages_s']:.0f} s), "
-            f"and the memory grows from {x['peak_rss_mb'] / 1024:.1f} to {y['peak_rss_mb'] / 1024:.1f} GB.")
+    text = (f"**Cost.** From {lo:,} to {hi:,} nodes ({hi / lo:.0f} times as many) the preparation of the gate, which runs once, takes "
+            f"{y['stages_s'] / x['stages_s']:.0f} times as long ({x['stages_s']:.0f} s to {y['stages_s']:.0f} s on one core), a training epoch of APPNP "
+            f"with the gate {y['epoch_s'] / x['epoch_s']:.0f} times ({x['epoch_s']:.2f} s to {y['epoch_s']:.1f} s), and the memory grows from {gb(x)} to "
+            f"{gb(y)} GB.")
+    whole = max((r for r in a["cost"] if r["arm"] == "nhdp-published"), key=lambda r: r["level"], default=None)
+    if whole and whole["level"] < hi:
+        text += f" The published n-HDP-GNN in one piece needs {gb(whole)} GB at {whole['level']:,} nodes"
+        if any((f["config"]["tag"], f["failure"]["reason"]) == ("nhdp-published", "memory") for f in failures):
+            text += f" and more than the 13 GB that a run may use at {hi:,}"
+        parts = cell.get(("nhdp-published 8 parts", hi))
+        text += f"; in 8 parts it needs {gb(parts)} GB there." if parts else "."
+    return text
+
+
+def _without_result(p, failures: list, label) -> list[str]:
+    """The runs that gave no result, by model and graph."""
+    if not failures:
+        return []
+    why = {"memory": "more memory than a run may use", "time": "longer than a run may take", "diverged": "the loss became NaN"}
+    n = Counter((f["config"]["tag"], f["config"]["dataset"], f["failure"]["reason"]) for f in failures)
+    return ["## Runs without a result", "", *[f"- {label(p, arm)} on `{graph}`: {count_words(k, 'run')}, {why.get(reason, reason)}"
+                                              for (arm, graph, reason), k in sorted(n.items())], ""]
 
 
 def _cost_table(p, a, label) -> list[str]:
@@ -340,7 +369,7 @@ def probe_readme(p, a: dict, n_runs: int, failures: list) -> str:
              "Nothing is trained here except a linear classifier on the labelled nodes. The features are propagated 1 to 64 "
              "times with the article's operator, P_ij = Â_ij · w_ij with w_ij = (1 − b) + b⟨π_i, π_j⟩, so every difference is a "
              "difference between operators ([nhdp_gnn/tagprobe.py](../../../nhdp_gnn/tagprobe.py)).", "",
-             "![The gate without a network: accuracy over steps and strength](figure.png)", "", "## What came out", "",
+             "![The gate without a network: accuracy over steps and strength](figure.png)", "", CAPTION["probe"], "", "## What came out", "",
              f"- **After 64 steps** on the reference graph, plain propagation gives {ref['64 steps']['without']:.1f}%, a hard "
              f"Louvain gate {lou['with']:.1f}% and the n-HDP gate {ref['64 steps']['with']:.1f}% "
              f"({signed(ref['64 steps']['mean'])} points against no gate).",
@@ -402,7 +431,7 @@ def design_readme(p, a: dict, n_runs: int, failures: list) -> str:
                                                         "" if v["name"] == "full" else points(cell[v["name"], d]))]
             for v in p["design"]["variant"] if all((v["name"], d) in acc for d in graphs)]
     lines = [f"# {p['design']['title']}", "", f"**{p['design']['question']}**", "", SYNTHETIC, "",
-             "![Every variant against the published design](figure.png)", "", "## What came out", "",
+             "![Every variant against the published design](figure.png)", "", CAPTION["design"], "", "## What came out", "",
              *[f"- {b}" for b in bullets], "", "## Every variant", "",
              "One change at a time, everything else as published (2 layers, 4 heads, 64 atoms, no tuning). Accuracy in %, "
              "difference to the published design in points, both with 95% intervals over ten graphs; bold: Holm-adjusted "
@@ -432,7 +461,7 @@ def tuning_readme(p, chosen, a: dict, n_runs: int, failures: list) -> str:
     lines = ["# The hyper-parameter search", "", "**Which settings does each model run with, and does the gate depend on them?**", "", SYNTHETIC, "",
              f"Every model got {trials} trials on two graphs that are used nowhere else (seeds {listing([str(x) for x in p['seeds']['tuning']])}). A trial "
              "gives all models the same value of the settings they share, so SGC, APPNP, GCN and GCNII exist with and without the gate "
-             "at every trial.", "", "![Every trial with the gate against the same trial without it](figure.png)", "", "## What came out", "",
+             "at every trial.", "", "![Every trial with the gate against the same trial without it](figure.png)", "", CAPTION["tuning"], "", "## What came out", "",
              *[f"- {b}" for b in bullets], "", "## Trials in which the gate gives the higher validation accuracy", "",
              "Number of trials, and the median difference in points.", "",
              *table(["network"] + [f"{d} layers" for d in depths],
@@ -475,7 +504,7 @@ def machines_readme(p, a: dict, n_runs: int, failures: list) -> str:
              "Every run is a real distributed run of 2 to 14 processes on one computer (`nhdp_gnn.distributed`), so accuracy and "
              "bytes are measured; times are not reported, because the processes share four cores. *drop*: edges between machines "
              "are not used. *halo*: the states at their ends are exchanged at every layer.", "",
-             "![Accuracy and traffic on 2 to 14 machines](figure.png)", "", "## What came out", "", *[f"- {b}" for b in bullets], "",
+             "![Accuracy and traffic on 2 to 14 machines](figure.png)", "", CAPTION["machines"], "", "## What came out", "", *[f"- {b}" for b in bullets], "",
              "## Accuracy in %, graph split by its communities", "",
              *table(["model"] + [f"{k} machines" for k in parts] + [f"{most} machines, random split"],
                     [[pretty(n)] + [f"{rows[n, 'community', k]['test']:.1f} ± {rows[n, 'community', k]['ci95']:.1f}"
@@ -540,7 +569,7 @@ def real_readme(p, a: dict, n_runs: int, failures: list) -> str:
     lines = [f"# {r['title']}", "", f"**{r['question']}**", "",
              "*Real data: the four graphs of the article, public Planetoid splits (Photo: 20 labels per class), with the settings of "
              "[results/table3_semi](../../../results/table3_semi/README.md) and no tuning.*", "",
-             "![The gate in four networks on four real graphs, clean and with random edges](figure.png)", "", "## What came out", "",
+             "![The gate in four networks on four real graphs, clean and with random edges](figure.png)", "", CAPTION["real"], "", "## What came out", "",
              *[f"- {b}" for b in bullets], ""]
     for b in r["strengths"]:
         lines += [f"## Clean graphs, strength {b:g}{' (the published gate)' if b == 1 else ''}: difference to no gate, in points", "",
@@ -793,6 +822,8 @@ def front_page(p, done: dict) -> str:
 
 def answers(p, chosen, done: dict) -> str:
     """The answers to the eight questions of docs/TAG.md, and the check on real graphs."""
+    from tag_artifacts import failures_of
+
     probe, design, title = done["probe"], done["design"], {x["name"]: x["title"] for x in p["scenario"]}
     link = lambda n, text=None: f"[{text or n}](../artifacts/tag/{n}/README.md)"  # noqa: E731
     gain = {(r["dataset"], r["labels"], r["gate"], r["what"]): r for r in probe["gain"]}
@@ -879,7 +910,7 @@ def answers(p, chosen, done: dict) -> str:
     if "scale" in done:
         a = done["scale"]
         v = [r for r in a["gain"] if r["level"] == max(x["level"] for x in a["gain"])]
-        block("Q8", "Does it scale?", [_cost_sentence(a), f"At {v[0]['level']:,} nodes the gate changes the accuracy of "
+        block("Q8", "Does it scale?", [(_cost_sentence(a, failures_of("scale")) or "").replace("**Cost.** ", ""), f"At {v[0]['level']:,} nodes the gate changes the accuracy of "
                                        + listing([f"{NETWORKS[r['network']]} by {points(r)}" for r in v]) + f" points ({link('scale')})."])
     if "real" in done and done["real"]["alone"]:
         text = real_readme(p, done["real"], 0, []).split("## What came out\n\n", 1)[1].split("\n\n", 1)[0]
