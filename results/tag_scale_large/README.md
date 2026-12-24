@@ -36,7 +36,7 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc, 36e7ddb88e
 | nhdp-published | 15.37 ± 3.98 (n=3) | failed: 3 memory |
 | nhdp-published 8 parts | 10.59 ± 3.54 (n=3) | failed: 3 memory |
 | sgc | 0.17 ± 0.02 (n=3) | 0.35 ± 0.82 (n=2; failed: 1 memory) |
-| sgc+gate | 0.15 ± 0.08 (n=3) | 0.41 (n=1; failed: 2 memory) |
+| sgc+gate | 0.15 ± 0.06 (n=3) | 0.41 (n=1; failed: 2 memory) |
 
 ## peak_rss_mb (peak resident memory of the run's process in MB)
 
@@ -51,7 +51,7 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc, 36e7ddb88e
 | nhdp-published | 12717.10 ± 236.63 (n=3) | failed: 3 memory |
 | nhdp-published 8 parts | 3048.13 ± 31.39 (n=3) | failed: 3 memory |
 | sgc | 7559.27 ± 1.16 (n=3) | 5513.51 ± 0.12 (n=2; failed: 1 memory) |
-| sgc+gate | 4351.06 ± 7212.14 (n=3) | 5809.06 (n=1; failed: 2 memory) |
+| sgc+gate | 2674.46 ± 1.85 (n=3) | 5809.06 (n=1; failed: 2 memory) |
 
 ## Failed runs
 
