@@ -64,17 +64,6 @@ def write_lines(path: Path, records) -> None:
         fh.write(text.encode())
 
 
-def slim(r: dict, sweep: str) -> dict:
-    """A record without what no table needs: training curves, the ELBO trace and the list of BLAS libraries."""
-    out = {k: v for k, v in r.items() if k not in ("curves", "embedding", "embedding_files")}
-    if isinstance(out.get("stages"), dict):
-        out["stages"] = {k: v for k, v in out["stages"].items() if k != "nhdp_elbo_trace"}
-    env = r.get("environment") or {}
-    out["environment"] = {k: env[k] for k in ("cpu_model", "cpu_simd", "cpu_count", "packages", "python", "platform") if k in env}
-    out["sweep"] = sweep
-    return out
-
-
 def collect(p: dict, source: Path) -> None:
     for name, sweeps in sweeps_of(p).items():
         runs, failures = [], []
@@ -83,8 +72,8 @@ def collect(p: dict, source: Path) -> None:
             if folder is None:
                 print(f"{name}: no records of {sweep}")
                 continue
-            runs += [slim(r, sweep) for r in read_lines(folder / "runs.jsonl.gz")]
-            failures += [slim(r, sweep) for r in read_lines(folder / "failures.jsonl.gz")]
+            runs += [{**r, "sweep": sweep} for r in read_lines(folder / "runs.jsonl.gz")]
+            failures += [{**r, "sweep": sweep} for r in read_lines(folder / "failures.jsonl.gz")]
         if runs or failures:
             (OUT / name).mkdir(parents=True, exist_ok=True)
             write_lines(OUT / name / "runs.jsonl.gz", runs)
