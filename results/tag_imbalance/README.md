@@ -1,6 +1,6 @@
 # tag_imbalance
 
-Sweep `configs/tag_imbalance.toml`: 640 runs expected, 256 completed, 0 failed, 384 missing.
+Sweep `configs/tag_imbalance.toml`: 640 runs expected, 288 completed, 0 failed, 352 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
@@ -12,10 +12,10 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc
 
 | tag | tag+imbalance=1 | tag+imbalance=10 | tag+imbalance=30 | tag+imbalance=100 |
 |---|---|---|---|---|
-| appnp | 84.91 ± 4.39 (n=2) | 78.81 ± 25.47 (n=2) | 60.61 ± 25.15 (n=2) | 59.72 ± 26.89 (n=2) |
-| appnp+cosine | 84.87 ± 14.55 (n=2) | 76.92 ± 15.58 (n=2) | 64.38 ± 25.08 (n=2) | 51.05 ± 46.36 (n=2) |
-| appnp+gate | 86.73 ± 16.22 (n=2) | 80.29 ± 11.09 (n=2) | 68.27 ± 36.71 (n=2) | 54.31 ± 0.48 (n=2) |
-| gat | 82.78 ± 8.10 (n=2) | 39.88 ± 16.56 (n=2) | 30.68 ± 35.05 (n=2) | 26.76 ± 19.51 (n=2) |
+| appnp | 85.17 ± 1.81 (n=4) | 78.19 ± 2.93 (n=4) | 63.53 ± 8.55 (n=4) | 56.70 ± 6.49 (n=4) |
+| appnp+cosine | 85.27 ± 2.36 (n=4) | 78.78 ± 4.31 (n=4) | 62.93 ± 3.74 (n=4) | 50.85 ± 4.99 (n=4) |
+| appnp+gate | 87.48 ± 2.42 (n=4) | 78.28 ± 6.05 (n=4) | 68.55 ± 7.11 (n=4) | 53.37 ± 2.18 (n=4) |
+| gat | 81.17 ± 3.89 (n=4) | 37.91 ± 6.44 (n=4) | 31.34 ± 5.11 (n=4) | 26.55 ± 5.41 (n=4) |
 | gcn | 81.65 ± 3.45 (n=4) | 71.70 ± 4.14 (n=4) | 53.65 ± 3.39 (n=4) | 43.53 ± 5.77 (n=4) |
 | gcn+cosine | 84.56 ± 2.10 (n=4) | 69.79 ± 6.61 (n=4) | 55.13 ± 4.05 (n=4) | 45.25 ± 3.33 (n=4) |
 | gcn+gate | 84.99 ± 1.89 (n=4) | 75.53 ± 3.48 (n=4) | 54.51 ± 1.93 (n=4) | 47.59 ± 5.61 (n=4) |
@@ -31,10 +31,10 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc
 
 | tag | tag+imbalance=1 | tag+imbalance=10 | tag+imbalance=30 | tag+imbalance=100 |
 |---|---|---|---|---|
-| appnp | 84.91 ± 4.34 (n=2) | 85.27 ± 16.18 (n=2) | 83.32 ± 10.46 (n=2) | 85.80 ± 3.81 (n=2) |
-| appnp+cosine | 84.90 ± 14.95 (n=2) | 84.48 ± 19.33 (n=2) | 84.42 ± 11.36 (n=2) | 84.89 ± 22.10 (n=2) |
-| appnp+gate | 86.73 ± 16.20 (n=2) | 85.96 ± 3.31 (n=2) | 85.95 ± 8.87 (n=2) | 87.17 ± 5.12 (n=2) |
-| gat | 82.85 ± 8.89 (n=2) | 66.20 ± 18.63 (n=2) | 67.03 ± 21.07 (n=2) | 71.47 ± 5.72 (n=2) |
+| appnp | 85.17 ± 1.80 (n=4) | 84.59 ± 2.15 (n=4) | 83.91 ± 1.98 (n=4) | 86.05 ± 0.78 (n=4) |
+| appnp+cosine | 85.30 ± 2.38 (n=4) | 85.57 ± 2.82 (n=4) | 84.02 ± 1.38 (n=4) | 84.48 ± 2.74 (n=4) |
+| appnp+gate | 87.50 ± 2.45 (n=4) | 85.34 ± 2.78 (n=4) | 85.49 ± 2.07 (n=4) | 86.67 ± 1.08 (n=4) |
+| gat | 81.26 ± 3.85 (n=4) | 64.27 ± 6.53 (n=4) | 67.63 ± 4.53 (n=4) | 70.72 ± 4.47 (n=4) |
 | gcn | 81.70 ± 3.44 (n=4) | 81.02 ± 2.83 (n=4) | 79.90 ± 1.65 (n=4) | 80.69 ± 2.42 (n=4) |
 | gcn+cosine | 84.58 ± 2.10 (n=4) | 80.87 ± 2.60 (n=4) | 80.88 ± 1.75 (n=4) | 83.35 ± 1.66 (n=4) |
 | gcn+gate | 85.00 ± 1.89 (n=4) | 84.63 ± 1.46 (n=4) | 82.35 ± 1.02 (n=4) | 84.14 ± 1.79 (n=4) |
@@ -50,7 +50,6 @@ Not attempted, or stopped by the job's deadline.
 
 | key | dataset | model | tag | depth | seed |
 |---|---|---|---|---|---|
-| 8c9dbdf0ee4f | tag+imbalance=1 | appnp | appnp+gate | 8 | 0 |
 | 41dc290aa141 | tag+imbalance=1 | gcnii | gcnii+gate | 16 | 0 |
 | ec9aa424f080 | tag+imbalance=1 | gcn | gcn+gate | 2 | 0 |
 | e7389a050087 | tag+imbalance=1 | appnp | appnp+cosine | 8 | 0 |
@@ -62,7 +61,6 @@ Not attempted, or stopped by the job's deadline.
 | 14de8ef5b529 | tag+imbalance=1 | nhdp | nhdp | 2 | 1 |
 | c368c9ad604c | tag+imbalance=1 | appnp | appnp+gate | 8 | 1 |
 | 5c0bed9a750d | tag+imbalance=1 | gcnii | gcnii+gate | 16 | 1 |
-| 7f1617fc3ac4 | tag+imbalance=1 | appnp | appnp+cosine | 8 | 1 |
 | 11e5678c13b2 | tag+imbalance=1 | gcnii | gcnii+cosine | 16 | 1 |
 | 73547ad7d9be | tag+imbalance=1 | gcn | gcn+cosine | 2 | 1 |
 | 5edac9e3be4f | tag+imbalance=1 | appnp | appnp | 8 | 1 |
@@ -74,7 +72,6 @@ Not attempted, or stopped by the job's deadline.
 | fe77e82380f1 | tag+imbalance=1 | gcn | gcn+gate | 2 | 2 |
 | 8e264f2a3785 | tag+imbalance=1 | appnp | appnp+cosine | 8 | 2 |
 | 85395eab20d5 | tag+imbalance=1 | gcnii | gcnii+cosine | 16 | 2 |
-| e160fd5567be | tag+imbalance=1 | appnp | appnp | 8 | 2 |
 | 10481c8d9c71 | tag+imbalance=1 | gcnii | gcnii | 8 | 2 |
 | 42633bdb22be | tag+imbalance=1 | gcn | gcn | 2 | 2 |
 | 7b3b62184a2b | tag+imbalance=1 | gat | gat | 2 | 2 |
@@ -86,7 +83,6 @@ Not attempted, or stopped by the job's deadline.
 | ba4c0729c581 | tag+imbalance=1 | gcn | gcn+cosine | 2 | 3 |
 | 5aa139a927bc | tag+imbalance=1 | appnp | appnp | 8 | 3 |
 | 5507d8de86af | tag+imbalance=1 | gcnii | gcnii | 8 | 3 |
-| cda12af35f94 | tag+imbalance=1 | gat | gat | 2 | 3 |
 | 1e87b487c182 | tag+imbalance=1 | mlp | mlp | 2 | 3 |
 | f16bd41a1132 | tag+imbalance=1 | nhdp | nhdp | 2 | 4 |
 | 3fd3c8d5d61a | tag+imbalance=1 | appnp | appnp+gate | 8 | 4 |
@@ -98,7 +94,6 @@ Not attempted, or stopped by the job's deadline.
 | ee9a6472f5b0 | tag+imbalance=1 | gcn | gcn | 2 | 4 |
 | 95f36f39c2c2 | tag+imbalance=1 | gat | gat | 2 | 4 |
 | 6c97b2bbbfa6 | tag+imbalance=1 | mlp | mlp | 2 | 4 |
-| e595a1a25437 | tag+imbalance=1 | appnp | appnp+gate | 8 | 5 |
 | 4493686cd9f9 | tag+imbalance=1 | gcnii | gcnii+gate | 16 | 5 |
 | d8b124727845 | tag+imbalance=1 | gcn | gcn+gate | 2 | 5 |
 | 87a762a905f5 | tag+imbalance=1 | appnp | appnp+cosine | 8 | 5 |
@@ -110,7 +105,6 @@ Not attempted, or stopped by the job's deadline.
 | 63b0e9bf87e2 | tag+imbalance=1 | nhdp | nhdp | 2 | 6 |
 | 51a2373d4b83 | tag+imbalance=1 | appnp | appnp+gate | 8 | 6 |
 | 37256355aef4 | tag+imbalance=1 | gcnii | gcnii+gate | 16 | 6 |
-| cafd573067a3 | tag+imbalance=1 | appnp | appnp+cosine | 8 | 6 |
 | a69d0ed7cdd5 | tag+imbalance=1 | gcnii | gcnii+cosine | 16 | 6 |
 | c5c53fdd6d2d | tag+imbalance=1 | gcn | gcn+cosine | 2 | 6 |
 | e67415c7bbf9 | tag+imbalance=1 | appnp | appnp | 8 | 6 |
@@ -122,7 +116,6 @@ Not attempted, or stopped by the job's deadline.
 | 247b89a07e07 | tag+imbalance=1 | gcn | gcn+gate | 2 | 7 |
 | 4e4dad8f358a | tag+imbalance=1 | appnp | appnp+cosine | 8 | 7 |
 | 678befa7113d | tag+imbalance=1 | gcnii | gcnii+cosine | 16 | 7 |
-| 8b88b07d0c9f | tag+imbalance=1 | appnp | appnp | 8 | 7 |
 | 919f9a25161a | tag+imbalance=1 | gcnii | gcnii | 8 | 7 |
 | 464602c63b99 | tag+imbalance=1 | gcn | gcn | 2 | 7 |
 | 26fec4f5aeaa | tag+imbalance=1 | gat | gat | 2 | 7 |
@@ -134,7 +127,6 @@ Not attempted, or stopped by the job's deadline.
 | 5702f56e6e90 | tag+imbalance=1 | gcn | gcn+cosine | 2 | 8 |
 | 134ff8738c1e | tag+imbalance=1 | appnp | appnp | 8 | 8 |
 | 9e6294b987f1 | tag+imbalance=1 | gcnii | gcnii | 8 | 8 |
-| 4f70ea7f1b24 | tag+imbalance=1 | gat | gat | 2 | 8 |
 | db7c005b4276 | tag+imbalance=1 | mlp | mlp | 2 | 8 |
 | 21380e6cf1b7 | tag+imbalance=1 | nhdp | nhdp | 2 | 9 |
 | 3aec82bdae5b | tag+imbalance=1 | appnp | appnp+gate | 8 | 9 |
@@ -146,7 +138,6 @@ Not attempted, or stopped by the job's deadline.
 | 9f1d3533e688 | tag+imbalance=1 | gcn | gcn | 2 | 9 |
 | ca3c62180365 | tag+imbalance=1 | gat | gat | 2 | 9 |
 | 1eebae2a9489 | tag+imbalance=1 | mlp | mlp | 2 | 9 |
-| 8b2e2a39fe68 | tag+imbalance=10 | appnp | appnp+gate | 8 | 0 |
 | 96074cf554ec | tag+imbalance=10 | gcnii | gcnii+gate | 16 | 0 |
 | 59b7d2d2e2e7 | tag+imbalance=10 | gcn | gcn+gate | 2 | 0 |
 | 3da039e29577 | tag+imbalance=10 | appnp | appnp+cosine | 8 | 0 |
@@ -158,7 +149,6 @@ Not attempted, or stopped by the job's deadline.
 | de3db79a3ff1 | tag+imbalance=10 | nhdp | nhdp | 2 | 1 |
 | e246246c7e0e | tag+imbalance=10 | appnp | appnp+gate | 8 | 1 |
 | 5f51b702aa4c | tag+imbalance=10 | gcnii | gcnii+gate | 16 | 1 |
-| d8197a3664bf | tag+imbalance=10 | appnp | appnp+cosine | 8 | 1 |
 | afd0630118cd | tag+imbalance=10 | gcnii | gcnii+cosine | 16 | 1 |
 | 660320448d67 | tag+imbalance=10 | gcn | gcn+cosine | 2 | 1 |
 | e1ace29fbc51 | tag+imbalance=10 | appnp | appnp | 8 | 1 |
@@ -170,7 +160,6 @@ Not attempted, or stopped by the job's deadline.
 | c820aee3981b | tag+imbalance=10 | gcn | gcn+gate | 2 | 2 |
 | 2e2f95f8fc41 | tag+imbalance=10 | appnp | appnp+cosine | 8 | 2 |
 | 1325f56104f5 | tag+imbalance=10 | gcnii | gcnii+cosine | 16 | 2 |
-| 26832802e68e | tag+imbalance=10 | appnp | appnp | 8 | 2 |
 | 33527098ecc8 | tag+imbalance=10 | gcnii | gcnii | 8 | 2 |
 | 3476befc9f09 | tag+imbalance=10 | gcn | gcn | 2 | 2 |
 | 60ac11f5b8a2 | tag+imbalance=10 | gat | gat | 2 | 2 |
@@ -182,7 +171,6 @@ Not attempted, or stopped by the job's deadline.
 | cf7c63e454bc | tag+imbalance=10 | gcn | gcn+cosine | 2 | 3 |
 | 4b85c5d7e76e | tag+imbalance=10 | appnp | appnp | 8 | 3 |
 | bd36b9435bb2 | tag+imbalance=10 | gcnii | gcnii | 8 | 3 |
-| 1a207b140107 | tag+imbalance=10 | gat | gat | 2 | 3 |
 | 6a616a4ef692 | tag+imbalance=10 | mlp | mlp | 2 | 3 |
 | bac02fbd3e50 | tag+imbalance=10 | nhdp | nhdp | 2 | 4 |
 | 5c7d1416597b | tag+imbalance=10 | appnp | appnp+gate | 8 | 4 |
@@ -194,7 +182,6 @@ Not attempted, or stopped by the job's deadline.
 | 5a387859fa4b | tag+imbalance=10 | gcn | gcn | 2 | 4 |
 | 6a879f3aeca3 | tag+imbalance=10 | gat | gat | 2 | 4 |
 | 9fce7676e966 | tag+imbalance=10 | mlp | mlp | 2 | 4 |
-| a87bec1bc88f | tag+imbalance=10 | appnp | appnp+gate | 8 | 5 |
 | d3802e19e70a | tag+imbalance=10 | gcnii | gcnii+gate | 16 | 5 |
 | ba29b289d14b | tag+imbalance=10 | gcn | gcn+gate | 2 | 5 |
 | 522206ba6d32 | tag+imbalance=10 | appnp | appnp+cosine | 8 | 5 |
@@ -206,7 +193,6 @@ Not attempted, or stopped by the job's deadline.
 | 89b242e66287 | tag+imbalance=10 | nhdp | nhdp | 2 | 6 |
 | fdda28657c12 | tag+imbalance=10 | appnp | appnp+gate | 8 | 6 |
 | d276ee82633b | tag+imbalance=10 | gcnii | gcnii+gate | 16 | 6 |
-| 17a67fd552ab | tag+imbalance=10 | appnp | appnp+cosine | 8 | 6 |
 | a9c8d37c3b6a | tag+imbalance=10 | gcnii | gcnii+cosine | 16 | 6 |
 | 01814819a3c6 | tag+imbalance=10 | gcn | gcn+cosine | 2 | 6 |
 | 941574b23337 | tag+imbalance=10 | appnp | appnp | 8 | 6 |
@@ -218,7 +204,6 @@ Not attempted, or stopped by the job's deadline.
 | e99244ee4bca | tag+imbalance=10 | gcn | gcn+gate | 2 | 7 |
 | 6c016729c721 | tag+imbalance=10 | appnp | appnp+cosine | 8 | 7 |
 | fb786a9bdc1f | tag+imbalance=10 | gcnii | gcnii+cosine | 16 | 7 |
-| 4374f41e97f8 | tag+imbalance=10 | appnp | appnp | 8 | 7 |
 | 41fede660baa | tag+imbalance=10 | gcnii | gcnii | 8 | 7 |
 | eae923caef60 | tag+imbalance=10 | gcn | gcn | 2 | 7 |
 | c9ecc565dc5f | tag+imbalance=10 | gat | gat | 2 | 7 |
@@ -230,7 +215,6 @@ Not attempted, or stopped by the job's deadline.
 | ac24288b5e5e | tag+imbalance=10 | gcn | gcn+cosine | 2 | 8 |
 | 619dd9359f5a | tag+imbalance=10 | appnp | appnp | 8 | 8 |
 | 9eb9b1ac5202 | tag+imbalance=10 | gcnii | gcnii | 8 | 8 |
-| 6404b4b55e43 | tag+imbalance=10 | gat | gat | 2 | 8 |
 | bf9310f98dc5 | tag+imbalance=10 | mlp | mlp | 2 | 8 |
 | 0daff343b110 | tag+imbalance=10 | nhdp | nhdp | 2 | 9 |
 | 4a9dc736098f | tag+imbalance=10 | appnp | appnp+gate | 8 | 9 |
@@ -242,7 +226,6 @@ Not attempted, or stopped by the job's deadline.
 | 7ecb564325dd | tag+imbalance=10 | gcn | gcn | 2 | 9 |
 | 8234ed16bb7b | tag+imbalance=10 | gat | gat | 2 | 9 |
 | 698ee5d95b51 | tag+imbalance=10 | mlp | mlp | 2 | 9 |
-| 7f790dd792c4 | tag+imbalance=30 | appnp | appnp+gate | 8 | 0 |
 | d2b9834840b5 | tag+imbalance=30 | gcnii | gcnii+gate | 16 | 0 |
 | ad886fba5610 | tag+imbalance=30 | gcn | gcn+gate | 2 | 0 |
 | 043ee56c1322 | tag+imbalance=30 | appnp | appnp+cosine | 8 | 0 |
@@ -254,7 +237,6 @@ Not attempted, or stopped by the job's deadline.
 | ad5a967392e7 | tag+imbalance=30 | nhdp | nhdp | 2 | 1 |
 | 0c59affc66b8 | tag+imbalance=30 | appnp | appnp+gate | 8 | 1 |
 | 684499ea071c | tag+imbalance=30 | gcnii | gcnii+gate | 16 | 1 |
-| fede43c00950 | tag+imbalance=30 | appnp | appnp+cosine | 8 | 1 |
 | de31709ebd3f | tag+imbalance=30 | gcnii | gcnii+cosine | 16 | 1 |
 | 0b9f292d7bac | tag+imbalance=30 | gcn | gcn+cosine | 2 | 1 |
 | 4b4505cb1a5f | tag+imbalance=30 | appnp | appnp | 8 | 1 |
@@ -266,7 +248,6 @@ Not attempted, or stopped by the job's deadline.
 | 8ac288b2c0bf | tag+imbalance=30 | gcn | gcn+gate | 2 | 2 |
 | 6454cd899354 | tag+imbalance=30 | appnp | appnp+cosine | 8 | 2 |
 | 28d431854904 | tag+imbalance=30 | gcnii | gcnii+cosine | 16 | 2 |
-| 5cdcf10f9a07 | tag+imbalance=30 | appnp | appnp | 8 | 2 |
 | e0a9dac9c4de | tag+imbalance=30 | gcnii | gcnii | 8 | 2 |
 | d5cd8aac1dca | tag+imbalance=30 | gcn | gcn | 2 | 2 |
 | 4088b838e2ed | tag+imbalance=30 | gat | gat | 2 | 2 |
@@ -278,7 +259,6 @@ Not attempted, or stopped by the job's deadline.
 | a8abcfb72a6d | tag+imbalance=30 | gcn | gcn+cosine | 2 | 3 |
 | 89bddfc50bed | tag+imbalance=30 | appnp | appnp | 8 | 3 |
 | 840d54f98c87 | tag+imbalance=30 | gcnii | gcnii | 8 | 3 |
-| 319e19d7e118 | tag+imbalance=30 | gat | gat | 2 | 3 |
 | 16b14293a06b | tag+imbalance=30 | mlp | mlp | 2 | 3 |
 | f62d04d9e183 | tag+imbalance=30 | nhdp | nhdp | 2 | 4 |
 | e01e78b582ef | tag+imbalance=30 | appnp | appnp+gate | 8 | 4 |
@@ -290,7 +270,6 @@ Not attempted, or stopped by the job's deadline.
 | b891f07d34ff | tag+imbalance=30 | gcn | gcn | 2 | 4 |
 | dfd5d28873f5 | tag+imbalance=30 | gat | gat | 2 | 4 |
 | fc02e9869ffa | tag+imbalance=30 | mlp | mlp | 2 | 4 |
-| b3ef35fd03aa | tag+imbalance=30 | appnp | appnp+gate | 8 | 5 |
 | af5065a61e0e | tag+imbalance=30 | gcnii | gcnii+gate | 16 | 5 |
 | 4aa833ff9985 | tag+imbalance=30 | gcn | gcn+gate | 2 | 5 |
 | bcde43c84c1f | tag+imbalance=30 | appnp | appnp+cosine | 8 | 5 |
@@ -302,7 +281,6 @@ Not attempted, or stopped by the job's deadline.
 | 262acf125d17 | tag+imbalance=30 | nhdp | nhdp | 2 | 6 |
 | 9096049e9fdd | tag+imbalance=30 | appnp | appnp+gate | 8 | 6 |
 | 140298008cc8 | tag+imbalance=30 | gcnii | gcnii+gate | 16 | 6 |
-| 9824c588a300 | tag+imbalance=30 | appnp | appnp+cosine | 8 | 6 |
 | 8f08f72040e4 | tag+imbalance=30 | gcnii | gcnii+cosine | 16 | 6 |
 | 578745ae3e5e | tag+imbalance=30 | gcn | gcn+cosine | 2 | 6 |
 | 2483fa7405df | tag+imbalance=30 | appnp | appnp | 8 | 6 |
@@ -314,7 +292,6 @@ Not attempted, or stopped by the job's deadline.
 | 2b086fcb6152 | tag+imbalance=30 | gcn | gcn+gate | 2 | 7 |
 | 06b7e7edc11d | tag+imbalance=30 | appnp | appnp+cosine | 8 | 7 |
 | dc24a7604942 | tag+imbalance=30 | gcnii | gcnii+cosine | 16 | 7 |
-| b5adf34ba878 | tag+imbalance=30 | appnp | appnp | 8 | 7 |
 | 559a7ce38baa | tag+imbalance=30 | gcnii | gcnii | 8 | 7 |
 | 1d1a75509633 | tag+imbalance=30 | gcn | gcn | 2 | 7 |
 | 99a4046ae554 | tag+imbalance=30 | gat | gat | 2 | 7 |
@@ -326,7 +303,6 @@ Not attempted, or stopped by the job's deadline.
 | 006efeea0463 | tag+imbalance=30 | gcn | gcn+cosine | 2 | 8 |
 | 88ea850b257c | tag+imbalance=30 | appnp | appnp | 8 | 8 |
 | 066e164dbbb4 | tag+imbalance=30 | gcnii | gcnii | 8 | 8 |
-| b321a7ddeeec | tag+imbalance=30 | gat | gat | 2 | 8 |
 | 9896a6d6efd7 | tag+imbalance=30 | mlp | mlp | 2 | 8 |
 | b32a227a4449 | tag+imbalance=30 | nhdp | nhdp | 2 | 9 |
 | 52fab6225dac | tag+imbalance=30 | appnp | appnp+gate | 8 | 9 |
@@ -338,7 +314,6 @@ Not attempted, or stopped by the job's deadline.
 | 9a8332c8f37d | tag+imbalance=30 | gcn | gcn | 2 | 9 |
 | 1be5bf684cbc | tag+imbalance=30 | gat | gat | 2 | 9 |
 | e78f5dcbc0d1 | tag+imbalance=30 | mlp | mlp | 2 | 9 |
-| f2c3b3da83a7 | tag+imbalance=100 | appnp | appnp+gate | 8 | 0 |
 | 9f65415c2562 | tag+imbalance=100 | gcnii | gcnii+gate | 16 | 0 |
 | c1776de9953e | tag+imbalance=100 | gcn | gcn+gate | 2 | 0 |
 | 9c73ad28d7e6 | tag+imbalance=100 | appnp | appnp+cosine | 8 | 0 |
@@ -350,7 +325,6 @@ Not attempted, or stopped by the job's deadline.
 | 7bd893338463 | tag+imbalance=100 | nhdp | nhdp | 2 | 1 |
 | d41c4cbbe527 | tag+imbalance=100 | appnp | appnp+gate | 8 | 1 |
 | 3771c488058e | tag+imbalance=100 | gcnii | gcnii+gate | 16 | 1 |
-| 1aa9c93d5eba | tag+imbalance=100 | appnp | appnp+cosine | 8 | 1 |
 | ca8a046d0a56 | tag+imbalance=100 | gcnii | gcnii+cosine | 16 | 1 |
 | cf6815018cbc | tag+imbalance=100 | gcn | gcn+cosine | 2 | 1 |
 | 8448b45e85fc | tag+imbalance=100 | appnp | appnp | 8 | 1 |
@@ -362,7 +336,6 @@ Not attempted, or stopped by the job's deadline.
 | 7f5bda1ed32e | tag+imbalance=100 | gcn | gcn+gate | 2 | 2 |
 | 52be806a8d29 | tag+imbalance=100 | appnp | appnp+cosine | 8 | 2 |
 | 2d6f87acde50 | tag+imbalance=100 | gcnii | gcnii+cosine | 16 | 2 |
-| 51fbacf76e56 | tag+imbalance=100 | appnp | appnp | 8 | 2 |
 | e7bfcbd48b19 | tag+imbalance=100 | gcnii | gcnii | 8 | 2 |
 | de92e1a7399e | tag+imbalance=100 | gcn | gcn | 2 | 2 |
 | 8400cb73da98 | tag+imbalance=100 | gat | gat | 2 | 2 |
@@ -374,7 +347,6 @@ Not attempted, or stopped by the job's deadline.
 | b65ddffb64b5 | tag+imbalance=100 | gcn | gcn+cosine | 2 | 3 |
 | c36628d488e7 | tag+imbalance=100 | appnp | appnp | 8 | 3 |
 | 1813f09a7e5f | tag+imbalance=100 | gcnii | gcnii | 8 | 3 |
-| bad82399bcf6 | tag+imbalance=100 | gat | gat | 2 | 3 |
 | 3a03692f64bd | tag+imbalance=100 | mlp | mlp | 2 | 3 |
 | 6eca39869d3e | tag+imbalance=100 | nhdp | nhdp | 2 | 4 |
 | 2412babe36b4 | tag+imbalance=100 | appnp | appnp+gate | 8 | 4 |
@@ -386,7 +358,6 @@ Not attempted, or stopped by the job's deadline.
 | 8f2108f866d5 | tag+imbalance=100 | gcn | gcn | 2 | 4 |
 | 3a9d807a6f93 | tag+imbalance=100 | gat | gat | 2 | 4 |
 | be6c17b988e4 | tag+imbalance=100 | mlp | mlp | 2 | 4 |
-| bdff27a58335 | tag+imbalance=100 | appnp | appnp+gate | 8 | 5 |
 | afc85d11215c | tag+imbalance=100 | gcnii | gcnii+gate | 16 | 5 |
 | c4f0ec9aaec7 | tag+imbalance=100 | gcn | gcn+gate | 2 | 5 |
 | bfcafefaeb52 | tag+imbalance=100 | appnp | appnp+cosine | 8 | 5 |
@@ -398,7 +369,6 @@ Not attempted, or stopped by the job's deadline.
 | ff30cb8673ec | tag+imbalance=100 | nhdp | nhdp | 2 | 6 |
 | 7e8bf6b3e923 | tag+imbalance=100 | appnp | appnp+gate | 8 | 6 |
 | df939cbc206b | tag+imbalance=100 | gcnii | gcnii+gate | 16 | 6 |
-| 76f244fe3415 | tag+imbalance=100 | appnp | appnp+cosine | 8 | 6 |
 | aa853c0e180a | tag+imbalance=100 | gcnii | gcnii+cosine | 16 | 6 |
 | ca73206b2386 | tag+imbalance=100 | gcn | gcn+cosine | 2 | 6 |
 | 50f16af66ddd | tag+imbalance=100 | appnp | appnp | 8 | 6 |
@@ -410,7 +380,6 @@ Not attempted, or stopped by the job's deadline.
 | 36a87f6216cd | tag+imbalance=100 | gcn | gcn+gate | 2 | 7 |
 | 045784b6b24d | tag+imbalance=100 | appnp | appnp+cosine | 8 | 7 |
 | 4fb4607e0d43 | tag+imbalance=100 | gcnii | gcnii+cosine | 16 | 7 |
-| 87ae7000a0e6 | tag+imbalance=100 | appnp | appnp | 8 | 7 |
 | 09f8794a3203 | tag+imbalance=100 | gcnii | gcnii | 8 | 7 |
 | 900bcb547991 | tag+imbalance=100 | gcn | gcn | 2 | 7 |
 | 6f08d1f1bb5b | tag+imbalance=100 | gat | gat | 2 | 7 |
@@ -422,7 +391,6 @@ Not attempted, or stopped by the job's deadline.
 | ab3017af91f1 | tag+imbalance=100 | gcn | gcn+cosine | 2 | 8 |
 | 6d9611b6c38a | tag+imbalance=100 | appnp | appnp | 8 | 8 |
 | 568b003b3b69 | tag+imbalance=100 | gcnii | gcnii | 8 | 8 |
-| 87eee779ada6 | tag+imbalance=100 | gat | gat | 2 | 8 |
 | e07a4c4c5b0d | tag+imbalance=100 | mlp | mlp | 2 | 8 |
 | cbf1569c6c9f | tag+imbalance=100 | nhdp | nhdp | 2 | 9 |
 | e5ef7e796afc | tag+imbalance=100 | appnp | appnp+gate | 8 | 9 |
