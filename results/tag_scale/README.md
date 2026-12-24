@@ -1,6 +1,6 @@
 # tag_scale
 
-Sweep `configs/tag_scale.toml`: 102 runs expected, 36 completed, 0 failed, 66 missing.
+Sweep `configs/tag_scale.toml`: 102 runs expected, 40 completed, 0 failed, 62 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
@@ -15,10 +15,10 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc
 | appnp |  | 88.71 ± 0.95 (n=2) |
 | appnp+cosine |  | 89.87 ± 3.59 (n=2) |
 | appnp+gate | 88.86 (n=1) | 91.16 (n=1) |
-| gat | 84.49 (n=1) | 86.27 (n=1) |
-| gcn | 84.69 (n=1) | 86.68 ± 4.09 (n=2) |
+| gat | 84.49 (n=1) | 85.76 ± 6.44 (n=2) |
+| gcn | 85.12 ± 5.53 (n=2) | 86.68 ± 4.09 (n=2) |
 | gcn+cosine | 85.82 ± 2.48 (n=2) |  |
-| gcn+gate | 87.93 ± 10.55 (n=2) | 89.64 (n=1) |
+| gcn+gate | 87.93 ± 10.55 (n=2) | 89.37 ± 3.52 (n=2) |
 | gcnii | 84.12 ± 4.19 (n=2) |  |
 | gcnii+cosine | 85.78 (n=1) |  |
 | gcnii+gate | 86.02 ± 11.70 (n=2) | 87.06 (n=1) |
@@ -28,7 +28,7 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc
 | nhdp-published 8 parts |  | 79.53 (n=1) |
 | sgc | 78.88 ± 2.67 (n=2) | 81.31 ± 14.10 (n=2) |
 | sgc+cosine |  | 86.09 (n=1) |
-| sgc+gate | 86.08 (n=1) | 87.14 ± 9.34 (n=2) |
+| sgc+gate | 85.14 ± 11.95 (n=2) | 87.14 ± 9.34 (n=2) |
 
 ## timings.epoch_s_mean (seconds per training epoch (one thread))
 
@@ -39,10 +39,10 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc
 | appnp |  | 1.12 ± 0.23 (n=2) |
 | appnp+cosine |  | 1.12 ± 1.02 (n=2) |
 | appnp+gate | 0.84 (n=1) | 0.99 (n=1) |
-| gat | 0.74 (n=1) | 1.70 (n=1) |
-| gcn | 0.56 (n=1) | 1.65 ± 0.59 (n=2) |
+| gat | 0.74 (n=1) | 1.70 ± 0.00 (n=2) |
+| gcn | 0.55 ± 0.10 (n=2) | 1.65 ± 0.59 (n=2) |
 | gcn+cosine | 0.55 ± 0.10 (n=2) |  |
-| gcn+gate | 0.57 ± 0.00 (n=2) | 1.70 (n=1) |
+| gcn+gate | 0.57 ± 0.00 (n=2) | 1.41 ± 3.61 (n=2) |
 | gcnii | 2.73 ± 2.50 (n=2) |  |
 | gcnii+cosine | 3.88 (n=1) |  |
 | gcnii+gate | 4.57 ± 4.71 (n=2) | 9.07 (n=1) |
@@ -52,7 +52,7 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc
 | nhdp-published 8 parts |  | 3.44 (n=1) |
 | sgc | 0.05 ± 0.04 (n=2) | 0.09 ± 0.05 (n=2) |
 | sgc+cosine |  | 0.06 (n=1) |
-| sgc+gate | 0.05 (n=1) | 0.09 ± 0.01 (n=2) |
+| sgc+gate | 0.04 ± 0.17 (n=2) | 0.09 ± 0.01 (n=2) |
 
 ## peak_rss_mb (peak resident memory of the run's process in MB)
 
@@ -63,10 +63,10 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc
 | appnp |  | 1526.92 ± 68.49 (n=2) |
 | appnp+cosine |  | 1563.26 ± 19.90 (n=2) |
 | appnp+gate | 1113.73 (n=1) | 1621.39 (n=1) |
-| gat | 1468.90 (n=1) | 2320.04 (n=1) |
-| gcn | 1128.54 (n=1) | 1692.19 ± 19.16 (n=2) |
+| gat | 1468.90 (n=1) | 2295.42 ± 312.82 (n=2) |
+| gcn | 1128.95 ± 5.19 (n=2) | 1692.19 ± 19.16 (n=2) |
 | gcn+cosine | 1142.43 ± 33.95 (n=2) |  |
-| gcn+gate | 1189.18 ± 12.51 (n=2) | 1777.12 (n=1) |
+| gcn+gate | 1189.18 ± 12.51 (n=2) | 1776.36 ± 9.70 (n=2) |
 | gcnii | 1639.81 ± 157.64 (n=2) |  |
 | gcnii+cosine | 2241.73 (n=1) |  |
 | gcnii+gate | 2279.17 ± 94.18 (n=2) | 3868.49 (n=1) |
@@ -76,7 +76,7 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc
 | nhdp-published 8 parts |  | 1584.72 (n=1) |
 | sgc | 2286.52 ± 2.21 (n=2) | 4043.19 ± 1.07 (n=2) |
 | sgc+cosine |  | 4077.93 (n=1) |
-| sgc+gate | 2393.40 (n=1) | 4150.51 ± 161.21 (n=2) |
+| sgc+gate | 2372.75 ± 262.46 (n=2) | 4150.51 ± 161.21 (n=2) |
 
 ## Missing runs
 
@@ -85,7 +85,6 @@ Not attempted, or stopped by the job's deadline.
 | key | dataset | model | tag | depth | seed |
 |---|---|---|---|---|---|
 | 0f691d27bf63 | tag+nodes=50000 | nhdp | nhdp | 2 | 0 |
-| 4468fbdc0225 | tag+nodes=50000 | sgc | sgc+gate | 4 | 0 |
 | 0d949c99dc96 | tag+nodes=50000 | appnp | appnp+cosine | 8 | 0 |
 | e80b9c087470 | tag+nodes=50000 | gcnii | gcnii+cosine | 16 | 0 |
 | 616526a0154b | tag+nodes=50000 | sgc | sgc+cosine | 4 | 0 |
@@ -102,7 +101,6 @@ Not attempted, or stopped by the job's deadline.
 | e68f5b113455 | tag+nodes=50000 | gcnii | gcnii+cosine | 16 | 1 |
 | c2b2a7010703 | tag+nodes=50000 | sgc | sgc+cosine | 4 | 1 |
 | 6f013c443136 | tag+nodes=50000 | appnp | appnp | 8 | 1 |
-| 513e802921ba | tag+nodes=50000 | gcn | gcn | 2 | 1 |
 | 39814f46f446 | tag+nodes=50000 | mlp | mlp | 2 | 1 |
 | 084d39247661 | tag+nodes=50000 | nhdp | nhdp-published 8 parts | 2 | 1 |
 | 0d9c5319e3d5 | tag+nodes=50000 | nhdp | nhdp-published | 2 | 2 |
@@ -119,7 +117,6 @@ Not attempted, or stopped by the job's deadline.
 | 8e00b5b2c69e | tag+nodes=50000 | nhdp | nhdp-published 8 parts | 2 | 2 |
 | 7ca8a96f707b | tag+nodes=100000 | nhdp | nhdp-published | 2 | 0 |
 | ee3a5452da7b | tag+nodes=100000 | appnp | appnp+gate | 8 | 0 |
-| 2693426169d6 | tag+nodes=100000 | gcn | gcn+gate | 2 | 0 |
 | 1431ec17a3b8 | tag+nodes=100000 | gcnii | gcnii+cosine | 16 | 0 |
 | 2fdc2ba07474 | tag+nodes=100000 | sgc | sgc+cosine | 4 | 0 |
 | 0bb0c6bfccd9 | tag+nodes=100000 | gcn | gcn+cosine | 2 | 0 |
@@ -136,7 +133,6 @@ Not attempted, or stopped by the job's deadline.
 | 62d0b19fd02c | tag+nodes=100000 | sgc | sgc+cosine | 4 | 1 |
 | 3b044719764b | tag+nodes=100000 | gcn | gcn+cosine | 2 | 1 |
 | 40a5a4c20ec0 | tag+nodes=100000 | gcnii | gcnii | 8 | 1 |
-| cceffc3da190 | tag+nodes=100000 | gat | gat | 2 | 1 |
 | 94b3827aeb76 | tag+nodes=100000 | nhdp | nhdp-published 8 parts | 2 | 1 |
 | b9f7d69a0459 | tag+nodes=100000 | nhdp | nhdp-published | 2 | 2 |
 | fda6731790b0 | tag+nodes=100000 | nhdp | nhdp | 2 | 2 |
