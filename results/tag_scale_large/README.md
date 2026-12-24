@@ -1,6 +1,6 @@
 # tag_scale_large
 
-Sweep `configs/tag_scale_large.toml`: 48 runs expected, 12 completed, 0 failed, 36 missing.
+Sweep `configs/tag_scale_large.toml`: 48 runs expected, 13 completed, 0 failed, 35 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
@@ -14,7 +14,7 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc
 |---|---|
 | appnp | 88.53 ± 4.03 (n=2) |
 | appnp+gate | 90.14 ± 0.44 (n=3) |
-| gcn | 86.77 (n=1) |
+| gcn | 86.51 ± 3.30 (n=2) |
 | mlp | 56.63 ± 7.00 (n=2) |
 | sgc | 81.86 ± 3.25 (n=2) |
 | sgc+gate | 86.14 ± 1.25 (n=2) |
@@ -27,7 +27,7 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc
 |---|---|
 | appnp | 3.38 ± 4.56 (n=2) |
 | appnp+gate | 3.31 ± 2.06 (n=3) |
-| gcn | 2.33 (n=1) |
+| gcn | 2.60 ± 3.45 (n=2) |
 | mlp | 1.89 ± 0.14 (n=2) |
 | sgc | 0.17 ± 0.11 (n=2) |
 | sgc+gate | 0.12 ± 0.11 (n=2) |
@@ -40,7 +40,7 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc
 |---|---|
 | appnp | 2413.05 ± 45.59 (n=2) |
 | appnp+gate | 2561.30 ± 9.29 (n=3) |
-| gcn | 2723.15 (n=1) |
+| gcn | 2723.32 ± 2.16 (n=2) |
 | mlp | 2195.93 ± 69.21 (n=2) |
 | sgc | 7559.18 ± 5.56 (n=2) |
 | sgc+gate | 7703.01 ± 5.93 (n=2) |
@@ -54,7 +54,6 @@ Not attempted, or stopped by the job's deadline.
 | c597d560251b | tag+nodes=200000 | nhdp | nhdp-published | 2 | 0 |
 | 186a5f095ee0 | tag+nodes=200000 | nhdp | nhdp-published 8 parts | 2 | 0 |
 | 177c8ee7aa96 | tag+nodes=200000 | nhdp | nhdp-published | 2 | 1 |
-| b15ab77525ad | tag+nodes=200000 | gcn | gcn | 2 | 1 |
 | e9df7532fe74 | tag+nodes=200000 | nhdp | nhdp-published 8 parts | 2 | 1 |
 | c5a41413614e | tag+nodes=200000 | nhdp | nhdp-published | 2 | 2 |
 | 9db15d94b753 | tag+nodes=200000 | sgc | sgc+gate | 4 | 2 |
