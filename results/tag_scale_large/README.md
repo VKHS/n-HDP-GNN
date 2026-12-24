@@ -34,7 +34,7 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc, 36e7ddb88e
 | gcn | 2.53 ± 0.75 (n=3) | 7.14 ± 4.43 (n=3) |
 | mlp | 1.89 ± 0.04 (n=3) | 4.15 ± 1.57 (n=3) |
 | nhdp-published | 13.58 ± 6.85 (n=3) | failed: 3 memory |
-| nhdp-published 8 parts | 10.59 ± 3.54 (n=3) | failed: 3 memory |
+| nhdp-published 8 parts | 10.56 ± 3.40 (n=3) | failed: 3 memory |
 | sgc | 0.15 ± 0.04 (n=3) | 0.35 ± 0.16 (n=3) |
 | sgc+gate | 0.13 ± 0.06 (n=3) | 0.39 ± 0.15 (n=3) |
 
@@ -49,7 +49,7 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc, 36e7ddb88e
 | gcn | 2719.91 ± 14.70 (n=3) | 5915.66 ± 16.76 (n=3) |
 | mlp | 2196.65 ± 13.88 (n=3) | 4683.60 ± 0.10 (n=3) |
 | nhdp-published | 11179.21 ± 3111.17 (n=3) | failed: 3 memory |
-| nhdp-published 8 parts | 3048.13 ± 31.39 (n=3) | failed: 3 memory |
+| nhdp-published 8 parts | 2998.39 ± 239.93 (n=3) | failed: 3 memory |
 | sgc | 4203.89 ± 7219.25 (n=3) | 5513.55 ± 0.16 (n=3) |
 | sgc+gate | 7702.97 ± 1.17 (n=3) | 5808.18 ± 1.92 (n=3) |
 
