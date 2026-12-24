@@ -100,6 +100,30 @@ def test_baseline_options_reach_the_layers(tmp_path):
     assert unet == {2: 3, 4: 5, 8: 9, 10: 11, 20: 21, 30: 31}
 
 
+@pytest.mark.parametrize("weighted", [False, True])
+def test_sgc_in_blocks_of_columns_has_the_digits_of_the_library_layer(weighted, monkeypatch):
+    from types import SimpleNamespace
+
+    from torch_geometric.nn import SGConv
+
+    from nhdp_gnn.baselines import SGC
+
+    d = load_dataset("cora", synthetic=True, seed=0)
+    x = torch.as_tensor(np.asarray(d.x), dtype=torch.float32)
+    x = torch.cat([x, x.flip(1), x ** 2], 1)[:, : 2 * SGC.BLOCK + 7]          # two whole blocks and a part of one
+    ei = torch.as_tensor(np.asarray(d.edge_index)).long()
+    w = torch.rand(ei.shape[1], generator=torch.Generator().manual_seed(0)) if weighted else None
+    net = SGC(x.shape[1], 0, 5, depth=3)
+    library = SGConv(x.shape[1], 5, K=3)
+    library.load_state_dict(net.conv.state_dict())
+    seen, message = [], net.conv.message
+    monkeypatch.setattr(net.conv, "message", lambda x_j, edge_weight: seen.append(x_j.shape[1]) or message(x_j, edge_weight))
+    batch = SimpleNamespace(x=x, edge_index=ei, edge_weight=w)
+    with torch.no_grad():
+        assert torch.equal(net(batch)[0], library(x, ei, w))
+    assert max(seen) <= SGC.BLOCK and x.shape[1] > SGC.BLOCK
+
+
 def test_hidden_must_be_divisible_by_heads(tmp_path):
     with pytest.raises(ValueError, match="divisible"):
         build_model(small_cfg(tmp_path, hidden=10, heads=4, node_op="gcn"), 8, 3)

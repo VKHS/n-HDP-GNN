@@ -33,8 +33,9 @@
   `docs/images/oversmoothing.json` and in the records of the study), a contributing guide and issue forms.
 - Every commit on `main` keeps its own test run. Before, quick pushes cancelled each other's runs, and GitHub's badge shows a
   cancelled run as failing although no test had failed.
-- SGC keeps its propagated features after the first pass instead of propagating them again in every epoch: the same
-  numbers, a much shorter epoch (the times of SGC in earlier results include the repeated propagation).
+- SGC keeps its propagated features after the first pass instead of propagating them again in every epoch, and propagates
+  them in blocks of columns: the same digits, a much shorter epoch, and less than half the memory on large graphs (the
+  times and the memory of SGC in earlier results are those of the earlier code).
 - The testbed's network, studied (`docs/NETWORK.md`, a README section): the stack and the TCP connections of a run;
   what a training step sends, counted from the partitions and the models and checked against all 1,617 runs of the
   communication study (`scripts/net_traffic.py`, `results/net_traffic/`); what the wire adds to every message; what
