@@ -1,6 +1,6 @@
 # tag_scale_large
 
-Sweep `configs/./tag_scale_large.toml`: 48 runs expected, 41 completed, 6 failed (6 memory), 1 missing.
+Sweep `configs/tag_scale_large.toml`: 48 runs expected, 42 completed, 6 failed (6 memory), 0 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
@@ -16,7 +16,7 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc, 36e7ddb88e
 |---|---|---|
 | appnp | 88.58 ± 0.81 (n=3) | 88.49 ± 1.09 (n=3) |
 | appnp+gate | 90.14 ± 0.44 (n=3) | 89.91 ± 0.88 (n=3) |
-| gcn | 86.44 ± 0.72 (n=3) | 86.21 ± 4.97 (n=2) |
+| gcn | 86.44 ± 0.72 (n=3) | 86.30 ± 1.06 (n=3) |
 | mlp | 56.28 ± 2.05 (n=3) | 56.42 ± 3.03 (n=3) |
 | nhdp-published | 80.09 ± 0.86 (n=3) | failed: 3 memory |
 | nhdp-published 8 parts | 79.18 ± 1.60 (n=3) | failed: 3 memory |
@@ -31,7 +31,7 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc, 36e7ddb88e
 |---|---|---|
 | appnp | 3.20 ± 1.16 (n=3) | 11.89 ± 3.38 (n=3) |
 | appnp+gate | 3.31 ± 2.06 (n=3) | 9.65 ± 5.91 (n=3) |
-| gcn | 2.53 ± 0.75 (n=3) | 6.11 ± 0.63 (n=2) |
+| gcn | 2.53 ± 0.75 (n=3) | 7.14 ± 4.43 (n=3) |
 | mlp | 1.89 ± 0.04 (n=3) | 4.15 ± 1.57 (n=3) |
 | nhdp-published | 15.37 ± 3.98 (n=3) | failed: 3 memory |
 | nhdp-published 8 parts | 11.61 ± 3.11 (n=3) | failed: 3 memory |
@@ -46,7 +46,7 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc, 36e7ddb88e
 |---|---|---|
 | appnp | 2391.95 ± 91.22 (n=3) | 5071.01 ± 248.68 (n=3) |
 | appnp+gate | 2561.30 ± 9.29 (n=3) | 5718.56 ± 1.87 (n=3) |
-| gcn | 2719.91 ± 14.70 (n=3) | 5919.53 ± 8.88 (n=2) |
+| gcn | 2719.91 ± 14.70 (n=3) | 5915.66 ± 16.76 (n=3) |
 | mlp | 2196.65 ± 13.88 (n=3) | 4683.60 ± 0.10 (n=3) |
 | nhdp-published | 12717.10 ± 236.63 (n=3) | failed: 3 memory |
 | nhdp-published 8 parts | 2971.68 ± 159.12 (n=3) | failed: 3 memory |
@@ -64,10 +64,3 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc, 36e7ddb88e
 | e56d32ed71b8 | tag+nodes=500000 | nhdp | nhdp-published 8 parts | 2 | 1 | memory | exceeded the 13 GB memory budget while running alone (13315 MB) |
 | 222d9cf7e8ae | tag+nodes=500000 | nhdp | nhdp-published 8 parts | 2 | 2 | memory | exceeded the 13 GB memory budget while running alone (13317 MB) |
 
-## Missing runs
-
-Not attempted, or stopped by the job's deadline.
-
-| key | dataset | model | tag | depth | seed |
-|---|---|---|---|---|---|
-| 9ce96d8a919f | tag+nodes=500000 | gcn | gcn | 2 | 2 |
