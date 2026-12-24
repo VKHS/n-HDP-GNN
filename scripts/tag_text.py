@@ -42,8 +42,9 @@ CAPTION = {
               "one in **h**, blue for better and orange for worse; open and grey markers are no clear difference.*",
     "reference": "*Large dots: means with 95% intervals; small dots: the single graphs. In **c**, blue is clearly better (adjusted p below 0.05), "
                  "orange clearly worse, grey no clear difference.*",
-    "scale": "*Means over the graphs with 95% intervals. In **c**, blue is clearly better (adjusted p below 0.05), orange clearly worse, grey no "
-             "clear difference. Time and memory are measured on GitHub's machines, one core per run.*"}
+    "scale": "*In **a** and **b**: means over three graphs; their intervals are in the table below. In **c**: the difference on the same graphs with "
+             "its 95% interval; blue is clearly better (adjusted p below 0.05), orange clearly worse, grey no clear difference. **d** to **f**: "
+             "measured on GitHub's machines, one core per run; the dotted line grows in proportion to the graph.*"}
 
 
 def signed(x: float, digits: int = 1) -> str:
@@ -735,6 +736,10 @@ def front_page(p, done: dict) -> str:
     short = gain["tag+words=10", 20, "n-HDP", "best"]
     alone = [r for r in probe["against"] if (r["other"], r["what"]) == ("cosine", "best")]
     alone_deep = [r for r in probe["against"] if (r["other"], r["what"]) == ("cosine", "64 steps")]
+    whole = (f"stays below the best baseline in all {len(versus['nhdp'])} settings" if counts["worse"] == len(versus["nhdp"]) else
+             f"is above the best baseline in {counts['better']} of {len(versus['nhdp'])} settings and below it in {counts['worse']}")
+    few = sorted((r for r in done.get("text", {}).get("gain", ()) if r["level"] == 10), key=lambda r: r["mean"])
+    in_networks = "; in tuned networks " + " to ".join(f"{signed(r['mean'])} points ({NETWORKS[r['network']]})" for r in (few[0], few[-1])) if few else ""
     rows = [
         ["64 steps of message passing, no network",
          f"**{ref['64 steps']['without']:.0f}% without a gate, {ref['64 steps']['with']:.0f}% with it** (a hard Louvain gate: "
@@ -748,14 +753,14 @@ def front_page(p, done: dict) -> str:
          f"{tally(alone_deep, 'kinds of graph')}"],
         ["the whole network, n-HDP-GNN",
          f"the gate helps it (40% random edges: {design['gate-off', noisy]['mean']:.1f}% without, {design['full', noisy]['mean']:.1f}% with it), "
-         f"but tuned like the others it is above the best baseline in {counts['better']} of {len(versus['nhdp'])} settings and below it in {counts['worse']}"],
-        ["very short texts, 10 words", f"the clusters cannot be found: {signed(short['mean'])} points"]]
+         f"but tuned like the others it {whole}"],
+        ["very short texts, 10 words", f"the clusters cannot be found: {signed(short['mean'])} points without a network{in_networks}"]]
     if "real" in done and done["real"]["alone"]:
         a = done["real"]
         clean = [r for r in a["alone"] if (r["gate"], r["what"]) == ("n-HDP", "best")]
         auc = [r["gate_auc"] for r in clean]
-        text = (f"the gate barely tells good edges from bad ones here ({min(auc):.2f} to {max(auc):.2f}, where 0.5 is guessing; synthetic: "
-                f"{gain['tag', 20, 'n-HDP', 'best']['gate_auc']:.2f}): {span(clean)} without a network")
+        text = (f"the gate hardly tells the edges inside a class from the others (score {min(auc):.2f} to {max(auc):.2f}, where 0.5 is guessing; "
+                f"synthetic: {gain['tag', 20, 'n-HDP', 'best']['gate_auc']:.2f}): {span(clean)} without a network")
         if a["gain"]:
             strong = [r for r in a["gain"] if r["strength"] == p["real"]["strengths"][0]]
             text += f"; in networks {tally(strong)}, on average {average(strong)}"
@@ -767,8 +772,9 @@ def front_page(p, done: dict) -> str:
                          f"{tally([r for r in a['noise'] if r['pair'] == 'gate - cosine'])}"])
     n_runs = sum(len(v) for v in _runs(p, done).values())
     return "\n".join([
-        f"{n_runs:,} runs on synthetic documents whose true classes are known, and on four real graphs; all models tuned alike, the "
-        "rules fixed before the runs, every run in the repository. *Better* and *worse* mean a Holm-adjusted p below 0.05.", "",
+        f"{n_runs:,} runs on large graphs of synthetic documents, whose true classes are known, and on four real graphs. On the synthetic graphs "
+        "all models got the same tuning. The rules were fixed before the final runs, and every run is in the repository. *Better* and *worse* mean a "
+        "Holm-adjusted p below 0.05.", "",
         "![The gate alone over 64 steps, and every comparison of the study: against no gate, against a cosine gate, and the best model with "
         "the gate against the best without](artifacts/tag/overview.png)", "",
         *table(["what was tested", "what came out"], rows), "",

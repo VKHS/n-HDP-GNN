@@ -59,13 +59,14 @@ def axis_x(ax, s: dict, levels, show_label=True) -> None:
                        "depth": "Layers"}[s["name"]], fontsize=8)
 
 
-def line(ax, rows, colour, ls="-", marker="o", label=None, z=3, lw=1.6):
+def line(ax, rows, colour, ls="-", marker="o", label=None, z=3, lw=1.6, band=True):
     """Mean and 95% band of rows with level, mean, ci95."""
     rows = sorted(rows, key=lambda r: r["level"])
     if not rows:
         return
     x, m, h = (np.array([r[k] for r in rows], dtype=float) for k in ("level", "mean", "ci95"))
-    ax.fill_between(x, m - h, m + h, color=colour, alpha=0.15, lw=0, zorder=z - 1)
+    if band:
+        ax.fill_between(x, m - h, m + h, color=colour, alpha=0.15, lw=0, zorder=z - 1)
     ax.plot(x, m, ls, marker=marker, color=colour, ms=3.4, lw=lw, label=label, zorder=z, mec="white", mew=0.5)
 
 
@@ -120,15 +121,21 @@ def fig_scenario(p: dict, a: dict, s: dict):
     line(ax, best_baseline_rows(a), PLAIN, "--", "s", "best baseline", 3)
     line(ax, arm_rows(a, "nhdp-published"), FULL, "-", "^", "published", 4)
     line(ax, arm_rows(a, "nhdp"), GATE, "-", "o", "tuned", 5)
-    if name == "depth":
-        for arm, c, m, lab in (("gat", "#E69F00", "v", "GAT"), ("dropedge", "#CC79A7", "D", "DropEdge"),
-                               ("pairnorm", "#56B4E9", "P", "PairNorm")):
-            line(ax, arm_rows(a, arm), c, ":", m, lab, 2, 1.1)
+    others = (("gat", "#E69F00", "v", "GAT"), ("dropedge", "#CC79A7", "D", "DropEdge"), ("pairnorm", "#56B4E9", "P", "PairNorm"))
+    for arm, c, m, _ in others if name == "depth" else ():
+        line(ax, arm_rows(a, arm), c, ":", m, None, 2, 1.1)
     ax.set_title("n-HDP-GNN")
     ax.set_ylabel(unit)
     ax.grid(axis="y", color=GRID, lw=0.5)
     axis_x(ax, s, lv)
-    ax.legend(loc="best", handlelength=1.6, borderaxespad=0.2, fontsize=6.6)
+    if name == "depth":                     # the lines fall through the middle: the names stand on their right
+        named = [(PLAIN, "s", "best baseline"), (FULL, "^", "published"), (GATE, "o", "tuned")] + [x[1:] for x in others]
+        for i, (c, m, text) in enumerate(named):
+            y = 0.735 - 0.078 * i
+            ax.plot([0.55], [y], m, color=c, ms=3.8, mec="white", mew=0.5, transform=ax.transAxes)
+            ax.text(0.59, y, text, transform=ax.transAxes, fontsize=6.4, va="center")
+    else:
+        ax.legend(loc="best", handlelength=1.6, borderaxespad=0.2, fontsize=6.6)
     letter(ax, "e")
 
     ax = fig.add_subplot(grid[1, 1])
@@ -236,15 +243,16 @@ def fig_scale(p: dict, a: dict, s: dict):
     fig, axes = plt.subplots(2, 3, figsize=(WIDTH, 4.5), layout="constrained")
     ax = axes[0, 0]
     for n, c in NETWORK_COLOUR.items():
-        line(ax, arm_rows(a, n), c, "--", "s", None, 3, 1.1)
-        line(ax, arm_rows(a, f"{n}+gate"), c, "-", "o", NETWORKS[n], 4)
+        line(ax, arm_rows(a, n), c, "--", "s", None, 3, 1.1, band=False)
+        line(ax, arm_rows(a, f"{n}+gate"), c, "-", "o", NETWORKS[n], 4, band=False)
     ax.set_title("Accuracy: gate (solid), no gate (dashed)", fontsize=8)
     ax.set_ylabel("Test accuracy (%)")
     ax.legend(loc="best", fontsize=6.6, ncols=2, handlelength=1.4, columnspacing=0.8)
     ax = axes[0, 1]
-    line(ax, best_baseline_rows(a), PLAIN, "--", "s", "best baseline", 3)
-    line(ax, arm_rows(a, "nhdp-published"), FULL, "-", "^", "published", 4)
-    line(ax, arm_rows(a, "nhdp"), GATE, "-", "o", "tuned", 5)
+    line(ax, best_baseline_rows(a), PLAIN, "--", "s", "best baseline", 3, band=False)
+    line(ax, arm_rows(a, "nhdp-published"), FULL, "-", "^", "published", 4, band=False)
+    line(ax, arm_rows(a, "nhdp-published 8 parts"), FULL, ":", "v", "published, 8 parts", 4, band=False)
+    line(ax, arm_rows(a, "nhdp"), GATE, "-", "o", "tuned", 5, band=False)
     ax.set_title("n-HDP-GNN")
     ax.legend(loc="best", fontsize=6.6, handlelength=1.6)
     ax = axes[0, 2]
@@ -254,8 +262,8 @@ def fig_scale(p: dict, a: dict, s: dict):
     dots(ax, rows)
     ax.set_title("Best with − best without the gate", fontsize=8)
     ax.set_ylabel("Points")
-    shown = (("nhdp-published", FULL, "^", "n-HDP-GNN, published"), ("appnp+gate", "#E69F00", "o", "APPNP + gate"),
-             ("sgc+gate", "#0072B2", "o", "SGC + gate"), ("gcn", PLAIN, "s", "GCN"))
+    shown = (("nhdp-published", FULL, "^", "n-HDP-GNN, published"), ("nhdp-published 8 parts", FULL, "v", "the same in 8 parts"),
+             ("appnp+gate", "#E69F00", "o", "APPNP + gate"), ("sgc+gate", "#0072B2", "o", "SGC + gate"), ("gcn", PLAIN, "s", "GCN"))
     for i, (k, title, unit) in enumerate((("epoch_s", "Training", "Seconds per epoch"), ("stages_s", "Stages A and B", "Seconds, once"),
                                           ("peak_rss_mb", "Memory", "Peak memory (GB)"))):
         ax = axes[1, i]
@@ -264,7 +272,8 @@ def fig_scale(p: dict, a: dict, s: dict):
             if k == "stages_s" and arm == "gcn" or not rows:
                 continue
             y = [r[k] / (1024 if k == "peak_rss_mb" else 1) for r in rows]
-            ax.plot([r["level"] for r in rows], y, "-", marker=m, color=c, ms=4, lw=1.5, mec="white", mew=0.5, label=text)
+            ax.plot([r["level"] for r in rows], y, ":" if "parts" in arm else "-", marker=m, color=c, ms=4, lw=1.5, mec="white", mew=0.5,
+                    label=text)
         ax.set_yscale("log")
         ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
         ax.yaxis.set_minor_locator(NullLocator())
@@ -273,16 +282,16 @@ def fig_scale(p: dict, a: dict, s: dict):
         if first:
             y0 = first[k] / (1024 if k == "peak_rss_mb" else 1)
             ax.plot(x, 0.55 * y0 * x / x[0], ":", color=MUTED, lw=1)
-            ax.text(x[1], 0.5 * y0 * x[1] / x[0], "linear ", ha="right", va="top", fontsize=6.6, color=MUTED)
+            ax.annotate("linear", (x[1], 0.55 * y0 * x[1] / x[0]), xytext=(2, -11 if k == "stages_s" else 5), textcoords="offset points",
+                        ha="right", fontsize=6.6, color=MUTED)
         ax.set_title(title)
         ax.set_ylabel(unit)
-        if i == 0:
-            ax.legend(loc="upper left", fontsize=6.6, handlelength=1.4)
     for i, ax in enumerate(axes.ravel()):
         axis_x(ax, s, lv, show_label=i > 2)
         if i != 2:
             ax.grid(axis="y", color=GRID, lw=0.5)
         letter(ax, "abcdef"[i])
+    fig.legend(*axes[1, 0].get_legend_handles_labels(), loc="outside lower center", ncols=5, handlelength=1.8, fontsize=7.4, columnspacing=1.4)
     return fig
 
 
