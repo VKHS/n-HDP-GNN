@@ -1,6 +1,6 @@
 # tag_scale_large
 
-Sweep `configs/tag_scale_large.toml`: 48 runs expected, 25 completed, 4 failed (4 memory), 19 missing.
+Sweep `configs/tag_scale_large.toml`: 48 runs expected, 26 completed, 4 failed (4 memory), 18 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
@@ -19,7 +19,7 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc
 | gcn | 86.44 ± 0.72 (n=3) |  |
 | mlp | 56.28 ± 2.05 (n=3) | 55.33 (n=1) |
 | nhdp-published | 80.09 ± 0.86 (n=3) | failed: 1 memory |
-| nhdp-published 8 parts | 78.84 ± 5.14 (n=2) | failed: 1 memory |
+| nhdp-published 8 parts | 79.09 ± 1.49 (n=3) | failed: 1 memory |
 | sgc | 81.81 ± 0.67 (n=3) | failed: 1 memory |
 | sgc+gate | 86.21 ± 0.38 (n=3) | failed: 1 memory |
 
@@ -34,7 +34,7 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc
 | gcn | 2.53 ± 0.75 (n=3) |  |
 | mlp | 1.89 ± 0.04 (n=3) | 4.88 (n=1) |
 | nhdp-published | 15.37 ± 3.98 (n=3) | failed: 1 memory |
-| nhdp-published 8 parts | 9.77 ± 1.32 (n=2) | failed: 1 memory |
+| nhdp-published 8 parts | 10.59 ± 3.54 (n=3) | failed: 1 memory |
 | sgc | 0.17 ± 0.02 (n=3) | failed: 1 memory |
 | sgc+gate | 0.13 ± 0.06 (n=3) | failed: 1 memory |
 
@@ -49,7 +49,7 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc
 | gcn | 2719.91 ± 14.70 (n=3) |  |
 | mlp | 2196.65 ± 13.88 (n=3) | 4683.65 (n=1) |
 | nhdp-published | 12717.10 ± 236.63 (n=3) | failed: 1 memory |
-| nhdp-published 8 parts | 3053.99 ± 95.72 (n=2) | failed: 1 memory |
+| nhdp-published 8 parts | 3048.13 ± 31.39 (n=3) | failed: 1 memory |
 | sgc | 7559.27 ± 1.16 (n=3) | failed: 1 memory |
 | sgc+gate | 7702.97 ± 1.17 (n=3) | failed: 1 memory |
 
@@ -68,7 +68,6 @@ Not attempted, or stopped by the job's deadline.
 
 | key | dataset | model | tag | depth | seed |
 |---|---|---|---|---|---|
-| 323574d0d9c0 | tag+nodes=200000 | nhdp | nhdp-published 8 parts | 2 | 2 |
 | 9def669c450a | tag+nodes=500000 | appnp | appnp+gate | 8 | 0 |
 | 101f7f11740f | tag+nodes=500000 | gcn | gcn | 2 | 0 |
 | 26346d71f941 | tag+nodes=500000 | nhdp | nhdp-published | 2 | 1 |
