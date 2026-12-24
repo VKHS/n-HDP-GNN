@@ -1,6 +1,6 @@
 # tag_imbalance
 
-Sweep `configs/tag_imbalance.toml`: 640 runs expected, 576 completed, 0 failed, 64 missing.
+Sweep `configs/tag_imbalance.toml`: 640 runs expected, 608 completed, 0 failed, 32 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
@@ -12,10 +12,10 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc
 
 | tag | tag+imbalance=1 | tag+imbalance=10 | tag+imbalance=30 | tag+imbalance=100 |
 |---|---|---|---|---|
-| appnp | 85.50 ± 1.24 (n=8) | 77.10 ± 2.90 (n=8) | 63.81 ± 3.46 (n=8) | 53.06 ± 4.02 (n=8) |
-| appnp+cosine | 85.93 ± 1.10 (n=8) | 78.14 ± 2.75 (n=8) | 63.55 ± 1.68 (n=8) | 52.28 ± 3.46 (n=8) |
-| appnp+gate | 86.91 ± 1.10 (n=8) | 78.95 ± 2.55 (n=8) | 67.62 ± 3.39 (n=8) | 54.64 ± 3.75 (n=8) |
-| gat | 81.09 ± 1.76 (n=8) | 39.99 ± 3.47 (n=8) | 30.84 ± 1.84 (n=8) | 26.22 ± 2.42 (n=8) |
+| appnp | 85.33 ± 1.05 (n=10) | 76.67 ± 2.29 (n=10) | 63.50 ± 2.97 (n=10) | 52.61 ± 3.54 (n=10) |
+| appnp+cosine | 86.00 ± 0.93 (n=10) | 78.27 ± 2.13 (n=10) | 64.21 ± 1.71 (n=10) | 52.40 ± 2.62 (n=10) |
+| appnp+gate | 86.92 ± 0.93 (n=10) | 79.47 ± 2.14 (n=10) | 66.34 ± 3.25 (n=10) | 54.33 ± 2.91 (n=10) |
+| gat | 81.06 ± 1.33 (n=10) | 40.48 ± 2.80 (n=10) | 30.91 ± 1.59 (n=10) | 26.58 ± 1.94 (n=10) |
 | gcn | 82.34 ± 1.26 (n=10) | 70.75 ± 2.73 (n=10) | 54.26 ± 1.59 (n=10) | 44.66 ± 1.99 (n=10) |
 | gcn+cosine | 83.81 ± 1.09 (n=10) | 71.06 ± 2.31 (n=10) | 54.21 ± 1.56 (n=10) | 45.11 ± 2.22 (n=10) |
 | gcn+gate | 85.18 ± 1.03 (n=10) | 74.04 ± 2.37 (n=10) | 56.84 ± 1.82 (n=10) | 47.51 ± 2.15 (n=10) |
@@ -35,10 +35,10 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc
 
 | tag | tag+imbalance=1 | tag+imbalance=10 | tag+imbalance=30 | tag+imbalance=100 |
 |---|---|---|---|---|
-| appnp | 85.50 ± 1.24 (n=8) | 84.36 ± 1.15 (n=8) | 83.54 ± 1.04 (n=8) | 85.15 ± 1.02 (n=8) |
-| appnp+cosine | 85.95 ± 1.11 (n=8) | 85.10 ± 1.55 (n=8) | 83.87 ± 0.83 (n=8) | 84.88 ± 1.04 (n=8) |
-| appnp+gate | 86.92 ± 1.11 (n=8) | 85.68 ± 1.37 (n=8) | 85.58 ± 1.07 (n=8) | 86.65 ± 0.98 (n=8) |
-| gat | 81.16 ± 1.76 (n=8) | 66.08 ± 3.08 (n=8) | 67.49 ± 1.76 (n=8) | 70.94 ± 1.90 (n=8) |
+| appnp | 85.34 ± 1.05 (n=10) | 84.03 ± 1.12 (n=10) | 83.51 ± 0.95 (n=10) | 85.13 ± 1.10 (n=10) |
+| appnp+cosine | 86.02 ± 0.94 (n=10) | 85.02 ± 1.19 (n=10) | 84.10 ± 0.76 (n=10) | 85.17 ± 0.91 (n=10) |
+| appnp+gate | 86.94 ± 0.93 (n=10) | 86.05 ± 1.17 (n=10) | 85.31 ± 0.91 (n=10) | 86.37 ± 0.92 (n=10) |
+| gat | 81.11 ± 1.33 (n=10) | 66.42 ± 2.46 (n=10) | 67.53 ± 1.53 (n=10) | 71.09 ± 1.46 (n=10) |
 | gcn | 82.38 ± 1.27 (n=10) | 80.70 ± 1.26 (n=10) | 79.74 ± 0.65 (n=10) | 81.41 ± 0.91 (n=10) |
 | gcn+cosine | 83.83 ± 1.09 (n=10) | 81.54 ± 1.21 (n=10) | 80.92 ± 0.76 (n=10) | 82.77 ± 1.02 (n=10) |
 | gcn+gate | 85.18 ± 1.04 (n=10) | 83.53 ± 1.38 (n=10) | 82.71 ± 0.68 (n=10) | 84.18 ± 0.94 (n=10) |
@@ -58,67 +58,35 @@ Not attempted, or stopped by the job's deadline.
 
 | key | dataset | model | tag | depth | seed |
 |---|---|---|---|---|---|
-| c368c9ad604c | tag+imbalance=1 | appnp | appnp+gate | 8 | 1 |
 | 5c0bed9a750d | tag+imbalance=1 | gcnii | gcnii+gate | 16 | 1 |
-| 8e264f2a3785 | tag+imbalance=1 | appnp | appnp+cosine | 8 | 2 |
 | 85395eab20d5 | tag+imbalance=1 | gcnii | gcnii+cosine | 16 | 2 |
-| 5aa139a927bc | tag+imbalance=1 | appnp | appnp | 8 | 3 |
 | 5507d8de86af | tag+imbalance=1 | gcnii | gcnii | 8 | 3 |
-| 95f36f39c2c2 | tag+imbalance=1 | gat | gat | 2 | 4 |
 | 6c97b2bbbfa6 | tag+imbalance=1 | mlp | mlp | 2 | 4 |
-| 51a2373d4b83 | tag+imbalance=1 | appnp | appnp+gate | 8 | 6 |
 | 37256355aef4 | tag+imbalance=1 | gcnii | gcnii+gate | 16 | 6 |
-| 4e4dad8f358a | tag+imbalance=1 | appnp | appnp+cosine | 8 | 7 |
 | 678befa7113d | tag+imbalance=1 | gcnii | gcnii+cosine | 16 | 7 |
-| 134ff8738c1e | tag+imbalance=1 | appnp | appnp | 8 | 8 |
 | 9e6294b987f1 | tag+imbalance=1 | gcnii | gcnii | 8 | 8 |
-| ca3c62180365 | tag+imbalance=1 | gat | gat | 2 | 9 |
 | 1eebae2a9489 | tag+imbalance=1 | mlp | mlp | 2 | 9 |
-| e246246c7e0e | tag+imbalance=10 | appnp | appnp+gate | 8 | 1 |
 | 5f51b702aa4c | tag+imbalance=10 | gcnii | gcnii+gate | 16 | 1 |
-| 2e2f95f8fc41 | tag+imbalance=10 | appnp | appnp+cosine | 8 | 2 |
 | 1325f56104f5 | tag+imbalance=10 | gcnii | gcnii+cosine | 16 | 2 |
-| 4b85c5d7e76e | tag+imbalance=10 | appnp | appnp | 8 | 3 |
 | bd36b9435bb2 | tag+imbalance=10 | gcnii | gcnii | 8 | 3 |
-| 6a879f3aeca3 | tag+imbalance=10 | gat | gat | 2 | 4 |
 | 9fce7676e966 | tag+imbalance=10 | mlp | mlp | 2 | 4 |
-| fdda28657c12 | tag+imbalance=10 | appnp | appnp+gate | 8 | 6 |
 | d276ee82633b | tag+imbalance=10 | gcnii | gcnii+gate | 16 | 6 |
-| 6c016729c721 | tag+imbalance=10 | appnp | appnp+cosine | 8 | 7 |
 | fb786a9bdc1f | tag+imbalance=10 | gcnii | gcnii+cosine | 16 | 7 |
-| 619dd9359f5a | tag+imbalance=10 | appnp | appnp | 8 | 8 |
 | 9eb9b1ac5202 | tag+imbalance=10 | gcnii | gcnii | 8 | 8 |
-| 8234ed16bb7b | tag+imbalance=10 | gat | gat | 2 | 9 |
 | 698ee5d95b51 | tag+imbalance=10 | mlp | mlp | 2 | 9 |
-| 0c59affc66b8 | tag+imbalance=30 | appnp | appnp+gate | 8 | 1 |
 | 684499ea071c | tag+imbalance=30 | gcnii | gcnii+gate | 16 | 1 |
-| 6454cd899354 | tag+imbalance=30 | appnp | appnp+cosine | 8 | 2 |
 | 28d431854904 | tag+imbalance=30 | gcnii | gcnii+cosine | 16 | 2 |
-| 89bddfc50bed | tag+imbalance=30 | appnp | appnp | 8 | 3 |
 | 840d54f98c87 | tag+imbalance=30 | gcnii | gcnii | 8 | 3 |
-| dfd5d28873f5 | tag+imbalance=30 | gat | gat | 2 | 4 |
 | fc02e9869ffa | tag+imbalance=30 | mlp | mlp | 2 | 4 |
-| 9096049e9fdd | tag+imbalance=30 | appnp | appnp+gate | 8 | 6 |
 | 140298008cc8 | tag+imbalance=30 | gcnii | gcnii+gate | 16 | 6 |
-| 06b7e7edc11d | tag+imbalance=30 | appnp | appnp+cosine | 8 | 7 |
 | dc24a7604942 | tag+imbalance=30 | gcnii | gcnii+cosine | 16 | 7 |
-| 88ea850b257c | tag+imbalance=30 | appnp | appnp | 8 | 8 |
 | 066e164dbbb4 | tag+imbalance=30 | gcnii | gcnii | 8 | 8 |
-| 1be5bf684cbc | tag+imbalance=30 | gat | gat | 2 | 9 |
 | e78f5dcbc0d1 | tag+imbalance=30 | mlp | mlp | 2 | 9 |
-| d41c4cbbe527 | tag+imbalance=100 | appnp | appnp+gate | 8 | 1 |
 | 3771c488058e | tag+imbalance=100 | gcnii | gcnii+gate | 16 | 1 |
-| 52be806a8d29 | tag+imbalance=100 | appnp | appnp+cosine | 8 | 2 |
 | 2d6f87acde50 | tag+imbalance=100 | gcnii | gcnii+cosine | 16 | 2 |
-| c36628d488e7 | tag+imbalance=100 | appnp | appnp | 8 | 3 |
 | 1813f09a7e5f | tag+imbalance=100 | gcnii | gcnii | 8 | 3 |
-| 3a9d807a6f93 | tag+imbalance=100 | gat | gat | 2 | 4 |
 | be6c17b988e4 | tag+imbalance=100 | mlp | mlp | 2 | 4 |
-| 7e8bf6b3e923 | tag+imbalance=100 | appnp | appnp+gate | 8 | 6 |
 | df939cbc206b | tag+imbalance=100 | gcnii | gcnii+gate | 16 | 6 |
-| 045784b6b24d | tag+imbalance=100 | appnp | appnp+cosine | 8 | 7 |
 | 4fb4607e0d43 | tag+imbalance=100 | gcnii | gcnii+cosine | 16 | 7 |
-| 6d9611b6c38a | tag+imbalance=100 | appnp | appnp | 8 | 8 |
 | 568b003b3b69 | tag+imbalance=100 | gcnii | gcnii | 8 | 8 |
-| c7c77ac81987 | tag+imbalance=100 | gat | gat | 2 | 9 |
 | a7b135275c7f | tag+imbalance=100 | mlp | mlp | 2 | 9 |
