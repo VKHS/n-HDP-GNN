@@ -1,5 +1,5 @@
 {
-  "sweep": "./configs/tag_scale_large.toml",
+  "sweep": "configs/./tag_scale_large.toml",
   "name": "tag_scale_large",
   "only": {},
   "overrides": {},

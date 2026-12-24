@@ -1,6 +1,6 @@
 # tag_scale_large
 
-Sweep `./configs/tag_scale_large.toml`: 48 runs expected, 37 completed, 10 failed (10 memory), 1 missing.
+Sweep `configs/./tag_scale_large.toml`: 48 runs expected, 37 completed, 10 failed (10 memory), 1 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
