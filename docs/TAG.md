@@ -123,6 +123,10 @@ graphs.
   more memory than it needed, and n-HDP-GNN on 8 parts of 500,000 nodes had failed for that reason. After changes that only
   save memory, all of these runs were made again, whatever their first result was; the second ones are reported, and
   [results/repeated](../results/repeated/README.md) puts both next to each other.
+- Two things were added on 24 December 2026, after the first results and before their own runs. `machines` got a baseline of
+  its own on one machine: its runs use layer normalisation and leave out the auxiliary task of n-HDP-GNN, because of the
+  small parts, so the n-HDP-GNN of `reference` is not the same network. And `auxiliary` asks what that task, the prediction of
+  every node's community, costs and what it is worth: its cost grows with the square of the graph's size.
 
 | | question | decided by |
 |---|---|---|

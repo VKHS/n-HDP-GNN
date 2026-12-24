@@ -450,6 +450,10 @@ title = "Several machines"
 question = "What do accuracy and traffic look like when 2 to 14 machines share the graph?"
 seeds = [0, 1, 2, 3, 4]
 parts = [2, 4, 8, 14]
+# Added on 24 December 2026, after the first results: the same code and settings with one process, the baseline of this
+# scenario. All runs here use layer normalisation and leave out the auxiliary task of n-HDP-GNN, both because of the
+# small parts, so the n-HDP-GNN of `reference` is not the same network.
+baseline = 1
 # name -> the arm whose settings it takes, and whether the cut edges are dropped or their end states exchanged
 arms = [
     {name = "nhdp-published drop", arm = "nhdp-published", cut_edges = "drop"},
@@ -466,6 +470,22 @@ arms = [
 runs_per_job = 12
 workers = 1
 run_minutes = 60
+
+# ---------------------------------------------------------------- the auxiliary task
+# Added on 24 December 2026, after the first results. The published network also predicts the Louvain community of every
+# node. That costs nodes x communities in every epoch, which grows with the square of the graph's size. What is it worth?
+[auxiliary]
+title = "The auxiliary task"
+question = "What does the network's community prediction cost, and what is it worth?"
+sizes = [50000, 100000, 200000, 500000]        # on 8 parts, as in `scale`; and the two graphs of `design` in one piece
+[auxiliary.actions]
+runs_per_job = 4
+workers = 2
+run_minutes = 60
+[auxiliary.large_actions]
+runs_per_job = 1
+workers = 1
+run_minutes = 325
 
 # ---------------------------------------------------------------- and on real graphs?
 # The plug-in gate on the four real graphs of the article, with the settings of results/table3_semi for everything.

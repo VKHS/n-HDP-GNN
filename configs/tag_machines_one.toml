@@ -1,0 +1,102 @@
+# The same code and settings on one machine: the baseline (added after the first results).
+# Written by `python scripts/tag_study.py` from configs/tag_study.toml. Do not edit.
+name = "tag_machines_one"
+runner = "nhdp_gnn.distributed:sweep_run"
+
+[base]
+regime = "semi"
+hidden = 64
+epochs = 500
+patience = 100
+louvain_backend = "igraph"
+diagnostics = false
+layer_profile = false
+save_curves = false
+dataset = "tag"
+norm = "layer"
+aux_weight = 0.0
+partition = "community"
+
+[grid]
+num_parts = [1]
+seed = [0, 1, 2, 3, 4]
+
+[[variant]]
+name = "nhdp-published drop"
+model = "nhdp"
+depth = 2
+cut_edges = "drop"
+
+[[variant]]
+name = "appnp+gate drop"
+model = "appnp"
+edge_gate = true
+depth = 8
+lr = 0.002206
+weight_decay = 1.471e-06
+dropout = 0.2772
+alpha = 0.08511
+gate_strength = 0.8
+cut_edges = "drop"
+
+[[variant]]
+name = "gcnii+gate drop"
+model = "gcnii"
+edge_gate = true
+depth = 16
+lr = 0.003906
+weight_decay = 9.948e-06
+dropout = 0.1939
+alpha = 0.2875
+theta = 0.3304
+gate_strength = 0.5
+cut_edges = "drop"
+
+[[variant]]
+name = "gcn+gate drop"
+model = "gcn"
+edge_gate = true
+depth = 2
+lr = 0.001617
+weight_decay = 2.383e-05
+dropout = 0.7474
+gate_strength = 0.8
+cut_edges = "drop"
+
+[[variant]]
+name = "appnp drop"
+model = "appnp"
+depth = 8
+lr = 0.02862
+weight_decay = 0.0007467
+dropout = 0.4448
+alpha = 0.1475
+cut_edges = "drop"
+
+[[variant]]
+name = "gcnii drop"
+model = "gcnii"
+depth = 8
+lr = 0.02862
+weight_decay = 0.0007467
+dropout = 0.4448
+alpha = 0.1475
+theta = 0.5565
+cut_edges = "drop"
+
+[[variant]]
+name = "gcn drop"
+model = "gcn"
+depth = 2
+lr = 0.001617
+weight_decay = 2.383e-05
+dropout = 0.7474
+cut_edges = "drop"
+
+[actions]
+pip = "igraph"
+runs_per_job = 12
+max_parallel = 18
+memory_gb = 13
+run_minutes = 60
+workers = 1

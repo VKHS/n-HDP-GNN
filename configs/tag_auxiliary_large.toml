@@ -1,0 +1,33 @@
+# The published network without its auxiliary task (added after the first results): time and memory on large graphs.
+# Written by `python scripts/tag_study.py` from configs/tag_study.toml. Do not edit.
+name = "tag_auxiliary_large"
+
+[base]
+regime = "semi"
+hidden = 64
+epochs = 500
+patience = 100
+louvain_backend = "igraph"
+diagnostics = false
+layer_profile = false
+save_curves = false
+model = "nhdp"
+depth = 2
+aux_weight = 0.0
+num_parts = 8
+partition = "community"
+
+[grid]
+dataset = ["tag+nodes=50000", "tag+nodes=100000", "tag+nodes=200000", "tag+nodes=500000"]
+seed = [0, 1, 2]
+
+[[variant]]
+name = "no auxiliary task"
+
+[actions]
+pip = "igraph"
+runs_per_job = 1
+max_parallel = 18
+memory_gb = 13
+run_minutes = 325
+workers = 1

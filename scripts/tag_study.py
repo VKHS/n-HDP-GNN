@@ -136,6 +136,19 @@ def plan(p: dict) -> dict[str, str]:
         [(v["name"], {k: x for k, x in v.items() if k not in ("name", "label")}) for v in p["design"]["variant"]],
         actions)
 
+    x, big = p["auxiliary"], scenario(p, "scale")
+    published = {**base, "model": "nhdp", "depth": 2, "aux_weight": 0.0}
+    files["tag_auxiliary.toml"] = _sweep(
+        "tag_auxiliary", "The published network without its auxiliary task (added after the first results): the accuracy.",
+        published, {"dataset": p["design"]["graphs"], "seed": p["seeds"]["final"]}, [("no auxiliary task", {})],
+        {**actions, **x["actions"]})
+    files["tag_auxiliary_large.toml"] = _sweep(
+        "tag_auxiliary_large", "The published network without its auxiliary task (added after the first results): time and "
+                               "memory on large graphs.",
+        {**published, **{k: big["parts"][k] for k in ("num_parts", "partition")}},
+        {"dataset": [f"tag+nodes={n}" for n in x["sizes"]], "seed": big["seeds"]}, [("no auxiliary task", {})],
+        {**actions, **x["large_actions"]})
+
     r = p["real"]
     files["tag_real.toml"] = _sweep(
         "tag_real", "The plug-in gate on the four real graphs, everything else as in configs/table3_semi.toml.",
@@ -258,11 +271,14 @@ def machine_sweeps(p: dict, chosen: dict) -> dict[str, str]:
     base = {**p["base"], "dataset": "tag", "norm": "layer", "aux_weight": 0.0}
     variants = [(n, {k: v for k, v in d.items() if k != "norm"}) for n, d in variants]
     actions = {**p["actions"], **m["actions"]}
-    for name, note, partition, parts in (
-            ("tag_machines", "Several machines, the graph split by its communities.", "community", m["parts"]),
-            ("tag_machines_random", "Several machines, the graph split at random.", "random", [max(m["parts"])])):
+    dropped = [(n, d) for n, d in variants if d["cut_edges"] == "drop"]            # one machine has nothing to exchange
+    for name, note, partition, parts, which in (
+            ("tag_machines", "Several machines, the graph split by its communities.", "community", m["parts"], variants),
+            ("tag_machines_random", "Several machines, the graph split at random.", "random", [max(m["parts"])], variants),
+            ("tag_machines_one", "The same code and settings on one machine: the baseline (added after the first results).",
+             "community", [m["baseline"]], dropped)):
         out[f"{name}.toml"] = _sweep(name, note, {**base, "partition": partition},
-                                     {"num_parts": parts, "seed": m["seeds"]}, variants, actions,
+                                     {"num_parts": parts, "seed": m["seeds"]}, which, actions,
                                      "nhdp_gnn.distributed:sweep_run")
     return out
 
