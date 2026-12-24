@@ -3,6 +3,7 @@
     python -m nhdp_gnn.repeat results/table3_semi --sample 8
     python -m nhdp_gnn.repeat artifacts/tag/noise --only "tag=sgc+gate,seed=0|1"
     python -m nhdp_gnn.repeat results artifacts --sample 12 --seed 7 --max-minutes 5      # folders are searched
+    python -m nhdp_gnn.repeat results/table3_semi --against runs/table3_semi              # compare a sweep that ran already
 
 Every ``runs.jsonl.gz`` of this repository holds one record per run: the whole configuration, the seeds, the scores, the
 code commit and, since December 2026, the machine and the library versions.  This command picks records (all that match
@@ -20,6 +21,9 @@ points, because its clustering amplifies the last digits, and the means over see
 The command ends with status 1 if either fails, if a run gives no result, or if a configuration no longer means the same
 run (its key changed).  A run that was not repeated is never counted as reproduced.  ``--out`` keeps the new records, a
 report (``report.md``) and the comparison (``report.json``).
+
+``--against`` trains nothing.  It takes runs that exist already, for example a sweep that ``python -m nhdp_gnn.sweep`` has
+just made on another machine, and judges them in the same way.
 """
 from __future__ import annotations
 
@@ -268,6 +272,17 @@ def repeat(records: list[dict], out: Path, root: str, workers: int, memory_gb: f
     return rows, failed
 
 
+def existing(path: Path) -> dict[str, dict]:
+    """The runs with a score in a folder of ``nhdp_gnn.sweep`` (one JSON file per run), or in ``runs.jsonl.gz`` files, by key."""
+    if not path.exists():
+        raise SystemExit(f"{path} does not exist")
+    packed = [path] if path.is_file() else sorted(path.rglob("runs.jsonl.gz"))
+    rows = [r for f in packed for r in read(f)]
+    if path.is_dir():
+        rows += [json.loads(f.read_text(encoding="utf-8")) for f in sorted(path.rglob("*.json")) if not f.name.endswith(".failed.json")]
+    return {r["key"]: r for r in rows if isinstance(r, dict) and "key" in r and "config" in r and r.get("test") is not None}
+
+
 def with_scatter(rows: list[dict]) -> list[dict]:
     """The rows of an older report with the scatter of the seeds, looked up in the committed records."""
     known = {}
@@ -307,6 +322,8 @@ def main(argv=None) -> int:
     ap.add_argument("--root", default="data", help="folder of the datasets")
     ap.add_argument("--out", type=Path, default=None, help="keep the new records and the report here (default: a temporary folder)")
     ap.add_argument("--dry-run", action="store_true", help="list the runs and their recorded time, and stop")
+    ap.add_argument("--against", type=Path, default=None, metavar="RUNS",
+                    help="train nothing: compare the records with the runs in this folder (e.g. runs/table3_semi) or runs.jsonl.gz")
     ap.add_argument("--combine", nargs="+", type=Path, metavar="REPORT", help="judge the report.json files of several machines together")
     args = ap.parse_args(argv)
     if args.combine:
@@ -316,6 +333,11 @@ def main(argv=None) -> int:
     if not args.records:
         ap.error("name a folder with run records, e.g. results/table3_semi")
     only = dict(kv.split("=", 1) for kv in args.only.split(",") if kv)
+    if args.against:
+        there, old = existing(args.against), [r for r in pick(record_files(args.records), only, args.key)[0] if r.get("test") is not None]
+        rows = [compare(r, there[r["key"]]) for r in old if r["key"] in there]
+        print(f"{len(rows)} of {len(old):,} published runs are in {args.against}")
+        return conclude(rows, [], Counter({"that " + str(args.against) + " does not have": len(old) - len(rows)} if len(rows) < len(old) else {}), args.out)
     memory = args.memory_gb if args.memory_gb is not None else 0.85 * total_memory_gb()
     records, left = pick(record_files(args.records), only, args.key, args.sample, args.seed, args.max_minutes, memory, os.cpu_count() or 1)
     i, n = (int(x) for x in args.shard.split("/"))

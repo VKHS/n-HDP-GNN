@@ -339,13 +339,19 @@ def repeated_table(d: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def _workflow(d: dict) -> str:
+    runs = d["workflow_run"] if isinstance(d["workflow_run"], list) else [d["workflow_run"]]
+    return f"[workflow run]({runs[0]})" if len(runs) == 1 else "workflow runs " + ", ".join(f"[{i}]({u})" for i, u in enumerate(runs, 1))
+
+
 def repeated_text() -> str:
     """What docs/REPRODUCING.md says about the repetitions so far."""
     out = []
     for d in repetitions():
         worst = max(d["comparisons"], key=lambda r: abs(r["points"]))
-        out += [f"**Measured on {d['date']}** ([all runs](../results/repeated/README.md), [workflow run]({d['workflow_run']})): {d['runs']} published runs, "
-                f"drawn at random, trained again on GitHub's machines. The mean difference is {_signed(d['mean'])} ± {d['ci95']:.2f} points (95% interval).", "",
+        which = (f"{d['which']}, trained again" if "which" in d else f"{d['runs']} published runs, drawn at random, trained again on GitHub's machines")
+        out += [f"**Measured on {d['date']}** ([all runs](../results/repeated/README.md), {_workflow(d)}): {which}. "
+                f"The mean difference is {_signed(d['mean'])} ± {d['ci95']:.2f} points (95% interval).", "",
                 repeated_table(d),
                 f"The largest difference, {_signed(worst['points'])} points, belongs to a configuration whose own seeds scatter by {worst['seed_sd']:.1f} "
                 f"points ({worst['run']}, {worst['source']})." if worst.get("seed_sd") else "", ""]
@@ -366,8 +372,12 @@ def repeated_page() -> str:
              "runs differ between machines.", ""]
     for d in reversed(repetitions()):
         body = report(d["comparisons"], d["failed"], d, Counter(d.get("not_drawn") or {})).split("\n", 2)[2]
-        lines += [f"## {d['date']}", "", f"[Workflow run]({d['workflow_run']}), commit `{d['comparisons'][0]['commit_repeated'][:7]}`, data in "
-                  f"[{d['file']}]({d['file']}).", "", repeated_table(d), body]
+        commits = sorted({r["commit_repeated"][:7] for r in d["comparisons"]})
+        link = _workflow(d)
+        lines += [f"## {d['date']}" + (f": {d['title']}" if "title" in d else ""), "",
+                  f"{link[0].upper() + link[1:] if link[0] != '[' else '[W' + link[2:]}, commit{'s' if len(commits) > 1 else ''} "
+                  f"{', '.join(f'`{c}`' for c in commits)}, data in [{d['file']}]({d['file']}).", "",
+                  *([f"Not a random draw: {d['which']}, trained again. {d['why']}", ""] if "which" in d else []), repeated_table(d), body]
     return "\n".join(lines).rstrip("\n") + "\n"
 
 

@@ -25,6 +25,12 @@ python -m nhdp_gnn.repeat results/table3_semi --key 4e7f5c62e88d
 python -m nhdp_gnn.repeat results artifacts --sample 40 --seed 7 --max-minutes 5 --dry-run        # only list them
 ```
 
+After a whole sweep (way 4), the same comparison with the published records takes seconds and trains nothing:
+
+```bash
+python -m nhdp_gnn.repeat results/table3_semi --against runs/table3_semi
+```
+
 **The environment of the runs**, every package pinned ([requirements/](../requirements/README.md)):
 
 ```bash

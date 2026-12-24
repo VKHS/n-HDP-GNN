@@ -21,7 +21,8 @@
   Real graphs with planted noise: `cora+noise=0.4` is Cora with random edges added until they make up 40% of all edges.
 - Reproducibility, from the outside ([docs/REPRODUCING.md](docs/REPRODUCING.md)): `scripts/reproduce.py tables` builds every
   published table and quoted number again from the run records and compares the files; `runs` (`nhdp_gnn/repeat.py`) trains
-  a random sample of published runs again and puts the scores next to their records; `studies` measures again what needs no
+  a random sample of published runs again and puts the scores next to their records, and with `--against` it compares a sweep
+  that has run already; `studies` measures again what needs no
   training and compares value by value, `figures` draws every chart again. The `reproducibility` workflow repeats another sample every Monday. The sweeps
   install the pinned environment, the raw dataset files are checked against their SHA-256, and earlier locks are kept with
   the results they belong to.

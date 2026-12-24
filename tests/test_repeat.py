@@ -103,6 +103,27 @@ def test_reports_of_several_machines_are_judged_together(tmp_path, capsys):
     assert code == 1 and done["runs"] == 8 and len(done["comparisons"]) == 8 and "clearly away from zero" in capsys.readouterr().out
 
 
+def test_runs_that_exist_already_are_compared_without_training(tmp_path, capsys):
+    published = _write(tmp_path / "published", [_record("k1"), _record("k2", seed=1), _record("k3", seed=2), {**_record("traffic"), "test": None}])
+    mine = tmp_path / "runs" / "tiny"                                   # as nhdp_gnn.sweep leaves them
+    mine.mkdir(parents=True)
+    (mine / "k1.json").write_text(json.dumps(_record("k1", cpu="B")))
+    (mine / "k2.json").write_text(json.dumps(_record("k2", seed=1, test=0.79, cpu="B")))
+    (mine / "k3.failed.json").write_text(json.dumps({"key": "k3", "config": CONFIG, "failure": {"reason": "memory", "detail": "too big"}}))
+    out = tmp_path / "report"
+    assert R.main([str(published), "--against", str(tmp_path / "runs"), "--out", str(out)]) == 0
+    said, done = capsys.readouterr().out, json.loads((out / "report.json").read_text())
+    assert "2 of 3 published runs are in" in said and done["runs"] == 2 and done["identical"] == 1 and list(done["not_drawn"].values()) == [1]
+    # the same from a packed file; the same machine must give the same digits
+    packed = _write(tmp_path / "packed", [_record("k2", seed=1, test=0.79)]) / "runs.jsonl.gz"
+    assert R.main([str(published), "--against", str(packed)]) == 1 and "although CPU model and versions are the same" in capsys.readouterr().out
+    # nothing in common is no success
+    assert R.main([str(published), "--against", str(_write(tmp_path / "other", [_record("z")]))]) == 1
+    assert "no run was repeated" in capsys.readouterr().out
+    with pytest.raises(SystemExit, match="does not exist"):
+        R.main([str(published), "--against", str(tmp_path / "nowhere")])
+
+
 # ----------------------------------------------------------------------------- the whole way, with a real run
 def test_a_recorded_run_comes_back_to_the_last_digit(tmp_path, capsys):
     pytest.importorskip("torch_geometric")
