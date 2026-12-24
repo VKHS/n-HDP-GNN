@@ -87,3 +87,35 @@ def test_the_first_row_follows_from_the_records():
         found = Counter(verdicts([(np.array(v)[:, column], np.array(v)[:, column + 1]) for v in cell.values()]))
         line = next(x for x in readme.splitlines() if x.startswith(f"| {row}"))
         assert f"better in {found['better']} of {len(cell)} kinds of graph, worse in {found['worse']}" in line
+
+
+def test_the_counts_for_the_real_graphs_follow_from_the_records():
+    cell = defaultdict(dict)
+    for r in records("real"):
+        c = r["config"]
+        if c["model"] in NETWORKS:
+            cell[r["sweep"], c["dataset"], c["depth"], c["tag"]][c["seed"]] = r["test"]
+
+    def pairs(sweep, gate, other):
+        found = []
+        for (s, graph, depth, tag), a in cell.items():
+            if s == sweep and tag.endswith(gate):
+                b = cell[s, graph, depth, tag[:-len(gate)] + other]
+                both = sorted(set(a) & set(b))
+                found.append(([a[x] for x in both], [b[x] for x in both]))
+        return found
+
+    readme = (ROOT / "README.md").read_text(encoding="utf-8").splitlines()
+    clean = next(x for x in readme if x.startswith("| real graphs as they are"))
+    noisy = next(x for x in readme if x.startswith("| the same real graphs with"))
+    part, full = pairs("tag_real", "+gate 0.9", ""), pairs("tag_real", "+gate 1", "")
+    v = verdicts(part + full)                                       # both strengths are one table
+    a, b = Counter(v[:len(part)]), Counter(v[len(part):])
+    assert f"better in {a['better']} of {len(part)} comparisons, worse in {a['worse']}, on average" in clean
+    assert f"at full strength, as published, better in {b['better']}, worse in {b['worse']}" in clean
+    none, cosine = pairs("tag_real_noise", "+gate", ""), pairs("tag_real_noise", "+gate", "+cosine")
+    third = pairs("tag_real_noise", "+cosine", "")                  # the three tables of the noisy graphs are one family
+    v = verdicts(none + cosine + third)
+    a, b = Counter(v[:len(none)]), Counter(v[len(none):len(none) + len(cosine)])
+    assert f"better in {a['better']} of {len(none)} comparisons, worse in {a['worse']}; on average" in noisy
+    assert f"against the cosine gate better in {b['better']} of {len(cosine)} comparisons, worse in {b['worse']}" in noisy

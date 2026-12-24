@@ -119,6 +119,10 @@ graphs.
 - "Better" or "worse" is said only when the adjusted p-value is below 0.05. Everything else is "no clear difference".
 - When the text speaks of the best design or the best baseline at a level, the validation accuracy picks it.
 - Failed runs are listed by reason, never filled in. Results that go against the design are reported like the others.
+- The runs of SGC and of the published n-HDP-GNN on the larger graphs were made twice. The first version of the code used
+  more memory than it needed, and n-HDP-GNN on 8 parts of 500,000 nodes had failed for that reason. After changes that only
+  save memory, all of these runs were made again, whatever their first result was; the second ones are reported, and
+  [results/repeated](../results/repeated/README.md) puts both next to each other.
 
 | | question | decided by |
 |---|---|---|

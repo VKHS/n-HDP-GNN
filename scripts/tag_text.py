@@ -801,7 +801,9 @@ def front_page(p, done: dict) -> str:
                 f"synthetic: {gain['tag', 20, 'n-HDP', 'best']['gate_auc']:.2f}): {span(clean)} without a network")
         if a["gain"]:
             strong = [r for r in a["gain"] if r["strength"] == p["real"]["strengths"][0]]
-            text += f"; in networks {tally(strong)}, on average {average(strong)}"
+            full = Counter(r["verdict"] for r in a["gain"] if r["strength"] == 1)
+            text += (f"; in networks {tally(strong)}, on average {average(strong)} (strength {p['real']['strengths'][0]:g}; at full strength, as "
+                     f"published, better in {full['better']}, worse in {full['worse']})")
         rows.append(["real graphs as they are: Cora, CiteSeer, PubMed, Photo", text])
         noise = [r for r in a["noise"] if r["pair"] == "gate - none"]
         if noise:

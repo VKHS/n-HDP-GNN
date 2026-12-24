@@ -72,7 +72,7 @@ The study behind these pictures tests the gate in trained networks as well:
 | three levels (n-HDP) against two (HDP), no network | at the best number of steps: better in 0 of 25 kinds of graph, worse in 6; after 64 steps: better in 5 of 25 kinds of graph, worse in 10 |
 | the whole network, n-HDP-GNN | the gate helps it (40% random edges: 58.2% without, 64.5% with it), but tuned like the others it stays below the best baseline in all 36 settings |
 | very short texts, 10 words | the clusters cannot be found: −0.2 points without a network; in tuned networks −13.6 points (GCN) to +1.9 points (APPNP) |
-| real graphs as they are: Cora, CiteSeer, PubMed, Photo | the gate hardly tells the edges inside a class from the others (score 0.54 to 0.66, where 0.5 is guessing; synthetic: 0.85): −0.5 to +0.2 points without a network; in networks better in 1 of 48 comparisons, worse in 8, on average SGC +1.7, APPNP −2.1, GCN −0.6, GCNII −0.4 |
+| real graphs as they are: Cora, CiteSeer, PubMed, Photo | the gate hardly tells the edges inside a class from the others (score 0.54 to 0.66, where 0.5 is guessing; synthetic: 0.85): −0.5 to +0.2 points without a network; in networks better in 1 of 48 comparisons, worse in 8, on average SGC +1.7, APPNP −2.1, GCN −0.6, GCNII −0.4 (strength 0.9; at full strength, as published, better in 0, worse in 18) |
 | the same real graphs with 20% to 60% random edges | better in 0 of 48 comparisons, worse in 0; on average SGC +2.9, APPNP +0.6, GCN +2.3, GCNII +2.7 points; against the cosine gate better in 0 of 48 comparisons, worse in 2 |
 
 [artifacts/tag](artifacts/tag/README.md) has one folder per scenario with its runs, tables and figure; [docs/TAG.md](docs/TAG.md) explains the graphs and the plan.
