@@ -4,7 +4,7 @@ Sweep `configs/tag_scale.toml`: 102 runs expected, 102 completed, 0 failed, 0 mi
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
-Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc
+Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc, 36e7ddb88eff8591778985f29fbc68be31add228
 
 ## test (accuracy in %)
 
@@ -48,11 +48,11 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc
 | gcnii+gate | 4.41 ± 1.15 (n=3) | 8.60 ± 3.84 (n=3) |
 | mlp | 0.41 ± 0.12 (n=3) | 0.86 ± 0.45 (n=3) |
 | nhdp | 1.38 ± 0.24 (n=3) | 3.77 ± 1.69 (n=3) |
-| nhdp-published | 1.62 ± 0.61 (n=3) | 4.87 ± 0.29 (n=3) |
+| nhdp-published | 1.63 ± 0.63 (n=3) | 4.87 ± 0.29 (n=3) |
 | nhdp-published 8 parts | 1.26 ± 0.28 (n=3) | 3.58 ± 1.01 (n=3) |
 | sgc | 0.05 ± 0.01 (n=3) | 0.08 ± 0.05 (n=3) |
-| sgc+cosine | 0.05 ± 0.00 (n=3) | 0.07 ± 0.03 (n=3) |
-| sgc+gate | 0.04 ± 0.03 (n=3) | 0.09 ± 0.01 (n=3) |
+| sgc+cosine | 0.05 ± 0.00 (n=3) | 0.08 ± 0.04 (n=3) |
+| sgc+gate | 0.04 ± 0.02 (n=3) | 0.09 ± 0.01 (n=3) |
 
 ## peak_rss_mb (peak resident memory of the run's process in MB)
 
@@ -72,9 +72,9 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc
 | gcnii+gate | 2288.02 ± 42.33 (n=3) | 3921.54 ± 161.03 (n=3) |
 | mlp | 972.61 ± 55.34 (n=3) | 1371.80 ± 0.72 (n=3) |
 | nhdp | 1743.27 ± 43.27 (n=3) | 3951.10 ± 222.93 (n=3) |
-| nhdp-published | 2024.64 ± 133.35 (n=3) | 4517.23 ± 299.55 (n=3) |
+| nhdp-published | 1982.63 ± 65.05 (n=3) | 4517.23 ± 299.55 (n=3) |
 | nhdp-published 8 parts | 1100.07 ± 42.69 (n=3) | 1585.04 ± 19.57 (n=3) |
-| sgc | 2286.79 ± 1.23 (n=3) | 4043.16 ± 0.25 (n=3) |
-| sgc+cosine | 2307.98 ± 0.55 (n=3) | 4078.44 ± 2.25 (n=3) |
-| sgc+gate | 2370.87 ± 51.94 (n=3) | 4146.58 ± 35.76 (n=3) |
+| sgc | 1890.18 ± 1705.30 (n=3) | 4043.16 ± 0.25 (n=3) |
+| sgc+cosine | 2307.98 ± 0.55 (n=3) | 3245.29 ± 3585.91 (n=3) |
+| sgc+gate | 1954.66 ± 1831.52 (n=3) | 4146.58 ± 35.76 (n=3) |
 
