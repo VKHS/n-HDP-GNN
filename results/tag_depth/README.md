@@ -1,6 +1,6 @@
 # tag_depth
 
-Sweep `configs/tag_depth.toml`: 1050 runs expected, 602 completed, 0 failed, 448 missing.
+Sweep `configs/tag_depth.toml`: 1050 runs expected, 616 completed, 0 failed, 434 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
@@ -13,23 +13,23 @@ Code commit(s) of the runs: 68acb45d589a218180030d51492e29e40e43f8c8
 | tag | 2 | 4 | 8 | 16 | 32 |
 |---|---|---|---|---|---|
 | appnp | 83.05 ± 1.59 (n=6) | 84.45 ± 1.85 (n=6) | 84.40 ± 1.51 (n=6) | 84.86 ± 1.15 (n=6) | 84.38 ± 1.65 (n=6) |
-| appnp+cosine | 82.16 ± 2.24 (n=5) | 84.52 ± 1.92 (n=6) | 85.30 ± 2.15 (n=5) | 86.28 ± 1.35 (n=5) | 85.89 ± 1.52 (n=5) |
+| appnp+cosine | 82.16 ± 2.24 (n=5) | 84.67 ± 1.59 (n=7) | 85.30 ± 2.15 (n=5) | 86.28 ± 1.35 (n=5) | 85.59 ± 1.38 (n=6) |
 | appnp+gate | 83.45 ± 1.65 (n=7) | 85.38 ± 1.64 (n=6) | 86.46 ± 1.71 (n=6) | 87.09 ± 1.19 (n=5) | 86.69 ± 1.18 (n=6) |
 | appnp+gate b=1 | 77.99 ± 1.30 (n=6) | 80.98 ± 1.34 (n=7) | 82.69 ± 1.29 (n=6) | 83.76 ± 1.15 (n=6) | 84.18 ± 1.32 (n=5) |
-| dropedge | 82.19 ± 1.70 (n=5) | 74.01 ± 3.81 (n=6) | 13.34 ± 2.65 (n=5) | 13.92 ± 1.97 (n=5) | 13.94 ± 1.13 (n=5) |
+| dropedge | 82.19 ± 1.70 (n=5) | 74.79 ± 3.61 (n=7) | 13.34 ± 2.65 (n=5) | 13.93 ± 1.49 (n=6) | 13.94 ± 1.13 (n=5) |
 | gat | 80.15 ± 2.01 (n=7) | 66.68 ± 5.85 (n=6) | 12.69 ± 1.84 (n=6) | 15.53 ± 1.27 (n=6) | 15.46 ± 2.35 (n=5) |
 | gcn | 81.38 ± 1.59 (n=7) | 75.21 ± 3.97 (n=6) | 27.25 ± 9.51 (n=6) | 12.68 ± 2.44 (n=6) | 13.26 ± 1.58 (n=5) |
-| gcn+cosine | 83.07 ± 1.96 (n=6) | 78.43 ± 3.52 (n=5) | 12.62 ± 3.52 (n=5) | 13.50 ± 2.07 (n=5) | 14.28 ± 1.77 (n=5) |
+| gcn+cosine | 83.07 ± 1.96 (n=6) | 78.43 ± 3.52 (n=5) | 12.23 ± 2.84 (n=6) | 13.50 ± 2.07 (n=5) | 13.88 ± 1.69 (n=6) |
 | gcn+gate | 84.64 ± 1.40 (n=7) | 80.70 ± 2.43 (n=6) | 14.34 ± 2.61 (n=5) | 12.39 ± 2.02 (n=6) | 14.23 ± 1.67 (n=6) |
 | gcn+gate b=1 | 79.72 ± 1.16 (n=6) | 77.56 ± 2.17 (n=7) | 14.19 ± 2.97 (n=6) | 13.00 ± 3.67 (n=5) | 14.25 ± 2.11 (n=6) |
 | gcnii | 78.81 ± 2.43 (n=6) | 79.31 ± 1.52 (n=6) | 81.79 ± 1.36 (n=6) | 83.57 ± 1.34 (n=6) | 83.98 ± 1.01 (n=6) |
 | gcnii+cosine | 76.79 ± 1.93 (n=6) | 80.09 ± 1.80 (n=7) | 81.76 ± 1.88 (n=5) | 82.11 ± 0.86 (n=6) | 80.06 ± 1.35 (n=6) |
-| gcnii+gate | 78.14 ± 1.86 (n=6) | 80.86 ± 1.88 (n=6) | 82.70 ± 2.88 (n=4) | 83.32 ± 0.66 (n=5) | 81.79 ± 1.10 (n=5) |
-| gcnii+gate b=1 | 73.33 ± 1.48 (n=5) | 76.07 ± 1.69 (n=6) | 78.20 ± 1.02 (n=6) | 79.72 ± 0.75 (n=4) | 78.72 ± 0.84 (n=5) |
+| gcnii+gate | 78.13 ± 1.50 (n=7) | 80.86 ± 1.88 (n=6) | 82.70 ± 2.88 (n=4) | 83.51 ± 0.69 (n=6) | 81.79 ± 1.10 (n=5) |
+| gcnii+gate b=1 | 73.33 ± 1.48 (n=5) | 76.07 ± 1.36 (n=7) | 78.20 ± 1.02 (n=6) | 79.72 ± 0.75 (n=4) | 78.92 ± 0.82 (n=6) |
 | nhdp | 78.81 ± 1.40 (n=7) | 79.69 ± 1.48 (n=6) | 79.85 ± 2.01 (n=6) | 81.02 ± 0.99 (n=5) | 79.92 ± 3.04 (n=6) |
-| nhdp-published | 76.19 ± 1.51 (n=6) | 77.24 ± 1.44 (n=5) | 79.07 ± 0.82 (n=5) | 79.62 ± 2.41 (n=5) | 78.78 ± 2.77 (n=5) |
+| nhdp-published | 76.34 ± 1.27 (n=7) | 77.24 ± 1.44 (n=5) | 79.56 ± 1.39 (n=6) | 79.62 ± 2.41 (n=5) | 78.78 ± 2.77 (n=5) |
 | pairnorm | 79.21 ± 2.46 (n=6) | 71.38 ± 3.26 (n=7) | 16.19 ± 5.91 (n=6) | 14.31 ± 1.70 (n=6) | 13.41 ± 3.26 (n=5) |
-| sgc | 75.79 ± 2.68 (n=6) | 75.44 ± 4.47 (n=5) | 69.25 ± 2.35 (n=6) | 52.45 ± 2.84 (n=5) | 31.21 ± 7.08 (n=4) |
+| sgc | 75.18 ± 2.62 (n=7) | 75.44 ± 4.47 (n=5) | 69.25 ± 2.35 (n=6) | 52.45 ± 2.15 (n=6) | 31.21 ± 7.08 (n=4) |
 | sgc+cosine | 73.46 ± 2.53 (n=6) | 79.17 ± 2.57 (n=7) | 78.32 ± 3.47 (n=5) | 73.56 ± 2.67 (n=6) | 52.04 ± 4.20 (n=6) |
 | sgc+gate | 75.86 ± 1.69 (n=7) | 80.33 ± 2.19 (n=6) | 80.91 ± 3.25 (n=5) | 79.26 ± 2.54 (n=6) | 68.10 ± 3.76 (n=6) |
 | sgc+gate b=1 | 72.28 ± 1.90 (n=6) | 76.77 ± 1.79 (n=7) | 79.60 ± 1.93 (n=6) | 81.34 ± 2.05 (n=5) | 82.96 ± 1.21 (n=6) |
@@ -41,7 +41,6 @@ Not attempted, or stopped by the job's deadline.
 | key | dataset | model | tag | depth | seed |
 |---|---|---|---|---|---|
 | 07ba7144a8ca | tag | dropedge | dropedge | 2 | 1 |
-| 84b989d1fe8b | tag | nhdp | nhdp-published | 2 | 2 |
 | 6cd6304e9c70 | tag | gcnii | gcnii+gate | 2 | 2 |
 | 8562809216e1 | tag | sgc | sgc+gate | 2 | 2 |
 | c701a0c17a1a | tag | gcn | gcn+gate | 2 | 2 |
@@ -73,7 +72,6 @@ Not attempted, or stopped by the job's deadline.
 | d465e082b418 | tag | appnp | appnp | 2 | 3 |
 | 87e6b0c25f9e | tag | gcnii | gcnii | 2 | 3 |
 | cdb0d81dc819 | tag | appnp | appnp+cosine | 2 | 5 |
-| b52ca99457ac | tag | sgc | sgc | 2 | 5 |
 | da367b8cdc10 | tag | dropedge | dropedge | 2 | 5 |
 | d741c0e0a878 | tag | pairnorm | pairnorm | 2 | 5 |
 | 07d7cfaffd8d | tag | appnp | appnp+gate b=1 | 2 | 5 |
@@ -105,7 +103,6 @@ Not attempted, or stopped by the job's deadline.
 | 439bd14c7c52 | tag | nhdp | nhdp | 2 | 7 |
 | 36c249a65d5a | tag | appnp | appnp+gate | 2 | 7 |
 | f3eda8a396d5 | tag | gcnii | gcnii+gate b=1 | 2 | 8 |
-| 4e3b274b484f | tag | gcnii | gcnii+gate | 2 | 9 |
 | 05d780e751c6 | tag | appnp | appnp+cosine | 2 | 9 |
 | 3c5064291897 | tag | gcnii | gcnii+cosine | 2 | 9 |
 | c2b12107f11b | tag | sgc | sgc+cosine | 2 | 9 |
@@ -137,7 +134,6 @@ Not attempted, or stopped by the job's deadline.
 | c3a9f371e330 | tag | gcn | gcn | 4 | 0 |
 | dbc47227f71e | tag | gat | gat | 4 | 0 |
 | a966345d28b0 | tag | gcn | gcn+cosine | 4 | 2 |
-| bf170aaaf203 | tag | dropedge | dropedge | 4 | 2 |
 | 29a4bb5527a5 | tag | gcnii | gcnii+gate b=1 | 4 | 2 |
 | bc109f36f710 | tag | sgc | sgc+gate b=1 | 4 | 2 |
 | 7323db485310 | tag | gcn | gcn+gate b=1 | 4 | 2 |
@@ -169,7 +165,6 @@ Not attempted, or stopped by the job's deadline.
 | 040cf0882d9c | tag | sgc | sgc+gate | 4 | 4 |
 | 864a807ac8cc | tag | gcn | gcn+gate | 4 | 4 |
 | 32497df78dea | tag | nhdp | nhdp-published | 4 | 6 |
-| 62e9190ec91b | tag | appnp | appnp+cosine | 4 | 6 |
 | 53396d92274a | tag | gcn | gcn+cosine | 4 | 6 |
 | 353185c9aa43 | tag | appnp | appnp | 4 | 6 |
 | 1ce112dfddcc | tag | gcnii | gcnii | 4 | 6 |
@@ -201,7 +196,6 @@ Not attempted, or stopped by the job's deadline.
 | f1bc5d7f5a34 | tag | pairnorm | pairnorm | 4 | 7 |
 | 8ea8c3bf8e97 | tag | appnp | appnp+gate b=1 | 4 | 7 |
 | 9c49546cf43e | tag | sgc | sgc | 4 | 9 |
-| 98fa7d40da38 | tag | gcnii | gcnii+gate b=1 | 4 | 9 |
 | 3a51510b8f8e | tag | nhdp | nhdp-published | 8 | 0 |
 | a36a7c5004d2 | tag | nhdp | nhdp | 8 | 0 |
 | cd6d154b7823 | tag | appnp | appnp+gate | 8 | 0 |
@@ -233,7 +227,6 @@ Not attempted, or stopped by the job's deadline.
 | c0b844920b9a | tag | gcnii | gcnii+cosine | 8 | 1 |
 | 471e2f38f695 | tag | sgc | sgc+cosine | 8 | 1 |
 | b23a8cb7d98d | tag | gcnii | gcnii+gate | 8 | 3 |
-| d89131fea23c | tag | gcn | gcn+cosine | 8 | 3 |
 | d9ac3f62dacd | tag | sgc | sgc | 8 | 3 |
 | 4788c98a9cc0 | tag | gcn | gcn | 8 | 3 |
 | 5ccc45a359c2 | tag | gat | gat | 8 | 3 |
@@ -265,7 +258,6 @@ Not attempted, or stopped by the job's deadline.
 | 0f8b1fdbc561 | tag | sgc | sgc+gate b=1 | 8 | 4 |
 | 8ad1219522f2 | tag | gcn | gcn+gate b=1 | 8 | 4 |
 | 70ba4cb3f751 | tag | dropedge | dropedge | 8 | 6 |
-| 9d1459cb162d | tag | nhdp | nhdp-published | 8 | 7 |
 | 6b27057a5a01 | tag | gcnii | gcnii+gate | 8 | 7 |
 | 6d8eec46f8af | tag | sgc | sgc+gate | 8 | 7 |
 | 2b74db508772 | tag | gcn | gcn+gate | 8 | 7 |
@@ -297,7 +289,6 @@ Not attempted, or stopped by the job's deadline.
 | 7d4a0054e311 | tag | appnp | appnp | 8 | 8 |
 | fa1ee5c48189 | tag | gcnii | gcnii | 8 | 8 |
 | 923e7d25217f | tag | appnp | appnp+cosine | 16 | 0 |
-| 4a63e0fa5f5f | tag | sgc | sgc | 16 | 0 |
 | 32dc167f8bcd | tag | dropedge | dropedge | 16 | 0 |
 | d25e2af4afd0 | tag | pairnorm | pairnorm | 16 | 0 |
 | af9f29021cf1 | tag | appnp | appnp+gate b=1 | 16 | 0 |
@@ -329,7 +320,6 @@ Not attempted, or stopped by the job's deadline.
 | 2c8f7c0e46ce | tag | nhdp | nhdp | 16 | 2 |
 | 897c3ff412d1 | tag | appnp | appnp+gate | 16 | 2 |
 | 992e2c053577 | tag | gcnii | gcnii+gate b=1 | 16 | 3 |
-| ac8768be5cad | tag | gcnii | gcnii+gate | 16 | 4 |
 | aeb8dec70b32 | tag | appnp | appnp+cosine | 16 | 4 |
 | fefac95e2f75 | tag | gcnii | gcnii+cosine | 16 | 4 |
 | 92f3e9b5a94d | tag | sgc | sgc+cosine | 16 | 4 |
@@ -361,7 +351,6 @@ Not attempted, or stopped by the job's deadline.
 | 7883a9096a36 | tag | gcn | gcn | 16 | 5 |
 | a31704e2f65b | tag | gat | gat | 16 | 5 |
 | c9315e10e721 | tag | gcn | gcn+cosine | 16 | 7 |
-| 970bf7f4692c | tag | dropedge | dropedge | 16 | 7 |
 | b513be1a25f5 | tag | gcnii | gcnii+gate b=1 | 16 | 7 |
 | 7dd51f7e80b5 | tag | sgc | sgc+gate b=1 | 16 | 7 |
 | e613253403c3 | tag | gcn | gcn+gate b=1 | 16 | 7 |
@@ -393,7 +382,6 @@ Not attempted, or stopped by the job's deadline.
 | 38cf7fe71abb | tag | sgc | sgc+gate | 16 | 9 |
 | d98c73457b58 | tag | gcn | gcn+gate | 16 | 9 |
 | 8cebee875bcf | tag | nhdp | nhdp-published | 32 | 1 |
-| 646bc951cfe6 | tag | appnp | appnp+cosine | 32 | 1 |
 | d797ddfddf8c | tag | gcn | gcn+cosine | 32 | 1 |
 | 57a3bd032d82 | tag | appnp | appnp | 32 | 1 |
 | ff892348f585 | tag | gcnii | gcnii | 32 | 1 |
@@ -425,7 +413,6 @@ Not attempted, or stopped by the job's deadline.
 | ec8b6b1fddf7 | tag | pairnorm | pairnorm | 32 | 2 |
 | 52b44b6bd748 | tag | appnp | appnp+gate b=1 | 32 | 2 |
 | f8c982528815 | tag | sgc | sgc | 32 | 4 |
-| 1e9cf3ee51d1 | tag | gcnii | gcnii+gate b=1 | 32 | 4 |
 | 1c6828d4fea3 | tag | nhdp | nhdp-published | 32 | 5 |
 | 0db9f8870b8c | tag | nhdp | nhdp | 32 | 5 |
 | df9f42a1f052 | tag | appnp | appnp+gate | 32 | 5 |
@@ -457,7 +444,6 @@ Not attempted, or stopped by the job's deadline.
 | 11a91cb29b5a | tag | gcnii | gcnii+cosine | 32 | 6 |
 | 6b8465075b02 | tag | sgc | sgc+cosine | 32 | 6 |
 | 7acf38b461ac | tag | gcnii | gcnii+gate | 32 | 8 |
-| edcb00ba6897 | tag | gcn | gcn+cosine | 32 | 8 |
 | f14d811c1144 | tag | sgc | sgc | 32 | 8 |
 | 63ab1f9bab64 | tag | gcn | gcn | 32 | 8 |
 | 0d56e1be288f | tag | gat | gat | 32 | 8 |
