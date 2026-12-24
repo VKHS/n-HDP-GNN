@@ -124,20 +124,20 @@ Not in the draw: 2,307 runs longer than 15 minutes, 942 runs for more processes 
 
 ## 24 December 2026: before and after changes that save memory
 
-Workflow runs [1](https://github.com/VKHS/n-HDP-GNN/actions/runs/51529605234), [2](https://github.com/VKHS/n-HDP-GNN/actions/runs/51529601291), [3](https://github.com/VKHS/n-HDP-GNN/actions/runs/51550733422), [4](https://github.com/VKHS/n-HDP-GNN/actions/runs/51550736841), commit `36e7ddb`, data in [2026-12-24-memory.json](2026-12-24-memory.json).
+Workflow runs [1](https://github.com/VKHS/n-HDP-GNN/actions/runs/51529605234), [2](https://github.com/VKHS/n-HDP-GNN/actions/runs/51529601291), [3](https://github.com/VKHS/n-HDP-GNN/actions/runs/51550733422), [4](https://github.com/VKHS/n-HDP-GNN/actions/runs/51550736841), commits `36e7ddb`, `cde04b2`, data in [2026-12-24-memory.json](2026-12-24-memory.json).
 
-Not a random draw: the 48 runs of SGC and of the published n-HDP-GNN on graphs of 50,000 to 200,000 nodes and on three graphs of the reference, trained again after changes that only save memory. In between, SGC began to propagate its features in blocks of columns, an auxiliary table is freed before the backward pass, and the partitioner no longer keeps one array per component of the graph. *Recorded* is the first run; *repeated* is the second one, which is the one in [artifacts/tag](../../artifacts/tag/README.md).
+Not a random draw: the 54 runs of SGC and of the published n-HDP-GNN on graphs of 50,000 to 200,000 nodes and on three graphs of the reference, trained again after changes that only save memory. In between, SGC began to propagate its features in blocks of columns, an auxiliary table is freed before the backward pass, and the partitioner no longer keeps one array per component of the graph. *Recorded* is the first run; *repeated* is the second one, which is the one in [artifacts/tag](../../artifacts/tag/README.md).
 
 The run `tag+nodes=50000 semi sgc depth=4 seed=2 sgc+gate` shows why a CPU model is not enough to name a machine. It ran twice on an AMD EPYC 9V74, first where the cloud hides AVX-512 and then where it does not. The scores agree, but the ELBO differs in its last digit (−2099359.3766764416 and −2099359.376676441). On a third machine, OpenBLAS's Haswell kernel gave exactly the first number and its SkylakeX kernel another one. All runs that met the same CPU with the same instruction sets agree in every digit.
 
 | | runs | exactly the recorded score | every digit of everything | median distance, points | mean difference, points | largest |
 |---|---|---|---|---|---|---|
-| all | 48 | 41 | 31 | 0.00 | +0.01 | +1.25 |
-| n-HDP-GNN | 15 | 8 | 8 | 0.00 | +0.05 | +1.25 |
+| all | 54 | 42 | 32 | 0.00 | +0.03 | +1.25 |
+| n-HDP-GNN | 21 | 9 | 9 | 0.18 | +0.08 | +1.25 |
 | the other models | 33 | 33 | 23 | 0.00 | 0.00 | 0.00 |
-| runs on the CPU of their record | 9 | 9 | 9 | 0.00 | 0.00 | 0.00 |
+| runs on the CPU of their record | 10 | 10 | 10 | 0.00 | 0.00 | 0.00 |
 
-**Reproduced.** Of 48 repeated runs, 41 gave exactly the recorded score and 31 agreed in every digit of everything they compute. Mean difference +0.01 points (95% interval ± 0.07), largest +1.25.
+**Reproduced.** Of 54 repeated runs, 42 gave exactly the recorded score and 32 agreed in every digit of everything they compute. Mean difference +0.03 points (95% interval ± 0.07), largest +1.25.
 
 *Scatter*: the standard deviation of the recorded scores over the seeds of the same configuration, in points.
 
@@ -156,8 +156,11 @@ The run `tag+nodes=50000 semi sgc depth=4 seed=2 sgc+gate` shows why a CPU model
 | artifacts/tag/reference | tag semi sgc depth=4 seed=2 sgc+cosine | 82.85 | 82.85 | 0 | 2.4 | identical in every digit |
 | artifacts/tag/reference | tag semi sgc depth=4 seed=2 sgc+gate | 84.25 | 84.25 | 0 | 1.8 | same score; another CPU model |
 | artifacts/tag/scale | tag+nodes=100000 semi nhdp depth=2 seed=0 nhdp-published | 80.01 | 80.43 | +0.42 | 1.8 | other score; another CPU model |
+| artifacts/tag/scale | tag+nodes=100000 semi nhdp depth=2 seed=0 nhdp-published 8 parts | 79.53 | 79.84 | +0.30 | 1.3 | other score; another CPU model |
 | artifacts/tag/scale | tag+nodes=100000 semi nhdp depth=2 seed=1 nhdp-published | 78.86 | 78.86 | 0 | 1.8 | identical in every digit |
+| artifacts/tag/scale | tag+nodes=100000 semi nhdp depth=2 seed=1 nhdp-published 8 parts | 78.38 | 78.38 | +0.00 | 1.3 | other score; another CPU model |
 | artifacts/tag/scale | tag+nodes=100000 semi nhdp depth=2 seed=2 nhdp-published | 82.41 | 82.15 | -0.27 | 1.8 | other score; another CPU model |
+| artifacts/tag/scale | tag+nodes=100000 semi nhdp depth=2 seed=2 nhdp-published 8 parts | 80.95 | 81.13 | +0.18 | 1.3 | other score; another CPU model |
 | artifacts/tag/scale | tag+nodes=100000 semi sgc depth=2 seed=0 sgc | 82.42 | 82.42 | 0 | 1.8 | identical in every digit |
 | artifacts/tag/scale | tag+nodes=100000 semi sgc depth=2 seed=1 sgc | 80.20 | 80.20 | 0 | 1.8 | identical in every digit |
 | artifacts/tag/scale | tag+nodes=100000 semi sgc depth=2 seed=2 sgc | 83.67 | 83.67 | 0 | 1.8 | identical in every digit |
@@ -168,7 +171,7 @@ The run `tag+nodes=50000 semi sgc depth=4 seed=2 sgc+gate` shows why a CPU model
 | artifacts/tag/scale | tag+nodes=100000 semi sgc depth=4 seed=2 sgc+cosine | 86.09 | 86.09 | 0 | 1.4 | identical in every digit |
 | artifacts/tag/scale | tag+nodes=100000 semi sgc depth=4 seed=2 sgc+gate | 87.87 | 87.87 | 0 | 1.6 | same score; another CPU model |
 | artifacts/tag/scale | tag+nodes=200000 semi nhdp depth=2 seed=0 nhdp-published | 80.24 | 79.96 | -0.28 | 0.3 | other score; another CPU model |
-| artifacts/tag/scale | tag+nodes=200000 semi nhdp depth=2 seed=0 nhdp-published 8 parts | 78.43 | 78.43 | 0 | 0.6 | identical in every digit |
+| artifacts/tag/scale | tag+nodes=200000 semi nhdp depth=2 seed=0 nhdp-published 8 parts | 78.43 | 78.65 | +0.22 | 0.6 | other score; another CPU model |
 | artifacts/tag/scale | tag+nodes=200000 semi nhdp depth=2 seed=1 nhdp-published | 80.34 | 80.34 | 0 | 0.3 | identical in every digit |
 | artifacts/tag/scale | tag+nodes=200000 semi nhdp depth=2 seed=1 nhdp-published 8 parts | 79.24 | 79.49 | +0.25 | 0.6 | other score; another CPU model |
 | artifacts/tag/scale | tag+nodes=200000 semi nhdp depth=2 seed=2 nhdp-published | 79.70 | 78.73 | -0.96 | 0.3 | other score; another CPU model |
@@ -180,8 +183,11 @@ The run `tag+nodes=50000 semi sgc depth=4 seed=2 sgc+gate` shows why a CPU model
 | artifacts/tag/scale | tag+nodes=200000 semi sgc depth=4 seed=1 sgc+gate | 86.24 | 86.24 | 0 | 0.2 | same score; another CPU model |
 | artifacts/tag/scale | tag+nodes=200000 semi sgc depth=4 seed=2 sgc+gate | 86.34 | 86.34 | 0 | 0.2 | same score; another CPU model |
 | artifacts/tag/scale | tag+nodes=50000 semi nhdp depth=2 seed=0 nhdp-published | 77.08 | 78.33 | +1.25 | 1.2 | other score; another CPU model |
+| artifacts/tag/scale | tag+nodes=50000 semi nhdp depth=2 seed=0 nhdp-published 8 parts | 75.73 | 75.73 | 0 | 1.1 | identical in every digit |
 | artifacts/tag/scale | tag+nodes=50000 semi nhdp depth=2 seed=1 nhdp-published | 78.47 | 78.77 | +0.30 | 1.2 | other score; another CPU model |
+| artifacts/tag/scale | tag+nodes=50000 semi nhdp depth=2 seed=1 nhdp-published 8 parts | 76.97 | 77.24 | +0.27 | 1.1 | other score; another CPU model |
 | artifacts/tag/scale | tag+nodes=50000 semi nhdp depth=2 seed=2 nhdp-published | 79.55 | 79.55 | 0 | 1.2 | identical in every digit |
+| artifacts/tag/scale | tag+nodes=50000 semi nhdp depth=2 seed=2 nhdp-published 8 parts | 77.84 | 77.84 | 0 | 1.1 | identical in every digit |
 | artifacts/tag/scale | tag+nodes=50000 semi sgc depth=2 seed=0 sgc | 78.67 | 78.67 | 0 | 1.8 | identical in every digit |
 | artifacts/tag/scale | tag+nodes=50000 semi sgc depth=2 seed=1 sgc | 79.09 | 79.09 | 0 | 1.8 | identical in every digit |
 | artifacts/tag/scale | tag+nodes=50000 semi sgc depth=2 seed=2 sgc | 81.99 | 81.99 | 0 | 1.8 | identical in every digit |
@@ -192,7 +198,7 @@ The run `tag+nodes=50000 semi sgc depth=4 seed=2 sgc+gate` shows why a CPU model
 | artifacts/tag/scale | tag+nodes=50000 semi sgc depth=4 seed=2 sgc+cosine | 84.38 | 84.38 | 0 | 1.4 | identical in every digit |
 | artifacts/tag/scale | tag+nodes=50000 semi sgc depth=4 seed=2 sgc+gate | 86.08 | 86.08 | 0 | 1.1 | same score; the same CPU model with other instruction sets |
 
-CPU models of the records: AMD EPYC 9V74 80-Core Processor (15), INTEL(R) XEON(R) PLATINUM 8573C (11), AMD EPYC 9V45 96-Core Processor (10), AMD EPYC 7763 64-Core Processor (6), Intel(R) Xeon(R) 6973P-C (4), Intel(R) Xeon(R) 6975P-C (2). Of the repeated runs: Intel(R) Xeon(R) 6973P-C (12), AMD EPYC 9V74 80-Core Processor (11), AMD EPYC 7763 64-Core Processor (8), Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz (6), INTEL(R) XEON(R) PLATINUM 8573C (6), Intel(R) Xeon(R) 6975P-C (5).
+CPU models of the records: AMD EPYC 9V74 80-Core Processor (17), INTEL(R) XEON(R) PLATINUM 8573C (12), AMD EPYC 9V45 96-Core Processor (11), AMD EPYC 7763 64-Core Processor (6), Intel(R) Xeon(R) 6973P-C (4), Intel(R) Xeon(R) 6975P-C (3), Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz (1). Of the repeated runs: Intel(R) Xeon(R) 6973P-C (12), AMD EPYC 7763 64-Core Processor (10), AMD EPYC 9V74 80-Core Processor (10), INTEL(R) XEON(R) PLATINUM 8573C (8), Intel(R) Xeon(R) 6975P-C (7), Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz (5), AMD EPYC 9V45 96-Core Processor (2).
 
 ## 23 December 2026
 

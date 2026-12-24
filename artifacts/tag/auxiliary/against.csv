@@ -1,0 +1,7 @@
+dataset,n,mean,ci95,dz,wins,ties,losses,p_t,p_wilcoxon,p_holm,verdict
+tag,10,-0.76251,0.685999,-0.795143,2,0,8,0.0330677,0.0410156,0.198406,no clear difference
+tag+noise=0.4,10,0.765056,1.12964,0.484478,8,0,2,0.159871,0.160156,0.684389,no clear difference
+tag+nodes=50000,3,-0.699951,2.5631,-0.678387,1,0,2,0.360943,0.5,1,no clear difference
+tag+nodes=100000,3,-0.210008,1.75341,-0.29753,1,0,2,0.657625,0.75,1,no clear difference
+tag+nodes=200000,3,0.466655,0.830677,1.39553,3,0,0,0.136878,0.25,0.684389,no clear difference
+tag+nodes=500000,3,0.123669,0.609881,0.503723,2,0,1,0.474948,0.5,1,no clear difference

@@ -1,6 +1,6 @@
 # Large synthetic text-attributed graphs: the artifacts
 
-11,117 runs on 275 different graphs of up to 500,000 synthetic documents. Each folder holds one scenario: its runs, tables, comparisons, a figure and a graph to look at.
+11,187 runs on 275 different graphs of up to 500,000 synthetic documents. Each folder holds one scenario: its runs, tables, comparisons, a figure and a graph to look at.
 
 *The documents and labels are synthetic, the results are measured. [docs/TAG.md](../../docs/TAG.md) says how the graphs are drawn, how the study was planned, and which rules were fixed before the runs.*
 
@@ -22,15 +22,16 @@ Counts are *better / no clear difference / worse* (Holm-adjusted p < 0.05 inside
 | [Unequal classes](imbalance/README.md) | 640 | 10 / 6 / 0 | 15 / 1 / 0 | 3 / 1 / 0 | +0.9 to +2.1 |
 | [Community size](communities/README.md) | 640 | 20 / 0 / 0 | 20 / 0 / 0 | 5 / 0 / 0 | +0.7 to +2.2 |
 | [More topics than atoms](topics/README.md) | 640 | 20 / 0 / 0 | 20 / 0 / 0 | 5 / 0 / 0 | +0.5 to +1.2 |
-| [Graph size](scale/README.md) | 144 | 11 / 5 / 0 | 4 / 8 / 0 | 5 / 0 / 0 | +0.8 to +1.6 |
-| [Several machines](machines/README.md) | 225 |  |  |  |  |
+| [Graph size](scale/README.md) | 147 | 11 / 5 / 0 | 4 / 8 / 0 | 5 / 0 / 0 | +0.8 to +1.6 |
+| [Several machines](machines/README.md) | 260 |  |  |  |  |
 | [The design taken apart](design/README.md) | 440 |  |  |  |  |
+| [The auxiliary task](auxiliary/README.md) | 32 |  |  |  |  |
 | [The hyper-parameter search](tuning/README.md) | 816 |  |  |  |  |
 | [The same gate on real graphs](real/README.md) | 2,240 | 1 / 69 / 26 | 0 / 46 / 2 |  |  |
 
 Over all scenarios with trained networks, a tuned network with the gate is better in 117 of 148 comparisons, worse in 8, than the same network without it. The best model with the gate is better in 33 of 38 settings, worse in 2, than the best model without it. The reference graph is a level of most scenarios and counts once here.
 
-6 runs gave no result; the folders list them by reason.
+3 runs gave no result; the folders list them by reason.
 
 Before the protocol was fixed: [calibration](calibration/README.md) (18 runs) and [development](development/README.md) (24 runs).
 

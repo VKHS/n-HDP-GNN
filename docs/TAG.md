@@ -77,8 +77,9 @@ Each scenario changes one thing. The levels were fixed before the final runs.
 | `communities` | nodes per community | 10, 30, **100**, 300, 1000 |
 | `topics` | planted topics, against 64 atoms in stage B | 10, 20, **40**, 80, 160 |
 | `scale` | nodes | **20,000**, 50,000, 100,000, 200,000, 500,000 |
-| `machines` | parts of the graph, one per machine | 2, 4, 8, 14 |
+| `machines` | parts of the graph, one per machine | 1 (the baseline, added later), 2, 4, 8, 14 |
 | `design` | one part of the published design at a time (22 variants) | reference graph, 40% random edges |
+| `auxiliary` | the published design without its auxiliary task (added later) | the same two graphs; 50,000 to 500,000 nodes in 8 parts |
 
 The last check leaves the synthetic world. `configs/tag_real.toml` puts the same gate into the same four networks on Cora,
 CiteSeer, PubMed and Photo, `configs/tag_real_probe.toml` looks at the gate alone there with eleven settings of stage B
@@ -206,13 +207,13 @@ Better than the published design on both graphs ([design](../artifacts/tag/desig
 [machines](../artifacts/tag/machines/README.md):
 
 - **The split decides.** On 14 machines the community-aware split cuts 10% of the edges, a random split 93%.
-- **Dropping the cut edges** on 14 machines (community-aware split) changes the accuracy, against one machine, by −1.0 points in n-HDP-GNN, as published, −0.5 points in APPNP + n-HDP gate, +0.7 points in GCNII + n-HDP gate, −0.2 points in GCN + n-HDP gate, +0.1 points in APPNP, 0.0 points in GCNII and +0.2 points in GCN.
+- **Dropping the cut edges** on 14 machines (community-aware split) changes the accuracy, against the same code on one machine, by +0.4 points in n-HDP-GNN, as published, −0.6 points in APPNP + n-HDP gate, +0.3 points in GCNII + n-HDP gate, −0.1 points in GCN + n-HDP gate, 0.0 points in APPNP, 0.0 points in GCNII and +0.2 points in GCN. None of these differences is clear.
 - **Traffic.** GCNII that exchanges the cut edges sends 3,337 KiB per machine and step on 14 machines; GCNII with the gate, which drops them, sends 713 KiB (5 times less).
 - **Gate and no exchange against exchange and no gate** on 14 machines: GCN +2.9 points and GCNII +1.4 points (no clear difference).
 
 ### Q8. Does it scale?
 
-From 20,000 to 500,000 nodes (25 times as many) the preparation of the gate, which runs once, takes 20 times as long (23 s to 446 s on one core), a training epoch of APPNP with the gate 31 times (0.31 s to 9.7 s), and the memory grows from 0.8 to 5.6 GB. The published n-HDP-GNN in one piece needs 10.2 GB at 200,000 nodes and more than the 13 GB that a run may use at 500,000.
+From 20,000 to 500,000 nodes (25 times as many) the preparation of the gate, which runs once, takes 20 times as long (23 s to 446 s on one core), a training epoch of APPNP with the gate 31 times (0.31 s to 9.7 s), and the memory grows from 0.8 to 5.6 GB. The published n-HDP-GNN in one piece needs 10.2 GB at 200,000 nodes and more than the 13 GB that a run may use at 500,000; in 8 parts it needs 8.8 GB there. An epoch takes 55 s there, 5 times as long as on 200,000 nodes, because the network also scores every node against every community of the graph; without this [auxiliary task](../artifacts/tag/auxiliary/README.md) it takes 10 s.
 
 At 500,000 nodes the gate changes the accuracy of SGC by +4.5 ± 2.3 and APPNP by **+1.4 ± 0.3** points ([scale](../artifacts/tag/scale/README.md)).
 

@@ -9,6 +9,10 @@
   model, twelve scenarios, and the questions and tests fixed before the final runs. The results: `artifacts/tag/`, one
   folder per scenario with every run, its tables, the comparisons, a figure and a stored graph, built from the records
   by `scripts/tag_artifacts.py`; the README and docs/TAG.md quote them, losses included.
+- What the network's auxiliary task, the prediction of every node's community, costs and is worth
+  ([artifacts/tag/auxiliary](artifacts/tag/auxiliary/README.md)): its cost grows with the square of the graph's size, and
+  `aux_weight = 0` leaves it out. The study of several machines has a baseline of its own on one machine, with the same
+  code and settings.
 - The article's operator P_ij = A_ij <pi_i, pi_j> inside GCN, PairNorm-GCN, SGC, APPNP, ARMA and GCNII
   (`edge_gate = true`); a leaky gate (`gate_strength`, 1 as published); stage B started from a DP fit
   (`nhdp_init = "dp"`); a perceptron on the features alone (`mlp`); the gate without a trained network

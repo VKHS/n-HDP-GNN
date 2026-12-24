@@ -59,7 +59,7 @@ too few to find the topics, and on Cora and CiteSeer the gate hardly tells the e
 The study behind these pictures tests the gate in trained networks as well:
 
 <!-- results of artifacts/tag, written by scripts/tag_artifacts.py build -->
-11,117 runs on large graphs of synthetic documents, whose true classes are known, and on four real graphs. On the synthetic graphs all models got the same tuning. The rules were fixed before the final runs, and every run is in the repository. *Better* and *worse* mean a Holm-adjusted p below 0.05.
+11,187 runs on large graphs of synthetic documents, whose true classes are known, and on four real graphs. On the synthetic graphs all models got the same tuning. The rules were fixed before the final runs, and every run is in the repository. *Better* and *worse* mean a Holm-adjusted p below 0.05.
 
 ![The gate alone over 64 steps, and every comparison of the study: against no gate, against a cosine gate, and the best model with the gate against the best without](artifacts/tag/overview.png)
 

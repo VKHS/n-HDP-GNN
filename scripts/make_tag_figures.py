@@ -277,6 +277,8 @@ def fig_scale(p: dict, a: dict, s: dict):
         ax.set_yscale("log")
         ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
         ax.yaxis.set_minor_locator(NullLocator())
+        if k == "stages_s":
+            ax.set_yticks([30, 100, 300])
         x = np.array([min(lv), max(lv)], dtype=float)
         first = next((r for r in sorted(a["cost"], key=lambda r: r["level"]) if r["arm"] == "nhdp-published"), None)
         if first:
@@ -455,7 +457,9 @@ def fig_machines(p: dict, a: dict):
         if r["partition"] == "community":
             rows[r["arm"]].append({**r, "level": r["parts"], "mean": r["test"]})
     colour = {"nhdp-published": FULL, "appnp": "#E69F00", "gcnii": "#CC79A7", "gcn": "#0072B2"}
-    parts = p["machines"]["parts"]
+    parts, one = p["machines"]["parts"], p["machines"]["baseline"]
+    for arm in [x["name"] for x in p["machines"]["arms"] if x["cut_edges"] == "halo"]:      # one machine has nothing to exchange
+        rows[arm] += [r for r in rows[arm.rsplit(" ", 1)[0] + " drop"] if r["parts"] == one]
     fig, axes = plt.subplots(1, 3, figsize=(WIDTH, 3.0), layout="constrained")
     for arm in (x["name"] for x in p["machines"]["arms"]):
         base, cut = arm.rsplit(" ", 1)
@@ -463,7 +467,7 @@ def fig_machines(p: dict, a: dict):
         gated = base.endswith("+gate") or base == "nhdp-published"
         ls, m = ("-", "o") if gated else ((":", "D") if cut == "halo" else ("--", "s"))
         line(axes[0], rows[arm], c, ls, m, None, 4 if gated else 3, 1.6 if gated else 1.2, band=False)
-        xs = sorted(rows[arm], key=lambda r: r["parts"])
+        xs = sorted((r for r in rows[arm] if r["parts"] != one), key=lambda r: r["parts"])
         axes[1].plot([r["parts"] for r in xs], [r["kib_per_step"] for r in xs], ls, marker=m, color=c, ms=3.8, lw=1.4, mec="white", mew=0.5)
         last = xs[-1]
         aside = {"appnp": 0.93, "gcn": 1.07}.get(base.replace("+gate", ""), 1) if cut == "drop" else 1     # both send the same amount
@@ -479,8 +483,8 @@ def fig_machines(p: dict, a: dict):
     axes[2].set_title(f"Both, {max(parts)} machines")
     axes[2].set_xlabel("KiB per machine and step")
     axes[2].set_ylabel("Test accuracy (%)")
-    for ax in axes[:2]:
-        ax.set_xticks(parts)
+    for ax, k in zip(axes, ([one, *parts], parts)):
+        ax.set_xticks(k)
         ax.set_xlabel("Machines")
     for ax in axes:
         ax.grid(axis="y", color=GRID, lw=0.5)
@@ -716,6 +720,46 @@ def write_words(fig, ax, words, y, size=7.6, line_height=0.095) -> None:
         x += w + 0.008
 
 
+def fig_auxiliary(p: dict, a: dict):
+    import matplotlib.pyplot as plt
+    from matplotlib.ticker import FuncFormatter, NullLocator
+
+    fig, axes = plt.subplots(1, 2, figsize=(WIDTH, 2.7), layout="constrained")
+    ax = axes[0]
+    for task, c, ls, m in (("with", FULL, ":", "v"), ("without", GATE, "-", "o")):
+        rows = sorted(((int(r["dataset"].split("=")[1]), r["epoch_s"]) for r in a["cost"] if r["task"] == task and "nodes=" in r["dataset"]))
+        ax.plot(*zip(*rows), ls, marker=m, color=c, ms=4.6, lw=1.7, mec="white", mew=0.5, label=f"{task} the auxiliary task")
+        first = rows[0]
+    x = np.array([min(p["auxiliary"]["sizes"]), max(p["auxiliary"]["sizes"])], dtype=float)
+    ax.plot(x, 0.6 * first[1] * x / x[0], ":", color=MUTED, lw=1)
+    ax.annotate("linear", (x[1], 0.6 * first[1] * x[1] / x[0]), xytext=(0, -11), textcoords="offset points", ha="right", fontsize=6.8, color=MUTED)
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xticks(p["auxiliary"]["sizes"], [f"{v // 1000}k" for v in p["auxiliary"]["sizes"]])
+    ax.xaxis.set_minor_locator(NullLocator())
+    ax.yaxis.set_minor_locator(NullLocator())
+    ax.set_yticks([1, 3, 10, 30], ["1", "3", "10", "30"])
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+    ax.set_xlabel("Nodes")
+    ax.set_ylabel("Seconds per epoch")
+    ax.set_title("n-HDP-GNN in 8 parts")
+    ax.grid(axis="y", color=GRID, lw=0.5)
+    ax.legend(loc="upper left", fontsize=7.4, handlelength=2)
+    ax = axes[1]
+    zero(ax)
+    for i, r in enumerate(a["against"]):
+        ax.errorbar(i, r["mean"], yerr=r["ci95"], fmt="o", color=VERDICT[r["verdict"]], ms=5, lw=1.6, mec="white", mew=0.6, zorder=3)
+    names = {"tag": "20k", "tag+noise=0.4": "20k\nnoisy"}
+    ax.set_xticks(range(len(a["against"])), [names.get(r["dataset"]) or f"{int(r['dataset'].split('=')[1]) // 1000}k" for r in a["against"]], fontsize=7.4)
+    ax.set_xlim(-0.6, len(a["against"]) - 0.4)
+    ax.set_xlabel("Nodes (noisy: 40% random edges)")
+    ax.set_ylabel("Points")
+    ax.set_title("Accuracy without the task minus with it")
+    for ax, k in zip(axes, "ab"):
+        letter(ax, k)
+    return fig
+
+
 # ----------------------------------------------------------------------------- all of them
 def build(p: dict, chosen: dict, only=()) -> dict:
     """{path below the repository: figure}."""
@@ -730,7 +774,8 @@ def build(p: dict, chosen: dict, only=()) -> dict:
         if n in done and want(n):
             f = {"reference": lambda: fig_reference(p, done[n]), "scale": lambda: fig_scale(p, done[n], s)}.get(n, lambda: fig_scenario(p, done[n], s))
             out[f"artifacts/tag/{n}/figure.png"] = f()
-    for n, f in (("probe", fig_probe), ("tuning", fig_tuning), ("design", fig_design), ("machines", fig_machines), ("real", fig_real)):
+    for n, f in (("probe", fig_probe), ("tuning", fig_tuning), ("design", fig_design), ("auxiliary", fig_auxiliary), ("machines", fig_machines),
+                 ("real", fig_real)):
         if n in done and want(n):
             out[f"artifacts/tag/{n}/figure.png"] = f(p, done[n])
     if want("overview") and "probe" in done and "reference" in done:

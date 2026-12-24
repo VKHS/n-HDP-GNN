@@ -71,14 +71,14 @@ tables in [results/](../results/README.md) are this repository's runs of the art
 
 The largest difference, −9.55 points, belongs to a configuration whose own seeds scatter by 10.0 points (photo full nhdp depth=10 seed=2 heads-8, results/fig11_heads).
 
-**Measured on 24 December 2026** ([all runs](../results/repeated/README.md), workflow runs [1](https://github.com/VKHS/n-HDP-GNN/actions/runs/51529605234), [2](https://github.com/VKHS/n-HDP-GNN/actions/runs/51529601291), [3](https://github.com/VKHS/n-HDP-GNN/actions/runs/51550733422), [4](https://github.com/VKHS/n-HDP-GNN/actions/runs/51550736841)): the 48 runs of SGC and of the published n-HDP-GNN on graphs of 50,000 to 200,000 nodes and on three graphs of the reference, trained again after changes that only save memory. The mean difference is +0.01 ± 0.07 points (95% interval).
+**Measured on 24 December 2026** ([all runs](../results/repeated/README.md), workflow runs [1](https://github.com/VKHS/n-HDP-GNN/actions/runs/51529605234), [2](https://github.com/VKHS/n-HDP-GNN/actions/runs/51529601291), [3](https://github.com/VKHS/n-HDP-GNN/actions/runs/51550733422), [4](https://github.com/VKHS/n-HDP-GNN/actions/runs/51550736841)): the 54 runs of SGC and of the published n-HDP-GNN on graphs of 50,000 to 200,000 nodes and on three graphs of the reference, trained again after changes that only save memory. The mean difference is +0.03 ± 0.07 points (95% interval).
 
 | | runs | exactly the recorded score | every digit of everything | median distance, points | mean difference, points | largest |
 |---|---|---|---|---|---|---|
-| all | 48 | 41 | 31 | 0.00 | +0.01 | +1.25 |
-| n-HDP-GNN | 15 | 8 | 8 | 0.00 | +0.05 | +1.25 |
+| all | 54 | 42 | 32 | 0.00 | +0.03 | +1.25 |
+| n-HDP-GNN | 21 | 9 | 9 | 0.18 | +0.08 | +1.25 |
 | the other models | 33 | 33 | 23 | 0.00 | 0.00 | 0.00 |
-| runs on the CPU of their record | 9 | 9 | 9 | 0.00 | 0.00 | 0.00 |
+| runs on the CPU of their record | 10 | 10 | 10 | 0.00 | 0.00 | 0.00 |
 
 The largest difference, +1.25 points, belongs to a configuration whose own seeds scatter by 1.2 points (tag+nodes=50000 semi nhdp depth=2 seed=0 nhdp-published, artifacts/tag/scale).
 
@@ -114,6 +114,7 @@ configs/<name>.toml --workers 4` runs a whole sweep again and continues where it
 | [results/tuned_final](../results/tuned_final/README.md) | 1,121 and 9 failed | 249 | 146 min | 10.6 GB | 57 MB | `tuned_final` |
 | [results/tuned_search](../results/tuned_search/README.md) | 2,240 and 160 failed | 402 | 150 min | 10.2 GB | 57 MB | `tuned_search` |
 | [results/variance](../results/variance/README.md) | 400 | 8.2 | 5 min | 0.9 GB | 57 MB | `variance` |
+| [artifacts/tag/auxiliary](../artifacts/tag/auxiliary/README.md) | 32 | 4.6 | 67 min | 5.6 GB | none | `tag_auxiliary`<br>`tag_auxiliary_large` |
 | [artifacts/tag/calibration](../artifacts/tag/calibration/README.md) | 18 | 0.2 | 1 min | 0.8 GB | none | `tag_calibration` |
 | [artifacts/tag/communities](../artifacts/tag/communities/README.md) | 640 | 34 | 19 min | 1.3 GB | none | `tag_communities` |
 | [artifacts/tag/depth](../artifacts/tag/depth/README.md) | 1,050 | 91 | 53 min | 4.1 GB | none | `tag_depth` |
@@ -121,17 +122,17 @@ configs/<name>.toml --workers 4` runs a whole sweep again and continues where it
 | [artifacts/tag/development](../artifacts/tag/development/README.md) | 24 | 0.2 | 3 min | 0.9 GB | none | `tag_development` |
 | [artifacts/tag/imbalance](../artifacts/tag/imbalance/README.md) | 640 | 54 | 33 min | 1.3 GB | none | `tag_imbalance` |
 | [artifacts/tag/labels](../artifacts/tag/labels/README.md) | 640 | 42 | 33 min | 1.3 GB | none | `tag_labels` |
-| [artifacts/tag/machines](../artifacts/tag/machines/README.md) | 225 | 3.2 | 4 min | 0.4 GB | none | `tag_machines`<br>`tag_machines_random` |
+| [artifacts/tag/machines](../artifacts/tag/machines/README.md) | 260 | 4.4 | 8 min | 0.4 GB | none | `tag_machines`<br>`tag_machines_one`<br>`tag_machines_random` |
 | [artifacts/tag/mixing](../artifacts/tag/mixing/README.md) | 480 | 25 | 17 min | 1.3 GB | none | `tag_mixing` |
 | [artifacts/tag/noise](../artifacts/tag/noise/README.md) | 800 | 43 | 27 min | 1.3 GB | none | `tag_noise` |
 | [artifacts/tag/probe](../artifacts/tag/probe/README.md) | 1,500 | 10 | 3 min | 0.9 GB | none | `tag_probe`<br>`tag_probe_labels` |
 | [artifacts/tag/real](../artifacts/tag/real/README.md) | 2,240 | 78 | 74 min | 4.1 GB | 57 MB | `tag_real`<br>`tag_real_noise`<br>`tag_real_noise_probe`<br>`tag_real_probe` |
 | [artifacts/tag/reference](../artifacts/tag/reference/README.md) | 180 | 11 | 20 min | 1.3 GB | none | `tag_reference` |
-| [artifacts/tag/scale](../artifacts/tag/scale/README.md) | 144 and 6 failed | 36 | 71 min | 10.3 GB | none | `tag_scale`<br>`tag_scale_large` |
+| [artifacts/tag/scale](../artifacts/tag/scale/README.md) | 147 and 3 failed | 45 | 216 min | 10.3 GB | none | `tag_scale`<br>`tag_scale_large` |
 | [artifacts/tag/text](../artifacts/tag/text/README.md) | 640 | 42 | 31 min | 1.3 GB | none | `tag_text` |
 | [artifacts/tag/topics](../artifacts/tag/topics/README.md) | 640 | 35 | 29 min | 1.3 GB | none | `tag_topics` |
 | [artifacts/tag/tuning](../artifacts/tag/tuning/README.md) | 816 | 52 | 39 min | 2.6 GB | none | `tag_tuning` |
-| **together** | **24,135** | **2,429** | | | | |
+| **together** | **24,205** | **2,444** | | | | |
 <!-- end of costs -->
 
 Results that are not sweeps:

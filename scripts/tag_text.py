@@ -53,6 +53,9 @@ CAPTION = {
               "is higher.*",
     "machines": "*Community-aware split, means over five graphs. In **c**: 95% intervals; APPNP and GCN send the same amount and are drawn side by "
                 "side.*",
+    "auxiliary": "*In **a**: the graph in 8 parts, one core of a GitHub runner, means over three graphs; the dotted line grows in proportion to the "
+                 "graph. In **b**: the difference on the same graphs with its 95% interval, ten graphs for the first two and three for the others; blue "
+                 "is clearly better (adjusted p below 0.05), orange clearly worse, grey no clear difference.*",
     "real": "*Top: means over five seeds, with the settings of the repository's own Table 3. Bottom: each dot is one of the four networks, the bar "
             "their mean.*"}
 
@@ -300,6 +303,12 @@ def _cost_sentence(a: dict, failures: list) -> str | None:
             text += f" and more than the 13 GB that a run may use at {hi:,}"
         parts = cell.get(("nhdp-published 8 parts", hi))
         text += f"; in 8 parts it needs {gb(parts)} GB there." if parts else "."
+        aux = {(r["dataset"], r["task"]): r["epoch_s"] for r in (a.get("auxiliary") or {}).get("cost", [])}
+        before = max((lv for lv in a["levels"] if lv < hi and ("nhdp-published 8 parts", lv) in cell), default=None)
+        if parts and before and (f"tag+nodes={hi}", "without") in aux:
+            text += (f" An epoch takes {parts['epoch_s']:.0f} s there, {parts['epoch_s'] / cell['nhdp-published 8 parts', before]['epoch_s']:.0f} times as "
+                     f"long as on {before:,} nodes, because the network also scores every node against every community of the graph; without this "
+                     f"[auxiliary task](../auxiliary/README.md) it takes {aux[f'tag+nodes={hi}', 'without']:.0f} s.")
     return text
 
 
@@ -476,9 +485,57 @@ def tuning_readme(p, chosen, a: dict, n_runs: int, failures: list) -> str:
     return "\n".join(lines) + "\n"
 
 
+def auxiliary_readme(p, a: dict, n_runs: int, failures: list) -> str:
+    x, first = p["auxiliary"], p["design"]["graphs"]
+    diff, cost = {r["dataset"]: r for r in a["against"]}, {(r["dataset"], r["task"]): r for r in a["cost"]}
+    nodes = lambda d: int(d.split("=")[1])  # noqa: E731
+    title = lambda d: graph_text(d) if d in first else f"{nodes(d):,} nodes, 8 parts"  # noqa: E731
+    large = [d for d in diff if d not in first]
+    gb = lambda r: f"{r['peak_rss_mb'] / 1024:.1f}"  # noqa: E731
+    clear = [title(r["dataset"]) for r in a["against"] if r["verdict"] != "no clear difference"]
+    bullets = ["**What it is worth.** Without the task the accuracy changes by "
+               + listing([f"{points(diff[d])} points " + ("on the reference graph" if d == "tag" else f"with {graph_text(d)}") for d in first if d in diff])
+               + (f", and by {span([diff[d] for d in large])} on larger graphs in 8 parts" if large else "") + ". "
+               + ("None of these differences is clear." if not clear else "Clear differences: " + listing(clear) + ".")
+               + "".join(f" The {signed(r['mean'])} points {'on the reference graph' if r['dataset'] == 'tag' else 'on ' + title(r['dataset'])} come nearest to it, with "
+                         f"p = {r['p_t']:.2f} alone and {r['p_holm']:.2f} after the correction for {len(a['against'])} comparisons."
+                         for r in a["against"] if r["p_t"] < 0.05 and r["verdict"] == "no clear difference")]
+    both = [d for d in large if (d, "with") in cost and (d, "without") in cost]
+    if both:
+        d = max(both, key=nodes)
+        w, o = cost[d, "with"], cost[d, "without"]
+        text = (f"**What it costs.** On {nodes(d):,} nodes an epoch takes {w['epoch_s']:.1f} s with the task and {o['epoch_s']:.1f} s without it, and a run "
+                f"needs {gb(w)} and {gb(o)} GB.")
+        if len(both) > 1:
+            e = sorted(both, key=nodes)[-2]
+            text += (f" From {nodes(e):,} to {nodes(d):,} nodes ({nodes(d) / nodes(e):g} times as many) an epoch becomes "
+                     f"{w['epoch_s'] / cost[e, 'with']['epoch_s']:.1f} times as long with the task and {o['epoch_s'] / cost[e, 'without']['epoch_s']:.1f} times without it.")
+        bullets.append(text)
+    bullets.append("**How to leave it out.** `aux_weight = 0`. The distributed runs of [machines](../machines/README.md) always do, because their communities "
+                   "are numbered on each machine by itself.")
+    body = [[title(d), *(f"{cost[d, t]['test']:.1f}" if (d, t) in cost else "–" for t in ("with", "without")), points(diff[d]) if d in diff else "–",
+             *(f"{cost[d, t]['epoch_s']:.2f}" if (d, t) in cost else "–" for t in ("with", "without")),
+             *(gb(cost[d, t]) if (d, t) in cost else "–" for t in ("with", "without"))]
+            for d in [*first, *(f"tag+nodes={n}" for n in x["sizes"])] if (d, "with") in cost or (d, "without") in cost]
+    lines = [f"# {x['title']}", "", f"**{x['question']}**", "", SYNTHETIC, "",
+             "The published network is also trained to predict the Louvain community of every node (weight 0.01 in the loss). For that it scores every "
+             "node against every community of the graph in every epoch, and both numbers grow with the graph. *Added on 24 December 2026, after the "
+             "first results; the runs with the task are those of [design](../design/README.md) and [scale](../scale/README.md).*", "",
+             "![Seconds per epoch and accuracy with and without the auxiliary task](figure.png)", "", CAPTION["auxiliary"], "", "## What came out", "",
+             *[f"- {b}" for b in bullets], "", "## With and without the task", "",
+             "Accuracy in % and its difference in points (without minus with, 95% interval; bold: Holm-adjusted p < 0.05), seconds per epoch, and the peak "
+             "memory in GB.", "",
+             *table(["graph", "with", "without", "difference", "s per epoch, with", "without", "GB, with", "without"], body), "",
+             *_without_result(p, failures, lambda p, arm: "n-HDP-GNN without the auxiliary task"),
+             "## Files", "", f"- `runs.jsonl.gz`: {count_words(n_runs, 'run')} without the task", "- `against.csv`: the differences with p-values",
+             "- `cost.csv`: accuracy, time and memory with and without the task", "- `graphs.csv`: the graphs and their SHA-256"]
+    return "\n".join(lines) + "\n"
+
+
 def machines_readme(p, a: dict, n_runs: int, failures: list) -> str:
     rows = {(r["arm"], r["partition"], r["parts"]): r for r in a["rows"]}
     arms, parts, most = [x["name"] for x in p["machines"]["arms"]], p["machines"]["parts"], max(p["machines"]["parts"])
+    base = p["machines"]["baseline"]
     cut = {q: rows[arms[0], q, most]["cut_share"] for q in ("community", "random") if (arms[0], q, most) in rows}
     pretty = lambda n: tag_name(p, n)  # noqa: E731
     bullets = []
@@ -487,8 +544,10 @@ def machines_readme(p, a: dict, n_runs: int, failures: list) -> str:
                        f"the edges, a random split {100 * cut['random']:.0f}%.")
     keep = [r for (n, q, k), r in rows.items() if q == "community" and k == most and n.endswith("drop")]
     if keep:
-        bullets.append(f"**Dropping the cut edges** on {most} machines (community-aware split) changes the accuracy, against one "
-                       "machine, by " + listing([f"{signed(r['vs_one_mean'])} points in {pretty(r['arm']).replace(', cut edges dropped', '')}" for r in keep]) + ".")
+        clear = [pretty(r["arm"]).replace(", cut edges dropped", "") for r in keep if r["vs_one_verdict"] != "no clear difference"]
+        bullets.append(f"**Dropping the cut edges** on {most} machines (community-aware split) changes the accuracy, against the same code on one "
+                       "machine, by " + listing([f"{signed(r['vs_one_mean'])} points in {pretty(r['arm']).replace(', cut edges dropped', '')}" for r in keep]) + ". "
+                       + ("None of these differences is clear." if not clear else f"Clear: {listing(clear)}."))
     h, g = rows.get(("gcnii halo", "community", most)), rows.get(("gcnii+gate drop", "community", most))
     if h and g:
         bullets.append(f"**Traffic.** GCNII that exchanges the cut edges sends {h['kib_per_step']:,.0f} KiB per machine and step on "
@@ -501,14 +560,17 @@ def machines_readme(p, a: dict, n_runs: int, failures: list) -> str:
                        + listing([f"{NETWORKS[r['network']]} {signed(r['mean'])} points"
                                   + (" (no clear difference)" if r["verdict"] == "no clear difference" else "") for r in best]) + ".")
     lines = [f"# {p['machines']['title']}", "", f"**{p['machines']['question']}**", "", SYNTHETIC, "",
-             "Every run is a real distributed run of 2 to 14 processes on one computer (`nhdp_gnn.distributed`), so accuracy and "
+             "Every run is a real distributed run of 1 to 14 processes on one computer (`nhdp_gnn.distributed`), so accuracy and "
              "bytes are measured; times are not reported, because the processes share four cores. *drop*: edges between machines "
              "are not used. *halo*: the states at their ends are exchanged at every layer.", "",
+             "Because of the small parts, all runs here, those on one machine too, use layer normalisation and leave out the "
+             "[auxiliary task](../auxiliary/README.md) of n-HDP-GNN. So its accuracy on one machine is not the one of "
+             "[reference](../reference/README.md). The other networks have neither.", "",
              "![Accuracy and traffic on 2 to 14 machines](figure.png)", "", CAPTION["machines"], "", "## What came out", "", *[f"- {b}" for b in bullets], "",
              "## Accuracy in %, graph split by its communities", "",
-             *table(["model"] + [f"{k} machines" for k in parts] + [f"{most} machines, random split"],
+             *table(["model"] + [f"{k} machine{'s' if k > 1 else ''}" for k in (base, *parts)] + [f"{most} machines, random split"],
                     [[pretty(n)] + [f"{rows[n, 'community', k]['test']:.1f} ± {rows[n, 'community', k]['ci95']:.1f}"
-                                    if (n, "community", k) in rows else "–" for k in parts]
+                                    if (n, "community", k) in rows else "–" for k in (base, *parts)]
                      + [f"{rows[n, 'random', most]['test']:.1f} ± {rows[n, 'random', most]['ci95']:.1f}"
                         if (n, "random", most) in rows else "–"] for n in arms]), "",
              "## KiB that a machine sends per training step", "",
@@ -662,7 +724,7 @@ def readme(p, chosen, name: str, done: dict) -> str:
     from tag_artifacts import failures_of, label, runs_of
 
     args = (len(runs_of(name)), failures_of(name))
-    special = {"probe": probe_readme, "design": design_readme, "machines": machines_readme, "real": real_readme}
+    special = {"probe": probe_readme, "design": design_readme, "auxiliary": auxiliary_readme, "machines": machines_readme, "real": real_readme}
     if name == "tuning":
         return tuning_readme(p, chosen, done[name], *args)
     if name in special:
@@ -677,10 +739,10 @@ def index(p, chosen, done: dict) -> str:
     names = [n for n in sweeps_of(p) if runs_of(n)]
     total, failed = sum(len(runs_of(n)) for n in names), sum(len(failures_of(n)) for n in names)
     graphs = {(r["planted"]["sha256"]) for n in names for r in runs_of(n) if (r.get("planted") or {}).get("sha256")}
-    title = {s["name"]: s["title"] for s in p["scenario"]} | {k: p[k]["title"] for k in ("probe", "design", "machines", "real")}
+    title = {s["name"]: s["title"] for s in p["scenario"]} | {k: p[k]["title"] for k in ("probe", "design", "auxiliary", "machines", "real")}
     title["tuning"] = "The hyper-parameter search"
     rows = []
-    for n in ["probe"] + [s["name"] for s in p["scenario"]] + ["machines", "design", "tuning", "real"]:
+    for n in ["probe"] + [s["name"] for s in p["scenario"]] + ["machines", "design", "auxiliary", "tuning", "real"]:
         if n not in done:
             continue
         a = done[n]
@@ -912,7 +974,8 @@ def answers(p, chosen, done: dict) -> str:
     if "scale" in done:
         a = done["scale"]
         v = [r for r in a["gain"] if r["level"] == max(x["level"] for x in a["gain"])]
-        block("Q8", "Does it scale?", [(_cost_sentence(a, failures_of("scale")) or "").replace("**Cost.** ", ""), f"At {v[0]['level']:,} nodes the gate changes the accuracy of "
+        cost = (_cost_sentence(a, failures_of("scale")) or "").replace("**Cost.** ", "").replace("](../auxiliary/", "](../artifacts/tag/auxiliary/")
+        block("Q8", "Does it scale?", [cost, f"At {v[0]['level']:,} nodes the gate changes the accuracy of "
                                        + listing([f"{NETWORKS[r['network']]} by {points(r)}" for r in v]) + f" points ({link('scale')})."])
     if "real" in done and done["real"]["alone"]:
         text = real_readme(p, done["real"], 0, []).split("## What came out\n\n", 1)[1].split("\n\n", 1)[0]

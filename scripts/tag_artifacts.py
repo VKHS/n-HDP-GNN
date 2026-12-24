@@ -36,7 +36,8 @@ ALPHA = 0.05
 # the sweeps behind every artifact; the first one gives the folder its name
 SWEEPS = {"calibration": ["tag_calibration"], "tuning": ["tag_tuning"], "development": ["tag_development"],
           "probe": ["tag_probe", "tag_probe_labels"], "design": ["tag_design"],
-          "machines": ["tag_machines", "tag_machines_random"],
+          "auxiliary": ["tag_auxiliary", "tag_auxiliary_large"],
+          "machines": ["tag_machines", "tag_machines_random", "tag_machines_one"],
           "real": ["tag_real", "tag_real_probe", "tag_real_noise", "tag_real_noise_probe"]}
 # the graph of a scenario that is stored as a file (seed 0); the others are drawn again by their name
 STORED = {"reference": "tag", "noise": "tag+noise=0.4", "mixing": "tag+a0=3", "text": "tag+words=10",
@@ -347,21 +348,22 @@ def analyse_machines(p: dict, chosen: dict) -> dict:
     for r in runs_of("machines"):
         c = r["config"]
         cells[c["tag"], c["partition"], c["num_parts"]][c["seed"]] = r
-    one = defaultdict(dict)                      # one machine: the reference runs of the same arm
-    for r in runs_of("reference"):
-        one[r["config"]["tag"]][r["config"]["seed"]] = r
-    arm_of = {a["name"]: a["arm"] for a in p["machines"]["arms"]}
+    # one machine: the same code and settings; it has no cut edges to exchange, so the runs that drop them serve both
+    order, base = [a["name"] for a in p["machines"]["arms"]], p["machines"]["baseline"]
+    one = {n: cells.get((n.rsplit(" ", 1)[0] + " drop", "community", base), {}) for n in order}
     rows = []
-    for (tag, partition, parts), c in sorted(cells.items(), key=lambda t: (t[0][1], list(arm_of).index(t[0][0]), t[0][2])):
+    for (tag, partition, parts), c in sorted(cells.items(), key=lambda t: (t[0][1], order.index(t[0][0]), t[0][2])):
         m, h = mean_ci([r["test"] for r in c.values()])
         sysm = [r["systems"] for r in c.values()]
         rows.append({"arm": tag, "partition": partition, "parts": parts, "n": len(c), "test": 100 * m, "ci95": 100 * h,
                      "cut_share": mean_ci([x["rho"] for x in sysm])[0],
                      "kib_per_step": mean_ci([x["bytes_per_step_sent_per_rank"] / 1024 for x in sysm])[0],
-                     **{f"vs_one_{k}": v for k, v in compare(series(c, "test"), series(one[arm_of[tag]], "test")).items()
-                        if k in ("mean", "ci95", "p_t", "n")}})
-    for row, q in zip(rows, holm([r["vs_one_p_t"] for r in rows])):
+                     **({f"vs_one_{k}": v for k, v in compare(series(c, "test"), series(one[tag], "test")).items()
+                         if k in ("mean", "ci95", "p_t", "n")} if parts != base else {})})
+    against = [r for r in rows if r["parts"] != base]
+    for row, q in zip(against, holm([r["vs_one_p_t"] for r in against])):
         row["vs_one_p_holm"] = q
+        row["vs_one_verdict"] = "no clear difference" if q >= ALPHA else "better" if row["vs_one_mean"] > 0 else "worse"
     drop_halo = []
     for net in ("gcn", "gcnii"):
         for parts in p["machines"]["parts"]:
@@ -371,6 +373,29 @@ def analyse_machines(p: dict, chosen: dict) -> dict:
                     drop_halo.append({"network": net, "parts": parts, "arm": other,
                                       **compare(series(a, "test"), series(b, "test"))})
     return {"rows": rows, "drop_vs_halo": adjust(drop_halo)}
+
+
+def analyse_auxiliary(p: dict) -> dict:
+    """The published network without its auxiliary task against the same network with it: on the graphs of `design` in one
+    piece, and on large graphs in 8 parts, where the runs with the task are those of `scale`."""
+    parts = next(s for s in p["scenario"] if s["name"] == "scale")["parts"]["name"]
+    cells = {"with": defaultdict(dict), "without": defaultdict(dict)}
+    for name, tag, task in (("design", "full", "with"), ("scale", parts, "with"), ("auxiliary", "no auxiliary task", "without")):
+        for r in runs_of(name):
+            if r["config"]["tag"] == tag:
+                cells[task][r["config"]["dataset"]][r["config"]["seed"]] = r
+    rows, cost = [], []
+    for d in [*p["design"]["graphs"], *(f"tag+nodes={n}" for n in p["auxiliary"]["sizes"])]:
+        a, b = cells["without"].get(d), cells["with"].get(d)
+        for task, c in (("with", b), ("without", a)):
+            if c:
+                mean = lambda f: mean_ci([f(r) for r in c.values()])[0]  # noqa: B023, E731
+                cost.append({"dataset": d, "task": task, "n": len(c), "test": 100 * mean(lambda r: r["test"]),
+                             "epoch_s": mean(lambda r: r["timings"]["epoch_s_mean"]), "train_s": mean(lambda r: r["timings"]["train_s"]),
+                             "peak_rss_mb": mean(lambda r: r["peak_rss_mb"])})
+        if a and b and len(set(a) & set(b)) > 1:
+            rows.append({"dataset": d, **compare(series(a, "test"), series(b, "test"))})
+    return {"against": adjust(rows), "cost": cost}
 
 
 def analyse_real(p: dict) -> dict:
@@ -463,9 +488,12 @@ def everything(p: dict, chosen: dict) -> dict:
     """All analyses of the scenarios that have records."""
     out = {s["name"]: analyse(p, chosen, s) for s in p["scenario"] if runs_of(s["name"])}
     for name, f in (("probe", lambda: analyse_probe(p)), ("tuning", lambda: analyse_tuning(p)), ("design", lambda: analyse_design(p)),
-                    ("machines", lambda: analyse_machines(p, chosen)), ("real", lambda: analyse_real(p))):
+                    ("auxiliary", lambda: analyse_auxiliary(p)), ("machines", lambda: analyse_machines(p, chosen)),
+                    ("real", lambda: analyse_real(p))):
         if runs_of(name):
             out[name] = f()
+    if "scale" in out and "auxiliary" in out:
+        out["scale"]["auxiliary"] = out["auxiliary"]         # its cost explains the time of an epoch on large graphs
     return out
 
 
