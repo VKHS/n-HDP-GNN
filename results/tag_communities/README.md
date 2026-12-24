@@ -1,6 +1,6 @@
 # tag_communities
 
-Sweep `configs/tag_communities.toml`: 640 runs expected, 224 completed, 0 failed, 416 missing.
+Sweep `configs/tag_communities.toml`: 640 runs expected, 256 completed, 0 failed, 384 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
@@ -12,10 +12,10 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc
 
 | tag | tag+community_size=10 | tag+community_size=30 | tag+community_size=300 | tag+community_size=1000 |
 |---|---|---|---|---|
-| appnp | 85.99 ± 1.11 (n=4) | 87.86 ± 1.45 (n=4) | 76.81 ± 3.88 (n=4) | 60.59 ± 1.96 (n=4) |
-| appnp+cosine | 86.98 ± 1.76 (n=4) | 88.10 ± 1.39 (n=4) | 75.95 ± 4.81 (n=4) | 58.82 ± 2.14 (n=4) |
-| appnp+gate | 88.53 ± 0.53 (n=4) | 89.87 ± 0.45 (n=4) | 76.60 ± 3.88 (n=4) | 58.68 ± 1.00 (n=4) |
-| gat | 81.55 ± 1.56 (n=4) | 84.99 ± 0.96 (n=4) | 66.55 ± 6.01 (n=4) | 45.28 ± 3.55 (n=4) |
+| appnp | 85.59 ± 0.87 (n=6) | 88.06 ± 0.85 (n=6) | 76.16 ± 2.69 (n=6) | 59.82 ± 1.61 (n=6) |
+| appnp+cosine | 86.68 ± 1.06 (n=6) | 88.33 ± 0.81 (n=6) | 76.42 ± 2.61 (n=6) | 58.61 ± 1.14 (n=6) |
+| appnp+gate | 88.49 ± 0.38 (n=6) | 90.00 ± 0.37 (n=6) | 76.08 ± 2.46 (n=6) | 58.95 ± 0.95 (n=6) |
+| gat | 82.24 ± 1.39 (n=6) | 84.52 ± 0.99 (n=6) | 67.29 ± 3.52 (n=6) | 45.04 ± 1.87 (n=6) |
 | gcn | 83.49 ± 2.46 (n=2) | 86.45 ± 10.42 (n=2) | 66.81 ± 26.16 (n=2) | 46.81 ± 15.48 (n=2) |
 | gcn+cosine | 86.49 ± 4.63 (n=2) | 87.46 ± 2.06 (n=2) | 74.42 ± 23.87 (n=2) | 57.61 ± 9.78 (n=2) |
 | gcn+gate | 89.19 ± 0.83 (n=2) | 87.94 ± 1.75 (n=2) | 75.51 ± 32.17 (n=2) | 55.24 ± 14.52 (n=2) |
@@ -31,10 +31,10 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc
 
 | tag | tag+community_size=10 | tag+community_size=30 | tag+community_size=300 | tag+community_size=1000 |
 |---|---|---|---|---|
-| appnp | 85.64 ± 1.13 (n=4) | 87.52 ± 1.51 (n=4) | 75.30 ± 4.06 (n=4) | 58.88 ± 1.40 (n=4) |
-| appnp+cosine | 86.61 ± 1.66 (n=4) | 87.81 ± 1.58 (n=4) | 74.32 ± 4.76 (n=4) | 57.31 ± 2.87 (n=4) |
-| appnp+gate | 88.29 ± 0.25 (n=4) | 89.52 ± 0.46 (n=4) | 74.95 ± 3.74 (n=4) | 56.92 ± 2.08 (n=4) |
-| gat | 81.29 ± 1.29 (n=4) | 84.79 ± 0.95 (n=4) | 64.81 ± 6.68 (n=4) | 41.56 ± 3.48 (n=4) |
+| appnp | 85.30 ± 0.80 (n=6) | 87.78 ± 0.90 (n=6) | 74.71 ± 2.73 (n=6) | 58.11 ± 1.61 (n=6) |
+| appnp+cosine | 86.35 ± 0.98 (n=6) | 87.99 ± 0.87 (n=6) | 74.68 ± 2.60 (n=6) | 57.02 ± 1.58 (n=6) |
+| appnp+gate | 88.25 ± 0.35 (n=6) | 89.65 ± 0.43 (n=6) | 74.51 ± 2.49 (n=6) | 57.13 ± 1.39 (n=6) |
+| gat | 81.91 ± 1.23 (n=6) | 84.36 ± 1.01 (n=6) | 65.15 ± 3.60 (n=6) | 41.94 ± 1.90 (n=6) |
 | gcn | 83.20 ± 1.68 (n=2) | 86.13 ± 10.79 (n=2) | 65.09 ± 33.20 (n=2) | 43.90 ± 15.56 (n=2) |
 | gcn+cosine | 86.42 ± 7.42 (n=2) | 87.06 ± 3.56 (n=2) | 73.01 ± 24.71 (n=2) | 55.27 ± 5.94 (n=2) |
 | gcn+gate | 88.66 ± 0.15 (n=2) | 87.69 ± 4.13 (n=2) | 73.31 ± 31.01 (n=2) | 53.81 ± 15.78 (n=2) |
@@ -55,7 +55,6 @@ Not attempted, or stopped by the job's deadline.
 | 86d323159699 | tag+community_size=10 | gcnii | gcnii+cosine | 16 | 0 |
 | 4319efe46653 | tag+community_size=10 | sgc | sgc+cosine | 4 | 0 |
 | 5ebb1ddcd2de | tag+community_size=10 | gcn | gcn+cosine | 2 | 0 |
-| bdf9db92ba29 | tag+community_size=10 | appnp | appnp | 8 | 0 |
 | 234113c6e01a | tag+community_size=10 | gcnii | gcnii | 8 | 0 |
 | 3157bde9f995 | tag+community_size=10 | gcn | gcn | 2 | 0 |
 | f3aa0e6d3343 | tag+community_size=10 | gat | gat | 2 | 0 |
@@ -68,7 +67,6 @@ Not attempted, or stopped by the job's deadline.
 | d700a7f42767 | tag+community_size=10 | gcnii | gcnii | 8 | 1 |
 | db97b17217a7 | tag+community_size=10 | sgc | sgc | 2 | 1 |
 | 5f0eb4b3f73b | tag+community_size=10 | gcn | gcn | 2 | 1 |
-| 5acfc7a42748 | tag+community_size=10 | gat | gat | 2 | 1 |
 | 62c8b271764e | tag+community_size=10 | mlp | mlp | 2 | 1 |
 | 973e09aa72cb | tag+community_size=10 | nhdp | nhdp | 2 | 2 |
 | d00d33ab664f | tag+community_size=10 | appnp | appnp+gate | 8 | 2 |
@@ -81,7 +79,6 @@ Not attempted, or stopped by the job's deadline.
 | 592c76676d4c | tag+community_size=10 | mlp | mlp | 2 | 2 |
 | bfd76cf77c71 | tag+community_size=10 | nhdp | nhdp-published | 2 | 3 |
 | b908fa320435 | tag+community_size=10 | nhdp | nhdp | 2 | 3 |
-| 24d5ab01c6a0 | tag+community_size=10 | appnp | appnp+gate | 8 | 3 |
 | 4756060d771c | tag+community_size=10 | gcnii | gcnii+gate | 16 | 3 |
 | e4d824f5c430 | tag+community_size=10 | gcn | gcn+gate | 2 | 3 |
 | faa20068c1ab | tag+community_size=10 | appnp | appnp+cosine | 8 | 3 |
@@ -94,7 +91,6 @@ Not attempted, or stopped by the job's deadline.
 | 5a93a25c281a | tag+community_size=10 | gcnii | gcnii+gate | 16 | 4 |
 | dd21e87be015 | tag+community_size=10 | sgc | sgc+gate | 4 | 4 |
 | dd8fb39b8524 | tag+community_size=10 | gcn | gcn+gate | 2 | 4 |
-| f00a6fe64442 | tag+community_size=10 | appnp | appnp+cosine | 8 | 4 |
 | 93391806bbd7 | tag+community_size=10 | gcnii | gcnii+cosine | 16 | 4 |
 | 26d3bf19ba3c | tag+community_size=10 | gcn | gcn+cosine | 2 | 4 |
 | 77fd2bdfe125 | tag+community_size=10 | appnp | appnp | 8 | 4 |
@@ -107,7 +103,6 @@ Not attempted, or stopped by the job's deadline.
 | 5c5bd8096c97 | tag+community_size=10 | gcnii | gcnii+cosine | 16 | 5 |
 | c935b041ee59 | tag+community_size=10 | sgc | sgc+cosine | 4 | 5 |
 | 91bb978f9161 | tag+community_size=10 | gcn | gcn+cosine | 2 | 5 |
-| 51119064b36c | tag+community_size=10 | appnp | appnp | 8 | 5 |
 | 0438f4ca7c28 | tag+community_size=10 | gcnii | gcnii | 8 | 5 |
 | c99876a3d1fd | tag+community_size=10 | gcn | gcn | 2 | 5 |
 | 2d48db7c9e9e | tag+community_size=10 | gat | gat | 2 | 5 |
@@ -120,7 +115,6 @@ Not attempted, or stopped by the job's deadline.
 | 7d35a3921b42 | tag+community_size=10 | gcnii | gcnii | 8 | 6 |
 | 10ee4495e0b7 | tag+community_size=10 | sgc | sgc | 2 | 6 |
 | e4087b0a2bed | tag+community_size=10 | gcn | gcn | 2 | 6 |
-| 9e50c076d51e | tag+community_size=10 | gat | gat | 2 | 6 |
 | b720b9087761 | tag+community_size=10 | mlp | mlp | 2 | 6 |
 | eec097cc59d6 | tag+community_size=10 | nhdp | nhdp | 2 | 7 |
 | 413e718a15da | tag+community_size=10 | appnp | appnp+gate | 8 | 7 |
@@ -133,7 +127,6 @@ Not attempted, or stopped by the job's deadline.
 | d9812a1a8e1c | tag+community_size=10 | mlp | mlp | 2 | 7 |
 | 0687e6b6d210 | tag+community_size=10 | nhdp | nhdp-published | 2 | 8 |
 | b8b58653b387 | tag+community_size=10 | nhdp | nhdp | 2 | 8 |
-| 169b5e91ff76 | tag+community_size=10 | appnp | appnp+gate | 8 | 8 |
 | 488a4f868f70 | tag+community_size=10 | gcnii | gcnii+gate | 16 | 8 |
 | fd73a5f764ea | tag+community_size=10 | gcn | gcn+gate | 2 | 8 |
 | b5f140a509e9 | tag+community_size=10 | appnp | appnp+cosine | 8 | 8 |
@@ -146,7 +139,6 @@ Not attempted, or stopped by the job's deadline.
 | 4313186be8f4 | tag+community_size=10 | gcnii | gcnii+gate | 16 | 9 |
 | 05fbef147da6 | tag+community_size=10 | sgc | sgc+gate | 4 | 9 |
 | 0962d3166e82 | tag+community_size=10 | gcn | gcn+gate | 2 | 9 |
-| 5cc83b46374a | tag+community_size=10 | appnp | appnp+cosine | 8 | 9 |
 | b6d87d0f558b | tag+community_size=10 | gcnii | gcnii+cosine | 16 | 9 |
 | bf9cb5d00f59 | tag+community_size=10 | gcn | gcn+cosine | 2 | 9 |
 | ee48f6d0ff88 | tag+community_size=10 | appnp | appnp | 8 | 9 |
@@ -159,7 +151,6 @@ Not attempted, or stopped by the job's deadline.
 | bb16da91570f | tag+community_size=30 | gcnii | gcnii+cosine | 16 | 0 |
 | 361109d6921b | tag+community_size=30 | sgc | sgc+cosine | 4 | 0 |
 | 281a32077078 | tag+community_size=30 | gcn | gcn+cosine | 2 | 0 |
-| 4ab94cf268b9 | tag+community_size=30 | appnp | appnp | 8 | 0 |
 | 280963b53a67 | tag+community_size=30 | gcnii | gcnii | 8 | 0 |
 | a43da52187ea | tag+community_size=30 | gcn | gcn | 2 | 0 |
 | 11052184f30f | tag+community_size=30 | gat | gat | 2 | 0 |
@@ -172,7 +163,6 @@ Not attempted, or stopped by the job's deadline.
 | f2f5e99c3d2c | tag+community_size=30 | gcnii | gcnii | 8 | 1 |
 | 87ed17bf24a9 | tag+community_size=30 | sgc | sgc | 2 | 1 |
 | 5726dbdeecf0 | tag+community_size=30 | gcn | gcn | 2 | 1 |
-| f16185453d06 | tag+community_size=30 | gat | gat | 2 | 1 |
 | 38c493625c18 | tag+community_size=30 | mlp | mlp | 2 | 1 |
 | e4b814f1d0dd | tag+community_size=30 | nhdp | nhdp | 2 | 2 |
 | 3064c76c3851 | tag+community_size=30 | appnp | appnp+gate | 8 | 2 |
@@ -185,7 +175,6 @@ Not attempted, or stopped by the job's deadline.
 | d4572f7ea285 | tag+community_size=30 | mlp | mlp | 2 | 2 |
 | 0f2e710e97ce | tag+community_size=30 | nhdp | nhdp-published | 2 | 3 |
 | 7fe24f6fbeb9 | tag+community_size=30 | nhdp | nhdp | 2 | 3 |
-| 6c11356c143e | tag+community_size=30 | appnp | appnp+gate | 8 | 3 |
 | 564560a186c0 | tag+community_size=30 | gcnii | gcnii+gate | 16 | 3 |
 | c780121f4622 | tag+community_size=30 | gcn | gcn+gate | 2 | 3 |
 | 663d6bf3baaa | tag+community_size=30 | appnp | appnp+cosine | 8 | 3 |
@@ -198,7 +187,6 @@ Not attempted, or stopped by the job's deadline.
 | 27a5ed75dfb0 | tag+community_size=30 | gcnii | gcnii+gate | 16 | 4 |
 | f7772b82eadc | tag+community_size=30 | sgc | sgc+gate | 4 | 4 |
 | a265dbbeaaa8 | tag+community_size=30 | gcn | gcn+gate | 2 | 4 |
-| 4c5c2ee8953a | tag+community_size=30 | appnp | appnp+cosine | 8 | 4 |
 | 254efcc953c4 | tag+community_size=30 | gcnii | gcnii+cosine | 16 | 4 |
 | e8c8fd4438a5 | tag+community_size=30 | gcn | gcn+cosine | 2 | 4 |
 | 2b317806233b | tag+community_size=30 | appnp | appnp | 8 | 4 |
@@ -211,7 +199,6 @@ Not attempted, or stopped by the job's deadline.
 | c7ee2d77fb80 | tag+community_size=30 | gcnii | gcnii+cosine | 16 | 5 |
 | 806f3fc7ce3b | tag+community_size=30 | sgc | sgc+cosine | 4 | 5 |
 | de7497fc0a3c | tag+community_size=30 | gcn | gcn+cosine | 2 | 5 |
-| d811cb5117c7 | tag+community_size=30 | appnp | appnp | 8 | 5 |
 | 70b8ba00e2aa | tag+community_size=30 | gcnii | gcnii | 8 | 5 |
 | b25c96536a79 | tag+community_size=30 | gcn | gcn | 2 | 5 |
 | 81b6ed0d9926 | tag+community_size=30 | gat | gat | 2 | 5 |
@@ -224,7 +211,6 @@ Not attempted, or stopped by the job's deadline.
 | 162378e61322 | tag+community_size=30 | gcnii | gcnii | 8 | 6 |
 | aebbc9638f60 | tag+community_size=30 | sgc | sgc | 2 | 6 |
 | 62aec7f9683a | tag+community_size=30 | gcn | gcn | 2 | 6 |
-| e3f79c91f894 | tag+community_size=30 | gat | gat | 2 | 6 |
 | 3dd1068a7112 | tag+community_size=30 | mlp | mlp | 2 | 6 |
 | 14c0446e3121 | tag+community_size=30 | nhdp | nhdp | 2 | 7 |
 | fde837597a71 | tag+community_size=30 | appnp | appnp+gate | 8 | 7 |
@@ -237,7 +223,6 @@ Not attempted, or stopped by the job's deadline.
 | 615929bb33fe | tag+community_size=30 | mlp | mlp | 2 | 7 |
 | 146536cb9599 | tag+community_size=30 | nhdp | nhdp-published | 2 | 8 |
 | f6dffd373bed | tag+community_size=30 | nhdp | nhdp | 2 | 8 |
-| 7f450557974c | tag+community_size=30 | appnp | appnp+gate | 8 | 8 |
 | 1de829ac4104 | tag+community_size=30 | gcnii | gcnii+gate | 16 | 8 |
 | bd5d7f4e8648 | tag+community_size=30 | gcn | gcn+gate | 2 | 8 |
 | 7276fc359254 | tag+community_size=30 | appnp | appnp+cosine | 8 | 8 |
@@ -250,7 +235,6 @@ Not attempted, or stopped by the job's deadline.
 | 5a36f7683134 | tag+community_size=30 | gcnii | gcnii+gate | 16 | 9 |
 | bbdb3d5f6880 | tag+community_size=30 | sgc | sgc+gate | 4 | 9 |
 | a5a875d8694f | tag+community_size=30 | gcn | gcn+gate | 2 | 9 |
-| 6f980a98f4a6 | tag+community_size=30 | appnp | appnp+cosine | 8 | 9 |
 | 5d25eb68d243 | tag+community_size=30 | gcnii | gcnii+cosine | 16 | 9 |
 | 6c0395d6081a | tag+community_size=30 | gcn | gcn+cosine | 2 | 9 |
 | 37ec8393903a | tag+community_size=30 | appnp | appnp | 8 | 9 |
@@ -263,7 +247,6 @@ Not attempted, or stopped by the job's deadline.
 | 0a07bde82010 | tag+community_size=300 | gcnii | gcnii+cosine | 16 | 0 |
 | 0b0409775694 | tag+community_size=300 | sgc | sgc+cosine | 4 | 0 |
 | c3517f54276f | tag+community_size=300 | gcn | gcn+cosine | 2 | 0 |
-| c3f07baf4a8f | tag+community_size=300 | appnp | appnp | 8 | 0 |
 | 5e2a4eedf349 | tag+community_size=300 | gcnii | gcnii | 8 | 0 |
 | b68be412cd21 | tag+community_size=300 | gcn | gcn | 2 | 0 |
 | 010383234abf | tag+community_size=300 | gat | gat | 2 | 0 |
@@ -276,7 +259,6 @@ Not attempted, or stopped by the job's deadline.
 | 06a31fb7ecc4 | tag+community_size=300 | gcnii | gcnii | 8 | 1 |
 | 00f428f8e6dc | tag+community_size=300 | sgc | sgc | 2 | 1 |
 | 1b84cc249268 | tag+community_size=300 | gcn | gcn | 2 | 1 |
-| 6cfbf095a641 | tag+community_size=300 | gat | gat | 2 | 1 |
 | 2141e9292ddf | tag+community_size=300 | mlp | mlp | 2 | 1 |
 | d82b73bc0d50 | tag+community_size=300 | nhdp | nhdp | 2 | 2 |
 | 25e0f3df610e | tag+community_size=300 | appnp | appnp+gate | 8 | 2 |
@@ -289,7 +271,6 @@ Not attempted, or stopped by the job's deadline.
 | 3e58905fc4e2 | tag+community_size=300 | mlp | mlp | 2 | 2 |
 | 580600f6fbac | tag+community_size=300 | nhdp | nhdp-published | 2 | 3 |
 | d2dd4c1fec59 | tag+community_size=300 | nhdp | nhdp | 2 | 3 |
-| f8c70722200c | tag+community_size=300 | appnp | appnp+gate | 8 | 3 |
 | a633039d4d37 | tag+community_size=300 | gcnii | gcnii+gate | 16 | 3 |
 | db27cde996f7 | tag+community_size=300 | gcn | gcn+gate | 2 | 3 |
 | 2653eb557cc6 | tag+community_size=300 | appnp | appnp+cosine | 8 | 3 |
@@ -302,7 +283,6 @@ Not attempted, or stopped by the job's deadline.
 | 5fa6d393245f | tag+community_size=300 | gcnii | gcnii+gate | 16 | 4 |
 | 47cbb3645d84 | tag+community_size=300 | sgc | sgc+gate | 4 | 4 |
 | aa08e86f8ce4 | tag+community_size=300 | gcn | gcn+gate | 2 | 4 |
-| 5825181f5baa | tag+community_size=300 | appnp | appnp+cosine | 8 | 4 |
 | 177eae7bf3fa | tag+community_size=300 | gcnii | gcnii+cosine | 16 | 4 |
 | b9fbcc3cd2f1 | tag+community_size=300 | gcn | gcn+cosine | 2 | 4 |
 | b5b69d6fd3b7 | tag+community_size=300 | appnp | appnp | 8 | 4 |
@@ -315,7 +295,6 @@ Not attempted, or stopped by the job's deadline.
 | 7288dddd4a4b | tag+community_size=300 | gcnii | gcnii+cosine | 16 | 5 |
 | 75b8bc1363a5 | tag+community_size=300 | sgc | sgc+cosine | 4 | 5 |
 | 73da100e8df0 | tag+community_size=300 | gcn | gcn+cosine | 2 | 5 |
-| ffd7eccf0629 | tag+community_size=300 | appnp | appnp | 8 | 5 |
 | 0e6481217a63 | tag+community_size=300 | gcnii | gcnii | 8 | 5 |
 | 81ff8285cb41 | tag+community_size=300 | gcn | gcn | 2 | 5 |
 | f99a83a69ecb | tag+community_size=300 | gat | gat | 2 | 5 |
@@ -328,7 +307,6 @@ Not attempted, or stopped by the job's deadline.
 | c2ec5603bc86 | tag+community_size=300 | gcnii | gcnii | 8 | 6 |
 | e45b03924e97 | tag+community_size=300 | sgc | sgc | 2 | 6 |
 | a4c66c0fca18 | tag+community_size=300 | gcn | gcn | 2 | 6 |
-| 7ed2f02c3138 | tag+community_size=300 | gat | gat | 2 | 6 |
 | f62ff5233282 | tag+community_size=300 | mlp | mlp | 2 | 6 |
 | 93863cd436bb | tag+community_size=300 | nhdp | nhdp | 2 | 7 |
 | 2fa18b29cd19 | tag+community_size=300 | appnp | appnp+gate | 8 | 7 |
@@ -341,7 +319,6 @@ Not attempted, or stopped by the job's deadline.
 | fcb79653aa6d | tag+community_size=300 | mlp | mlp | 2 | 7 |
 | 68d2512953ea | tag+community_size=300 | nhdp | nhdp-published | 2 | 8 |
 | a101ff65d657 | tag+community_size=300 | nhdp | nhdp | 2 | 8 |
-| 6ba854dc6fed | tag+community_size=300 | appnp | appnp+gate | 8 | 8 |
 | 3abc6a2d6086 | tag+community_size=300 | gcnii | gcnii+gate | 16 | 8 |
 | 82959232e495 | tag+community_size=300 | gcn | gcn+gate | 2 | 8 |
 | 6033145ec42d | tag+community_size=300 | appnp | appnp+cosine | 8 | 8 |
@@ -354,7 +331,6 @@ Not attempted, or stopped by the job's deadline.
 | d5225b4f2e3d | tag+community_size=300 | gcnii | gcnii+gate | 16 | 9 |
 | 8dde2965bca6 | tag+community_size=300 | sgc | sgc+gate | 4 | 9 |
 | 61e0f7f04b22 | tag+community_size=300 | gcn | gcn+gate | 2 | 9 |
-| 4209be1a8dd9 | tag+community_size=300 | appnp | appnp+cosine | 8 | 9 |
 | 9d8394250553 | tag+community_size=300 | gcnii | gcnii+cosine | 16 | 9 |
 | 35b1d572a746 | tag+community_size=300 | gcn | gcn+cosine | 2 | 9 |
 | 86c1ea79512c | tag+community_size=300 | appnp | appnp | 8 | 9 |
@@ -367,7 +343,6 @@ Not attempted, or stopped by the job's deadline.
 | ecd8ddc9ac8c | tag+community_size=1000 | gcnii | gcnii+cosine | 16 | 0 |
 | 10ad37947054 | tag+community_size=1000 | sgc | sgc+cosine | 4 | 0 |
 | 473e8d426adf | tag+community_size=1000 | gcn | gcn+cosine | 2 | 0 |
-| 20738a94865f | tag+community_size=1000 | appnp | appnp | 8 | 0 |
 | 17944fa1a733 | tag+community_size=1000 | gcnii | gcnii | 8 | 0 |
 | 7e4e5c4055b8 | tag+community_size=1000 | gcn | gcn | 2 | 0 |
 | 33b9b383af61 | tag+community_size=1000 | gat | gat | 2 | 0 |
@@ -380,7 +355,6 @@ Not attempted, or stopped by the job's deadline.
 | bde1611bed40 | tag+community_size=1000 | gcnii | gcnii | 8 | 1 |
 | 96ff19d38534 | tag+community_size=1000 | sgc | sgc | 2 | 1 |
 | 8d662bbe4857 | tag+community_size=1000 | gcn | gcn | 2 | 1 |
-| 3977f0839977 | tag+community_size=1000 | gat | gat | 2 | 1 |
 | 81d360b4eb4f | tag+community_size=1000 | mlp | mlp | 2 | 1 |
 | d194820f9080 | tag+community_size=1000 | nhdp | nhdp | 2 | 2 |
 | 927d741b8f8d | tag+community_size=1000 | appnp | appnp+gate | 8 | 2 |
@@ -393,7 +367,6 @@ Not attempted, or stopped by the job's deadline.
 | 47f20fc2e5a5 | tag+community_size=1000 | mlp | mlp | 2 | 2 |
 | df724f953b91 | tag+community_size=1000 | nhdp | nhdp-published | 2 | 3 |
 | 830b5e2dda2d | tag+community_size=1000 | nhdp | nhdp | 2 | 3 |
-| 88a8ee03d693 | tag+community_size=1000 | appnp | appnp+gate | 8 | 3 |
 | 6cbfbc3be444 | tag+community_size=1000 | gcnii | gcnii+gate | 16 | 3 |
 | ab95960a8fa4 | tag+community_size=1000 | gcn | gcn+gate | 2 | 3 |
 | 30eeced5e0eb | tag+community_size=1000 | appnp | appnp+cosine | 8 | 3 |
@@ -406,7 +379,6 @@ Not attempted, or stopped by the job's deadline.
 | 230186c5b454 | tag+community_size=1000 | gcnii | gcnii+gate | 16 | 4 |
 | dad6803f3fb4 | tag+community_size=1000 | sgc | sgc+gate | 4 | 4 |
 | 6cf84f76c6ae | tag+community_size=1000 | gcn | gcn+gate | 2 | 4 |
-| 72619b16fd69 | tag+community_size=1000 | appnp | appnp+cosine | 8 | 4 |
 | a2d9041fef13 | tag+community_size=1000 | gcnii | gcnii+cosine | 16 | 4 |
 | 201b67d5acfe | tag+community_size=1000 | gcn | gcn+cosine | 2 | 4 |
 | 02efa381ac8d | tag+community_size=1000 | appnp | appnp | 8 | 4 |
@@ -419,7 +391,6 @@ Not attempted, or stopped by the job's deadline.
 | e54601468a56 | tag+community_size=1000 | gcnii | gcnii+cosine | 16 | 5 |
 | ba2fe5e0a9fa | tag+community_size=1000 | sgc | sgc+cosine | 4 | 5 |
 | d11b66df6674 | tag+community_size=1000 | gcn | gcn+cosine | 2 | 5 |
-| 4ce70f99f35e | tag+community_size=1000 | appnp | appnp | 8 | 5 |
 | c45906260985 | tag+community_size=1000 | gcnii | gcnii | 8 | 5 |
 | fd4adc7d1fb3 | tag+community_size=1000 | gcn | gcn | 2 | 5 |
 | aa0b88ce3678 | tag+community_size=1000 | gat | gat | 2 | 5 |
@@ -432,7 +403,6 @@ Not attempted, or stopped by the job's deadline.
 | 32ef4a19a2d4 | tag+community_size=1000 | gcnii | gcnii | 8 | 6 |
 | bad17c87cefa | tag+community_size=1000 | sgc | sgc | 2 | 6 |
 | 871697f8215b | tag+community_size=1000 | gcn | gcn | 2 | 6 |
-| 8fc0cf210673 | tag+community_size=1000 | gat | gat | 2 | 6 |
 | 3c83d30b611b | tag+community_size=1000 | mlp | mlp | 2 | 6 |
 | ab95da8e2384 | tag+community_size=1000 | nhdp | nhdp | 2 | 7 |
 | faafba84c33f | tag+community_size=1000 | appnp | appnp+gate | 8 | 7 |
@@ -445,7 +415,6 @@ Not attempted, or stopped by the job's deadline.
 | 5cf4c2c7a396 | tag+community_size=1000 | mlp | mlp | 2 | 7 |
 | f862a4bee78f | tag+community_size=1000 | nhdp | nhdp-published | 2 | 8 |
 | cd63ffd3c30d | tag+community_size=1000 | nhdp | nhdp | 2 | 8 |
-| 760a4a7ff965 | tag+community_size=1000 | appnp | appnp+gate | 8 | 8 |
 | 76ec5cd1ff73 | tag+community_size=1000 | gcnii | gcnii+gate | 16 | 8 |
 | 99373c942717 | tag+community_size=1000 | gcn | gcn+gate | 2 | 8 |
 | 44f4a7ca27c2 | tag+community_size=1000 | appnp | appnp+cosine | 8 | 8 |
@@ -458,7 +427,6 @@ Not attempted, or stopped by the job's deadline.
 | 0ba7256e9a74 | tag+community_size=1000 | gcnii | gcnii+gate | 16 | 9 |
 | d5a3e5d5e242 | tag+community_size=1000 | sgc | sgc+gate | 4 | 9 |
 | 5a9052437538 | tag+community_size=1000 | gcn | gcn+gate | 2 | 9 |
-| 7c754d0e0e56 | tag+community_size=1000 | appnp | appnp+cosine | 8 | 9 |
 | 3b8d1acfeec2 | tag+community_size=1000 | gcnii | gcnii+cosine | 16 | 9 |
 | babc478b0123 | tag+community_size=1000 | gcn | gcn+cosine | 2 | 9 |
 | 5443a5a87f46 | tag+community_size=1000 | appnp | appnp | 8 | 9 |
