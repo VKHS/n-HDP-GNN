@@ -160,7 +160,7 @@ Useful options:
 * `--dry-run` lists what would run; `--count` prints the size of the selection.
 * `--only model=nhdp,dataset=cora` filters the grid.
 * `--set key=value` overrides a field for every run.
-* `--shard i/n` runs every n-th configuration. For example, as a SLURM array:
+* `--shard i/n` runs every n-th of the selected configurations. For example, as a SLURM array:
 
   ```bash
   #SBATCH --array=0-63

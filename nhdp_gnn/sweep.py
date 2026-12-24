@@ -79,14 +79,12 @@ def expand(spec: dict) -> list[dict]:
 
 def select(runs: list[dict], only: dict | None = None, shard: tuple[int, int] = (0, 1),
            overrides: dict | None = None) -> list[RunConfig]:
+    """The configurations that match ``only``; of these the i-th, i+n-th, i+2n-th ... for ``shard`` = (i, n), so that the
+    parts are of equal size with a filter too."""
     i, n = shard
     allowed = {k: str(v).split("|") for k, v in (only or {}).items()}
-    out = []
-    for idx, d in enumerate(runs):
-        if idx % n != i or any(str(d.get(k)) not in vs for k, vs in allowed.items()):
-            continue
-        out.append(config_from_dict({**d, **(overrides or {})}))
-    return out
+    chosen = [d for d in runs if all(str(d.get(k)) in vs for k, vs in allowed.items())]
+    return [config_from_dict({**d, **(overrides or {})}) for d in chosen[i::n]]
 
 
 # ----------------------------------------------------------------------------- records
@@ -384,7 +382,7 @@ def main(argv=None) -> None:
     ap.add_argument("--count", action="store_true", help="print the number of selected runs and exit")
     ap.add_argument("--prefetch", action="store_true", help="load (download) the datasets of the selection and exit")
     ap.add_argument("--only", default="", help="comma-separated key=value filters; a value may be a|b|c")
-    ap.add_argument("--shard", default="0/1", help="i/n: run every n-th configuration starting at i")
+    ap.add_argument("--shard", default="0/1", help="i/n: run every n-th of the selected configurations, starting at i")
     ap.add_argument("--set", action="append", default=[], help="key=value override for every run")
     ap.add_argument("--workers", type=int, default=0, help="run each configuration in its own process, N at a time")
     ap.add_argument("--memory-gb", type=float, default=None,

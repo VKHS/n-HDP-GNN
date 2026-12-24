@@ -20,6 +20,14 @@ def test_every_sweep_file_expands_to_valid_unique_runs():
         assert len({c.key() for c in cfgs}) == len(cfgs), path
 
 
+def test_the_parts_of_a_filtered_sweep_are_of_equal_size():
+    runs = expand(tomllib.load(open("configs/tag_scale_large.toml", "rb")))
+    only = {"tag": "nhdp-published 8 parts"}
+    parts = [select(runs, only, shard=(i, 6)) for i in range(6)]
+    assert [len(p) for p in parts] == [1] * 6                       # before, three jobs had two runs and three had none
+    assert sorted(c.key() for p in parts for c in p) == sorted(c.key() for c in select(runs, only))
+
+
 def test_sweep_sizes_and_sharding():
     spec = tomllib.load(open("configs/table2_full.toml", "rb"))
     runs = expand(spec)
