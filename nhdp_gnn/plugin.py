@@ -46,6 +46,14 @@ def _array(a) -> np.ndarray:
     return np.asarray(a.todense()) if hasattr(a, "todense") else np.asarray(a)
 
 
+def _wilson(share: float, n: int, z: float = 1.959964) -> tuple[float, float]:
+    """Wilson's 95% interval for a share of n; it does not collapse at 0 or 1.  An AUC has at most the variance
+    share (1 - share) / n with n the size of the smaller group (van Dantzig 1951)."""
+    middle = (share + z * z / (2 * n)) / (1 + z * z / n)
+    half = z / (1 + z * z / n) * (share * (1 - share) / n + z * z / (4 * n * n)) ** 0.5
+    return max(0.0, middle - half), min(1.0, middle + half)
+
+
 class NHDPGate:
     """Adds ``edge_weight`` to a graph; use it like any transform of PyTorch Geometric.
 
@@ -114,8 +122,13 @@ class NHDPGate:
 
     def separation(self, edge_index, y, mask=None) -> dict:
         """Does the gate suit this graph?  The mean weight of the edges inside a class and between classes, and the
-        chance (``auc``) that an edge of the first kind has the larger weight: 0.5 is guessing, 1 is perfect.  With
-        ``mask`` only edges whose two ends are labelled count, so the test labels stay out of the decision."""
+        chance (``auc``) that an edge of the first kind has the larger weight: 0.5 is guessing, 1 is perfect.
+
+        With ``mask`` only edges whose two ends are labelled count, so the test labels stay out of the decision.  Use
+        ``train_mask | val_mask``: a choice like this one is what the validation labels are for, and the training labels
+        of the usual splits alone leave only a handful of edges.  ``auc_low`` and ``auc_high`` say how much the edges
+        can tell: a 95% interval (Wilson's, with the smaller of the two numbers of edges as the sample size, which is on
+        the safe side; an edge that is listed in both directions counts once)."""
         ei, y = _array(edge_index).astype(np.int64), _array(y).reshape(-1)
         keep = ei[0] != ei[1]
         if mask is not None:
@@ -123,9 +136,15 @@ class NHDPGate:
             keep &= m[ei[0]] & m[ei[1]]
         ei = ei[:, keep]
         same, w = y[ei[0]] == y[ei[1]], self.weights(ei)
-        if same.all() or not same.any():
-            raise ValueError("no labelled edges of both kinds (inside a class and between classes)")
-        return {"inside": float(w[same].mean()), "between": float(w[~same].mean()), "auc": _auc(w, same), "edges": int(keep.sum())}
+        first = np.unique(ei.min(0, initial=0) * len(y) + ei.max(0, initial=0), return_index=True)[1] if ei.size else []
+        inside, between = int(same[first].sum()), int((~same[first]).sum())
+        if not inside or not between:
+            raise ValueError(f"both kinds of edges are needed, but {inside} edges with two labelled ends lie inside a class and {between} between "
+                             "classes; add the validation labels to the mask, or compare the validation accuracy with and without the gate")
+        auc = _auc(w, same)
+        low, high = _wilson(auc, min(inside, between))
+        return {"inside": float(w[same].mean()), "between": float(w[~same].mean()), "auc": auc, "auc_low": low, "auc_high": high,
+                "edges": int(keep.sum())}
 
     def __call__(self, data):
         """A shallow copy of ``data`` with ``edge_weight``; weights that are already there are multiplied by the gate."""

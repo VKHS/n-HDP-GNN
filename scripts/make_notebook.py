@@ -145,11 +145,12 @@ from nhdp_gnn import NHDPGate
 data = NHDPGate()(data)                                       # a PyTorch Geometric graph; strength 0.8
 
 for gate in (NHDPGate(), NHDPGate(levels=2), NHDPGate(kind="cosine")):      # which one suits this graph?
-    print(gate, gate.fit(data.x, data.edge_index).separation(data.edge_index, data.y, data.train_mask))
+    print(gate, gate.fit(data.x, data.edge_index).separation(data.edge_index, data.y, data.train_mask | data.val_mask))
 ```
 
-`separation` compares the weights of edges inside a class and between classes, using the training labels only. An `auc` near 0.5 means that the text
-does not tell which edges are wrong, and no gate will help: that is the case on Cora, CiteSeer and PubMed as they are.
+`separation` compares the weights of edges inside a class and between classes, without the test labels. An `auc` near 0.5 means that the text does not
+tell which edges are wrong, and no gate will help: that is the case on Cora, CiteSeer and PubMed as they are. Look at `auc_low` and `auc_high` too, a
+95% interval: with few labelled edges it is wide, and the validation accuracy with and without the gate is the better judge.
 
 What the [study](https://github.com/VKHS/n-HDP-GNN/blob/main/docs/TAG.md) found: the n-HDP gate pays off when the network is deep, when communities
 mix topics, and when labels are few. If most edges are noise, the version with two levels is better. On real citation texts with noisy edges the

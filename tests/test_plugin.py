@@ -122,8 +122,30 @@ def test_separation_tells_whether_the_gate_suits_a_graph(graph):
     some = gate.separation(graph.edge_index, graph.y, mask)
     s, d = graph.edge_index
     assert some["edges"] == int((mask[s] & mask[d]).sum()) < good["edges"]
-    with pytest.raises(ValueError, match="both kinds"):
+    with pytest.raises(ValueError, match="both kinds of edges are needed, but .* and 0 between classes; add the validation labels"):
         gate.separation(graph.edge_index, np.zeros(graph.num_nodes))
+
+
+def test_separation_says_how_much_a_few_labelled_edges_can_tell(graph):
+    gate = NHDPGate(1.0, **FAST).fit(graph.x, graph.edge_index)
+    every = gate.separation(graph.edge_index, graph.y)
+    assert every["auc_low"] < every["auc"] < every["auc_high"] and every["auc_high"] - every["auc_low"] < 0.3
+    s, d = graph.edge_index
+    once = gate.separation(graph.edge_index[:, s < d], graph.y)     # an edge in both directions is one edge
+    assert (once["auc_low"], once["auc_high"]) == pytest.approx((every["auc_low"], every["auc_high"])) and 2 * once["edges"] == every["edges"]
+    rng, inside = np.random.default_rng(1), []
+    for _ in range(60):
+        try:
+            part = gate.separation(graph.edge_index, graph.y, rng.random(graph.num_nodes) < 0.2)
+        except ValueError:                                          # no labelled edge of one kind
+            continue
+        assert part["auc_high"] - part["auc_low"] > every["auc_high"] - every["auc_low"]
+        inside.append(part["auc_low"] <= every["auc"] <= part["auc_high"])
+    assert len(inside) > 30 and np.mean(inside) >= 0.95
+    from nhdp_gnn.plugin import _wilson
+
+    low, high = _wilson(1.0, 3)                                     # three edges in the right order prove little
+    assert low == pytest.approx(0.4385, abs=1e-3) and high == 1.0 and _wilson(0.0, 3)[0] == pytest.approx(0.0, abs=1e-12)
 
 
 def test_importing_the_package_stays_light():

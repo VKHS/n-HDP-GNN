@@ -15,7 +15,8 @@
   (`nhdp_gnn/tagprobe.py`). All are off by default, and the keys of all earlier runs are unchanged.
 - The gate as a plug-in for any graph neural network (`nhdp_gnn/plugin.py`): `NHDPGate` is a transform for PyTorch
   Geometric that adds `edge_weight` without looking at a label, `edge_weights` does the same for numpy arrays and torch
-  tensors, and `NHDPGate.separation` tells from the training labels whether the gate suits a graph.
+  tensors, and `NHDPGate.separation` tells from the edges with two labelled ends, with a 95% interval, whether the gate
+  suits a graph.
   `NHDPGate(kind="cosine")` is the simplest gate to compare with: the similarity of the features without clusters.
 - A control for it: `assign = "cosine"` weights the edges by the cosine similarity of the features that stage B clusters.
   Real graphs with planted noise: `cora+noise=0.4` is Cora with random edges added until they make up 40% of all edges.
