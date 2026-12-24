@@ -1,0 +1,5 @@
+tag,dataset,mean,ci95,n,seeds,failed
+gcn,tag+nodes=100000,0.8635568221588921,nan,1,"{""1"": 0.8635568221588921}",
+gcnii+gate,tag+nodes=50000,0.851,nan,1,"{""0"": 0.851}",
+sgc,tag+nodes=50000,0.7909,nan,1,"{""1"": 0.7909}",
+sgc+gate,tag+nodes=100000,0.86405,nan,1,"{""0"": 0.86405}",
