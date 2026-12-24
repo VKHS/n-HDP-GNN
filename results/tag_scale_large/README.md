@@ -1,6 +1,6 @@
 # tag_scale_large
 
-Sweep `configs/tag_scale_large.toml`: 48 runs expected, 20 completed, 0 failed, 28 missing.
+Sweep `configs/tag_scale_large.toml`: 48 runs expected, 21 completed, 0 failed, 27 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
@@ -18,7 +18,7 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc
 | mlp | 56.63 ± 7.00 (n=2) |
 | nhdp-published | 80.09 ± 0.86 (n=3) |
 | nhdp-published 8 parts | 78.84 ± 5.14 (n=2) |
-| sgc | 81.86 ± 3.25 (n=2) |
+| sgc | 81.81 ± 0.67 (n=3) |
 | sgc+gate | 86.21 ± 0.38 (n=3) |
 
 ## timings.epoch_s_mean (seconds per training epoch (one thread))
@@ -33,7 +33,7 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc
 | mlp | 1.89 ± 0.14 (n=2) |
 | nhdp-published | 15.37 ± 3.98 (n=3) |
 | nhdp-published 8 parts | 9.77 ± 1.32 (n=2) |
-| sgc | 0.17 ± 0.11 (n=2) |
+| sgc | 0.17 ± 0.02 (n=3) |
 | sgc+gate | 0.13 ± 0.06 (n=3) |
 
 ## peak_rss_mb (peak resident memory of the run's process in MB)
@@ -48,7 +48,7 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc
 | mlp | 2195.93 ± 69.21 (n=2) |
 | nhdp-published | 12717.10 ± 236.63 (n=3) |
 | nhdp-published 8 parts | 3053.99 ± 95.72 (n=2) |
-| sgc | 7559.18 ± 5.56 (n=2) |
+| sgc | 7559.27 ± 1.16 (n=3) |
 | sgc+gate | 7702.97 ± 1.17 (n=3) |
 
 ## Missing runs
@@ -57,7 +57,6 @@ Not attempted, or stopped by the job's deadline.
 
 | key | dataset | model | tag | depth | seed |
 |---|---|---|---|---|---|
-| b3ba3e9dc248 | tag+nodes=200000 | sgc | sgc | 2 | 2 |
 | 37037e4cbea1 | tag+nodes=200000 | gcn | gcn | 2 | 2 |
 | dcbacbb1f01a | tag+nodes=200000 | mlp | mlp | 2 | 2 |
 | 323574d0d9c0 | tag+nodes=200000 | nhdp | nhdp-published 8 parts | 2 | 2 |
