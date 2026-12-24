@@ -1,6 +1,6 @@
 # tag_scale_large
 
-Sweep `./configs/tag_scale_large.toml`: 48 runs expected, 35 completed, 12 failed (12 memory), 1 missing.
+Sweep `./configs/tag_scale_large.toml`: 48 runs expected, 36 completed, 11 failed (11 memory), 1 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
@@ -20,7 +20,7 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc, 36e7ddb88e
 | mlp | 56.28 ± 2.05 (n=3) | 56.42 ± 3.03 (n=3) |
 | nhdp-published | 80.09 ± 0.86 (n=3) | failed: 3 memory |
 | nhdp-published 8 parts | 79.09 ± 1.49 (n=3) | failed: 3 memory |
-| sgc | 81.81 ± 0.67 (n=3) | failed: 3 memory |
+| sgc | 81.81 ± 0.67 (n=3) | 82.39 (n=1; failed: 2 memory) |
 | sgc+gate | 86.21 ± 0.38 (n=3) | failed: 3 memory |
 
 ## timings.epoch_s_mean (seconds per training epoch (one thread))
@@ -35,7 +35,7 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc, 36e7ddb88e
 | mlp | 1.89 ± 0.04 (n=3) | 4.15 ± 1.57 (n=3) |
 | nhdp-published | 15.37 ± 3.98 (n=3) | failed: 3 memory |
 | nhdp-published 8 parts | 10.59 ± 3.54 (n=3) | failed: 3 memory |
-| sgc | 0.17 ± 0.02 (n=3) | failed: 3 memory |
+| sgc | 0.17 ± 0.02 (n=3) | 0.29 (n=1; failed: 2 memory) |
 | sgc+gate | 0.13 ± 0.06 (n=3) | failed: 3 memory |
 
 ## peak_rss_mb (peak resident memory of the run's process in MB)
@@ -50,7 +50,7 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc, 36e7ddb88e
 | mlp | 2196.65 ± 13.88 (n=3) | 4683.60 ± 0.10 (n=3) |
 | nhdp-published | 12717.10 ± 236.63 (n=3) | failed: 3 memory |
 | nhdp-published 8 parts | 3048.13 ± 31.39 (n=3) | failed: 3 memory |
-| sgc | 7559.27 ± 1.16 (n=3) | failed: 3 memory |
+| sgc | 7559.27 ± 1.16 (n=3) | 5513.50 (n=1; failed: 2 memory) |
 | sgc+gate | 7702.97 ± 1.17 (n=3) | failed: 3 memory |
 
 ## Failed runs
@@ -63,7 +63,6 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc, 36e7ddb88e
 | c6a21775fecb | tag+nodes=500000 | nhdp | nhdp-published 8 parts | 2 | 0 | memory | exceeded the 13 GB memory budget while running alone (13312 MB) |
 | e56d32ed71b8 | tag+nodes=500000 | nhdp | nhdp-published 8 parts | 2 | 1 | memory | exceeded the 13 GB memory budget while running alone (13315 MB) |
 | 222d9cf7e8ae | tag+nodes=500000 | nhdp | nhdp-published 8 parts | 2 | 2 | memory | exceeded the 13 GB memory budget while running alone (13315 MB) |
-| aa1aaa2bad10 | tag+nodes=500000 | sgc | sgc | 2 | 0 | memory | exceeded the 13 GB memory budget while running alone (13800 MB) |
 | 7660b539dbc6 | tag+nodes=500000 | sgc | sgc | 2 | 1 | memory | exceeded the 13 GB memory budget while running alone (13650 MB) |
 | 4fada30284f1 | tag+nodes=500000 | sgc | sgc | 2 | 2 | memory | exceeded the 13 GB memory budget while running alone (13590 MB) |
 | f8f2c68a2ccb | tag+nodes=500000 | sgc | sgc+gate | 4 | 0 | memory | exceeded the 13 GB memory budget while running alone (13334 MB) |
