@@ -102,9 +102,9 @@ Read each row from left to right: the check, the GitHub Actions workflow that ru
   `verify` checks a bundle: files against their hashes, recorded scores against saved predictions, saved weights
   against the outputs they gave. See [REPRODUCING.md](REPRODUCING.md).
 - **Environment and releases**: `environment` captures the pinned CPU environment (`requirements/lock-cpu.txt`) and
-  runs the full smoke check inside the Docker and Apptainer images built from it; `release`, on a version tag, checks
-  that the version agrees everywhere, builds the wheel and the sdist, attaches the results and the sweeps' bundles with
-  their hashes, and starts `verify` on them.
+  runs the full smoke check inside the Docker and Apptainer images built from it; `release`, when the author publishes
+  one, checks that the version agrees everywhere, builds the wheel and the sdist, adds them, the results and the sweeps'
+  bundles with their hashes to it, and starts `verify` on them.
 
 A passing smoke check or demo says that the pipeline runs and behaves as described on a synthetic graph. It is not
 evidence about accuracy on real graphs; that comes from the sweeps in [results/](../results/README.md).

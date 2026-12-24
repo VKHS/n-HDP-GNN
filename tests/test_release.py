@@ -71,16 +71,21 @@ def test_zenodo_lists_the_one_author_of_the_software_and_the_article_as_related(
                                            "scheme": "doi", "resource_type": "publication-article"}]
 
 
-def test_the_release_workflow_checks_builds_hashes_and_publishes():
+def test_the_release_workflow_checks_builds_and_hashes_but_never_publishes():
+    """A release shows who published it: the author does, and the workflow only adds the files."""
     data = yaml.safe_load((ROOT / ".github" / "workflows" / "release.yml").read_text())
     triggers = data.get("on", data.get(True))
-    assert triggers["push"]["tags"] == ["v*"] and "tag" in triggers["workflow_dispatch"]["inputs"]
+    assert set(triggers) == {"release", "workflow_dispatch"} and triggers["release"]["types"] == ["published"]
+    assert "tag" in triggers["workflow_dispatch"]["inputs"]
     runs = " ".join(s.get("run", "") for s in data["jobs"]["release"]["steps"])
     order = ["prepare_release.py check", "python -m build", "scripts/smoke.py", "sha256sum", "prepare_release.py notes",
-             "gh release create"]
+             "gh release upload", "gh release edit"]
     positions = [runs.index(x) for x in order]
     assert positions == sorted(positions)
     assert data["permissions"] == {"contents": "write", "actions": "write"}
     assert "gh workflow run verify.yml" in runs
+    for path in (ROOT / ".github" / "workflows").glob("*.yml"):
+        code = "\n".join(line for line in path.read_text().splitlines() if not line.lstrip().startswith("#"))
+        assert "release create" not in code and "git tag" not in code, path.name
     assert set(data["env"]["RELEASE_SWEEPS"].split()) >= {"tuned_final", "comm_study"}
     assert re.search(r"outputs-\$sweep", runs)

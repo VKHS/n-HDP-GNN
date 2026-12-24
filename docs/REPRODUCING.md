@@ -550,15 +550,17 @@ run comes from `NHDP_CODE_COMMIT` (a build argument of both images).
 ## Releases
 
 `python scripts/prepare_release.py set 2.2.0` writes the version into `pyproject.toml` and `CITATION.cff` and names
-the changelog's "Unreleased" section; commit it, then push an annotated tag (`git tag -a v2.2.0 -m 2.2.0 && git push
-origin main v2.2.0`). The `release` workflow then checks that the tag, the two files and the changelog agree, builds the
-wheel and the sdist and runs the smoke check with the installed wheel, zips `results/` as it is at the tag, attaches the
-newest `minimal.zip` and `full.zip` of the sweeps it lists (`RELEASE_SWEEPS`) that the reproduce workflow still holds
-(artifacts are kept 90 days; a bundle it cannot find is named in the notes), writes `SHA256SUMS` and notes made from
-the changelog section, publishes the release, and starts the `verify` workflow on its bundles. `.zenodo.json` holds
-the metadata for archiving releases on Zenodo (the software's one author, the article as the publication it
-supplements); archiving starts once the repository is switched on in the Zenodo account of its owner, before the tag
-is pushed.
+the changelog's "Unreleased" section; commit and push it, then publish the release, on GitHub's page (Releases, "Draft a
+new release", tag `v2.2.0`) or with `gh release create v2.2.0 --target main --title "n-HDP-GNN 2.2.0" --notes "The files
+follow in a few minutes."`. It carries the name of the person who publishes it; no workflow creates a release. The
+`release` workflow then checks that the tag, the two files and the changelog agree, builds the wheel and the sdist and
+runs the smoke check with the installed wheel, zips `results/` as it is at the tag, takes the newest `minimal.zip` and
+`full.zip` of the sweeps it lists (`RELEASE_SWEEPS`) that the reproduce workflow still holds (artifacts are kept 90 days;
+a bundle it cannot find is named in the notes), writes `SHA256SUMS` and notes made from the changelog section, adds all
+of it to the release, and starts the `verify` workflow on the bundles. A pushed tag alone starts nothing. `.zenodo.json`
+holds the metadata for archiving releases on Zenodo (the software's one author, the article as the publication it
+supplements); archiving starts once the repository is switched on in the Zenodo account of its owner, before the release
+is published.
 
 ## Hardware notes
 

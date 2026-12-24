@@ -119,11 +119,11 @@
   ogbn-products and ogbn-proteins on GitHub's runners. The configurations for Tables 9-12 now name METIS explicitly
   (`partition = "metis"`), so a node without `pymetis` fails instead of falling back to the breadth-first split. A
   sweep's `[actions] pip` installs extra packages for that sweep alone.
-- Releases: `scripts/prepare_release.py` sets one version in `pyproject.toml`, `CITATION.cff` and the changelog;
-  the `release` workflow, on a tag `v<version>`, checks that they agree, builds the wheel and the sdist, runs the smoke
-  check with the installed wheel, attaches `results/` as a zip, the newest bundles of the listed sweeps and
-  `SHA256SUMS`, writes the notes from the changelog and starts the `verify` workflow on the bundles. `.zenodo.json`
-  names the software's one author and the article as the publication it supplements.
+- Releases: `scripts/prepare_release.py` sets one version in `pyproject.toml`, `CITATION.cff` and the changelog. The author
+  publishes the release, so it carries the author's name; no workflow creates one. The `release` workflow then checks that
+  the versions agree, builds the wheel and the sdist, runs the smoke check with the installed wheel, and adds them,
+  `results/` and the newest bundles with their SHA-256 and the notes to the release. A pushed tag alone starts nothing.
+  `.zenodo.json` names the software's one author and the article as the publication it supplements.
 - A pinned environment and two container images: the `environment` workflow captures `pip freeze` of the CI
   environment (artifact `environment-lock`, copied to `requirements/lock-cpu.txt`), builds `Dockerfile.cpu` and
   `apptainer.def` from it and runs the full smoke check inside both. Outside a git checkout the code commit of a run

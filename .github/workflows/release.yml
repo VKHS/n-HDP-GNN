@@ -1,21 +1,22 @@
 name: release
 
-# A release for a pushed tag v<version>: the tag must agree with pyproject.toml, CITATION.cff and CHANGELOG.md
-# (scripts/prepare_release.py check). Builds the wheel and the sdist and installs the wheel in a fresh environment for
-# the smoke check, zips results/ as it is at the tag, attaches the newest bundles (minimal.zip, full.zip) of the
-# sweeps in RELEASE_SWEEPS that the reproduce workflow still holds as artifacts, writes SHA256SUMS and the notes, and
-# publishes the release. A bundle that cannot be found is named in the notes, not replaced.
+# The files of a release v<version>. The release itself is published by the author of the repository, on GitHub's page
+# or with the command below, so it carries the author's name: this workflow never creates one. It checks that the tag
+# agrees with pyproject.toml, CITATION.cff and CHANGELOG.md (scripts/prepare_release.py check), builds the wheel and the
+# sdist and installs the wheel in a fresh environment for the smoke check, zips results/ as it is at the tag, takes the
+# newest bundles (minimal.zip, full.zip) of the sweeps in RELEASE_SWEEPS that the reproduce workflow still holds as
+# artifacts, writes SHA256SUMS and the notes, and adds all of it to the release. A bundle that cannot be found is named
+# in the notes, not replaced.
 #
-#   python scripts/prepare_release.py set 2.2.0 && git commit -am "Release 2.2.0" && git tag -a v2.2.0 -m 2.2.0
-#   git push origin main v2.2.0
+#   python scripts/prepare_release.py set 2.2.0 && git commit -am "Release 2.2.0" && git push origin main
+#   gh release create v2.2.0 --target main --title "n-HDP-GNN 2.2.0" --notes "The files follow in a few minutes."
 #
 # By hand (Actions tab, "Run workflow", an existing tag) it builds the files again and replaces them in that release.
-# Its last step starts the verify workflow on the release's bundles: a release published with the workflow's own
-# token does not start other workflows by itself.
+# Its last step starts the verify workflow on the release's bundles.
 
 on:
-  push:
-    tags: ["v*"]
+  release:
+    types: [published]
   workflow_dispatch:
     inputs:
       tag:
@@ -35,11 +36,11 @@ jobs:
     timeout-minutes: 60
     env:
       GH_TOKEN: ${{ github.token }}
-      TAG: ${{ inputs.tag || github.ref_name }}
+      TAG: ${{ inputs.tag || github.event.release.tag_name }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.tag || github.ref }}
+          ref: ${{ inputs.tag || github.event.release.tag_name }}
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
@@ -78,15 +79,10 @@ jobs:
           python scripts/prepare_release.py notes "$TAG" --assets assets/* --missing "${missing[@]}" \
             --repo "$GITHUB_REPOSITORY" --out notes.md
           cat notes.md >> "$GITHUB_STEP_SUMMARY"
-      - name: Publish
+      - name: Add the files and the notes to the release
         run: |
-          if gh release view "$TAG" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
-            gh release upload "$TAG" assets/* --clobber -R "$GITHUB_REPOSITORY"
-            gh release edit "$TAG" --notes-file notes.md -R "$GITHUB_REPOSITORY"
-          else
-            gh release create "$TAG" assets/* --title "n-HDP-GNN ${TAG#v}" --notes-file notes.md --verify-tag \
-              -R "$GITHUB_REPOSITORY"
-          fi
+          gh release upload "$TAG" assets/* --clobber -R "$GITHUB_REPOSITORY"
+          gh release edit "$TAG" --notes-file notes.md -R "$GITHUB_REPOSITORY"
       - name: Verify the bundles
         run: |
           if ls assets/*-full.zip > /dev/null 2>&1; then

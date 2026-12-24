@@ -58,8 +58,8 @@
       "svg_sha256": "9d6e9a697edc788a2ef5012f73e6a064001cf218a8b02a009bfef01787ff9871"
     },
     "verification": {
-      "source_sha256": "b974954aafd62af242c99cce5779158f2806e28dd8419c3646bcbefd1394b04b",
-      "svg_sha256": "69cebacc3fe9e7ba13238ef3f51ea3f6b2d76c26538e06b4e095a1049c171f1f"
+      "source_sha256": "a1866a477c84dccc36eb201280a258239b588c2b20a18a39984f39eb4f297662",
+      "svg_sha256": "906da48f7230125073fbe9ca57cdf5586e226320489625bb51e0be027f3f0b9e"
     },
     "worker-node": {
       "source_sha256": "90dc36ab063b3bed4e3e9342069196f6463c7f4a29935df67fa3d35d13d4df4f",
