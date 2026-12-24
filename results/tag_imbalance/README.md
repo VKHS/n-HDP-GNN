@@ -1,6 +1,6 @@
 # tag_imbalance
 
-Sweep `configs/tag_imbalance.toml`: 640 runs expected, 608 completed, 0 failed, 32 missing.
+Sweep `configs/tag_imbalance.toml`: 640 runs expected, 640 completed, 0 failed, 0 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
@@ -19,10 +19,10 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc
 | gcn | 82.34 ± 1.26 (n=10) | 70.75 ± 2.73 (n=10) | 54.26 ± 1.59 (n=10) | 44.66 ± 1.99 (n=10) |
 | gcn+cosine | 83.81 ± 1.09 (n=10) | 71.06 ± 2.31 (n=10) | 54.21 ± 1.56 (n=10) | 45.11 ± 2.22 (n=10) |
 | gcn+gate | 85.18 ± 1.03 (n=10) | 74.04 ± 2.37 (n=10) | 56.84 ± 1.82 (n=10) | 47.51 ± 2.15 (n=10) |
-| gcnii | 82.75 ± 1.17 (n=8) | 70.82 ± 3.58 (n=8) | 58.65 ± 1.22 (n=8) | 48.51 ± 2.09 (n=8) |
-| gcnii+cosine | 82.25 ± 1.65 (n=8) | 71.69 ± 2.38 (n=8) | 56.94 ± 1.43 (n=8) | 48.24 ± 2.83 (n=8) |
-| gcnii+gate | 83.39 ± 1.45 (n=8) | 72.68 ± 2.17 (n=8) | 60.18 ± 2.12 (n=8) | 50.41 ± 2.65 (n=8) |
-| mlp | 56.66 ± 1.42 (n=8) | 37.32 ± 1.33 (n=8) | 30.37 ± 1.66 (n=8) | 25.05 ± 1.39 (n=8) |
+| gcnii | 82.43 ± 1.24 (n=10) | 70.76 ± 2.71 (n=10) | 57.97 ± 1.49 (n=10) | 48.38 ± 1.95 (n=10) |
+| gcnii+cosine | 82.30 ± 1.27 (n=10) | 71.53 ± 2.01 (n=10) | 57.86 ± 2.09 (n=10) | 48.53 ± 2.21 (n=10) |
+| gcnii+gate | 83.42 ± 1.29 (n=10) | 73.11 ± 1.87 (n=10) | 59.30 ± 2.07 (n=10) | 49.75 ± 2.40 (n=10) |
+| mlp | 56.13 ± 1.33 (n=10) | 36.68 ± 1.51 (n=10) | 30.02 ± 1.38 (n=10) | 25.26 ± 1.12 (n=10) |
 | nhdp | 80.39 ± 1.23 (n=10) | 71.31 ± 1.93 (n=10) | 56.85 ± 1.97 (n=10) | 47.22 ± 2.37 (n=10) |
 | nhdp-published | 75.67 ± 1.34 (n=10) | 70.87 ± 1.91 (n=10) | 59.08 ± 2.37 (n=10) | 48.37 ± 2.01 (n=10) |
 | sgc | 77.02 ± 1.77 (n=10) | 64.31 ± 2.45 (n=10) | 50.94 ± 1.92 (n=10) | 41.43 ± 2.71 (n=10) |
@@ -42,51 +42,13 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc
 | gcn | 82.38 ± 1.27 (n=10) | 80.70 ± 1.26 (n=10) | 79.74 ± 0.65 (n=10) | 81.41 ± 0.91 (n=10) |
 | gcn+cosine | 83.83 ± 1.09 (n=10) | 81.54 ± 1.21 (n=10) | 80.92 ± 0.76 (n=10) | 82.77 ± 1.02 (n=10) |
 | gcn+gate | 85.18 ± 1.04 (n=10) | 83.53 ± 1.38 (n=10) | 82.71 ± 0.68 (n=10) | 84.18 ± 0.94 (n=10) |
-| gcnii | 82.78 ± 1.18 (n=8) | 80.87 ± 1.73 (n=8) | 81.07 ± 0.85 (n=8) | 83.00 ± 1.67 (n=8) |
-| gcnii+cosine | 82.24 ± 1.68 (n=8) | 81.39 ± 1.20 (n=8) | 81.07 ± 0.90 (n=8) | 82.90 ± 1.30 (n=8) |
-| gcnii+gate | 83.38 ± 1.49 (n=8) | 82.01 ± 1.24 (n=8) | 82.47 ± 1.05 (n=8) | 84.50 ± 1.30 (n=8) |
-| mlp | 56.61 ± 1.39 (n=8) | 55.79 ± 1.00 (n=8) | 61.07 ± 1.25 (n=8) | 64.56 ± 1.53 (n=8) |
+| gcnii | 82.46 ± 1.25 (n=10) | 80.59 ± 1.50 (n=10) | 80.90 ± 0.86 (n=10) | 82.91 ± 1.49 (n=10) |
+| gcnii+cosine | 82.30 ± 1.29 (n=10) | 81.25 ± 0.97 (n=10) | 81.30 ± 0.79 (n=10) | 83.34 ± 1.19 (n=10) |
+| gcnii+gate | 83.41 ± 1.31 (n=10) | 82.39 ± 1.11 (n=10) | 82.34 ± 0.83 (n=10) | 84.19 ± 1.22 (n=10) |
+| mlp | 56.10 ± 1.30 (n=10) | 55.68 ± 0.80 (n=10) | 60.67 ± 1.13 (n=10) | 64.69 ± 1.22 (n=10) |
 | nhdp | 80.34 ± 1.22 (n=10) | 80.95 ± 1.33 (n=10) | 81.08 ± 0.90 (n=10) | 83.30 ± 1.02 (n=10) |
 | nhdp-published | 75.59 ± 1.36 (n=10) | 78.94 ± 1.15 (n=10) | 80.45 ± 0.93 (n=10) | 82.32 ± 0.89 (n=10) |
 | sgc | 77.07 ± 1.78 (n=10) | 76.14 ± 1.63 (n=10) | 76.19 ± 0.65 (n=10) | 78.22 ± 1.28 (n=10) |
 | sgc+cosine | 79.65 ± 1.46 (n=10) | 76.42 ± 1.62 (n=10) | 76.01 ± 0.69 (n=10) | 73.43 ± 6.80 (n=10) |
 | sgc+gate | 81.61 ± 1.37 (n=10) | 79.29 ± 1.74 (n=10) | 78.71 ± 0.89 (n=10) | 75.64 ± 7.31 (n=10) |
 
-## Missing runs
-
-Not attempted, or stopped by the job's deadline.
-
-| key | dataset | model | tag | depth | seed |
-|---|---|---|---|---|---|
-| 5c0bed9a750d | tag+imbalance=1 | gcnii | gcnii+gate | 16 | 1 |
-| 85395eab20d5 | tag+imbalance=1 | gcnii | gcnii+cosine | 16 | 2 |
-| 5507d8de86af | tag+imbalance=1 | gcnii | gcnii | 8 | 3 |
-| 6c97b2bbbfa6 | tag+imbalance=1 | mlp | mlp | 2 | 4 |
-| 37256355aef4 | tag+imbalance=1 | gcnii | gcnii+gate | 16 | 6 |
-| 678befa7113d | tag+imbalance=1 | gcnii | gcnii+cosine | 16 | 7 |
-| 9e6294b987f1 | tag+imbalance=1 | gcnii | gcnii | 8 | 8 |
-| 1eebae2a9489 | tag+imbalance=1 | mlp | mlp | 2 | 9 |
-| 5f51b702aa4c | tag+imbalance=10 | gcnii | gcnii+gate | 16 | 1 |
-| 1325f56104f5 | tag+imbalance=10 | gcnii | gcnii+cosine | 16 | 2 |
-| bd36b9435bb2 | tag+imbalance=10 | gcnii | gcnii | 8 | 3 |
-| 9fce7676e966 | tag+imbalance=10 | mlp | mlp | 2 | 4 |
-| d276ee82633b | tag+imbalance=10 | gcnii | gcnii+gate | 16 | 6 |
-| fb786a9bdc1f | tag+imbalance=10 | gcnii | gcnii+cosine | 16 | 7 |
-| 9eb9b1ac5202 | tag+imbalance=10 | gcnii | gcnii | 8 | 8 |
-| 698ee5d95b51 | tag+imbalance=10 | mlp | mlp | 2 | 9 |
-| 684499ea071c | tag+imbalance=30 | gcnii | gcnii+gate | 16 | 1 |
-| 28d431854904 | tag+imbalance=30 | gcnii | gcnii+cosine | 16 | 2 |
-| 840d54f98c87 | tag+imbalance=30 | gcnii | gcnii | 8 | 3 |
-| fc02e9869ffa | tag+imbalance=30 | mlp | mlp | 2 | 4 |
-| 140298008cc8 | tag+imbalance=30 | gcnii | gcnii+gate | 16 | 6 |
-| dc24a7604942 | tag+imbalance=30 | gcnii | gcnii+cosine | 16 | 7 |
-| 066e164dbbb4 | tag+imbalance=30 | gcnii | gcnii | 8 | 8 |
-| e78f5dcbc0d1 | tag+imbalance=30 | mlp | mlp | 2 | 9 |
-| 3771c488058e | tag+imbalance=100 | gcnii | gcnii+gate | 16 | 1 |
-| 2d6f87acde50 | tag+imbalance=100 | gcnii | gcnii+cosine | 16 | 2 |
-| 1813f09a7e5f | tag+imbalance=100 | gcnii | gcnii | 8 | 3 |
-| be6c17b988e4 | tag+imbalance=100 | mlp | mlp | 2 | 4 |
-| df939cbc206b | tag+imbalance=100 | gcnii | gcnii+gate | 16 | 6 |
-| 4fb4607e0d43 | tag+imbalance=100 | gcnii | gcnii+cosine | 16 | 7 |
-| 568b003b3b69 | tag+imbalance=100 | gcnii | gcnii | 8 | 8 |
-| a7b135275c7f | tag+imbalance=100 | mlp | mlp | 2 | 9 |
