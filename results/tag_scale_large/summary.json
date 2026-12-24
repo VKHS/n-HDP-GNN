@@ -4,10 +4,10 @@
   "only": {},
   "overrides": {},
   "expected": 48,
-  "completed": 36,
-  "failed": 11,
+  "completed": 37,
+  "failed": 10,
   "failed_by_reason": {
-    "memory": 11
+    "memory": 10
   },
   "missing": 1,
   "failed_keys": [
@@ -15,7 +15,6 @@
     "26346d71f941",
     "363c8b84c274",
     "4fada30284f1",
-    "7660b539dbc6",
     "c0bc34556181",
     "c6a21775fecb",
     "e56d32ed71b8",
