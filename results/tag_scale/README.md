@@ -1,6 +1,6 @@
 # tag_scale
 
-Sweep `configs/tag_scale.toml`: 102 runs expected, 84 completed, 0 failed, 18 missing.
+Sweep `configs/tag_scale.toml`: 102 runs expected, 88 completed, 0 failed, 14 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
@@ -16,19 +16,19 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc
 | appnp+cosine | 88.56 ± 7.44 (n=2) | 89.65 ± 1.19 (n=3) |
 | appnp+gate | 89.53 ± 8.46 (n=2) | 90.52 ± 1.46 (n=3) |
 | gat | 84.57 ± 1.74 (n=3) | 86.09 ± 1.90 (n=3) |
-| gcn | 85.43 ± 1.70 (n=3) | 86.68 ± 4.09 (n=2) |
+| gcn | 85.43 ± 1.70 (n=3) | 86.98 ± 1.51 (n=3) |
 | gcn+cosine | 86.33 ± 2.24 (n=3) | 88.34 ± 2.00 (n=2) |
 | gcn+gate | 87.87 ± 2.08 (n=3) | 89.13 ± 1.22 (n=3) |
 | gcnii | 84.12 ± 4.19 (n=2) | 86.45 ± 3.17 (n=3) |
 | gcnii+cosine | 84.80 ± 12.52 (n=2) | 86.61 ± 8.22 (n=2) |
-| gcnii+gate | 86.02 ± 11.70 (n=2) | 87.57 ± 6.44 (n=2) |
+| gcnii+gate | 85.88 ± 2.37 (n=3) | 87.57 ± 6.44 (n=2) |
 | mlp | 57.20 ± 11.37 (n=2) | 56.13 ± 4.27 (n=3) |
 | nhdp | 82.65 ± 2.13 (n=3) | 83.29 ± 2.80 (n=3) |
 | nhdp-published | 78.37 ± 3.08 (n=3) | 80.64 ± 22.60 (n=2) |
 | nhdp-published 8 parts | 76.35 ± 7.88 (n=2) | 78.96 ± 7.36 (n=2) |
-| sgc | 78.88 ± 2.67 (n=2) | 81.31 ± 14.10 (n=2) |
+| sgc | 79.92 ± 4.49 (n=3) | 81.31 ± 14.10 (n=2) |
 | sgc+cosine | 83.08 ± 16.59 (n=2) | 85.44 ± 8.22 (n=2) |
-| sgc+gate | 84.77 ± 2.84 (n=3) | 87.14 ± 9.34 (n=2) |
+| sgc+gate | 84.77 ± 2.84 (n=3) | 86.34 ± 3.89 (n=3) |
 
 ## timings.epoch_s_mean (seconds per training epoch (one thread))
 
@@ -40,19 +40,19 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc
 | appnp+cosine | 0.59 ± 1.25 (n=2) | 1.32 ± 0.90 (n=3) |
 | appnp+gate | 0.78 ± 0.80 (n=2) | 1.05 ± 0.16 (n=3) |
 | gat | 0.85 ± 0.53 (n=3) | 1.64 ± 0.26 (n=3) |
-| gcn | 0.56 ± 0.03 (n=3) | 1.65 ± 0.59 (n=2) |
+| gcn | 0.56 ± 0.03 (n=3) | 1.57 ± 0.36 (n=3) |
 | gcn+cosine | 0.54 ± 0.05 (n=3) | 1.38 ± 0.25 (n=2) |
 | gcn+gate | 0.65 ± 0.34 (n=3) | 1.33 ± 0.79 (n=3) |
 | gcnii | 2.73 ± 2.50 (n=2) | 4.79 ± 2.03 (n=3) |
 | gcnii+cosine | 3.99 ± 1.40 (n=2) | 8.29 ± 12.21 (n=2) |
-| gcnii+gate | 4.57 ± 4.71 (n=2) | 9.46 ± 5.00 (n=2) |
+| gcnii+gate | 4.41 ± 1.15 (n=3) | 9.46 ± 5.00 (n=2) |
 | mlp | 0.43 ± 0.39 (n=2) | 0.86 ± 0.45 (n=3) |
 | nhdp | 1.38 ± 0.24 (n=3) | 3.77 ± 1.69 (n=3) |
 | nhdp-published | 1.62 ± 0.61 (n=3) | 4.91 ± 1.19 (n=2) |
 | nhdp-published 8 parts | 1.33 ± 0.02 (n=2) | 3.74 ± 3.79 (n=2) |
-| sgc | 0.05 ± 0.04 (n=2) | 0.09 ± 0.05 (n=2) |
+| sgc | 0.05 ± 0.01 (n=3) | 0.09 ± 0.05 (n=2) |
 | sgc+cosine | 0.05 ± 0.02 (n=2) | 0.07 ± 0.15 (n=2) |
-| sgc+gate | 0.04 ± 0.03 (n=3) | 0.09 ± 0.01 (n=2) |
+| sgc+gate | 0.04 ± 0.03 (n=3) | 0.09 ± 0.01 (n=3) |
 
 ## peak_rss_mb (peak resident memory of the run's process in MB)
 
@@ -64,19 +64,19 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc
 | appnp+cosine | 1071.45 ± 47.08 (n=2) | 1562.76 ± 4.44 (n=3) |
 | appnp+gate | 1115.12 ± 17.62 (n=2) | 1622.83 ± 8.04 (n=3) |
 | gat | 1462.51 ± 33.20 (n=3) | 2306.61 ± 77.84 (n=3) |
-| gcn | 1127.40 ± 6.72 (n=3) | 1692.19 ± 19.16 (n=2) |
+| gcn | 1127.40 ± 6.72 (n=3) | 1691.13 ± 5.91 (n=3) |
 | gcn+cosine | 1142.24 ± 6.69 (n=3) | 1724.38 ± 0.69 (n=2) |
 | gcn+gate | 1187.70 ± 6.82 (n=3) | 1776.35 ± 1.90 (n=3) |
 | gcnii | 1639.81 ± 157.64 (n=2) | 2707.93 ± 83.75 (n=3) |
 | gcnii+cosine | 2217.77 ± 304.45 (n=2) | 3891.04 ± 109.42 (n=2) |
-| gcnii+gate | 2279.17 ± 94.18 (n=2) | 3931.14 ± 796.07 (n=2) |
+| gcnii+gate | 2288.02 ± 42.33 (n=3) | 3931.14 ± 796.07 (n=2) |
 | mlp | 979.97 ± 232.09 (n=2) | 1371.80 ± 0.72 (n=3) |
 | nhdp | 1743.27 ± 43.27 (n=3) | 3951.10 ± 222.93 (n=3) |
 | nhdp-published | 2024.64 ± 133.35 (n=3) | 4585.41 ± 309.81 (n=2) |
 | nhdp-published 8 parts | 1101.00 ± 217.42 (n=2) | 1588.90 ± 53.11 (n=2) |
-| sgc | 2286.52 ± 2.21 (n=2) | 4043.19 ± 1.07 (n=2) |
+| sgc | 2286.79 ± 1.23 (n=3) | 4043.19 ± 1.07 (n=2) |
 | sgc+cosine | 2307.85 ± 0.35 (n=2) | 4078.71 ± 9.88 (n=2) |
-| sgc+gate | 2370.87 ± 51.94 (n=3) | 4150.51 ± 161.21 (n=2) |
+| sgc+gate | 2370.87 ± 51.94 (n=3) | 4146.58 ± 35.76 (n=3) |
 
 ## Missing runs
 
@@ -85,20 +85,16 @@ Not attempted, or stopped by the job's deadline.
 | key | dataset | model | tag | depth | seed |
 |---|---|---|---|---|---|
 | f7bda7f559b0 | tag+nodes=50000 | appnp | appnp+gate | 8 | 1 |
-| 1951d15adc00 | tag+nodes=50000 | gcnii | gcnii+gate | 16 | 1 |
 | aed8c58ac3b8 | tag+nodes=50000 | appnp | appnp+cosine | 8 | 1 |
 | e68f5b113455 | tag+nodes=50000 | gcnii | gcnii+cosine | 16 | 1 |
 | c2b2a7010703 | tag+nodes=50000 | sgc | sgc+cosine | 4 | 1 |
 | c20d57bf61d1 | tag+nodes=50000 | gcnii | gcnii | 8 | 2 |
-| d6fecfb5be21 | tag+nodes=50000 | sgc | sgc | 2 | 2 |
 | 96c53cde2ea4 | tag+nodes=50000 | mlp | mlp | 2 | 2 |
 | 8e00b5b2c69e | tag+nodes=50000 | nhdp | nhdp-published 8 parts | 2 | 2 |
 | 7ca8a96f707b | tag+nodes=100000 | nhdp | nhdp-published | 2 | 0 |
 | b46efe2a49b2 | tag+nodes=100000 | gcnii | gcnii+gate | 16 | 1 |
-| 43d226aacf10 | tag+nodes=100000 | sgc | sgc+gate | 4 | 1 |
 | f94db61a7f8b | tag+nodes=100000 | gcnii | gcnii+cosine | 16 | 1 |
 | 62d0b19fd02c | tag+nodes=100000 | sgc | sgc+cosine | 4 | 1 |
 | 3b044719764b | tag+nodes=100000 | gcn | gcn+cosine | 2 | 1 |
 | ed5ffd8a566f | tag+nodes=100000 | sgc | sgc | 2 | 2 |
-| 90343a515f03 | tag+nodes=100000 | gcn | gcn | 2 | 2 |
 | fd6e309cdf0c | tag+nodes=100000 | nhdp | nhdp-published 8 parts | 2 | 2 |
