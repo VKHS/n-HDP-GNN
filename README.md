@@ -686,8 +686,8 @@ python scripts/reproduce.py studies     # about 15 minutes: what needs no traini
 Every run record holds its whole configuration, its seeds and its scores, and since December 2026 the machine and the library
 versions. The [environment](requirements/README.md) is pinned, the datasets are checked against their SHA-256, and a
 [workflow](.github/workflows/reproducibility.yml) repeats a new random sample of the published runs on GitHub every Monday.
-The first check, on 23 December 2026, repeated 96 published runs: 57 gave exactly the recorded score, the mean difference was
-−0.02 ± 0.25 points, and all 8 runs that met the CPU model of their record agreed in every digit
+The check of 24 December 2026 repeated 96 published runs: 74 gave exactly the recorded score, the mean difference was
++0.27 ± 0.61 points, and all 7 runs that met the CPU of their record agreed in every digit
 ([results/repeated](results/repeated/README.md)).
 [docs/REPRODUCING.md](docs/REPRODUCING.md) says what every result cost and what may differ on another machine, and why.
 

@@ -378,7 +378,8 @@ def repeated_page() -> str:
         lines += [f"## {d['date']}" + (f": {d['title']}" if "title" in d else ""), "",
                   f"{link[0].upper() + link[1:] if link[0] != '[' else '[W' + link[2:]}, commit{'s' if len(commits) > 1 else ''} "
                   f"{', '.join(f'`{c}`' for c in commits)}, data in [{d['file']}]({d['file']}).", "",
-                  *([f"Not a random draw: {d['which']}, trained again {d['after']}. {d['why']}", ""] if "which" in d else []), repeated_table(d), body]
+                  *([f"Not a random draw: {d['which']}, trained again {d['after']}. {d['why']}", ""] if "which" in d else []),
+                  *([d["note"], ""] if "note" in d else []), repeated_table(d), body]
     return "\n".join(lines).rstrip("\n") + "\n"
 
 

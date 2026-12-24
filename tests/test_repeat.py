@@ -135,6 +135,17 @@ def test_runs_that_exist_already_are_compared_without_training(tmp_path, capsys)
         R.main([str(published), "--against", str(tmp_path / "nowhere")])
 
 
+def test_what_was_not_drawn_is_counted_once_per_draw(tmp_path, capsys):
+    pair = lambda i: R.compare(_record(f"k{i}"), _record(f"k{i}"))  # noqa: E731
+    long, bare = Counter({"longer than 10 minutes": 5}), Counter({"longer than 10 minutes": 2, "without a recorded time": 1})
+    for name, left, places in (("a0", long, ["results"]), ("a1", long, ["results"]), ("b0", bare, ["artifacts"])):
+        R.conclude([pair(0)], [], left, tmp_path / name, places)
+    assert R.main(["--combine", *(str(tmp_path / n / "report.json") for n in ("a0", "a1", "b0")), "--out", str(tmp_path / "all")]) == 0
+    done = json.loads((tmp_path / "all" / "report.json").read_text())
+    assert done["not_drawn"] == {"longer than 10 minutes": 7, "without a recorded time": 1} and done["drawn_from"] == ["artifacts", "results"]
+    assert "Not in the draw: 7 runs longer than 10 minutes, 1 run without a recorded time." in capsys.readouterr().out
+
+
 # ----------------------------------------------------------------------------- the whole way, with a real run
 def test_a_recorded_run_comes_back_to_the_last_digit(tmp_path, capsys):
     pytest.importorskip("torch_geometric")

@@ -304,14 +304,15 @@ def with_scatter(rows: list[dict]) -> list[dict]:
     return rows
 
 
-def conclude(rows: list[dict], failed: list[dict], left: Counter, out: Path | None) -> int:
-    """Print the report, keep it in ``out``, and return the exit status."""
+def conclude(rows: list[dict], failed: list[dict], left: Counter, out: Path | None, places=()) -> int:
+    """Print the report, keep it in ``out``, and return the exit status.  ``places``: the folders that the runs came from."""
     summary = judge(rows, failed)
     text = report(rows, failed, summary, left)
     if out:
         out.mkdir(parents=True, exist_ok=True)
         (out / "report.md").write_text(text, encoding="utf-8")
-        (out / "report.json").write_text(json.dumps({**summary, "not_drawn": left, "comparisons": rows, "failed": failed}, indent=1) + "\n",
+        (out / "report.json").write_text(json.dumps({**summary, "drawn_from": [str(x) for x in places], "not_drawn": left, "comparisons": rows,
+                                                      "failed": failed}, indent=1) + "\n",
                                          encoding="utf-8")
     print("\n" + text)
     return 0 if summary["reproduced"] else 1
@@ -337,8 +338,10 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     if args.combine:
         parts = [json.loads(p.read_text(encoding="utf-8")) for p in args.combine]
-        return conclude(with_scatter([r for p in parts for r in p["comparisons"]]), [f for p in parts for f in p["failed"]],
-                        Counter(parts[0].get("not_drawn") or {}), args.out)
+        # the parts of one draw left out the same runs; other folders are another draw
+        left = sum((Counter(n) for n in {tuple(p.get("drawn_from") or ()): p.get("not_drawn") or {} for p in parts}.values()), Counter())
+        return conclude(with_scatter([r for p in parts for r in p["comparisons"]]), [f for p in parts for f in p["failed"]], left, args.out,
+                        sorted({x for p in parts for x in p.get("drawn_from") or ()}))
     if not args.records:
         ap.error("name a folder with run records, e.g. results/table3_semi")
     only = dict(kv.split("=", 1) for kv in args.only.split(",") if kv)
@@ -346,7 +349,7 @@ def main(argv=None) -> int:
         there, old = existing(args.against), [r for r in pick(record_files(args.records), only, args.key)[0] if r.get("test") is not None]
         rows = [compare(r, there[r["key"]]) for r in old if r["key"] in there]
         print(f"{len(rows)} of {len(old):,} published runs are in {args.against}")
-        return conclude(rows, [], Counter({"that " + str(args.against) + " does not have": len(old) - len(rows)} if len(rows) < len(old) else {}), args.out)
+        return conclude(rows, [], Counter({"that " + str(args.against) + " does not have": len(old) - len(rows)} if len(rows) < len(old) else {}), args.out, args.records)
     memory = args.memory_gb if args.memory_gb is not None else 0.85 * total_memory_gb()
     records, left = pick(record_files(args.records), only, args.key, args.sample, args.seed, args.max_minutes, memory, os.cpu_count() or 1)
     i, n = (int(x) for x in args.shard.split("/"))
@@ -364,7 +367,7 @@ def main(argv=None) -> int:
         return 0
     with tempfile.TemporaryDirectory(prefix="nhdp-repeat-") as tmp:
         rows, failed = repeat(records, args.out or Path(tmp), args.root, args.workers, memory)
-    return conclude(rows, failed, left, args.out)
+    return conclude(rows, failed, left, args.out, args.records)
 
 
 if __name__ == "__main__":

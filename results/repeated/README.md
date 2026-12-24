@@ -2,6 +2,126 @@
 
 Reports of the [reproducibility workflow](../../.github/workflows/reproducibility.yml): published runs, drawn at random, were trained again from their recorded configuration and compared with their records (`python -m nhdp_gnn.repeat`). The workflow repeats another sample every Monday; its newest result is in the [Actions tab](https://github.com/VKHS/n-HDP-GNN/actions/workflows/reproducibility.yml), and this folder keeps the ones that the documents quote. [docs/REPRODUCING.md](../../docs/REPRODUCING.md#what-may-differ-on-another-machine-and-why) says why runs differ between machines.
 
+## 24 December 2026
+
+[Workflow run](https://github.com/VKHS/n-HDP-GNN/actions/runs/51555586702), commit `2cfccb0`, data in [2026-12-24.json](2026-12-24.json).
+
+The same 96 runs had been repeated shortly before ([workflow run](https://github.com/VKHS/n-HDP-GNN/actions/runs/51552480191)), and that check ended as failed. Its rule asked for equal digits whenever the CPU model was the same. One of 15 such runs (a GCN on 100,000 nodes) gave the recorded score but other last digits. Its record comes from an AMD EPYC 9V74 without AVX-512; most machines of this model offer it, and the check did not look at that. The rule now asks for equal instruction sets too (see the example under *before and after changes that save memory*), and the check was repeated with it.
+
+| | runs | exactly the recorded score | every digit of everything | median distance, points | mean difference, points | largest |
+|---|---|---|---|---|---|---|
+| all | 96 | 74 | 61 | 0.00 | +0.27 | +23.68 |
+| n-HDP-GNN | 21 | 9 | 9 | 0.29 | +0.19 | +14.85 |
+| the other models | 75 | 65 | 52 | 0.00 | +0.29 | +23.68 |
+| runs on the CPU of their record | 7 | 7 | 7 | 0.00 | 0.00 | 0.00 |
+
+**Reproduced.** Of 96 repeated runs, 74 gave exactly the recorded score and 61 agreed in every digit of everything they compute. Mean difference +0.27 points (95% interval ± 0.61), largest +23.68.
+
+*Scatter*: the standard deviation of the recorded scores over the seeds of the same configuration, in points.
+
+| from | run | recorded, % | repeated, % | points | scatter | |
+|---|---|---|---|---|---|---|
+| results/table1_ablation | cora full nhdp depth=2 seed=9 full-louvain-hard | 86.11 | 85.74 | -0.37 | 1.7 | other score; the record does not name its machine |
+| examples/output | synthetic semi gcn depth=2 seed=1 gcn | 91.67 | 91.67 | 0 | 1.0 | identical in every digit |
+| results/table5_clustering | citeseer full sgc depth=2 seed=3 | 75.30 | 75.30 | 0 | 1.7 | identical in every digit |
+| results/table1_ablation | photo full nhdp depth=2 seed=5 full-gate-off | 66.45 | 81.29 | +14.85 | 10.3 | other score; the record does not name its machine |
+| examples/output | synthetic semi gcnii depth=2 seed=3 gcnii | 92.19 | 92.19 | 0 | 1.2 | identical in every digit |
+| results/table5_clustering | citeseer full gcnii depth=2 seed=4 | 77.71 | 77.71 | 0 | 1.6 | identical in every digit |
+| results/table1_ablation | citeseer full nhdp depth=2 seed=3 nhdp-gnn | 69.58 | 69.58 | 0 | 2.2 | identical in every digit |
+| examples/output | synthetic semi nhdp depth=2 seed=2 nhdp_gate_off | 92.71 | 92.71 | 0 | 1.4 | identical in every digit |
+| results/table5_clustering | photo full nhdp depth=2 seed=3 | 88.36 | 88.23 | -0.13 | 5.2 | other score; the record does not name its machine |
+| results/table1_ablation | citeseer full nhdp depth=2 seed=9 hdp-gnn | 69.73 | 69.73 | 0 | 1.6 | identical in every digit |
+| examples/output | synthetic semi gcn depth=2 seed=3 gcn | 92.19 | 92.19 | 0 | 1.0 | identical in every digit |
+| results/table5_clustering | cora full gcnii depth=2 seed=3 | 86.67 | 86.67 | 0 | 0.9 | identical in every digit |
+| results/comm_reference | cora full gat depth=2 seed=0 gat | 88.70 | 88.70 | 0 | 1.3 | identical in every digit |
+| results/comm_reference | computers full gcn depth=2 seed=1 gcn | 83.45 | 83.45 | 0 | 1.1 | identical in every digit |
+| results/comm_reference | citeseer full gcnii depth=2 seed=0 gcnii | 71.54 | 71.54 | 0 | 3.1 | identical in every digit |
+| results/comm_reference | citeseer full nhdp depth=2 seed=1 nhdp-louvain | 78.77 | 78.77 | 0 | 2.7 | identical in every digit |
+| results/table3_semi | cora semi pairnorm depth=10 seed=8 | 70.30 | 70.30 | 0 | 2.7 | identical in every digit |
+| results/tuned_search | cora full graphunet depth=10 seed=0 trial-11 | 87.41 | 87.78 | +0.37 |  | other score; another CPU model |
+| results/table2_full | citeseer full appnp depth=2 seed=4 | 78.61 | 78.61 | 0 | 2.2 | identical in every digit |
+| results/table4_scarce | citeseer scarce nhdp depth=20 seed=8 | 60.09 | 59.79 | -0.30 | 3.0 | other score; the record does not name its machine |
+| results/table3_semi | pubmed semi appnp depth=20 seed=4 | 77.90 | 77.90 | 0 | 0.3 | identical in every digit |
+| results/tuned_search | cora full gcn depth=2 seed=0 trial-10 | 88.33 | 88.33 | 0 |  | identical in every digit |
+| results/table2_full | photo full gcnii depth=2 seed=7 | 93.46 | 93.39 | -0.07 | 0.6 | other score; the record does not name its machine |
+| results/table4_scarce | pubmed scarce dropedge depth=10 seed=4 | 83.19 | 83.19 | 0 | 0.5 | identical in every digit |
+| results/table3_semi | pubmed semi nhdp depth=30 seed=2 | 69.20 | 69.20 | 0 | 1.8 | identical in every digit |
+| results/tuned_search | cora full sgc depth=30 seed=0 trial-20 | 44.63 | 44.63 | 0 |  | identical in every digit |
+| results/table2_full | photo full dropedge depth=8 seed=9 | 90.19 | 90.19 | 0 | 0.4 | identical in every digit |
+| results/table4_scarce | citeseer scarce gcn depth=20 seed=8 | 48.49 | 43.83 | -4.67 | 5.2 | other score; the record does not name its machine |
+| results/table3_semi | pubmed semi gcnii depth=20 seed=9 | 79.80 | 79.80 | 0 | 0.6 | identical in every digit |
+| results/tuned_search | pubmed full appnp depth=30 seed=0 trial-05 | 88.36 | 88.36 | 0 |  | identical in every digit |
+| results/table2_full | citeseer full dropedge depth=10 seed=9 | 73.80 | 73.80 | 0 | 1.8 | identical in every digit |
+| results/table4_scarce | citeseer scarce graphunet depth=8 seed=5 | 67.47 | 70.63 | +3.16 | 1.1 | other score; the record does not name its machine |
+| results/variance | citeseer full appnp depth=2 seed=3 | 78.01 | 78.01 | 0 | 0.2 | same score; another CPU model |
+| results/fig11_heads | cora full nhdp depth=10 seed=2 heads-2 | 83.52 | 79.26 | -4.26 | 1.7 | other score; the record does not name its machine |
+| results/tuned_final | pubmed full gcnii depth=2 seed=3 tuned | 89.45 | 90.21 | +0.76 | 0.5 | other score; another CPU model |
+| results/variance | citeseer full gat depth=10 seed=4 | 74.25 | 73.19 | -1.05 | 0.8 | other score; another CPU model |
+| results/fig11_heads | citeseer full nhdp depth=10 seed=0 heads-14 | 69.13 | 65.96 | -3.16 | 1.2 | other score; the record does not name its machine |
+| results/tuned_final | photo full dropedge depth=2 seed=0 tuned | 93.33 | 93.33 | 0 | 0.7 | same score; another CPU model |
+| results/variance | citeseer full nhdp depth=2 seed=1 | 72.74 | 74.25 | +1.51 | 0.5 | other score; another CPU model |
+| results/fig11_heads | citeseer full nhdp depth=10 seed=4 heads-2 | 67.62 | 67.62 | 0 | 3.2 | identical in every digit |
+| results/tuned_final | photo full gat depth=30 seed=6 tuned | 47.35 | 71.03 | +23.68 | 9.5 | other score; another CPU model |
+| results/variance | citeseer full nhdp depth=2 seed=2 | 71.23 | 70.93 | -0.30 | 0.7 | other score; another CPU model |
+| results/fig11_heads | citeseer full nhdp depth=10 seed=2 heads-16 | 71.84 | 66.57 | -5.27 | 1.6 | other score; the record does not name its machine |
+| results/tuned_final | pubmed full nhdp depth=2 seed=8 tuned | 87.09 | 87.62 | +0.53 | 0.6 | other score; another CPU model |
+| results/comm_study | computers full nhdp depth=2 seed=2 nhdp-louvain | 90.15 | 90.44 | +0.29 | 0.4 | other score; another CPU model |
+| results/comm_study | citeseer full gat depth=2 seed=1 gat-halo | 79.37 | 79.37 | 0 | 2.9 | identical in every digit |
+| results/comm_study | computers full gcn depth=2 seed=1 gcn-halo | 84.18 | 84.22 | +0.04 | 0.9 | other score; another CPU model |
+| results/comm_study | cora full gcnii depth=2 seed=1 gcnii-drop | 85.93 | 85.93 | 0 | 1.3 | identical in every digit |
+| artifacts/tag/tuning | tag semi appnp depth=4 seed=900 appnp trial 06 | 73.65 | 73.65 | 0 |  | identical in every digit |
+| artifacts/tag/communities | tag+community_size=30 semi gcn depth=2 seed=5 gcn+cosine | 86.61 | 86.61 | 0 | 0.4 | identical in every digit |
+| artifacts/tag/labels | tag semi gcn depth=2 seed=7 gcn+gate | 87.99 | 87.99 | 0 | 1.4 | identical in every digit |
+| artifacts/tag/reference | tag semi gcnii depth=16 seed=5 gcnii+gate | 81.53 | 81.53 | 0 | 1.3 | identical in every digit |
+| artifacts/tag/depth | tag semi sgc depth=8 seed=7 sgc | 71.06 | 71.06 | 0 | 2.6 | identical in every digit |
+| artifacts/tag/imbalance | tag+imbalance=1 scarce nhdp depth=2 seed=3 nhdp | 81.00 | 81.00 | 0 | 1.7 | identical in every digit |
+| artifacts/tag/mixing | tag+a0=1 semi mlp depth=2 seed=6 mlp | 58.05 | 58.05 | 0 | 0.8 | identical in every digit |
+| artifacts/tag/topics | tag+topics_per_class=2 semi nhdp depth=2 seed=1 nhdp | 84.33 | 84.33 | 0 | 1.3 | identical in every digit |
+| artifacts/tag/design | tag semi nhdp depth=8 seed=1 depth-8 | 79.26 | 79.26 | 0 | 2.0 | identical in every digit |
+| artifacts/tag/text | tag+words=200 semi sgc depth=4 seed=4 sgc+gate | 91.72 | 91.72 | 0 | 1.3 | identical in every digit |
+| artifacts/tag/calibration | tag+on_topic=0.24 semi gcn depth=2 seed=992 | 74.30 | 74.30 | 0 | 3.2 | identical in every digit |
+| artifacts/tag/noise | tag+noise=0.4 semi sgc depth=4 seed=1 sgc+gate | 66.68 | 66.68 | 0 | 2.2 | same score; another CPU model |
+| artifacts/tag/development | tag+noise=0.4 semi probe depth=2 seed=901 n-HDP from DP | 75.62 | 75.62 | 0 |  | identical in every digit |
+| artifacts/tag/probe | tag+topics_per_class=8 semi probe depth=2 seed=9 cosine | 79.53 | 79.53 | 0 | 1.6 | identical in every digit |
+| artifacts/tag/machines | tag semi gcnii depth=16 seed=3 gcnii+gate drop | 83.17 | 83.17 | 0 | 1.1 | same score; another CPU model |
+| artifacts/tag/real | pubmed semi gcnii depth=2 seed=4 gcnii+gate 1 | 73.40 | 73.10 | -0.30 | 0.7 | other score; another CPU model |
+| artifacts/tag/depth | tag semi appnp depth=2 seed=2 appnp+gate b=1 | 80.20 | 80.20 | 0 | 1.3 | identical in every digit |
+| artifacts/tag/imbalance | tag+imbalance=10 scarce appnp depth=8 seed=1 appnp+gate | 87.32 | 87.32 | 0 | 1.6 | same score; another CPU model |
+| artifacts/tag/mixing | tag+a0=3 semi mlp depth=2 seed=6 mlp | 56.81 | 56.81 | 0 | 1.4 | identical in every digit |
+| artifacts/tag/topics | tag+topics_per_class=2 semi sgc depth=4 seed=3 sgc+cosine | 84.30 | 84.30 | 0 | 1.1 | identical in every digit |
+| artifacts/tag/design | tag+noise=0.4 semi nhdp depth=2 seed=7 one-head | 64.68 | 65.21 | +0.53 | 1.4 | other score; another CPU model |
+| artifacts/tag/text | tag+words=25 semi mlp depth=2 seed=5 mlp | 38.49 | 38.49 | 0 | 1.4 | identical in every digit |
+| artifacts/tag/calibration | tag semi mlp depth=2 seed=990 | 56.39 | 56.39 | 0 | 0.7 | identical in every digit |
+| artifacts/tag/noise | tag+noise=0.8 semi gcn depth=2 seed=5 gcn+cosine | 52.64 | 52.64 | 0 | 1.5 | identical in every digit |
+| artifacts/tag/scale | tag+nodes=100000 semi gcn depth=2 seed=2 gcn+gate | 89.64 | 89.64 | 0 | 0.5 | same score; another CPU model |
+| artifacts/tag/tuning | tag semi gcn depth=4 seed=900 gcn trial 06 | 76.15 | 76.15 | 0 |  | identical in every digit |
+| artifacts/tag/communities | tag+community_size=300 semi appnp depth=8 seed=9 appnp+cosine | 76.80 | 76.80 | 0 | 2.5 | identical in every digit |
+| artifacts/tag/labels | tag semi sgc depth=4 seed=1 sgc+cosine | 82.78 | 82.78 | 0 | 1.8 | identical in every digit |
+| artifacts/tag/real | pubmed+noise=0.2 semi gcnii depth=2 seed=3 gcnii+cosine | 75.90 | 75.90 | 0 | 0.7 | identical in every digit |
+| artifacts/tag/probe | tag+a0=10 semi probe depth=2 seed=9 HDP | 67.54 | 67.54 | 0 | 1.4 | same score; another CPU model |
+| artifacts/tag/development | tag+noise=0.4 semi probe depth=2 seed=900 n-HDP | 77.42 | 77.42 | 0 |  | identical in every digit |
+| artifacts/tag/machines | tag semi gcn depth=2 seed=3 gcn halo | 80.82 | 80.82 | 0 | 1.9 | identical in every digit |
+| artifacts/tag/probe | tag+noise=0.2 semi probe depth=2 seed=8 n-HDP | 81.90 | 81.90 | 0 | 1.4 | same score; another CPU model |
+| artifacts/tag/development | tag semi probe depth=2 seed=900 n-HDP from DP | 87.22 | 87.22 | 0 |  | same score; another CPU model |
+| artifacts/tag/text | tag+words=10 semi sgc depth=4 seed=9 sgc+gate | 41.93 | 41.93 | 0 | 2.9 | same score; another CPU model |
+| artifacts/tag/calibration | tag+on_topic=0.24 semi mlp depth=2 seed=992 | 48.27 | 48.27 | 0 | 1.7 | same score; another CPU model |
+| artifacts/tag/noise | tag+noise=0.8 semi appnp depth=8 seed=1 appnp | 55.19 | 55.19 | 0 | 1.4 | identical in every digit |
+| artifacts/tag/scale | tag+nodes=50000 semi appnp depth=8 seed=0 appnp | 87.56 | 87.56 | 0 | 0.6 | identical in every digit |
+| artifacts/tag/tuning | tag semi appnp depth=8 seed=901 appnp+cosine trial 11 | 72.64 | 72.64 | 0 |  | identical in every digit |
+| artifacts/tag/communities | tag+community_size=10 semi gcnii depth=16 seed=6 gcnii+cosine | 83.65 | 83.65 | 0 | 1.3 | identical in every digit |
+| artifacts/tag/labels | tag semi appnp depth=8 seed=9 appnp+gate | 88.22 | 88.22 | 0 | 1.2 | same score; another CPU model |
+| artifacts/tag/reference | tag semi appnp depth=8 seed=8 appnp+cosine | 84.40 | 84.40 | 0 | 1.5 | identical in every digit |
+| artifacts/tag/depth | tag semi sgc depth=8 seed=0 sgc+gate | 80.78 | 80.78 | 0 | 2.1 | same score; another CPU model |
+| artifacts/tag/imbalance | tag+imbalance=30 scarce appnp depth=8 seed=7 appnp+cosine | 84.25 | 84.25 | 0 | 1.1 | identical in every digit |
+| artifacts/tag/mixing | tag+a0=3 semi gcnii depth=16 seed=6 gcnii+cosine | 68.74 | 68.74 | 0 | 1.5 | identical in every digit |
+| artifacts/tag/topics | tag+topics_per_class=1 semi gat depth=2 seed=2 gat | 87.50 | 87.50 | 0 | 0.8 | identical in every digit |
+| artifacts/tag/machines | tag semi gcnii depth=8 seed=3 gcnii drop | 80.12 | 79.86 | -0.25 | 1.8 | other score; another CPU model |
+| artifacts/tag/real | pubmed+noise=0.2 semi probe depth=2 seed=5 Louvain | 73.40 | 73.40 | 0 | 1.2 | identical in every digit |
+
+CPU models of the records: not recorded (24), AMD EPYC 9V74 80-Core Processor (21), AMD EPYC 7763 64-Core Processor (17), Intel(R) Xeon(R) 6975P-C (12), AMD EPYC 9V45 96-Core Processor (10), INTEL(R) XEON(R) PLATINUM 8573C (8), Intel(R) Xeon(R) 6973P-C (2), Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz (2). Of the repeated runs: AMD EPYC 9V45 96-Core Processor (48), Intel(R) Xeon(R) 6975P-C (32), Intel(R) Xeon(R) 6973P-C (16).
+
+Not in the draw: 2,307 runs longer than 15 minutes, 942 runs for more processes than this machine has cores, 13 runs without a recorded time.
+
 ## 24 December 2026: before and after changes that save memory
 
 Workflow runs [1](https://github.com/VKHS/n-HDP-GNN/actions/runs/51529605234), [2](https://github.com/VKHS/n-HDP-GNN/actions/runs/51529601291), [3](https://github.com/VKHS/n-HDP-GNN/actions/runs/51550733422), [4](https://github.com/VKHS/n-HDP-GNN/actions/runs/51550736841), commit `36e7ddb`, data in [2026-12-24-memory.json](2026-12-24-memory.json).

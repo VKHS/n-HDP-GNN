@@ -49,14 +49,15 @@ def test_the_page_of_the_repeated_runs_follows_from_the_stored_comparisons():
             assert r["points"] == pytest.approx(100 * (r["repeated"] - r["recorded"]))
 
 
-def test_the_first_page_quotes_the_first_check_as_it_was():
+def test_the_first_page_quotes_a_check_as_it_was():
     text = re.sub(r"\s+", " ", (ROOT / "README.md").read_text(encoding="utf-8"))
-    said = re.search(r"on 23 December 2026, repeated (\d+) published runs: (\d+) gave exactly the recorded score, the mean difference was "
-                     r"(\S+) ± (\S+) points, and all (\d+) runs that met the CPU model of their record agreed in every digit", text).groups()
-    d = R.repetitions()[0]
+    day, *said = re.search(r"The check of (\d+ \w+ \d+) repeated (\d+) published runs: (\d+) gave exactly the recorded score, the mean difference was "
+                           r"(\S+) ± (\S+) points, and all (\d+) runs that met the CPU of their record agreed in every digit", text).groups()
+    drawn = [d for d in R.repetitions() if "which" not in d]         # random draws only, and of these the newest
+    d = drawn[-1]
     same = dict(R._groups(d["comparisons"]))["runs on the CPU of their record"]
-    assert said == (str(d["runs"]), str(d["same_score"]), R._signed(d["mean"]), f"{d['ci95']:.2f}", str(len(same)))
-    assert d["date"] == "23 December 2026" and all(r["identical"] for r in same)
+    assert d["date"] == day and all(r["identical"] for r in same)
+    assert said == [str(d["runs"]), str(d["same_score"]), R._signed(d["mean"]), f"{d['ci95']:.2f}", str(len(same))]
 
 
 def test_the_commands_of_the_guide_exist():

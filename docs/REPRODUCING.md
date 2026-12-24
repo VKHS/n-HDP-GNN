@@ -81,6 +81,17 @@ The largest difference, −9.55 points, belongs to a configuration whose own see
 | runs on the CPU of their record | 9 | 9 | 9 | 0.00 | 0.00 | 0.00 |
 
 The largest difference, +1.25 points, belongs to a configuration whose own seeds scatter by 1.2 points (tag+nodes=50000 semi nhdp depth=2 seed=0 nhdp-published, artifacts/tag/scale).
+
+**Measured on 24 December 2026** ([all runs](../results/repeated/README.md), [workflow run](https://github.com/VKHS/n-HDP-GNN/actions/runs/51555586702)): 96 published runs, drawn at random, trained again on GitHub's machines. The mean difference is +0.27 ± 0.61 points (95% interval).
+
+| | runs | exactly the recorded score | every digit of everything | median distance, points | mean difference, points | largest |
+|---|---|---|---|---|---|---|
+| all | 96 | 74 | 61 | 0.00 | +0.27 | +23.68 |
+| n-HDP-GNN | 21 | 9 | 9 | 0.29 | +0.19 | +14.85 |
+| the other models | 75 | 65 | 52 | 0.00 | +0.29 | +23.68 |
+| runs on the CPU of their record | 7 | 7 | 7 | 0.00 | 0.00 | 0.00 |
+
+The largest difference, +23.68 points, belongs to a configuration whose own seeds scatter by 9.5 points (photo full gat depth=30 seed=6 tuned, results/tuned_final).
 <!-- end of repeated runs -->
 
 ## What every result cost
