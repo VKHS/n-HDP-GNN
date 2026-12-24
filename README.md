@@ -601,6 +601,7 @@ networking code changes.
 Python ≥ 3.11.
 
 ```bash
+git clone --single-branch https://github.com/VKHS/n-HDP-GNN && cd n-HDP-GNN   # 60 MB; the other branches hold raw results, 500 MB
 pip install -e ".[test,figures]"   # stages A and B, artifacts, CPU-only tests: numpy, scipy, scikit-learn, networkx
 pip install "torch<2.16" --index-url https://download.pytorch.org/whl/cpu   # training: PyTorch (or a CUDA build)
 pip install torch_geometric

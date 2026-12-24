@@ -34,7 +34,7 @@ python -m nhdp_gnn.repeat results/table3_semi --against runs/table3_semi
 **The environment of the runs**, every package pinned ([requirements/](../requirements/README.md)):
 
 ```bash
-git clone --depth 1 https://github.com/VKHS/n-HDP-GNN && cd n-HDP-GNN
+git clone --single-branch https://github.com/VKHS/n-HDP-GNN && cd n-HDP-GNN
 python3.12 -m venv .venv && . .venv/bin/activate
 pip install --no-deps --extra-index-url https://download.pytorch.org/whl/cpu -r requirements/lock-cpu.txt
 pip install --no-deps -e .
