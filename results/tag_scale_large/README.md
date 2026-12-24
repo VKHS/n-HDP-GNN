@@ -1,6 +1,6 @@
 # tag_scale_large
 
-Sweep `configs/./tag_scale_large.toml`: 48 runs expected, 38 completed, 9 failed (9 memory), 1 missing.
+Sweep `./configs/tag_scale_large.toml`: 48 runs expected, 39 completed, 8 failed (8 memory), 1 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
@@ -21,7 +21,7 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc, 36e7ddb88e
 | nhdp-published | 80.09 ± 0.86 (n=3) | failed: 3 memory |
 | nhdp-published 8 parts | 79.09 ± 1.49 (n=3) | failed: 3 memory |
 | sgc | 81.81 ± 0.67 (n=3) | 81.35 ± 13.18 (n=2; failed: 1 memory) |
-| sgc+gate | 86.21 ± 0.38 (n=3) | 86.55 (n=1; failed: 2 memory) |
+| sgc+gate | 86.21 ± 0.38 (n=3) | 86.14 ± 5.20 (n=2; failed: 1 memory) |
 
 ## timings.epoch_s_mean (seconds per training epoch (one thread))
 
@@ -36,7 +36,7 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc, 36e7ddb88e
 | nhdp-published | 15.37 ± 3.98 (n=3) | failed: 3 memory |
 | nhdp-published 8 parts | 10.59 ± 3.54 (n=3) | failed: 3 memory |
 | sgc | 0.17 ± 0.02 (n=3) | 0.35 ± 0.82 (n=2; failed: 1 memory) |
-| sgc+gate | 0.15 ± 0.06 (n=3) | 0.41 (n=1; failed: 2 memory) |
+| sgc+gate | 0.15 ± 0.06 (n=3) | 0.43 ± 0.27 (n=2; failed: 1 memory) |
 
 ## peak_rss_mb (peak resident memory of the run's process in MB)
 
@@ -51,7 +51,7 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc, 36e7ddb88e
 | nhdp-published | 12717.10 ± 236.63 (n=3) | failed: 3 memory |
 | nhdp-published 8 parts | 3048.13 ± 31.39 (n=3) | failed: 3 memory |
 | sgc | 7559.27 ± 1.16 (n=3) | 5513.51 ± 0.12 (n=2; failed: 1 memory) |
-| sgc+gate | 2674.46 ± 1.85 (n=3) | 5809.06 (n=1; failed: 2 memory) |
+| sgc+gate | 2674.46 ± 1.85 (n=3) | 5808.36 ± 8.93 (n=2; failed: 1 memory) |
 
 ## Failed runs
 
@@ -65,7 +65,6 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc, 36e7ddb88e
 | 222d9cf7e8ae | tag+nodes=500000 | nhdp | nhdp-published 8 parts | 2 | 2 | memory | exceeded the 13 GB memory budget while running alone (13317 MB) |
 | 4fada30284f1 | tag+nodes=500000 | sgc | sgc | 2 | 2 | memory | exceeded the 13 GB memory budget while running alone (13590 MB) |
 | f8f2c68a2ccb | tag+nodes=500000 | sgc | sgc+gate | 4 | 0 | memory | exceeded the 13 GB memory budget while running alone (13334 MB) |
-| c0bc34556181 | tag+nodes=500000 | sgc | sgc+gate | 4 | 1 | memory | exceeded the 13 GB memory budget while running alone (13736 MB) |
 
 ## Missing runs
 
