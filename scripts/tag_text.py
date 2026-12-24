@@ -154,6 +154,12 @@ def _smoothing_sentences(p, a: dict) -> list[str]:
         out.append(f"At {s['to']} layers the published gate changes the accuracy of "
                    + listing([f"{NETWORKS[r['network']]} by {signed(r['mean'])} points" + ("" if r["verdict"] != "no clear difference" else " (no clear difference)")
                               for r in deep]) + ".")
+    at = {r["arm"]: r["mean"] for r in a["accuracy"] if r["level"] == s["to"]}
+    kept, lost = at.get("sgc+gate b=1", 0), at.get("gcn+gate b=1", 100)
+    if kept > 2 * lost:
+        out.append(f"SGC has no trained layers between its steps, so it shows what the messages are worth: with the gate they still give {kept:.1f}% "
+                   f"after {s['to']} steps. A GCN of that depth gets the same messages and reaches {lost:.1f}%: what fails there is the training of many "
+                   "layers, and the gate does not change that.")
     if "nhdp-published" in loss:
         r = loss["nhdp-published"]
         out.append(f"The published n-HDP-GNN changes by {signed(r['mean'])} points from {s['from']} to {s['to']} layers"
@@ -751,6 +757,9 @@ def front_page(p, done: dict) -> str:
         ["the gate against the simplest alternative, the cosine similarity of two texts",
          f"in tuned networks: {tally(pool['control'])}; without a network: {tally(alone, 'kinds of graph')}; after 64 steps: "
          f"{tally(alone_deep, 'kinds of graph')}"],
+        ["three levels (n-HDP) against two (HDP), no network",
+         "; ".join(f"{w}: {tally([r for r in probe['against'] if (r['other'], r['what']) == ('HDP', k)], 'kinds of graph')}"
+                   for w, k in (("at the best number of steps", "best"), ("after 64 steps", "64 steps")))],
         ["the whole network, n-HDP-GNN",
          f"the gate helps it (40% random edges: {design['gate-off', noisy]['mean']:.1f}% without, {design['full', noisy]['mean']:.1f}% with it), "
          f"but tuned like the others it {whole}"],
