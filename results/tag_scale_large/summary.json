@@ -1,5 +1,5 @@
 {
-  "sweep": "configs/tag_scale_large.toml",
+  "sweep": "./configs/tag_scale_large.toml",
   "name": "tag_scale_large",
   "only": {},
   "overrides": {},
@@ -28,7 +28,8 @@
     "9ce96d8a919f"
   ],
   "code_commits": [
-    "08528dcac7cd2615ffc73e2087b84b7cc06d1adc"
+    "08528dcac7cd2615ffc73e2087b84b7cc06d1adc",
+    "36e7ddb88eff8591778985f29fbc68be31add228"
   ],
   "base": {
     "regime": "semi",

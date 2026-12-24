@@ -1,12 +1,12 @@
 # tag_scale_large
 
-Sweep `configs/tag_scale_large.toml`: 48 runs expected, 35 completed, 12 failed (12 memory), 1 missing.
+Sweep `./configs/tag_scale_large.toml`: 48 runs expected, 35 completed, 12 failed (12 memory), 1 missing.
 
 Values are mean ± 95% t-interval over seeds; n is the number of completed seeds in the cell.
 
 Failed runs are counted per cell by reason: *memory*: the run needed more memory than the budget while running alone.
 
-Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc
+Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc, 36e7ddb88eff8591778985f29fbc68be31add228
 
 ## test (accuracy in %)
 
@@ -60,7 +60,7 @@ Code commit(s) of the runs: 08528dcac7cd2615ffc73e2087b84b7cc06d1adc
 | fbe8e54ca422 | tag+nodes=500000 | nhdp | nhdp-published | 2 | 0 | memory | exceeded the 13 GB memory budget while running alone (13542 MB) |
 | 26346d71f941 | tag+nodes=500000 | nhdp | nhdp-published | 2 | 1 | memory | exceeded the 13 GB memory budget while running alone (13565 MB) |
 | ff7416d408e9 | tag+nodes=500000 | nhdp | nhdp-published | 2 | 2 | memory | exceeded the 13 GB memory budget while running alone (13890 MB) |
-| c6a21775fecb | tag+nodes=500000 | nhdp | nhdp-published 8 parts | 2 | 0 | memory | exceeded the 13 GB memory budget while running alone (13313 MB) |
+| c6a21775fecb | tag+nodes=500000 | nhdp | nhdp-published 8 parts | 2 | 0 | memory | exceeded the 13 GB memory budget while running alone (13312 MB) |
 | e56d32ed71b8 | tag+nodes=500000 | nhdp | nhdp-published 8 parts | 2 | 1 | memory | exceeded the 13 GB memory budget while running alone (13314 MB) |
 | 222d9cf7e8ae | tag+nodes=500000 | nhdp | nhdp-published 8 parts | 2 | 2 | memory | exceeded the 13 GB memory budget while running alone (13315 MB) |
 | aa1aaa2bad10 | tag+nodes=500000 | sgc | sgc | 2 | 0 | memory | exceeded the 13 GB memory budget while running alone (13800 MB) |
